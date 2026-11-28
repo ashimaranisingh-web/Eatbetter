@@ -1320,3 +1320,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head .app-clover { posi
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head, html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head .app-head-row { display: flex !important; align-items: center !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head { padding-right: 4px !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head > .app-head-row { flex: 1; }
+
+/* Home date matches the other tab titles exactly (same tracking), so switching tabs doesn't shift the text. */
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { letter-spacing: -0.6px !important; }
