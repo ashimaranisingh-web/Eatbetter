@@ -2465,7 +2465,10 @@
       if (o) workout = { name: `${o.mins} min ${o.name.toLowerCase()}`, detail: `About ${o.kcal} cal`, done: false, guess: !energyFor(ds) };
     }
     let challenge = null; try { challenge = window.EBChallenges && EBChallenges.widgetLine ? EBChallenges.widgetLine() : null; } catch {}
-    EBNative.widget({ name: firstName(), days, mealsDate: ds, meals, workout, challenge });
+    // Today's calories, the same numbers as Home: eaten, burned, target and what's left.
+    let cal = null;
+    try { const C = calorieDay(tk); cal = { eaten: Math.round(C.eaten), burned: Math.round(C.burned), target: Math.round(C.target), left: Math.round(C.target - C.eaten + C.burned) }; } catch {}
+    EBNative.widget({ name: firstName(), days, mealsDate: ds, meals, workout, challenge, cal });
   }
 
   // ── Food as words, not emoji ──

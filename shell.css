@@ -3003,8 +3003,8 @@ html[data-theme="dark"] #slotSection .slot-more-menu button { color: #f2f2f2; }
 /* ── iPhone layout: header clears the status bar, tab bar flush to the bottom ── */
 /* Page titles start below the clock / Dynamic Island on every iPhone (the old
    16px override dropped the safe area on every page except Home). */
-html body .app-page:not(#pageHome) .app-band { padding-top: calc(env(safe-area-inset-top, 0px) + 16px) !important; }
-html.safe-fallback body .app-page:not(#pageHome) .app-band { padding-top: 70px !important; }
+/* Same top spacing on every tab, Home included, so the header never jumps. */
+html body .app-page:not(#_x) .app-band { padding-top: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 16px) !important; }
 
 /* Tab bar: stuck to the bottom edge of the phone screen (never wider than the
    app column), translucent white, hairline on top, home-indicator space below. */
