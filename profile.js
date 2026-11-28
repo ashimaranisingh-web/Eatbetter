@@ -32,7 +32,7 @@
     renderHeaderAvatar();
   }
 
-  // Tester feedback form (feedback.html on the project's GitHub Pages site).
+  // Feedback form, hosted on Tally (answers live in the Tally dashboard, not Supabase).
   const FEEDBACK_URL = 'https://tally.so/r/Z9Epva';
   // Owner-only rows (Redo onboarding, the Claude API key). The repo is public,
   // so the owner's email is stored only as a SHA-256 hash.
@@ -164,6 +164,8 @@
         ${window.EBSync && EBSync.enabled() ? accountHTML() : ''}
 
         <div class="eb-list pf-actions">
+          <a class="eb-list-row" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="eb-row-text"><span class="eb-list-label">Send Feedback</span>
+            <span class="eb-list-value">What you love, what’s annoying. It takes a minute</span></span>${ICONS.chevron}</a>
           <a class="eb-list-row" href="${PRIVACY_URL}" target="_blank" rel="noopener"><span class="eb-row-text"><span class="eb-list-label">Privacy and food data</span>
             <span class="eb-list-value">What’s saved, and where the numbers come from</span></span>${ICONS.chevron}</a>
         </div>
