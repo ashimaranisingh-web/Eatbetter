@@ -4,6 +4,7 @@ import Capacitor
 import WidgetKit
 import AVFoundation
 import Vision
+import StoreKit
 
 /// Small native helpers for Menufi (JS name "Menufi", used by native.js):
 ///  - updateWidget: saves the next two weeks of cycle days + today's meals
@@ -24,7 +25,8 @@ public class MenufiPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "shareImage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "scanBarcode", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "readLabel", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "buildInfo", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "buildInfo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise)
     ]
     private var labelReader: LabelReader?
 
@@ -41,6 +43,18 @@ public class MenufiPlugin: CAPPlugin, CAPBridgedPlugin {
         #endif
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
         call.resolve(["testflight": test, "build": build])
+    }
+
+    // Apple's own "Enjoying Menufi?" star prompt. iOS decides whether it shows
+    // (at most 3 times a year), so this never promises anything.
+    @objc func requestReview(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if let scene = UIApplication.shared.connectedScenes
+                .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
+                SKStoreReviewController.requestReview(in: scene)
+            }
+            call.resolve()
+        }
     }
 
     @objc func updateWidget(_ call: CAPPluginCall) {

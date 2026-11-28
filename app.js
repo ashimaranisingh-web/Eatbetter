@@ -2317,7 +2317,7 @@
     const W = wrapData(), cal = Math.round(W.day.eat.cal), isToday = W.ds === dateToStr(new Date());
     EB.ask({ title: 'Ready to wrap up?', ok: 'Wrap up', cancel: 'Not yet',
       body: `${cal ? `You’ve logged ${cal.toLocaleString()} cal ${isToday ? 'today' : 'this day'}.` : 'Nothing is logged for this day yet.'} Wrapping up counts it as a finished day in your week’s numbers.` })
-      .then(yes => yes && openWrapUp());
+      .then(yes => { if (!yes) return; openWrapUp(); if (window.EBNative && EBNative.maybeAskReview) EBNative.maybeAskReview(W.ds); });
   });
 
   // Sunday: the week's summary slides up once, as a sheet.

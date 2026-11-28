@@ -92,5 +92,21 @@
   if (native) buildInfo();
   const isTestBuild = () => { try { return localStorage.getItem('eb_test_build') === '1'; } catch { return false; } };
 
-  window.EBNative = { native, haptic, share, widget, reduce, scanBarcode, readLabel, getJSON, buildInfo, isTestBuild };
+  // Ask for a rating after a good moment: wrapping up a day. Only on the
+  // 3rd, 10th and 30th wrapped day, at least 60 days apart, and never on a
+  // test build. iOS still decides whether the stars actually appear.
+  function maybeAskReview(ds) {
+    if (!M || !M.requestReview || isTestBuild()) return;
+    try {
+      const days = JSON.parse(localStorage.getItem('eb_wrapped_days') || '[]');
+      if (days.includes(ds)) return;                 // re-wrapping the same day doesn't count
+      days.push(ds); localStorage.setItem('eb_wrapped_days', JSON.stringify(days));
+      const last = +(localStorage.getItem('eb_review_at') || 0);
+      if (![3, 10, 30].includes(days.length) || Date.now() - last < 60 * 864e5) return;
+      localStorage.setItem('eb_review_at', String(Date.now()));
+      setTimeout(() => M.requestReview().catch(() => {}), 2500);
+    } catch {}
+  }
+
+  window.EBNative = { native, haptic, share, widget, reduce, scanBarcode, readLabel, getJSON, buildInfo, isTestBuild, maybeAskReview };
 })();
