@@ -1323,3 +1323,138 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head > .app-head-row { 
 
 /* Home date matches the other tab titles exactly (same tracking), so switching tabs doesn't shift the text. */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { letter-spacing: -0.6px !important; }
+
+/* ═══ Hormones card (hormones.js): hers vs his, same days ═══ */
+.hz-card { padding: 16px !important; }
+.hz-card .hz-title { margin: 4px 0 14px; font-size: 17px; font-weight: 600; color: var(--n-ink, #fff); letter-spacing: -.2px; }
+.hz-panel { position: relative; margin-bottom: 14px; padding: 10px 10px 8px; border-radius: 14px; background: var(--n-card2, #232326); }
+.hz-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.hz-tag.her { background: rgba(255,111,174,.16); color: #ff8fc0; }
+.hz-tag.him { background: rgba(123,216,143,.14); color: #8fe0a1; }
+.hz-aside { margin-left: 8px; font-size: 12px; color: var(--n-ink3, #8e8e93); }
+.hz-plot { position: relative; height: 112px; margin-top: 10px; touch-action: pan-y; }
+.hz-plot[data-hz-scrub] { cursor: ew-resize; }
+.hz-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hz-line { fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hz-band.per { fill: rgba(255,92,92,.12); }
+.hz-band.ovu { fill: rgba(79,195,247,.12); }
+.hz-cursor { transition: transform .12s ease-out; }
+.hz-cursor line { stroke: rgba(255,255,255,.75); stroke-width: 1.5; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.hz-flag { position: absolute; top: -2px; transform: translateX(-2px); font-size: 10px; font-weight: 600; letter-spacing: .03em; padding: 1px 6px; border-radius: 6px; pointer-events: none; }
+.hz-flag.per { color: #ff8a8a; background: rgba(255,92,92,.14); }
+.hz-flag.ovu { color: #7fd3fa; background: rgba(79,195,247,.14); transform: translateX(-50%); }
+.hz-days { position: relative; height: 18px; margin-top: 4px; }
+.hz-days span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--n-ink3, #8e8e93); font-variant-numeric: tabular-nums; }
+.hz-days span.hide { opacity: 0; }
+.hz-badge { position: absolute; top: -1px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: #fff; background: #e0457b; border-radius: 6px; padding: 0 5px; font-variant-numeric: tabular-nums; }
+.hz-note { margin: 6px 2px 0; font-size: 13px; line-height: 1.4; color: var(--n-ink2, #b3b3b3); }
+.hz-note b { color: var(--n-ink, #fff); }
+.hz-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 12px; color: var(--n-ink2, #b3b3b3); }
+.hz-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+@keyframes hz-fade { to { opacity: 1; } }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+.hz-card .hz-title { margin-top: 8px; }
+.hz-dots { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; transition: left .12s ease-out; }
+.hz-dots i { position: absolute; left: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--n-card2, #232326); transition: top .12s ease-out; }
+
+/* ═══ Cycle log drawer (app.js logSheetHTML) ═══ */
+.cl-sheet { display: flex; flex-direction: column; max-height: 88vh; }
+.cl-sheet .cl-body { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; padding-bottom: 8px; }
+.cl-sheet .cl-day { font-style: normal; font-size: 13px; font-weight: 600; color: var(--n-ink3, #8e8e93); margin-left: 6px; }
+.cl-hint { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: var(--n-ink2, #b3b3b3); }
+.cl-hint i { flex: none; width: 18px; height: 12px; margin-top: 3px; border-radius: 6px; border: 1.5px dashed #ff8fc0; }
+html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.likely { box-shadow: inset 0 0 0 1.5px transparent !important; outline: 1.5px dashed #ff8fc0; outline-offset: -1.5px; color: #ffc2dc !important; }
+.cl-history { margin-top: 14px; border-top: .5px solid var(--n-hair2, rgba(255,255,255,.16)); padding-top: 12px; }
+.cl-history summary { display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; cursor: pointer; list-style: none; }
+.cl-history summary::-webkit-details-marker { display: none; }
+.cl-history summary span { color: var(--n-ink3, #8e8e93); font-weight: 500; }
+.cl-history ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.cl-history li button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 10px 0; border-bottom: .5px solid var(--n-hair, rgba(255,255,255,.08)); cursor: pointer; }
+.cl-history li button > span { display: flex; justify-content: space-between; font-size: 14px; }
+.cl-history li em { font-style: normal; color: var(--n-ink3, #8e8e93); font-size: 13px; }
+.cl-history li small { display: block; margin-top: 2px; font-size: 13px; color: var(--n-ink2, #b3b3b3); }
+.cl-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; border-top: .5px solid var(--n-hair, rgba(255,255,255,.08)); }
+
+/* Title row with the play button; the sweep hides the cursor transition so it tracks smoothly. */
+.hz-head { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0 14px; }
+.hz-card .hz-head .hz-title { flex: 1; margin: 0; }
+.hz-play { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--n-card2, #232326); color: #ff8fc0; cursor: pointer; padding: 0 0 0 2px; box-shadow: 0 0 0 .5px var(--n-hair2, rgba(255,255,255,.16)); }
+.hz-play:active { transform: scale(.94); }
+.hz-playing .hz-play { color: #fff; background: #e0457b; }
+.hz-sweep .hz-cursor, .hz-sweep .hz-dots, .hz-sweep .hz-dots i { transition: none !important; }
+.hz-badge { transition: left .12s ease-out; }
+.hz-sweep .hz-badge { transition: none; }
+.hz-panel { padding-bottom: 10px; }
+.hz-legend { margin: 0 0 14px; }
+/* One component: a single card with a fine white edge; the two graphs sit inside without their own boxes. */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { background: transparent !important; box-shadow: inset 0 0 0 .5px #fff !important; border-radius: 16px !important; padding: 16px !important; }
+.hz-card .hz-head { margin-top: 0; }
+.hz-card .hz-panel { background: none; padding: 0; border-radius: 0; margin-bottom: 16px; }
+.hz-card .hz-legend-row { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 8px 0; border-top: .5px solid var(--n-hair2, rgba(255,255,255,.16)); border-bottom: .5px solid var(--n-hair2, rgba(255,255,255,.16)); }
+.hz-card .hz-legend { flex: 1; margin: 0; padding: 0; border: 0; }
+.hz-info-btn { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; background: none; color: var(--n-ink2, #b3b3b3); cursor: pointer; }
+.hz-info-btn:active { color: #fff; transform: scale(.92); }
+.hz-card .hz-panel + .app-muted { margin-top: 0; }
+.hz-dots i { box-shadow: 0 0 0 2px var(--n-page, #000); }
+/* Panel labels: coloured text only, no pill. */
+.hz-card .hz-tag { background: none; padding: 0; border-radius: 0; }
+
+/* ═══ Hormones explained (full page) ═══ */
+.hzi-overlay { position: fixed; inset: 0; z-index: 9000; background: #000; transform: translateX(100%); transition: transform .28s cubic-bezier(.3,.7,.2,1); }
+.hzi-overlay.in { transform: none; }
+@media (prefers-reduced-motion: reduce) { .hzi-overlay { transition: none; } }
+.hzi-page { height: 100%; display: flex; flex-direction: column; color: #fff; }
+.hzi-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: calc(var(--safe-top, env(safe-area-inset-top, 0px)) + 6px) 8px 8px; border-bottom: .5px solid var(--n-hair, rgba(255,255,255,.08)); }
+.hzi-head b { text-align: center; font-size: 17px; font-weight: 600; }
+.hzi-back { width: 44px; height: 44px; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.hzi-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 32px); }
+.hzi-lead { font-size: 15px; line-height: 1.5; color: var(--n-ink2, #b3b3b3); margin: 4px 0 20px; }
+.hzi-lead b { color: #fff; }
+.hzi-sec { border-radius: 16px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.5); padding: 16px; margin-bottom: 14px; }
+.hzi-title { display: flex; gap: 12px; align-items: flex-start; }
+.hzi-title > i { flex: none; width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.hzi-title h3 { margin: 0; font-size: 19px; font-weight: 700; color: var(--c); }
+.hzi-title p { margin: 2px 0 0; font-size: 14px; color: var(--n-ink2, #b3b3b3); }
+.hzi-art { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, #0b0b0c); }
+.hzi-art > div { display: flex; flex-direction: column; gap: 6px; }
+.hzi-art svg { width: 100%; height: 44px; display: block; }
+.hzi-art small { grid-column: 1 / -1; font-size: 11px; color: var(--n-ink3, #8e8e93); }
+.hzi-who { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.hzi-who.her, .hzi-dl dt.her { color: #ff8fc0; }
+.hzi-who.him, .hzi-dl dt.him { color: #8fe0a1; }
+.hzi-dl { margin: 0; display: grid; gap: 10px; }
+.hzi-dl dt { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--n-ink3, #8e8e93); margin-bottom: 2px; }
+.hzi-dl dd { margin: 0; font-size: 14px; line-height: 1.45; color: #e6e6e6; }
+.hzi-dl dd b { color: #fff; font-weight: 600; }
+.hzi-foot { margin-top: 6px; }
+/* Craving swaps ("Craving sweet? Try …"): dark pills like the rest of the app, not the light theme's white chips. */
+html.noir body:not(#_a):not(#_b):not(#_c) .app-swap .app-opt-btn,
+html.noir body:not(#_a):not(#_b):not(#_c) .app-opt-btn.ghost {
+  background: var(--n-card2, #232326) !important; color: var(--n-accent-l, #00a857) !important;
+  box-shadow: inset 0 0 0 .5px var(--n-hair2, rgba(255,255,255,.16)) !important; font-weight: 600;
+}
+html.noir body:not(#_a):not(#_b):not(#_c) .app-swap .app-opt-btn:active { background: var(--n-accent-dim, #0d2a1f) !important; }
+/* "Now" tag on the current phase: tinted dark pill, not the light theme's pastel one. */
+html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .cyc-now-tag { background: color-mix(in srgb, var(--phase) 22%, #161618) !important; color: color-mix(in srgb, var(--phase) 55%, #fff) !important; }
+
+/* Cycle: the log is a full-width button, matching "+ New challenge". */
+html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .app-logbtn.eb-btn.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 16px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--n-accent) !important; color: #fff !important; box-shadow: none !important; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .app-logbtn.eb-btn.primary:active { opacity: .85; }
+#pageCycle .app-logbtn-sub { margin: -8px 2px 16px; font-size: 13px; text-align: center; color: var(--n-ink2, #b3b3b3); }
+/* Hormone card spacing: 16px between title, Women, legend and Men; 12px before the disclaimer. */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { gap: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > :is(.hz-head, .hz-panel, .hz-legend-row) { margin: 0 0 16px !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > .hz-panel:last-of-type { margin-bottom: 12px !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > p.app-muted { margin: 0 !important; }
+/* Log drawer: period section */
+#cycLogSheet .cl-past { display: inline-block; margin: 8px 0 0; padding: 8px 0; min-height: 44px; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--n-accent-l, #00a857); cursor: pointer; }
+#cycLogSheet .cl-check { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--n-ink2, #b3b3b3); }
+/* Mood sheet: header centred with the close button; what was logged that day as chips. */
+.mood-head { align-items: center !important; }
+.mood-logged { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.mood-logged .eb-chip { pointer-events: none; }
+/* Period / Ovulation flags sit in their own row above the plot, clear of the curves. */
+.hz-plot[data-hz-scrub] { margin-top: 32px !important; }
+.hz-plot[data-hz-scrub] .hz-flag { top: -24px; }
+/* Hormone card: no outline, content lines up with the Log button and the cards below. */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }

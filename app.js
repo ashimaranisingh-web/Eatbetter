@@ -494,7 +494,7 @@
   const viewDs = () => cycleDate || dateToStr(new Date());
   function draftFor(ds) {
     const d = dayLog()[ds] || {};
-    return { ds, flow: d.flow || null, syms: (symLog()[ds] || []).slice(), mood: (d.mood || []).slice(), cravings: (d.cravings || []).slice(), water: +d.water || 0 };
+    return { ds, start: periodHistory().includes(ds), flow: d.flow || null, syms: (symLog()[ds] || []).slice(), mood: (d.mood || []).slice(), cravings: (d.cravings || []).slice(), water: +d.water || 0 };
   }
   function logSummary(ds) {
     const d = dayLog()[ds] || {}, syms = (symLog()[ds] || []).filter(v => v !== 'none');
@@ -507,51 +507,123 @@
     if (+d.water) bits.push(`${d.water} glass${+d.water === 1 ? '' : 'es'} of water`);
     return bits.join(' · ');
   }
+  // Where a day sits in its cycle, so days from different cycles line up:
+  // late days count back from the next period (PMS follows the period), early days count forward.
+  function cyclePos(ds) {
+    const info = phaseOf(ds); if (!info) return null;
+    const len = info.cycleLength || cycleSettings().len, back = len - info.dayNum + 1;
+    return { day: info.dayNum, len, back, late: back <= 10, start: addDays(ds, -(info.dayNum - 1)) };
+  }
+  // What she usually logs at this point of her cycle: anything logged within a day of
+  // here in at least half of her past cycles that have logs nearby.
+  function predictFor(ds) {
+    const me = cyclePos(ds); if (!me) return null;
+    const log = dayLog(), sl = symLog();
+    const days = new Set([...Object.keys(log), ...Object.keys(sl)]);
+    const cycles = new Set(), hits = {};
+    days.forEach(d => {
+      if (d >= me.start) return;                       // only earlier cycles
+      const p = cyclePos(d); if (!p) return;
+      const near = me.late ? Math.abs(p.back - me.back) <= 1 : Math.abs(p.day - me.day) <= 1;
+      if (!near) return;
+      cycles.add(p.start);
+      const v = log[d] || {}, add = (k, x) => ((hits[k + ':' + x] = hits[k + ':' + x] || new Set()).add(p.start));
+      (sl[d] || []).filter(x => x !== 'none').forEach(x => add('sym', x));
+      (v.mood || []).forEach(x => add('mood', x));
+      (v.cravings || []).forEach(x => add('crave', x));
+      if (v.flow) add('flow', v.flow);
+    });
+    const n = cycles.size; if (!n) return { n: 0, sym: [], mood: [], crave: [], flow: [] };
+    const out = { n, sym: [], mood: [], crave: [], flow: [] };
+    Object.entries(hits).forEach(([k, set]) => { if (set.size / n >= 0.5) { const [kind, v] = k.split(':'); out[kind].push(v); } });
+    return out;
+  }
   function logCardHTML(ds, phase) {
     const isToday = ds === dateToStr(new Date());
     const when = isToday ? 'Today' : fmtDay(new Date(ds + 'T00:00'));
-    const sum = logSummary(ds);
-    // One row that expands into the log, like a disclosure.
-    const head = isToday ? 'today’s log' : `log for ${when}`;
-    const chev = up => `<svg class="app-logrow-chev${up ? ' up' : ''}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
-    if (!logDraft || logDraft.ds !== ds) return `<button type="button" class="app-card app-logrow" data-cyclog-open aria-expanded="false">
-        <span class="app-logrow-text"><b>${sum ? head.charAt(0).toUpperCase() + head.slice(1) : 'Add ' + head}</b>${sum ? `<small>${esc(sum)}</small>` : ''}</span>${chev(false)}
-      </button>`;
-    const d = logDraft, water = d.water;
+    // A full-width button like "+ New challenge"; the drawer shows what's logged and likely.
+    const label = isToday ? 'Log' : `Log ${when}`;
+    return `<button type="button" class="eb-btn primary app-logbtn" data-cyclog-open aria-haspopup="dialog">${label}</button>`;
+  }
+  // The log itself, in a bottom drawer: predicted items dotted, past logs underneath.
+  function logSheetHTML() {
+    const d = logDraft, ds = d.ds, isToday = ds === dateToStr(new Date());
+    const pos = cyclePos(ds), pr = predictFor(ds) || { n: 0, sym: [], mood: [], crave: [], flow: [] };
     const tips = d.syms.filter(v => SYM_TIPS[v]);
     const symName = v => (SYMPTOMS.find(x => x[0] === v) || [, v])[1];
     const crave = d.cravings.filter(c => CRAVE_SWAP[c]);
-    return `<div class="app-card app-daylog">
-      <button type="button" class="app-logrow app-logrow-open" data-cyclog-cancel aria-expanded="true">
-        <span class="app-logrow-text"><b>${sum ? head.charAt(0).toUpperCase() + head.slice(1) : 'Add ' + head}</b></span>${chev(true)}
-      </button>
-      <div class="app-daylog-sec"><p>Flow</p>${chipRow(FLOW, d.flow, 'data-flow')}</div>
-      <div class="app-daylog-sec"><p>Symptoms</p>${chipRow(SYMPTOMS.filter(([v]) => v !== 'cravings'), d.syms, 'data-sym')}
-        ${tips.length ? `<div class="app-tips">${tips.map((v, i) => `<details class="app-tip"${i === 0 ? ' open' : ''}>
-            <summary>For ${symName(v).toLowerCase()}</summary>
-            ${SYM_TIPS[v].map(([tag, t]) => `<p><span class="app-tag ${tag === 'Ease off' || tag === 'Note' ? 'off' : ''}">${tag}</span>${t}</p>`).join('')}
-          </details>`).join('')}</div>` : ''}</div>
-      <div class="app-daylog-sec"><p>Mood</p>${chipRow(MOODS, d.mood, 'data-mood')}</div>
-      <div class="app-daylog-sec"><p>Cravings</p>${chipRow(CRAVINGS, d.cravings, 'data-crave')}
-        ${crave.length ? `<div class="app-swaps">${crave.map(c => `<div class="app-swap"><span>Craving ${c}? Try</span>
-          ${CRAVE_SWAP[c].map(f => `<button type="button" class="app-opt-btn" data-food-idea="${esc(f)}">${f}</button>`).join('')}
-          <button type="button" class="app-swap-more" data-crave-more="${c}">More ideas</button></div>`).join('')}</div>` : ''}</div>
-      <div class="app-daylog-actions">
-        <button type="button" class="eb-btn primary" data-cyclog-save>Save</button>
-        <button type="button" class="eb-link" data-cyclog-cancel>Cancel</button>
+    const row = (list, sel, attr, likely) => `<div class="app-syms">${list.map(([v, t]) => {
+      const on = Array.isArray(sel) ? sel.includes(v) : sel === v;
+      return `<button type="button" class="eb-chip${on ? ' on' : likely.includes(v) ? ' likely' : ''}" ${attr}="${v}">${t}</button>`; }).join('')}</div>`;
+    const any = pr.sym.length + pr.mood.length + pr.crave.length + pr.flow.length;
+    const hint = !pos ? '' : any
+      ? `<p class="cl-hint"><i></i>Dotted: what you usually log around ${pos.late ? `${pos.back} day${pos.back === 1 ? '' : 's'} before your period` : `day ${pos.day}`}, from ${pr.n} past cycle${pr.n === 1 ? '' : 's'}. Tap to add.</p>`
+      : `<p class="cl-hint">Log a few days each cycle and Menufi will start predicting what this day usually brings.</p>`;
+    // Every logged day, newest first.
+    const log = dayLog(), sl = symLog();
+    const past = [...new Set([...Object.keys(log), ...Object.keys(sl)])].filter(x => x !== ds && logSummary(x)).sort().reverse().slice(0, 30);
+    const hist = past.length ? `<details class="cl-history"><summary>Your logs <span>${past.length}</span></summary><ul>${past.map(x => {
+      const p = cyclePos(x);
+      return `<li><button type="button" data-cyclog-day="${x}"><span><b>${fmtDay(new Date(x + 'T00:00'))}</b>${p ? `<em>Day ${p.day}</em>` : ''}</span><small>${esc(logSummary(x))}</small></button></li>`; }).join('')}</ul></details>` : '';
+    return `<div class="eb-cal app-lsheet ch-sheet cl-sheet" role="dialog" aria-modal="true" aria-label="Cycle log">
+      <div class="ch-sheet-head"><b>${isToday ? 'Today’s log' : `Log for ${fmtDay(new Date(ds + 'T00:00'))}`}${pos ? ` <em class="cl-day">Day ${pos.day}</em>` : ''}</b>
+        <button type="button" class="eb-icon-btn" data-cyclog-cancel aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+      <div class="ch-sheet-body cl-body">
+        <div class="app-daylog-sec cl-period"><p>Period</p>
+          ${ds <= dateToStr(new Date()) ? `<div class="app-syms"><button type="button" class="eb-chip${d.start ? ' on' : ''}" data-cyclog-start aria-pressed="${d.start}">Period started ${isToday ? 'today' : 'this day'}</button></div>` : ''}
+          <button type="button" class="cl-past" data-period-log>Add a past period</button>
+          ${cycleCheck() ? `<p class="cl-check">${cycleCheck()}</p>` : ''}
+        </div>
+        ${hint}
+        <div class="app-daylog-sec"><p>Flow</p>${row(FLOW, d.flow, 'data-flow', pr.flow)}</div>
+        <div class="app-daylog-sec"><p>Symptoms</p>${row(SYMPTOMS.filter(([v]) => v !== 'cravings'), d.syms, 'data-sym', pr.sym)}
+          ${tips.length ? `<div class="app-tips">${tips.map((v, i) => `<details class="app-tip"${i === 0 ? ' open' : ''}>
+              <summary>For ${symName(v).toLowerCase()}</summary>
+              ${SYM_TIPS[v].map(([tag, t]) => `<p><span class="app-tag ${tag === 'Ease off' || tag === 'Note' ? 'off' : ''}">${tag}</span>${t}</p>`).join('')}
+            </details>`).join('')}</div>` : ''}</div>
+        <div class="app-daylog-sec"><p>Mood</p>${row(MOODS, d.mood, 'data-mood', pr.mood)}</div>
+        <div class="app-daylog-sec"><p>Cravings</p>${row(CRAVINGS, d.cravings, 'data-crave', pr.crave)}
+          ${crave.length ? `<div class="app-swaps">${crave.map(c => `<div class="app-swap"><span>Craving ${c}? Try</span>
+            ${CRAVE_SWAP[c].map(f => `<button type="button" class="app-opt-btn" data-food-idea="${esc(f)}">${f}</button>`).join('')}
+            <button type="button" class="app-swap-more" data-crave-more="${c}">More ideas</button></div>`).join('')}</div>` : ''}</div>
+        ${hist}
       </div>
+      <div class="cl-actions"><button type="button" class="eb-btn secondary" data-cyclog-cancel>Cancel</button><button type="button" class="eb-btn primary" data-cyclog-save>Save</button></div>
     </div>`;
+  }
+  // Open, refresh or close the drawer to match logDraft. Keeps her scroll place on each tap.
+  function syncLogSheet() {
+    let ov = document.getElementById('cycLogSheet');
+    if (!logDraft) { if (ov) ov.remove(); return; }
+    const fresh = !ov;
+    if (fresh) {
+      ov = document.createElement('div'); ov.id = 'cycLogSheet'; ov.className = 'eb-cal-overlay app-sheet-overlay';
+      ov.addEventListener('click', e => { if (e.target === ov) { logDraft = null; renderCyclePage(); } });
+      document.body.appendChild(ov);
+    }
+    if (fresh) { ov.innerHTML = logSheetHTML(); return; }
+    // Already open: swap only the contents, so the drawer doesn't slide in again on every tap.
+    const body = ov.querySelector('.cl-body'), top = body.scrollTop;
+    const histOpen = !!ov.querySelector('.cl-history[open]');
+    const tmp = document.createElement('div'); tmp.innerHTML = logSheetHTML();
+    body.innerHTML = tmp.querySelector('.cl-body').innerHTML;
+    if (histOpen) body.querySelector('.cl-history')?.setAttribute('open', '');
+    body.scrollTop = top;
   }
   function saveLog() {
     const d = logDraft; if (!d) return;
     window.EBAnalytics && EBAnalytics.track('cycle_log_used', { section: 'save' });
+    const was = periodHistory().includes(d.ds);
+    if (d.start && !was) logPeriodStart(d.ds, '');
+    else if (!d.start && was) savePeriods(periodHistory().filter(x => x !== d.ds), '');
     setFlow(d.ds, d.flow);
+    const started = d.start && !was;
     const sl = symLog(); if (d.syms.length) sl[d.ds] = d.syms; else delete sl[d.ds];
     try { localStorage.setItem(SKEY, JSON.stringify(sl)); } catch {}
     setDayField(d.ds, 'mood', d.mood); setDayField(d.ds, 'cravings', d.cravings); setDayField(d.ds, 'water', d.water || null);
     const when = d.ds === dateToStr(new Date()) ? 'today' : fmtDay(new Date(d.ds + 'T00:00'));
     logDraft = null;
-    EB.toast(`Saved for ${when}`);
+    EB.toast(started ? (cycleCheck(true) || `Period logged for ${when}`) : `Saved for ${when}`);
     try { renderCycleCalendar(); } catch {}
   }
 
@@ -785,8 +857,10 @@
     const lead = { '1-3': 3, '4-7': 7, '7+': 10 }[p.cycle.pmsStart] || 5;
     const nextPeriod = runs.find((r, i) => i > 0 && r.phase === 'menstrual');
     const pmsFrom = r => r.phase === 'luteal' && nextPeriod ? ` · PMS likely from ${short(addDays(nextPeriod.start, -lead))}` : '';
+    const hz = info && window.EBHormones ? EBHormones.html(info.dayNum, info.cycleLength, +p.cycle.periodLength || 5) : '';
     body.innerHTML = `
       ${logCardHTML(ds, info && info.phase)}
+      ${hz}
       <div class="app-card app-cycle-card">
         ${periodLogHTML(p, patternsHTML(p))}
         <p class="app-card-label cyc-now-label">Your cycle</p>
@@ -801,6 +875,7 @@
           : '<p class="app-muted">Add the first day of your last period and I’ll map your cycle.</p>'}
         <p class="app-muted small">General guidance, not medical advice.</p>
       </div>`;
+    syncLogSheet();
     // The strip shows which day this page is about.
     document.querySelectorAll('#cycleSection .cycle-day-cell').forEach(c => c.classList.toggle('picked', active === 'cycle' && c.dataset.date === ds));
   }
@@ -1021,6 +1096,15 @@
     if (c.lastStart) setCycleStart(c.lastStart); else clearCycleStart();
     try { renderCycleCalendar(); } catch {}
     if (toast) EB.toast(c.cycleLength !== before ? `${toast}. Your cycle is now ${c.cycleLength} days on average.` : toast);
+  }
+  // Her last full cycle against the length she gave at sign-up. mismatchOnly: '' unless it's off by 3+ days.
+  function cycleCheck(mismatchOnly) {
+    const gaps = periodGaps(periodHistory()).filter(g => g >= 15 && g <= 60);
+    if (!gaps.length) return '';
+    const c = EB.getProfile().cycle, claimed = c.claimedLength != null ? +c.claimedLength : +c.cycleLength || 28;
+    const last = gaps[gaps.length - 1], off = Math.abs(last - claimed) >= 3;
+    if (!off) return mismatchOnly ? '' : `Your last cycle was ${last} days, in line with the ${claimed} you told us.`;
+    return `Your last cycle was ${last} days, but you told us ${claimed}. Predictions now follow your logs (${+c.cycleLength} days on average).`;
   }
   const periodHistory = () => { const c = EB.getProfile().cycle; return [...new Set([...(c.history || []), c.lastStart].filter(Boolean))].sort(); };
   // The link under the calendar used to wipe the cycle; now it adds a start date
@@ -2050,14 +2134,17 @@
     if (t.closest('[data-cyclog-open]')) { logDraft = draftFor(viewDs()); return renderCyclePage(); }
     if (t.closest('[data-cyclog-cancel]')) { logDraft = null; return renderCyclePage(); }
     if (t.closest('[data-cyclog-save]')) { saveLog(); return renderCyclePage(); }
+    const cd = t.closest('[data-cyclog-day]');
+    if (cd) { const x = cd.dataset.cyclogDay; cycleDate = x === dateToStr(new Date()) ? null : x; logDraft = draftFor(x); return renderCyclePage(); }
     if (logDraft) {
       const d = logDraft;
-      const fl = t.closest('[data-flow]'); if (fl) { d.flow = d.flow === fl.dataset.flow ? null : fl.dataset.flow; return renderCyclePage(); }
-      const mo = t.closest('[data-mood]'); if (mo) { d.mood = toggleIn(d.mood, mo.dataset.mood); return renderCyclePage(); }
-      const cr = t.closest('[data-crave]'); if (cr) { d.cravings = toggleIn(d.cravings, cr.dataset.crave); return renderCyclePage(); }
-      const wa = t.closest('[data-water]'); if (wa) { const n = +wa.dataset.water; d.water = d.water === n ? n - 1 : n; return renderCyclePage(); }
+      if (t.closest('[data-cyclog-start]')) { d.start = !d.start; return syncLogSheet(); }
+      const fl = t.closest('[data-flow]'); if (fl) { d.flow = d.flow === fl.dataset.flow ? null : fl.dataset.flow; return syncLogSheet(); }
+      const mo = t.closest('[data-mood]'); if (mo) { d.mood = toggleIn(d.mood, mo.dataset.mood); return syncLogSheet(); }
+      const cr = t.closest('[data-crave]'); if (cr) { d.cravings = toggleIn(d.cravings, cr.dataset.crave); return syncLogSheet(); }
+      const wa = t.closest('[data-water]'); if (wa) { const n = +wa.dataset.water; d.water = d.water === n ? n - 1 : n; return syncLogSheet(); }
       const sy = t.closest('[data-sym]');
-      if (sy) { const v = sy.dataset.sym; d.syms = d.syms.includes(v) ? d.syms.filter(x => x !== v) : v === 'none' ? ['none'] : d.syms.filter(x => x !== 'none').concat(v); return renderCyclePage(); }
+      if (sy) { const v = sy.dataset.sym; d.syms = d.syms.includes(v) ? d.syms.filter(x => x !== v) : v === 'none' ? ['none'] : d.syms.filter(x => x !== 'none').concat(v); return syncLogSheet(); }
     }
     if (t.closest('[data-period-log]')) return pickPeriodDate();
     const rm = t.closest('[data-period-remove]');
@@ -2529,7 +2616,18 @@
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
-  window.EBApp = { go, suggest, energyFor, seedDummy };
+  // Everything logged on a day, as chip labels (for the mood sheet).
+  function loggedChips(ds) {
+    const d = dayLog()[ds] || {}, nm = (list, k) => (list.find(x => x[0] === k) || [, k])[1];
+    return [
+      ...(periodHistory().includes(ds) ? ['Period started'] : []),
+      ...(d.flow ? [nm(FLOW, d.flow) + ' flow'] : []),
+      ...(symLog()[ds] || []).filter(v => v !== 'none').map(v => nm(SYMPTOMS, v)),
+      ...(d.mood || []).map(v => nm(MOODS, v)),
+      ...(d.cravings || []).map(v => 'Craving ' + nm(CRAVINGS, v).toLowerCase()),
+    ];
+  }
+  window.EBApp = { go, suggest, energyFor, seedDummy, loggedChips };
   // Fresh data from the cloud (sync.js): redraw everything in place, no reload.
   document.addEventListener('eb:synced', () => {
     ['renderCycleCalendar', 'renderSlotSection', 'renderTracker', 'renderWeeklyTracker', 'renderActivity', 'renderTabs']
