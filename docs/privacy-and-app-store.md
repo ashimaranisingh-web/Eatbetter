@@ -25,7 +25,10 @@ App Privacy → **Get Started** → "Do you or your third-party partners collect
 | User Content → **Photos or Videos** | Profile photo, in the backup (label photos are never sent) | App Functionality | Yes | No |
 | User Content → **Other User Content** | Meal logs (backup) and packs shared from labels | App Functionality | Yes | No |
 | Identifiers → **User ID** | Account ID | App Functionality | Yes | No |
-| Usage Data → **Product Interaction** | Opt-in anonymous usage stats (PostHog) | Analytics | **No** | No |
+| Usage Data → **Product Interaction** | Opt-in usage stats (PostHog): named events, taps, screens and time on them, linked to the sign-in email | Analytics | **Yes** | No |
+| Usage Data → **Other Usage Data** | Opt-in screen replays (all text, numbers, photos and typing hidden on the phone) | Analytics | **Yes** | No |
+| Diagnostics → **Crash Data** | Opt-in crash reports (PostHog) | Analytics | **Yes** | No |
+| Diagnostics → **Performance Data** | Opt-in app speed (PostHog) | Analytics | **Yes** | No |
 
 Leave everything else unticked. Not collected: label photos and Apple Health reads (stay on the phone), barcode and name lookups (sent to Open Food Facts / UPCitemdb without anything identifying you, and not stored by Menufi), and meal-assistant text (sent with your own key, straight to Anthropic).
 
