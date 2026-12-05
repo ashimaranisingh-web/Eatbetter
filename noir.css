@@ -1458,3 +1458,350 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > p.app-muted { marg
 .hz-plot[data-hz-scrub] .hz-flag { top: -24px; }
 /* Hormone card: no outline, content lines up with the Log button and the cards below. */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+
+/* ═══ Clean pass (Dec 2026) ═════════════════════════════════════════════
+   Same noir language (black page, green accent, phase and meal colours),
+   with fewer lines and one rule per thing:
+   · cards are solid surfaces, no outline, 20px corners, 12px apart
+   · things inside a card are filled tiles, never cards with their own outline
+   · every card title is the same: 16px, semibold, white
+   · every text action is the same: accent green, semibold, no underline */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .app-goals, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .dish-list, .pf-track-opt, .app-grocery, .cyc-history, .app-modecard, .ml-sec, #tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card) {
+  box-shadow: none !important; border-radius: 20px !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card, .app-energy-card, .app-week) { margin-bottom: 12px !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-rail-tile, .app-card .app-rail-tile, .app-energy-card .app-rail-tile) { box-shadow: none !important; border-radius: 14px !important; }
+
+/* One card title */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card-label, .cyc-history > summary) {
+  font-size: 16px !important; font-weight: 600 !important; color: var(--n-ink) !important;
+  text-transform: none !important; letter-spacing: 0 !important; margin-bottom: 4px;
+}
+/* Sub-labels inside a card stay small and grey */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-label { font-size: 13px !important; font-weight: 500 !important; color: var(--n-ink3) !important; }
+
+/* One text action */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-link, .app-opt-btn:not(.primary):not(.done):not(:disabled), .ml-add, .builder-open-btn, .cycle-today-btn, .cl-past) {
+  color: var(--n-accent-l) !important; font-weight: 600 !important; text-decoration: none !important;
+}
+
+/* Chips inside cards: filled, no outline */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group) :is(.eb-chip, .wk-chip):not(.on):not(:has(input:checked)) {
+  border-color: transparent !important; box-shadow: none !important; background: var(--n-card2) !important;
+}
+/* Normal / PMS switch: rounder, flat fill (no glow) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard .mode-toggle-bar { border-radius: 14px !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard .mode-btn { border-radius: 10px !important; box-shadow: none !important; }
+
+/* TYPE SYSTEM — final, do not override ═══════════════════════════════════
+   5 sizes (40 / 20 / 16 / 14 / 11), 3 weights (400 / 600 / 700),
+   white + one grey, green = tappable, pink = cycle phase. No uppercase.
+   Roles: hero 40/700 · header 20/600 · title 16/600 · body 16/400 ·
+   secondary 14/400 grey · action 14/600 · label 14/600 grey · tiny 11/600 grey (chart axes only; tab labels are 14/600) */
+:root {
+  --t-hero: 40px; --t-header: 20px; --t-body: 16px; --t-small: 14px; --t-tiny: 11px;
+  --w-regular: 400; --w-semibold: 600; --w-bold: 700;
+  --ink: #ffffff; --ink-2: #8e8e93; --tap: #00a857;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) {
+  --ts-case: none;
+}
+
+/* ── Home (exact mapping) ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-head .app-date { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome .coach-bubble p, #pageHome .coach-bubble p span) { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card-label, .app-energy-card > .app-card-label) { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekcard .app-muted.small { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-big b { font-size: var(--t-hero) !important; font-weight: var(--w-bold) !important; color: var(--ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-big span { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-line { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.wkm-d, .wkm-n) { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.wkm-today .wkm-d, .wkm-d.today, .is-today .wkm-d) { color: var(--tap) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wk-verdict { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wk-verdict b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome .app-week-more, #pageHome .app-week-more i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-num { font-size: var(--t-header) !important; font-weight: var(--w-bold) !important; color: var(--phase, #f48fb1) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-kicker { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-phase { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-hero-feel { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-meta { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-next-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-tolog-line { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--tap) !important; }  /* has data-go="food": tappable */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-quick-sub { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-energy .eb-seg-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; white-space: nowrap !important; padding-left: 4px !important; padding-right: 4px !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-energy .eb-seg-btn:not(.on):not([aria-pressed="true"]):not(.active) { color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-label { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-tile b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-tile span { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-tile .app-opt-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--tap) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button span { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) span { color: var(--tap) !important; }
+
+/* ── Shared across tabs ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-head :is(h1, .app-title) { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-month { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-day-name { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-day-num { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-mood-hint { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+
+/* ── Menstruation tab ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-head .app-hero-line, .app-head .app-hero-line b) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-month-btn { color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle .app-logbtn.eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-title { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-tag { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }  /* keeps pink/green: it names the chart */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.hz-flag, .hz-badge) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-days span { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-note { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-note b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-legend li { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageCycle .app-muted, .app-cycle-bar-ends span) { color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle dt { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle dd { color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageCycle dd span b, .app-food-list li > span > b) { font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+
+/* ── Nutrition tab ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mode-toggle-bar .mode-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mode-toggle-bar .mode-btn:not(.active) { color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cal-term-val { font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-tools-crave, .app-mp-text) { color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head span { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }  /* keeps its meal colour: it names the meal */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head em { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-sub, .ml-cal) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-swipe, .ml-acts) button { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--tap) !important; }
+
+/* ── Fitness tab ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-muted { color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-card > .eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .activity-add-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .activity-check-name { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.preset-dur, .fitness-tally, .fitness-tally span) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-health-text b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .fitness-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+
+/* ── Sticky mini bars (Nutrition / Fitness, shown while scrolling) ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .tracker-mini .cal-term-val { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .tracker-mini .cal-term-label { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .week-mini b { font-weight: var(--w-semibold) !important; }
+
+/* ── Profile ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-title { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-avatar-edit { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--tap) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-list-label { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-list-value { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-group-label { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-group-note, .pf-track-opt small) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-danger-link { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+
+/* ── Role classes for markup that used inline font styles ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-label { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-secondary { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-body { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+
+/* ── Sheets and modals ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ch-sheet-head > b, .ch-sheet-head b:first-child, .mood-head b, .modal-title) { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ch-sheet-head .cl-day, .mood-head span, .cl-hint, .mood-empty small) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-daylog-sec > p, .modal-label) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-chip { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.cl-actions, .eb-cta-row) .eb-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+
+/* ── Decisions on the open items ── */
+/* Tappable text that used inline styles */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-action { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--tap) !important; text-decoration: none !important; }
+/* "Now": pink is only for the cycle day number, so the text is white; the pill keeps its phase tint */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle .cyc-now-tag { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; font-style: normal !important; }
+/* Week in words: three steps instead of 14–36px */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-1 { font-size: var(--t-header) !important; font-weight: var(--w-bold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-2 { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-3 { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+/* Erase everything: tappable but destructive, so it stays white, not green */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-danger-link { color: var(--ink) !important; }
+/* Home "Show more": week budget and day table */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-budget .end, .app-week-lines button > span, .app-weekdays .wk-d, .app-weekdays .wk-diff, .app-week-insight) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-week-lines button > b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekdays .wk-n { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+/* Secondary text everywhere (an older rule shrank some of it to 11px) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-muted, .fitness-week-note) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+/* Leftovers an older rule held at 11px (small, stat labels, tile sub-lines) → secondary */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-page, .app-sheet, .ch-sheet, .app-subpage) small,
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-stats3 span, .app-hist-top em, .app-cycle-bar-ends span, .app-tile > span) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; font-style: normal !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-stats3 b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; }
+/* "Macros ▾" works like "Show more" */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-macros-toggle, .app-macros-toggle span, .app-macros-toggle i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--ink) !important; font-style: normal !important; }
+/* Glyphs (‹ › − + =) sit at body size in grey */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.cycle-month-btn, .cal-op, .app-card > i) { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink-2) !important; font-style: normal !important; }
+
+/* ── Bold for titles only (decided Dec 6) ──
+   Weight 600 stays on: screen headers, card titles, summary statements and
+   filled buttons. Everything else that was "action" is now 14/400: chips,
+   segmented buttons, tab labels and green text links (green still means tap). */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(
+  .eb-chip, .activity-check-name, .app-energy .eb-seg-btn, .eb-seg-btn, .mode-toggle-bar .mode-btn,
+  .eb-tabbar-pill button span,
+  .eb-link, .app-opt-btn:not(.primary), .app-rail-tile .app-opt-btn, .ml-add, .builder-open-btn, .cycle-today-btn, .cl-past,
+  #pageHome .app-week-more, #pageHome .app-week-more i, #pageHome .app-tolog-line,
+  .app-macros-toggle, .app-macros-toggle span, .app-macros-toggle i,
+  :is(.ml-swipe, .ml-acts) button, .type-action, .pf-avatar-edit, .pf-danger-link, .app-tools-crave b, .app-tools-crave a
+) { font-weight: var(--w-regular) !important; }
+/* …and the labels: small grey or coloured labels are regular too */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(
+  .wkm-d, .wkm-n, .cycle-day-name, .hz-days span, #pageCycle dt, .app-rail-label, .eb-group-label, .type-label,
+  .app-daylog-sec > p, .modal-label, .hz-tag, .hz-flag, .hz-badge, .cyc-now-tag, .ml-head span, .ml-slot-edit, .ch-manage,
+  .cal-term-label, .tracker-mini-day, .tracker-mini .cal-term-label
+) { font-weight: var(--w-regular) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-slot-edit, .ch-manage) { font-size: var(--t-small) !important; color: var(--tap) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cal-term-label { font-size: var(--t-small) !important; color: var(--ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+/* Plan / Log / Guide are item names: body */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-track-opt b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+/* Emphasis inside grey sentences: white, not bold */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-budget b, .app-budget-line b, .app-week-insight b, #pageCycle dd b) { font-size: inherit !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle :is(.cyc-now-tag, .cyc-next-body > p, .cyc-meals-label) { font-weight: var(--w-regular) !important; }
+/* Tiles (Bedside Snack Drinks, Meal Prep Jars): item names → body */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-tile > b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .week-mini b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+/* Nutrition numbers sit straight under Normal / PMS: no divider line */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard #tracker:not(.is-stuck) { border-top: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+
+/* ── One surface, one padding, one edge (Dec 6) ──
+   · every card uses the same background (the lighter "counter" surface is gone)
+   · 16px inside every card
+   · header text lines up with the card edges, 16px from the screen */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-weekcard, .app-week, .week-card, .app-energy-card, .app-modecard, #tracker:not(.is-stuck)) {
+  background: var(--n-card) !important; border-left: 0 !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard #tracker:not(.is-stuck) { background: transparent !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card:not(.app-coach), .drawer-group, .app-modecard) { padding: 16px !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-head { padding-left: 0 !important; padding-right: 0 !important; }
+/* Cycle day is a key number too: hero size (one hero per card, not per screen).
+   The old -6px pull-left put it outside the card's 16px padding. */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-num { font-size: var(--t-hero) !important; font-weight: var(--w-bold) !important; line-height: 1 !important; margin: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-cycle { align-items: center !important; gap: 12px !important; }
+
+/* ── Fonts ──
+   Text: SF Pro (system). Display, for big moments only (hero numbers and screen
+   headers): SF Pro Rounded, also built into iOS, so nothing is bundled. */
+:root { --font-display: ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, sans-serif; }
+/* Buttons and fields use the page font (one had fallen back to Arial) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(button, input, select, textarea) { font-family: inherit !important; }
+/* Big moments */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-sum-big b, .app-hero-card .hero-num, .app-head h1, #pageHome .app-head .app-date, .pf-title) { font-family: var(--font-display) !important; }
+
+/* ═══ COLOUR SYSTEM — final, do not override ════════════════════════════
+   Main places (Home, Menstruation, Nutrition, Fitness): phase gradient at the
+   top, glass cards. Tasks (sheets, modals, forms, onboarding, Account): plain
+   black, solid cards. Green = tappable text (and the active tab). Pink/phase =
+   cycle only. Orange = over target. Red = destructive. Chart colours unchanged. */
+:root {
+  --c-page: #000000; --c-card: #161618; --c-card-glass: rgba(255,255,255,0.08);
+  --c-raised: #232326; --c-divider: rgba(255,255,255,0.08);
+  --c-ink: #ffffff; --c-ink-2: #8e8e93; --c-tap: #00a857;
+  --c-phase: var(--phase); --c-warning: #e0913f; --c-danger: #ff5c5c;
+  --c-btn-primary: #ffffff; --c-btn-primary-text: #000000;
+  --c-btn-glass: rgba(255,255,255,0.16); --c-btn-glass-text: #ffffff;
+}
+
+/* ── Main places: gradient behind the page, full width, scrolls with it ── */
+html.noir:has(body[data-tab]) { background: #000 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is([data-tab="home"], [data-tab="cycle"], [data-tab="food"], [data-tab="fitness"]) {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--phase, #48484a) 45%, #000) 0px,
+      color-mix(in srgb, var(--phase, #48484a) 18%, #000) 220px,
+      #000 460px) no-repeat,
+    #000 !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is([data-tab="home"], [data-tab="cycle"], [data-tab="food"], [data-tab="fitness"]) :is(.container, .app-page, .app-band, .app-head, #cycleSection) { background: transparent !important; }
+
+/* ── Cards: no borders, no shadows. Glass on main places, solid on tasks ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .app-modecard, .ml-sec, .eb-list, .ch-card, .pf-track-opt, .app-grocery, .cyc-history, .eb-card, .insight-card) {
+  background: var(--c-card) !important; border: 0 !important; box-shadow: none !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history) {
+  background: var(--c-card-glass) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+/* meal cards keep their coloured left edge (it names the meal) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-sec[data-slot] { border-left: 3px solid var(--slot-accent, transparent) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card.app-coach, .hz-card) { background: transparent !important; }
+/* things inside a card */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-rail-tile, .app-tile, .eb-input, .pf-inline, .eb-textarea, .modal-input, .activity-input, input[type="text"], input[type="email"], input[type="number"], input[type="date"], select, textarea) { background: var(--c-raised) !important; border-color: transparent !important; box-shadow: none !important; }
+/* dividers between rows only */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-list-row + .eb-list-row, .ml-row + .ml-row, .app-quick-row, .app-today-next + *) { box-shadow: none !important; border-top-color: var(--c-divider) !important; }
+
+/* ── Buttons ── */
+/* Primary: white pill on tasks, glass pill on main places. One per screen. */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-btn.primary, .modal-save) {
+  background: var(--c-btn-primary) !important; color: var(--c-btn-primary-text) !important;
+  border: 0 !important; border-radius: 999px !important; box-shadow: none !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary) {
+  background: var(--c-btn-glass) !important; color: var(--c-btn-glass-text) !important;
+}
+/* Secondary: raised pill on tasks, glass pill on main places */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-btn.secondary, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn) {
+  background: var(--c-raised) !important; color: var(--c-ink) !important;
+  border: 0 !important; border-radius: 999px !important; box-shadow: none !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn) {
+  background: var(--c-btn-glass) !important;
+}
+/* Text actions: no background, green */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-opt-btn:not(.primary), .app-week-more, .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action) {
+  background: transparent !important; box-shadow: none !important; border: 0 !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-opt-btn:not(.primary), .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action) { color: var(--c-tap) !important; }
+/* Chips: raised + white text; selected = white + black text */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn) {
+  background: var(--c-raised) !important; color: var(--c-ink) !important; border: 0 !important; box-shadow: none !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked)),
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked)) * {
+  background-color: var(--c-ink) !important; color: #000 !important;
+}
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mode-toggle-bar { background: var(--c-raised) !important; box-shadow: none !important; }
+/* Destructive: red text, no background */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger]) { background: transparent !important; color: var(--c-danger) !important; box-shadow: none !important; }
+/* Active tab pill keeps its dark green */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) { background: #0d2a1f !important; box-shadow: none !important; }
+/* ── Colour clean-up found by the audit ── */
+/* outlines and light-theme lines → one divider, or none */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.cycle-day-cell, .hz-play, .ml-row, .app-food-search) { box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.hz-legend-row, .cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note) { border-color: var(--c-divider) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-row + .ml-row { border-top: .5px solid var(--c-divider) !important; }
+/* rows inside a glass card don't get their own fill */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-group .ml-row { background: transparent !important; }
+/* swipe actions on a meal row: raised, no green fill */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-swipe button { background: var(--c-raised) !important; color: var(--c-ink) !important; }
+/* the search button over Log mode: raised, no border, no shadow */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-food-search { background: var(--c-raised) !important; border: 0 !important; }
+/* the chart's play button is a control, not data: glass */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-play { background: var(--c-btn-glass) !important; color: var(--c-ink) !important; }
+/* "Now": raised pill, white text (pink is only for the day number) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle .cyc-now-tag { background: var(--c-raised) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle :is(details.cyc-now, details.cyc-now li, .cyc-next-body li, .app-food-list li, .cyc-next > li, .app-period-list > li) { border-color: var(--c-divider) !important; }
+/* ── Task screens: sheets, modals and popups are plain black, no shadow ── */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.modal, .app-sheet, .ch-sheet, .eb-cal, .talk-popup, .phase-popup, .mood-sheet) { background: var(--c-page) !important; box-shadow: none !important; border: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.quick-pick-acc, .quick-pick-list) { border: 0 !important; box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .quick-pick-list { background: var(--c-card) !important; }
+/* Forms and popups sit above the tab bar (a later dark-theme rule had brought it back) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is(:has(.modal-overlay.open), :has(.phase-popup-overlay)) .eb-tabbar { display: none !important; }
+
+/* ── Date strip: one selected day ──
+   The picked day gets the raised highlight; today loses its own highlight while
+   another day is picked (it keeps its bold number so you can still find it). */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked { background: var(--c-raised) !important; box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked) { background: transparent !important; box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.today .cycle-day-num { font-weight: var(--w-semibold) !important; }
+/* "Go to today" is a text action: green, in every mode */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-today-btn { color: var(--c-tap) !important; background: transparent !important; }
+
+/* ── PMS mode uses the luteal yellow (it was pink, the ovulation colour) ── */
+html.noir:not(#_a):not(#_b) body.pms-mode {
+  --n-accent: #8a6500; --n-accent-l: #ffd600; --n-accent-dim: #2a2200; --n-counter: #1c1a12;
+  --accent: #8a6500; --accent-light: #ffd600; --accent-dim: #2a2200; --counter-bg: #1c1a12;
+  --success: #8a6500; --success-light: #ffd600; --success-dim: #2a2200;
+}
+/* PMS mode tints numbers and bars, never tap targets: links and the active tab stay green */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e).pms-mode :is(.app-tools-crave b, .app-tools-crave a, .app-tools-crave span, .eb-link, .app-opt-btn:not(.primary), .ml-slot-edit, .ch-manage) { color: var(--c-tap) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e).pms-mode .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) { color: var(--c-tap) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e).pms-mode .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) :is(svg, svg *) { color: var(--c-tap) !important; }

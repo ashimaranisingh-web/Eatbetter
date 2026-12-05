@@ -53,13 +53,13 @@
     if (!EBSync.signedIn()) return `
         <p class="eb-group-label">Account</p>
         <div class="eb-list">
-          <button type="button" class="eb-list-row" data-pf="signIn"><span class="eb-row-text"><span class="eb-list-label">Sign In or Create Account</span>
+          <button type="button" class="eb-list-row" data-pf="signIn"><span class="eb-row-text"><span class="eb-list-label">Sign in or create account</span>
             <span class="eb-list-value">Saves everything to your email</span></span>${ICONS.chevron}</button>
         </div>`;
     return `
         <p class="eb-group-label">Account</p>
         <div class="eb-list">
-          <button type="button" class="eb-list-row" data-pf="signOut"><span class="eb-list-label">Sign Out</span></button>
+          <button type="button" class="eb-list-row" data-pf="signOut"><span class="eb-list-label">Sign out</span></button>
         </div>
         <p class="eb-group-note">Everything saves to your account by itself.</p>`;
   }
@@ -140,9 +140,9 @@
         <p class="eb-group-label">Apple Health</p>
         <div class="eb-list">
           ${EBHealth.isConnected()
-            ? `<button type="button" class="eb-list-row" data-pf="healthSync"><span class="eb-row-text"><span class="eb-list-label">Sync Now</span>
+            ? `<button type="button" class="eb-list-row" data-pf="healthSync"><span class="eb-row-text"><span class="eb-list-label">Sync now</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span></button>
-               <button type="button" class="eb-list-row" data-pf="healthOff"><span class="eb-list-label">Stop Syncing</span></button>`
+               <button type="button" class="eb-list-row" data-pf="healthOff"><span class="eb-list-label">Stop syncing</span></button>`
             : `<button type="button" class="eb-list-row" data-pf="healthOn"><span class="eb-row-text"><span class="eb-list-label">Connect Apple Health</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span>${ICONS.chevron}</button>`}
         </div>` : ''}

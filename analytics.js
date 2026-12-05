@@ -155,8 +155,8 @@
     bar.innerHTML = `
       <p>Share anonymous usage stats to help improve Menufi? Never your health, cycle or food data.</p>
       <div class="eb-consent-btns">
-        <button type="button" class="eb-consent-no" data-consent="0">No thanks</button>
-        <button type="button" class="eb-consent-yes" data-consent="1">OK</button>
+        <button type="button" class="eb-consent-no" data-consent="0">Not now</button>
+        <button type="button" class="eb-consent-yes" data-consent="1">Share stats</button>
       </div>`;
     bar.addEventListener('click', e => {
       const b = e.target.closest('[data-consent]'); if (!b) return;

@@ -2309,7 +2309,7 @@
     <span class="tracker-label" id="trackerDayLabel">Monday's progress</span>
     <span style="display:flex;align-items:center;gap:10px">
       <span class="tracker-right"><span class="tracker-stat" id="planTargetLabel"></span><span class="tracker-stat"><small>Maintenance</small><b id="tdeeLabel">2,072</b></span></span>
-      <button class="reset-btn" id="resetBtn">Reset day</button>
+      <button class="reset-btn" id="resetBtn" data-danger>Clear day</button>
     </span>
   </div>
 
@@ -2363,8 +2363,8 @@
     <ul class="activity-list" id="activityList"></ul>
 
     <div class="fitness-divider">
-      <span class="activity-label" style="font-size:11px">Weekly goals</span>
-      <span class="activity-summary-text" id="fitnessSummaryText" style="font-size:11px">Tap to track this week</span>
+      <span class="activity-label type-label">Weekly goals</span>
+      <span class="activity-summary-text type-secondary" id="fitnessSummaryText">Tap to track this week</span>
     </div>
     <div class="fitness-list" id="fitnessList"></div>
   </div>
@@ -2472,7 +2472,7 @@
     </div>
     <p class="modal-macro-label">Protein · Carbs · Fat · Fiber</p>
 
-    <label style="display:flex; align-items:center; gap:8px; margin:2px 0 16px; font-size:12px; color:var(--text-secondary); cursor:pointer;">
+    <label style="display:flex; align-items:center; gap:8px; margin:2px 0 16px; font-size:14px; color:var(--text-tertiary); cursor:pointer;">
       <input type="checkbox" id="newMealSaveToDropdown" style="width:18px; height:18px; accent-color:var(--accent); flex-shrink:0; cursor:pointer;">
       Also save this as a permanent option in the ingredient dropdowns
     </label>
@@ -2504,7 +2504,7 @@
 
     <button class="ai-estimate-btn" id="editAiEstimateBtn">
       <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 1.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zm0 2a1 1 0 00-1 1v3.586L7.707 8.793a1 1 0 10-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 10-1.414-1.414L11 10.086V6.5a1 1 0 00-1-1z"/></svg>
-      Re-estimate nutrition with AI
+      Estimate with AI
     </button>
     <p class="ai-status" id="editAiStatus"></p>
 
@@ -3454,7 +3454,7 @@ function renderMealRow(m, checkedIds, skippedData) {
             <div class="meal-time">${escapeHtml(m.time)}</div>
             <div class="meal-title">${escapeHtml(m.title)}</div>
           </div>
-          <div class="meal-cal">${calDisplay} cal${isPartial ? ' <span style="color:var(--partial);font-size:11px">partial</span>' : ''}</div>
+          <div class="meal-cal">${calDisplay} cal${isPartial ? ' <span class="type-secondary">partial</span>' : ''}</div>
         </div>
       </div>
     </div>
@@ -3465,7 +3465,7 @@ function renderMealRow(m, checkedIds, skippedData) {
     ${itemsHtml ? `<div class="skip-panel" id="${skipPanelId}">
       <div class="skip-panel-title">Tap items you skipped</div>
       <div class="skip-items">${itemsHtml}</div>
-      <button type="button" class="skip-done-btn" data-meal-id="${m.id}">Done — log partial meal</button>
+      <button type="button" class="skip-done-btn" data-meal-id="${m.id}">Log partial meal</button>
     </div>` : ''}
 
     ${m.quantities ? `<details class="groc qty-block"><summary>Quantities (weigh out)</summary><div class="groc-content">${escapeHtml(m.quantities)}</div></details>` : ''}
@@ -3598,7 +3598,7 @@ function attachHandlers() {
         if (meal) {
           const eff = computeEffectiveMacros(meal, skippedIdxs);
           const calEl = row.querySelector('.meal-cal');
-          if (calEl) calEl.innerHTML = eff.cal + ' cal <span style="color:var(--partial);font-size:11px">partial</span>';
+          if (calEl) calEl.innerHTML = eff.cal + ' cal <span class="type-secondary">partial</span>';
           const pills = row.querySelectorAll('.macro-pills .pill');
           if (pills[0]) pills[0].textContent = eff.p + 'g P';
           if (pills[1]) pills[1].textContent = eff.c + 'g C';
@@ -3636,7 +3636,7 @@ function attachHandlers() {
 
           const eff = computeEffectiveMacros(meal, skipped[mealId]);
           const calEl = row.querySelector('.meal-cal');
-          if (calEl) calEl.innerHTML = eff.cal + ' cal <span style="color:var(--partial);font-size:11px">partial</span>';
+          if (calEl) calEl.innerHTML = eff.cal + ' cal <span class="type-secondary">partial</span>';
           const pills = row.querySelectorAll('.macro-pills .pill');
           if (pills[0]) pills[0].textContent = eff.p + 'g P';
           if (pills[1]) pills[1].textContent = eff.c + 'g C';
@@ -4362,7 +4362,7 @@ function renderFitness() {
 
     return `<div class="fitness-row${isMet ? ' met' : ''}">
       <div class="fitness-row-top">
-        <p class="fitness-name">${escapeHtml(g.name)} <span style="font-size:11px;color:var(--text-tertiary);font-weight:400">${g.note || ''}</span></p>
+        <p class="fitness-name">${escapeHtml(g.name)} <span class="type-secondary">${g.note || ''}</span></p>
         <span class="fitness-tally">${tallyHtml}</span>
       </div>
       <div class="fitness-stubs">${stubsHtml}</div>
@@ -4459,7 +4459,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   const customNote = customCount > 0
     ? `\n\nThis will also delete ${customCount} added meal${customCount > 1 ? 's' : ''}.`
     : '';
-  if (!confirm('Reset all check-offs and activity for ' + DAY_NAMES[currentDay] + '?' + customNote)) return;
+  if (!confirm('Clear all check-offs and activity for ' + DAY_NAMES[currentDay] + '?' + customNote)) return;
   setCheckedIds(currentDay, []);
   setSkippedItems(currentDay, {});
   setActivities(currentDay, []);
@@ -4700,7 +4700,7 @@ function renderCycleCalendar() {
         <div class="cycle-month" id="cycleMonth" aria-live="polite"></div>
         <button type="button" class="cycle-month-btn" onclick="jumpCycleMonth(1)" aria-label="Next month">›</button>
       </div>
-      <button type="button" class="cycle-today-btn" onclick="jumpCycleToToday()">Jump to today</button>
+      <button type="button" class="cycle-today-btn" onclick="jumpCycleToToday()">Go to today</button>
     </div>
     <div class="cycle-calendar-wrap" id="cycleCalWrap">
       <div class="cycle-calendar">${cells}</div>
@@ -4730,7 +4730,7 @@ function scrollCycleTo(cell) {
 function jumpCycleToToday() {
   const wrap = document.getElementById('cycleCalWrap');
   const cell = wrap && wrap.querySelector('.cycle-day-cell.today');
-  if (cell) scrollCycleTo(cell);
+  if (cell) { scrollCycleTo(cell); cell.click(); }   // scroll there and open today on this tab
 }
 // ‹ › next to the month: centre the 1st of the previous/next month (or the strip's end)
 function jumpCycleMonth(dir) {
@@ -4762,7 +4762,7 @@ function updateCycleMonth() {
   const text = d.toLocaleDateString(undefined,
     y === new Date().getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
   if (label.textContent !== text) label.textContent = text;
-  // "Jump to today" only shows once today has scrolled out of view.
+  // "Go to today" only shows once today has scrolled out of view.
   const btn = wrap.closest('#cycleSection')?.querySelector('.cycle-today-btn');
   const t = wrap.querySelector('.cycle-day-cell.today');
   if (btn && t) {
@@ -4867,7 +4867,7 @@ function showPhasePopup(dateStr, cycleStart) {
       </div>
       <div class="phase-popup-body">${ins.text}</div>
       <div class="phase-popup-pills">${pillsHtml}</div>
-      <button class="phase-popup-close" onclick="this.closest('.phase-popup-overlay').remove()">Done</button>
+      <button class="phase-popup-close" onclick="this.closest('.phase-popup-overlay').remove()">Got it</button>
     </div>`;
 
   overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
@@ -5042,11 +5042,11 @@ function renderMealPrep() {
       </div>
       <div class="prep-shelf">${r.shelfLife}</div>
       <div class="prep-ingredients">
-        <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary)">Ingredients</strong><br>
+        <strong class="type-label">Ingredients</strong><br>
         ${r.ingredients.map(i => '· ' + i).join('<br>')}
       </div>
       <div class="prep-steps">
-        <strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary)">How to make</strong>
+        <strong class="type-label">How to make</strong>
         ${r.steps.map((s,i) => `<div class="prep-step"><span class="prep-step-num">${i+1}</span><span>${s}</span></div>`).join('')}
       </div>
       <div class="prep-shelf" style="padding-top:0">${r.note}</div>
@@ -5940,7 +5940,7 @@ function renderSlotSection() {
           <div class="slot-macros-row">
             <span class="slot-macro highlight">${r2(d.cal)} cal</span>
             <span class="slot-macro highlight">${r2(d.p)}g P</span>
-            <span class="slot-macro" style="color:var(--text-tertiary);font-size:11px">${eaten ? 'eaten' : 'planned'}</span>
+            <span class="slot-macro type-secondary">${eaten ? 'eaten' : 'planned'}</span>
           </div>
           <div style="padding:2px 14px 8px">
             <div class="slot-food">${d.name}</div>
@@ -5976,8 +5976,8 @@ function renderSlotSection() {
           ${m.qty ? `<details class="meal-desc-acc"><summary>What's in it</summary><div class="meal-desc-body">${m.qty}</div></details>` : ''}
         </div>
         <div style="text-align:right;flex-shrink:0">
-          <span style="font-size:12px;font-weight:600;color:var(--success)">${r2(m.cal)} cal</span><br>
-          <span style="font-size:11px;color:var(--text-tertiary)">${r2(m.p)}g P</span>
+          <span class="type-secondary">${r2(m.cal)} cal</span><br>
+          <span class="type-secondary">${r2(m.p)}g P</span>
         </div>
         ${isPlannedOnly(slot, ds) ? '' : `<button onclick="removeSlotMeal('${slot.id}', ${idx}, '${ds}')" aria-label="Remove ${escapeHtml(String(m.name).replace(/<[^>]*>/g, ''))}"
           style="background:none;border:none;font-size:16px;cursor:pointer;color:var(--text-tertiary);padding:4px;flex-shrink:0;min-width:44px;min-height:44px">✕</button>`}
@@ -5999,7 +5999,7 @@ function renderSlotSection() {
       <div class="slot-macros-row">
         <span class="slot-macro highlight">${slotTotal.cal} cal</span>
         <span class="slot-macro highlight">${slotTotal.p}g P</span>
-        <span class="slot-macro" style="color:var(--text-tertiary);font-size:11px">target ~${slot.targetCal}</span>
+        <span class="slot-macro type-secondary">target ~${slot.targetCal}</span>
       </div>` : `
       <div class="slot-macros-row">
         <span class="slot-macro">Target: ~${slot.targetCal} cal · ~${slot.targetP}g P</span>
@@ -6019,7 +6019,7 @@ function renderSlotSection() {
         ${loggedHtml}
         ${(hasLog && slot.defaultMeal && !isPlannedOnly(slot, ds)) ? `<div style="padding:6px 14px 0">
           <button onclick="restoreDefault('${slot.id}', '${ds}')"
-            style="width:100%;padding:8px;border:none;background:none;font-size:11px;color:var(--text-tertiary);font-family:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;min-height:36px">
+            class="type-action" style="width:100%;padding:8px;border:none;background:none;font-family:inherit;cursor:pointer;min-height:36px">
             ↺ Back to planned meal
           </button>
         </div>` : ''}
@@ -6059,13 +6059,13 @@ function renderSlotSection() {
           
           <div class="slot-name">Other logged meals</div>
         </div>
-        <span style="font-size:12px;color:var(--success);font-weight:600">${legacyCustoms.reduce((a,m)=>a+(m.cal||0),0)} cal</span>
+        <span class="type-secondary">${legacyCustoms.reduce((a,m)=>a+(m.cal||0),0)} cal</span>
       </div>
       ${legacyCustoms.map((m,i) => `
         <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--border-tertiary)">
           <div style="flex:1">
-            <div style="font-size:12px;font-weight:500;color:var(--text-primary)">${escapeHtml(m.title || m.name || 'Meal')}</div>
-            <div style="font-size:11px;color:var(--text-tertiary)">${m.cal||0} cal · ${m.p||0}g P · ${m.c||0}g C · ${m.f||0}g F</div>
+            <div class="type-body">${escapeHtml(m.title || m.name || 'Meal')}</div>
+            <div class="type-secondary">${m.cal||0} cal · ${m.p||0}g P · ${m.c||0}g C · ${m.f||0}g F</div>
           </div>
           <button onclick="deleteCustomMealSlot(${i})" style="background:none;border:none;font-size:16px;cursor:pointer;color:var(--text-tertiary);padding:4px">✕</button>
         </div>`).join('')}
@@ -6502,7 +6502,7 @@ function renderWeeklyTracker() {
           <button class="week-nav-btn" onclick="changeWeek(-1)" ${currentViewWeek <= 1 ? 'disabled' : ''} aria-label="Previous week">‹</button>
           <span class="week-nav-label">Week ${currentViewWeek} of ${maxWeek}</span>
           <button class="week-nav-btn" onclick="changeWeek(1)" ${currentViewWeek >= maxWeek ? 'disabled' : ''} aria-label="Next week">›</button>
-          <button class="week-reset-ghost" onclick="resetWeek(${currentViewWeek})" title="Reset Week ${currentViewWeek}">Reset</button>
+          <button class="week-reset-ghost" onclick="resetWeek(${currentViewWeek})" title="Clear week ${currentViewWeek}" data-danger>Clear week</button>
         </div>
         <button class="week-caret${expanded ? ' open' : ''}" onclick="toggleWeekExpanded()" aria-expanded="${expanded}">▾</button>
       </div>
@@ -6530,9 +6530,9 @@ function resetWeek(weekNum) {
   overlay.innerHTML = `
     <div class="talk-popup">
       <div class="talk-popup-handle"></div>
-      <div class="talk-popup-title">Reset Week ${weekNum}?</div>
+      <div class="talk-popup-title">Clear week ${weekNum}?</div>
       <div class="talk-popup-sub">This will clear all meal logs for every day in Week ${weekNum}. Cannot be undone.</div>
-      <button class="talk-open-claude" style="background:var(--danger,#e53e3e)" onclick="confirmResetWeek(${weekNum});this.closest('.talk-popup-overlay').remove()">Yes, reset week ${weekNum}</button>
+      <button class="talk-open-claude" data-danger style="background:var(--danger,#e53e3e)" onclick="confirmResetWeek(${weekNum});this.closest('.talk-popup-overlay').remove()">Clear week ${weekNum}</button>
       <button class="talk-cancel" onclick="this.closest('.talk-popup-overlay').remove()">Cancel</button>
     </div>`;
   overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });

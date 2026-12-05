@@ -227,6 +227,19 @@
     const info = phaseOf(todayStr()), st = info && PHASE_STYLE[info.phase];
     document.body.dataset.phase = st ? info.phase : '';
     if (st) document.body.style.setProperty('--tint', st.deep); else document.body.style.removeProperty('--tint');
+    // --phase: the phase colour of the day this tab is showing (the date picked
+    // on the strip, else today). It tints the gradient at the top of the main tabs.
+    const seen = viewedDate(), vi = seen === todayStr() ? info : phaseOf(seen);
+    const pc = vi && typeof PHASE_META !== 'undefined' && PHASE_META[vi.phase] && PHASE_META[vi.phase].color;
+    if (pc) document.body.style.setProperty('--phase', pc); else document.body.style.removeProperty('--phase');
+  }
+  function viewedDate() {
+    try {
+      if (active === 'home' && homeDs) return homeDs;
+      if (active === 'cycle' && cycleDate) return cycleDate;
+      if (active === 'food' || active === 'fitness') return selectedDateStr();
+    } catch {}
+    return todayStr();
   }
   const firstName = () => ((EB.getProfile().name || '').trim().split(/\s+/)[0] || '');
   const sentence = s => s.charAt(0) + s.slice(1).toLowerCase();   // "Good Afternoon" → "Good afternoon"
@@ -542,7 +555,7 @@
     const isToday = ds === dateToStr(new Date());
     const when = isToday ? 'Today' : fmtDay(new Date(ds + 'T00:00'));
     // A full-width button like "+ New challenge"; the drawer shows what's logged and likely.
-    const label = isToday ? 'Log' : `Log ${when}`;
+    const label = isToday ? 'Log period and symptoms' : `Log ${when}`;
     return `<button type="button" class="eb-btn primary app-logbtn" data-cyclog-open aria-haspopup="dialog">${label}</button>`;
   }
   // The log itself, in a bottom drawer: predicted items dotted, past logs underneath.
@@ -887,7 +900,7 @@
     const ds = cell.dataset.date;
     cycleDate = ds === dateToStr(new Date()) ? null : ds;
     if (logDraft && logDraft.ds !== ds) logDraft = null;
-    renderCyclePage();
+    renderCyclePage(); applyTint();
   }, true);
 
   // ── Fitness ──
@@ -1839,11 +1852,11 @@
     const cell = e.target.closest('#cycleSection .cycle-day-cell'); if (!cell || !cell.dataset.date) return;
     e.stopPropagation(); e.preventDefault();
     homeDs = cell.dataset.date === dateToStr(new Date()) ? null : cell.dataset.date;
-    renderHome(); markHomePicked();
+    renderHome(); markHomePicked(); applyTint();
   }, true);
   document.addEventListener('click', e => {
     if (!e.target.closest('[data-home-today]')) return;
-    homeDs = null; renderHome(); markHomePicked();
+    homeDs = null; renderHome(); markHomePicked(); applyTint();
   });
   function markHomePicked() {
     if (active !== 'home') return;
@@ -2008,7 +2021,7 @@
     const d = new Date(cell.dataset.date + 'T00:00');
     const monday = x => { const m = new Date(x); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return m; };
     viewWeekOffset = Math.round((monday(d) - monday(new Date())) / (7 * 86400000));
-    switchDay(WEEK[(d.getDay() + 6) % 7]); markPicked();
+    switchDay(WEEK[(d.getDay() + 6) % 7]); markPicked(); applyTint();
   }, true);
 
   function closeOverlays() {
@@ -2194,12 +2207,13 @@
     const words = topWords(names, 14);
     if (words.length < 3) return '';
     const max = words[0][1], min = words[words.length - 1][1];
-    const size = n => Math.round(14 + (max === min ? 0.5 : (n - min) / (max - min)) * 22);   // 14–36px
+    // Three steps from the type system: header 20/700, title 16/600, secondary 14/400.
+    const step = n => n === max ? 'wc-1' : n > (max + min) / 2 ? 'wc-2' : 'wc-3';
     // Biggest in the middle, smaller ones fanning out to both sides: reads as a poster, not a list.
     const order = [];
     words.forEach((w, i) => { if (i % 2) order.push([w, i]); else order.unshift([w, i]); });
     return `<p class="app-card-label">This week in words</p>
-      <p class="app-words-cloud">${order.map(([[w, n], i]) => `<span class="${i === 0 ? 'top' : ''}" style="font-size:${size(n)}px;font-weight:${n === max ? 800 : n > (max + min) / 2 ? 700 : 500}">${esc(w)}</span>`).join(' ')}</p>
+      <p class="app-words-cloud">${order.map(([[w, n], i]) => `<span class="${i === 0 ? 'top ' : ''}${step(n)}">${esc(w)}</span>`).join(' ')}</p>
       <p class="app-muted">What’s in this week’s plan, sized by how often it comes up.</p>`;
   }
   function paintWords() {

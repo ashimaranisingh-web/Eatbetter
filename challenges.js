@@ -391,7 +391,7 @@
         <div class="ch-confetti">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
         <b>${esc(ch.name)}: done!</b>
         <p>${n} days of showing up. That’s a habit now.</p>
-        <button type="button" class="eb-btn primary" data-ch-x>Lovely</button></div>`);
+        <button type="button" class="eb-btn primary" data-ch-x>Keep going</button></div>`);
     ov.querySelector('.ch-sheet').classList.add('ch-party-sheet');
   }
 
