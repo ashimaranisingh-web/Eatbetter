@@ -53,15 +53,6 @@
   }
 
   /* PMS mode → accent flips to pink */
-  body.pms-mode {
-    --accent: #f13294;
-    --accent-light: #f5619f;
-    --accent-dim: #2e0e1f;
-    --counter-bg: #1c1719;
-    --success: #f13294;
-    --success-light: #f5619f;
-    --success-dim: #2e0e1f;
-  }
   
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -102,7 +93,6 @@
     padding-left: calc(16px + 0.75rem); padding-right: calc(16px + 0.75rem);
   }
   .tracker-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .tracker-label { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
   .reset-btn { font-size: 12px; color: var(--text-secondary); background: none; border: none; cursor: pointer; padding: 4px 8px; font-family: inherit; border-radius: 6px; }
   .reset-btn:hover { background: var(--bg-secondary); }
   .tracker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -122,7 +112,6 @@
   @media (max-width: 420px) {
     .metric-val { font-size: 12px; }
     .metric-val .target { font-size: 11px; }
-    .metric-label { font-size: 11px; }
   }
 
   /* Calorie equation: consumed − burned = net */
@@ -139,7 +128,6 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     line-height: 1.1;
   }
-  .cal-term-val.burned { color: var(--success); }
   .cal-term-val.net { color: var(--text-primary); }
   .cal-term-val.net.over { color: var(--danger); }
   .cal-term-val.net.deficit { color: var(--partial); }
@@ -158,11 +146,7 @@
     line-height: 1; padding: 0 2px;
   }
   @media (max-width: 420px) {
-    .cal-term-val { font-size: 16px; }
-    .cal-op { font-size: 14px; }
-    .cal-term-label { font-size: 11px; }
     .cal-term-sub { font-size: 11px; }
-    .cal-equation { gap: 4px; }
   }
 
   /* Activity section */
@@ -380,10 +364,6 @@
     font-family: inherit;
   }
   .stub:hover { border-color: var(--success); }
-  .stub.filled {
-    background: var(--success);
-    border-color: var(--success);
-  }
   .stub.filled::after {
     content: ""; position: absolute;
     left: 8px; top: 5px;
@@ -768,7 +748,6 @@
     font-family: inherit; outline: none; margin-bottom: 12px;
     transition: border-color 0.15s;
   }
-  .modal-input:focus { border-color: var(--border-info); }
   .modal-input::placeholder { color: var(--text-tertiary); }
   .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .modal-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -966,11 +945,6 @@
     color: var(--text-secondary);
     transition: all 0.2s;
   }
-  .mode-btn.active {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 2px 8px var(--accent-dim);
-  }
   .mode-btn#btnPMS.active {
     background: var(--accent);
     color: #fff;
@@ -1061,17 +1035,6 @@
   }
   .cycle-day-cell.today {
     background: var(--bg-secondary);
-  }
-  .cycle-day-name {
-    font-size: 11px;
-    color: var(--text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-  .cycle-day-num {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-primary);
   }
   .cycle-dot {
     width: 8px;
@@ -1178,7 +1141,6 @@
     gap: 10px;
     margin-bottom: 14px;
   }
-  .phase-popup-emoji { font-size: 20px; }
   .phase-popup-title { font-size: 16px; font-weight: 600; }
   .phase-popup-phase {
     font-size: 11px;
@@ -1431,7 +1393,6 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .daily-msg-emoji { font-size: 20px; }
   .daily-msg-label {
     font-size: 11px;
     font-weight: 700;
@@ -1602,7 +1563,6 @@
     gap: 14px;
   }
   
-  .survival-badge-trophy { font-size: 20px; }
   .survival-badge-body { flex: 1; }
   .survival-badge-title {
     font-size: 16px;
@@ -1718,21 +1678,12 @@
     color: var(--text-tertiary);
     padding: 12px 14px 8px;
   }
-  .craving-option {
-    padding: 10px 14px;
-    border-top: 1px solid var(--border-tertiary);
-  }
   .craving-option-top {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 8px;
     margin-bottom: 3px;
-  }
-  .craving-option-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-primary);
   }
   .craving-option-cal {
     font-size: 11px;
@@ -1834,12 +1785,6 @@
     padding: 4px 9px;
     border-radius: 6px;
   }
-  .slot-name .slot-time {
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--text-tertiary);
-    font-size: 11px;
-  }
 
   /* Each slot type gets its own tinted name chip so you can tell the
      cards apart while scrolling. */
@@ -1916,14 +1861,6 @@
   .slot-select:focus { outline: none; border-color: var(--success); }
   /* One checkbox per slot, right-aligned and level with the slot name so it's
      an easy right-thumb target. */
-  .slot-check {
-    width: 22px; height: 22px;
-    accent-color: var(--accent);
-    flex-shrink: 0;
-    cursor: pointer;
-    margin: 0 0 0 8px;
-    align-self: center;
-  }
   .replace-btn {
     width: 100%;
     padding: 11px;
@@ -2169,11 +2106,6 @@
     border-radius: var(--radius-lg);
     padding: 14px 16px;
     margin-bottom: 18px;
-  }
-  .week-card-label {
-    font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.07em;
-    color: var(--text-tertiary);
   }
   .week-card-row {
     display: flex; align-items: baseline; gap: 8px;
