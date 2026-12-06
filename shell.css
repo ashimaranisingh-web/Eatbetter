@@ -2274,7 +2274,7 @@ html body[data-tab="home"] #cycleSection .cycle-day-cell.today:not(.picked) :is(
 /* Home week card: 12px padding, 8px gap, marker labelled, rows centred, no border under the stats */
 html body #pageHome .app-weekcard { padding: 12px !important; gap: 8px !important; }
 #pageHome .app-weekcard .app-budget { margin: 0 !important; }
-#pageHome .app-weekcard .app-budget-bar { position: relative; overflow: visible !important; }
+#pageHome .app-weekcard .app-budget-bar { position: relative; overflow: visible; }
 #pageHome .app-budget-mark span { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: 11px !important; font-weight: 500; line-height: 1; font-family: inherit; color: #424242; white-space: nowrap; }
 #pageHome .app-budget-mark span.end { left: auto; right: -1px; transform: none; }
 #pageHome .app-budget-mark span.start { left: -1px; transform: none; }
