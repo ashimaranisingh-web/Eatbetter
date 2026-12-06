@@ -1728,3 +1728,26 @@ html.noir:not(#_a):not(#_b) body.pms-mode {
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e).pms-mode :is(.app-tools-crave b, .app-tools-crave a, .app-tools-crave span, .eb-link, .app-opt-btn:not(.primary), .ml-slot-edit, .ch-manage) { color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e).pms-mode .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) { color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e).pms-mode .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) :is(svg, svg *) { color: var(--c-tap) !important; }
+
+/* ── Fixes found by the cleanup (Dec 6) ── */
+/* Phase popup: grey sentence-case date line, header-size title, body text, white primary */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-phase { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-title { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-body { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; line-height: 1.4 !important; background: var(--c-card) !important; border: 0 !important; box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-pills { background: var(--c-card) !important; border: 0 !important; box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-pill { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; background: var(--c-raised) !important; border: 0 !important; text-transform: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-close { background: var(--c-btn-primary) !important; color: var(--c-btn-primary-text) !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+
+/* Add / Edit meal form */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .slot-chip { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.quick-pick-summary > span:not(.quick-pick-caret), .quick-pick-acc summary > span:first-child) { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .quick-pick-caret { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mf-n { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mf-main > b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.mf-main > span, .mf-macros, .mf-side, .mf-side > b, .mf-side > span, .modal-macro-label) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+
+/* Text actions that can't be tapped right now are grey, not dim green */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled]):not(#_f) { color: var(--c-ink-2) !important; opacity: 1 !important; }
+/* Food groups in the meal list ("Indian Homemade 44") */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) details > summary > span:first-child:has(+ .mf-n) { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
