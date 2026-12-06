@@ -406,12 +406,13 @@
     const weekSec = $('weeklyTrackerSection'), homeBody = page.querySelector('.app-home-body');
     if (weekSec && homeBody.contains(weekSec)) homeBody.after(weekSec);
     // Order: context (cycle) → do (today's checklist) → adjust (energy) → review (the week).
-    const coach = isToday ? coachHTML({
+    // She's there on every date: her label and line follow the day picked on the strip.
+    const coach = coachHTML({
       first, phase: info ? info.phase : 'none', dayNum: st ? info.dayNum : 0, phaseWord: st ? st.word : '',
       eaten, target, left: Math.round(left),
       next: nm && !nm.missed ? nm.name : '', allDone: !nm,
       energy: energyFor(ds), challengeDone: !!(chLine && /ch-home-dot done/.test(chLine)),
-    }) : '';
+    });
     page.querySelector('.app-home-body').innerHTML = `
       ${coach && st ? '' : heroHTML}
       ${coach}
