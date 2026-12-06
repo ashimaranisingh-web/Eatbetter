@@ -1725,3 +1725,20 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num) { color: var(--c-btn-primary-text) !important; }
 /* Clover: sits on a small dark glass circle (same-colour glass vanished on the gradient) so it reads on every day (same clover size; the circle adds 4px around it) */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-clover { box-sizing: content-box; padding: 4px; top: 24px; right: 12px; border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); }
+
+/* Seamless top on every main tab: a blur-only band behind the status bar that fades out,
+   so content scrolling under it softens instead of hitting a hard edge. No colour of its own,
+   so it blends into the gradient on Home and the black on the other tabs. */
+html.noir:has(body[data-tab]:is([data-tab="home"], [data-tab="cycle"], [data-tab="food"], [data-tab="fitness"]))::before {
+  content: ''; position: fixed; inset: 0 0 auto 0; height: calc(var(--safe-top) + 24px); z-index: 150; pointer-events: none;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(var(--c-page) 50%, transparent); mask-image: linear-gradient(var(--c-page) 50%, transparent);
+}
+/* Sticky summary bars (Nutrition, Fitness): same blur, and a soft bottom edge instead of a hard line */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.tracker-mini, .week-mini) {
+  background: var(--c-tabbar) !important; box-shadow: none !important; border: 0 !important;
+  -webkit-mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent);
+  padding-bottom: 20px !important;
+}
+/* Meal rows are see-through on glass cards, so their swipe actions only show while a row is swiped */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-row-wrap:not(:has(> .ml-row.open)):not(:has(> .ml-row[style*="translate"])) > .ml-swipe { visibility: hidden; }
