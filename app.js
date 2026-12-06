@@ -228,7 +228,8 @@
     document.body.dataset.phase = st ? info.phase : '';
     // Cycle colours (design/cycle-theme.js) for the day this tab is showing:
     // the date picked on the strip, else today. Dev preview: ?cycleday=N.
-    const c = devCycleDay() || cycleDayInfo(viewedDate());
+    const seen = viewedDate();
+    const c = (seen === todayStr() && devCycleDay()) || cycleDayInfo(seen);   // the preview only stands in for today
     if (c && typeof applyCycleTheme === 'function') applyCycleTheme(document.body, c.day, c.len, c.ovu);
     else ['--cy-top', '--cy-mid', '--cy-deep', '--cy-tint', '--cy-accent', '--cy-glass', '--cy-glass-strong'].forEach(k => document.body.style.removeProperty(k));
   }
