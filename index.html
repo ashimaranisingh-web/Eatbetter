@@ -3272,15 +3272,26 @@ function totalBurned(day) {
   return getActivities(day).reduce((a, x) => a + (parseInt(x.cal) || 0), 0);
 }
 
+// The PMS plan follows the date: PMS days (the luteal phase) get it by themselves.
+// The Normal / PMS switch only previews the other plan for the date on screen,
+// until she picks another date or reopens the app (nothing is saved).
+let pmsPreview = null;   // { ds, on }
+function isPMSDay(ds) {
+  const start = getCycleStart(); if (!start || !ds) return false;
+  const info = getPhaseForDate(ds, start);
+  return !!(info && info.phase === 'luteal');
+}
+function viewedPlanDate() { try { return selectedDateStr(); } catch { return todayStr(); } }
 function isPMSMode() {
-  try { return localStorage.getItem('mealPlan_pms') === '1'; } catch { return false; }
+  const ds = viewedPlanDate();
+  if (pmsPreview && pmsPreview.ds === ds) return pmsPreview.on;
+  return isPMSDay(ds);
 }
 function setPMSMode(on) {
-  try {
-    if (on) localStorage.setItem('mealPlan_pms', '1');
-    else    localStorage.removeItem('mealPlan_pms');
-  } catch {}
+  const ds = viewedPlanDate();
+  pmsPreview = on === isPMSDay(ds) ? null : { ds, on };
 }
+try { localStorage.removeItem('mealPlan_pms'); localStorage.removeItem('mealPlan_pmsOverride'); } catch {}   // the old global switch
 
 function getMealsForDay(day) {
   const pms = isPMSMode();
@@ -3322,6 +3333,7 @@ function itemCal(it) {
 }
 
 function renderTabs() {
+  if (typeof syncModeUI === 'function') syncModeUI();   // the plan follows the date on screen
   const tabs = document.getElementById('tabs');
   if (!tabs) return;
   const target = isPMSMode() ? PMS_TARGETS.cal : TARGETS.cal;
@@ -4722,28 +4734,20 @@ function renderInsight(cycleStart, todayStrArg) {
   if (!info) return;
   const { phase } = info;
   const ins = PHASE_INSIGHTS[phase];
-  // A tap on Normal / PMS wins for the rest of that day.
-  let overridden = false; try { overridden = localStorage.getItem('mealPlan_pmsOverride') === todayStrArg; } catch {}
-  if (overridden) { updateModeNote(); return; }
-  if (ins.autoMode && !isPMSMode()) {
-    setMode(true);
-  } else if (!ins.autoMode && isPMSMode() && phase !== 'luteal') {
-    setMode(false);
-  }
-  updateModeNote();
+  syncModeUI();
 }
 
 // Says why the mode is what it is, so the toggle never feels like a chore.
 function updateModeNote() {
   const el = document.getElementById('modeNote'); if (!el) return;
-  const start = getCycleStart(), today = todayStr();
-  const info = start ? getPhaseForDate(today, start) : null;
-  let overridden = false; try { overridden = localStorage.getItem('mealPlan_pmsOverride') === today; } catch {}
-  const auto = info && PHASE_INSIGHTS[info.phase] && PHASE_INSIGHTS[info.phase].autoMode;
-  el.textContent = !info ? 'Add your period date and PMS meals switch on by themselves on PMS days.'
-    : overridden ? 'Set by you for today. Your cycle takes over again tomorrow.'
-    : auto ? 'On from your cycle: lighter, comforting meals for PMS days.'
-    : 'Switches to PMS meals by itself on your PMS days.';
+  const ds = viewedPlanDate(), pmsDay = isPMSDay(ds), previewing = !!(pmsPreview && pmsPreview.ds === ds);
+  const next = !pmsDay && typeof firstPMSDay === 'function' ? firstPMSDay(ds) : null;
+  const nice = d => new Date(d + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  el.textContent = !getCycleStart() ? 'Add your period date and the PMS plan switches on by itself on your PMS days.'
+    : previewing && pmsPreview.on ? `Preview of the PMS plan.${next ? ` It starts by itself on ${nice(next)}.` : ''}`
+    : previewing ? 'Preview of your usual plan. This is a PMS day, so the PMS plan is what counts.'
+    : pmsDay ? 'A PMS day: more calories and comforting meals, set by your cycle.'
+    : `Your usual plan.${next ? ` PMS meals start by themselves on ${nice(next)}.` : ''}`;
 }
 
 function saveCycleStart() {
@@ -6521,41 +6525,36 @@ function firstPMSDay(fromStr) {
   }
   return null;
 }
-// Normal / PMS switch. PMS jumps the strip to the first PMS day, so the plan and the
-// colour show the days it's made for; Normal comes back to today.
+// Normal / PMS switch: a preview of the other plan for the date on screen.
 function choosePMS(on) {
-  setMode(on, true);
-  const today = todayStr(), target = on ? (firstPMSDay(today) || today) : today;
-  const cell = document.querySelector(`#cycleSection .cycle-day-cell[data-date="${target}"]`);
-  if (cell) { scrollCycleTo(cell); cell.click(); }
-  if (on && window.EB && EB.toast) {
-    const when = target === today ? 'today' : 'from ' + new Date(target + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-    EB.toast(`PMS plan for your PMS days (${when}): ${PMS_TARGETS.cal.toLocaleString()} cal a day and comforting meals.`);
-  }
+  const ds = viewedPlanDate(), pmsDay = isPMSDay(ds);
+  setMode(on);
+  if (!window.EB || !EB.toast || on === pmsDay) return;
+  const next = on && typeof firstPMSDay === 'function' ? firstPMSDay(ds) : null;
+  const when = next ? new Date(next + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+  EB.toast(on ? `Previewing the PMS plan: ${PMS_TARGETS.cal.toLocaleString()} cal a day and comforting meals.${when ? ` It switches on by itself from ${when}.` : ''}`
+             : 'Previewing your usual plan. PMS days use the PMS plan.');
 }
 
-function setMode(pms, manual) {
-  if (manual) { try { localStorage.setItem('mealPlan_pmsOverride', todayStr()); } catch {} }
-  setPMSMode(pms);
+function syncModeUI() {
+  if (pmsPreview && pmsPreview.ds !== viewedPlanDate()) pmsPreview = null;   // leaving the date ends the preview
+  const pms = isPMSMode();
   document.body.classList.toggle('pms-mode', pms);
+  document.getElementById('btnNormal')?.classList.toggle('active', !pms);
+  document.getElementById('btnPMS')?.classList.toggle('active', pms);
+  const sub = document.getElementById('modeSubtitle'); if (sub) sub.textContent = modeSubtitle(pms);
   updateModeNote();
-  document.getElementById('btnNormal').classList.toggle('active', !pms);
-  document.getElementById('btnPMS').classList.toggle('active', pms);
-  document.getElementById('modeSubtitle').textContent = modeSubtitle(pms);
+}
+function setMode(pms) {
+  setPMSMode(pms);
+  syncModeUI();
   renderTabs();
   renderTracker();
   renderWeeklyTracker();
   renderSlotSection();
 }
 
-(function syncModeToggle() {
-  const pms = isPMSMode();
-  document.body.classList.toggle('pms-mode', pms);
-  document.getElementById('btnNormal').classList.toggle('active', !pms);
-  document.getElementById('btnPMS').classList.toggle('active', pms);
-  document.getElementById('modeSubtitle').textContent = modeSubtitle(pms);
-  updateModeNote();
-})();
+syncModeUI();
 
 renderCycleCalendar();
 renderTrackerViewToggle();
