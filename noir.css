@@ -1103,9 +1103,10 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.likely { box-shadow: inset 0 
 .hc-play { flex: none; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--c-glass); color: var(--c-ink); cursor: pointer; }
 .hc-playing .hc-play { color: var(--cy-accent); }
 .hc-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0; }
-.hc-chip { position: relative; padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-pill); font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); background: var(--c-glass); color: var(--c-ink-2); cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
+.hc-chip { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-pill); font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); background: var(--c-glass); color: var(--c-ink-2); cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
 .hc-chip::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%; }
-.hc-chip.on { background: color-mix(in oklch, var(--cy-accent) 18%, transparent); color: var(--cy-accent); }
+.hc-chip.on { background: color-mix(in oklch, var(--hc) 18%, transparent); color: var(--hc); }
+.hc-chip-dot { flex: none; width: 6px; height: 6px; border-radius: var(--r-pill); background: var(--hc); }
 .hc-block + .hc-block { margin-top: var(--s-6); }
 .hc-label { margin: 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); }
 .hc-plot { position: relative; width: 100%; margin-top: var(--s-5); touch-action: pan-y; }
@@ -1114,10 +1115,11 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.likely { box-shadow: inset 0 
 .hc-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .hc-band { fill: var(--c-chart-band); }
 .hc-flag { position: absolute; bottom: 100%; padding-bottom: var(--s-1); font-size: var(--t-tiny); line-height: var(--lh-body); color: var(--c-ink-2); white-space: nowrap; pointer-events: none; }
-.hc-line { fill: none; stroke: var(--c-chart-line-dim); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke 300ms ease, stroke-width 300ms ease; }
-.hc-line.on { stroke: var(--cy-accent); stroke-width: 2.5; }
+.hc-line { fill: none; stroke: var(--hc); stroke-opacity: var(--chart-dim-opacity); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke-opacity 300ms ease, stroke-width 300ms ease; }
+.hc-line.on { stroke-opacity: 1; stroke-width: 2.5; }
 .hc-scrub { stroke: var(--c-chart-scrub); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-.hc-dot { position: absolute; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--cy-accent); box-shadow: 0 0 0 2px var(--c-page); translate: -50% -50%; pointer-events: none; }
+.hc-dot { position: absolute; display: none; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--hc); box-shadow: 0 0 0 2px var(--c-page); translate: -50% -50%; pointer-events: none; }
+.hc-dot.on { display: block; }
 .hc-days { position: relative; height: var(--s-4); margin-top: var(--s-2); }
 .hc-days span, .hc-today { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
 .hc-today { font-weight: var(--w-semibold); color: var(--c-ink); }

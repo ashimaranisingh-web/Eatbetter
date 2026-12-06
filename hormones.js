@@ -4,6 +4,9 @@
 // Typical shapes, not her measurements. Design rules: DESIGN_SYSTEM.md §14.
 (function () {
   const H = [['e2', 'Estradiol'], ['p4', 'Progesterone'], ['lh', 'LH'], ['fsh', 'FSH'], ['t', 'Testosterone']];
+  // Each hormone's colour token (design/tokens.css), carried as --hc on its line, dot and chip.
+  const HC = { e2: 'estradiol', p4: 'progesterone', lh: 'lh', fsh: 'fsh', t: 'testosterone' };
+  const hc = k => `--hc:var(--c-hormone-${HC[k]})`;
   // Typical 28-day shapes (0–1, each hormone on its own scale), after the
   // classic charts of a cycle with ovulation on day 14.
   const KEY = {
@@ -49,10 +52,10 @@
   }
   const herLines = (len, sel) => H.map(([k]) => {
     const pts = []; for (let d = 1; d <= len + 1e-9; d += .25) pts.push([xOf(d, len), yOf(female(k, d, len), PH_F)]);
-    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" d="${path(pts)}"/>`;
+    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="${path(pts)}"/>`;
   }).join('');
   const hisLines = (len, sel) => H.map(([k]) => { const y = yOf(male(k), PH_M).toFixed(1);
-    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" d="M${xOf(1, len).toFixed(1)},${y}L${xOf(len, len).toFixed(1)},${y}"/>`; }).join('');
+    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="M${xOf(1, len).toFixed(1)},${y}L${xOf(len, len).toFixed(1)},${y}"/>`; }).join('');
 
   // Phases and what's lit.
   function phaseFor(d, len, per) {
@@ -97,14 +100,14 @@
     const marks = [...new Set([1, 7, 14, 21, len].filter(d => d <= len))];
     const perX = xOf(1, len), perW = xOf(periodLen, len) - perX, ovX = xOf(o - 1, len), ovW = xOf(o + 1, len) - ovX;
     const scrub = ph => `<g class="hc-cursor" style="transform:translateX(${xOf(today, len).toFixed(1)}px)"><line class="hc-scrub" x1="0" x2="0" y1="0" y2="${ph}"/></g>`;
-    const dot = (fn, ph) => `<i class="hc-dot" style="left:${pct(xOf(today, len), W)};top:${pct(yOf(fn(sel, today, len), ph), ph)}"></i>`;
+    const dot = (fn, ph) => H.map(([k]) => `<i class="hc-dot${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)};left:${pct(xOf(today, len), W)};top:${pct(yOf(fn(k, today, len), ph), ph)}"></i>`).join('');
     return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}" data-day="${today}" data-pin="" data-sel="${sel}" data-note="${n.id}">
       <div class="hc-head">
         <div><h2 class="hc-title">Your body changes every week</h2><p class="hc-sub">Be kind to yourself.</p></div>
         <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button>
       </div>
-      <div class="hc-chips" role="group" aria-label="Highlight a hormone">${H.map(([k, name]) =>
-        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" aria-pressed="false">${name}</button>`).join('')}</div>
+      <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
+        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i>${name}</button>`).join('')}</div>
       <div class="hc-block">
         <p class="hc-label">Women · ${len}-day cycle</p>
         <div class="hc-plot" data-hz-scrub style="aspect-ratio:${W} / ${PH_F}">
@@ -132,13 +135,19 @@
     </div>`;
   }
 
-  // Which hormone is lit: a pinned chip wins; otherwise the hand-off while playing, or the day's main hormone.
-  const selFor = (card, d) => card.dataset.pin || (card.classList.contains('hc-playing') ? handoff(d, +card.dataset.len) : MAIN[phaseFor(Math.round(d), +card.dataset.len, +card.dataset.per)]);
-  function light(card, k) {
-    if (card.dataset.sel === k) return;
-    card.dataset.sel = k;
-    card.querySelectorAll('.hc-line').forEach(l => l.classList.toggle('on', l.dataset.k === k));
-    card.querySelectorAll('.hc-chip').forEach(c => { const on = c.dataset.hzChip === k; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(card.dataset.pin === c.dataset.hzChip)); });
+  // Which hormones are lit: the chips she picked (one or more) win; otherwise one automatic
+  // hormone, handing off while playing, or the day's main hormone when still.
+  const pins = card => (card.dataset.pin || '').split(',').filter(Boolean);
+  const selFor = (card, d) => { const p = pins(card); if (p.length) return p;
+    return [card.classList.contains('hc-playing') ? handoff(d, +card.dataset.len) : MAIN[phaseFor(Math.round(d), +card.dataset.len, +card.dataset.per)]]; };
+  function light(card, ks) {
+    const key = ks.join(','); if (card.dataset.sel === key) return;
+    card.dataset.sel = key;
+    const p = pins(card);
+    card.querySelectorAll('.hc-line, .hc-dot').forEach(l => l.classList.toggle('on', ks.includes(l.dataset.k)));
+    // Lit lines draw on top of the dimmed ones (just under the scrubber).
+    card.querySelectorAll('.hc-plot svg').forEach(svg => { const cur = svg.querySelector('.hc-cursor'); svg.querySelectorAll('.hc-line.on').forEach(l => svg.insertBefore(l, cur)); });
+    card.querySelectorAll('.hc-chip').forEach(c => { c.classList.toggle('on', ks.includes(c.dataset.hzChip)); c.setAttribute('aria-pressed', String(p.includes(c.dataset.hzChip))); });
   }
   // Swap the phase name and sentence: fade out 200ms, swap, fade in (no fade with Reduce Motion).
   function swapNote(card, n) {
@@ -153,12 +162,13 @@
   }
   // Put the day (possibly fractional while playing): scrubber, dot on the lit line, axis, text.
   function setDay(card, d) {
-    const len = +card.dataset.len, per = +card.dataset.per, x = xOf(d, len), day = Math.round(d), k = selFor(card, d);
-    light(card, k);
+    const len = +card.dataset.len, per = +card.dataset.per, x = xOf(d, len), day = Math.round(d);
+    light(card, selFor(card, d));
     card.querySelectorAll('.hc-cursor').forEach(c => { c.style.transform = `translateX(${x.toFixed(1)}px)`; });
     card.querySelectorAll('.hc-plot').forEach(pl => {
-      const men = pl.classList.contains('hc-men'), ph = men ? PH_M : PH_F, v = men ? male(k) : female(k, d, len);
-      const dot = pl.querySelector('.hc-dot'); dot.style.left = pct(x, W); dot.style.top = pct(yOf(v, ph), ph);
+      const men = pl.classList.contains('hc-men'), ph = men ? PH_M : PH_F;
+      pl.querySelectorAll('.hc-dot.on').forEach(dot => { const k = dot.dataset.k, v = men ? male(k) : female(k, d, len);
+        dot.style.left = pct(x, W); dot.style.top = pct(yOf(v, ph), ph); });
     });
     const t = card.querySelector('.hc-today'); t.style.left = pct(x, W);
     const changed = String(day) !== card.dataset.day;
@@ -199,10 +209,10 @@
     if (!e.target.closest) return;
     const b = e.target.closest('[data-hz-play]');
     if (b) { if (window.EBNative && EBNative.haptic) EBNative.haptic('light'); return play(b.closest('[data-hz]')); }
-    // A chip pins that hormone (no hand-off); tapping it again unpins.
+    // Chips toggle: pick one or more hormones (no hand-off while any are picked); none picked = automatic.
     const c = e.target.closest('[data-hz-chip]'); if (!c) return;
-    const card = c.closest('[data-hz]'), k = c.dataset.hzChip;
-    card.dataset.pin = card.dataset.pin === k ? '' : k;
+    const card = c.closest('[data-hz]'), k = c.dataset.hzChip, p = pins(card);
+    card.dataset.pin = (p.includes(k) ? p.filter(x => x !== k) : [...p, k]).join(',');
     card.dataset.sel = '';
     setDay(card, +card.dataset.day);
   });

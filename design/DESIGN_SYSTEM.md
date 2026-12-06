@@ -169,12 +169,14 @@ Only use the spacing tokens `--s-1` to `--s-7` (4, 8, 12, 16, 24, 32, 48). No ot
 The standard for every chart in the app.
 | Part | Value |
 |---|---|
-| Selected line (only one per chart) | `--cy-accent`, 2.5px |
-| Other lines | `--c-chart-line-dim`, 1.5px |
+| Series colours | Hormone charts: `--c-hormone-*` (one matched family). Other charts: the selected line is `--cy-accent` |
+| Selected lines (one or more) | full colour, 2.5px |
+| Other lines | the same colour at `--chart-dim-opacity` (0.35), 1.5px |
 | Highlighted ranges (period, ovulation) | `--c-chart-band`, labelled above in `--t-tiny` `--c-ink-2`; no pills |
 | Day scrubber | 1px dashed `--c-chart-scrub` |
-| Dot (only one per chart) | 9px, `--cy-accent`, 2px `--c-page` ring, on the selected line |
+| Dot | one per selected line: 9px in that line's colour, 2px `--c-page` ring |
 | Axis labels | `--t-tiny` `--c-ink-2`; the current value `--t-tiny` `--w-semibold` `--c-ink` |
-| Series picker | Chips above the chart: `--c-glass` / `--c-ink-2`; selected: `--cy-accent` at 18% / `--cy-accent` |
+| Series picker | Chips above the chart, each with a 6px dot in its series colour. Unselected: `--c-glass` / `--c-ink-2`. Selected: its colour at 18% / its colour. Several can be selected |
 
-Text in a chart uses only `--c-ink` and `--c-ink-2`. Series never get their own colours; the picker decides which one is lit.
+**Hormone colours are data only:** lines, dots and chip dots. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
+Text in a chart uses only `--c-ink` and `--c-ink-2`.

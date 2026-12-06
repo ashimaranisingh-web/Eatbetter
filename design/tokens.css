@@ -17,6 +17,13 @@
   --c-chart-line-dim: rgba(255,255,255,0.18);   /* non-selected lines */
   --c-chart-band:     rgba(255,255,255,0.04);   /* highlighted ranges, e.g. period and ovulation */
   --c-chart-scrub:    rgba(255,255,255,0.30);   /* dashed day scrubber line */
+  /* Hormone colours: one matched family (same lightness and chroma, only the hue changes). Data only. */
+  --c-hormone-estradiol:    oklch(0.78 0.12 0);
+  --c-hormone-progesterone: oklch(0.78 0.12 300);
+  --c-hormone-lh:           oklch(0.78 0.12 230);
+  --c-hormone-fsh:          oklch(0.78 0.12 80);
+  --c-hormone-testosterone: oklch(0.78 0.12 160);
+  --chart-dim-opacity: 0.35;   /* series that aren't selected */
 
   /* Buttons */
   --c-btn-primary:      #ffffff;
