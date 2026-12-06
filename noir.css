@@ -1197,7 +1197,7 @@ html.noir body:not(#_a) .hz-card.hz-card { gap: 0 !important; box-shadow: none !
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .app-goals, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .dish-list, .pf-track-opt, .app-grocery, .cyc-history, .app-modecard, .ml-sec, #tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card) {
   box-shadow: none !important; border-radius: var(--r-card) !important;
 }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card, .app-energy-card, .app-week) { margin-bottom: var(--s-3) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card:not(.app-coach), .drawer-group, .ch-card, .app-energy-card, .app-week) { margin-bottom: var(--s-3) !important; }
 html.noir body :is(.app-rail-tile, .app-card .app-rail-tile, .app-energy-card .app-rail-tile) { box-shadow: none !important; border-radius: var(--r-inner) !important; }
 
 /* One card title */
@@ -1598,8 +1598,6 @@ html.noir body #pageHome .app-cycle-line b { font-weight: var(--w-semibold); col
 /* Coach bubble: the cycle day as a small label above her line */
 html.noir body .app-coach .coach-bubble .coach-day { display: block; margin: 0 0 var(--s-1); font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-body); color: var(--c-ink-2) !important; }
 /* Month row: month and arrows on the left, "Go to today" in the right corner of the same row */
-html.noir body #cycleSection .cycle-month-row { justify-content: space-between !important; }
-html.noir body #cycleSection .cycle-month-row .cycle-today-btn { position: relative; right: auto; top: auto; transform: none; margin: 0; }
 /* Profile → Nutrition plan: the note sits under its header, above the options */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-track-note { margin: var(--s-1) var(--s-4) var(--s-3) !important; }
 /* Previous cycles: label, number and note each on one line, top-aligned in every column */
@@ -1616,3 +1614,10 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-head 
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) .app-page .app-head h1 { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-tight) !important; margin: 0 !important; }
 /* A mood face on the picked (white) date is drawn dark so it stays visible */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked .cycle-face { stroke: var(--c-btn-primary-text); color: var(--c-btn-primary-text); filter: none; }
+/* Header row: tab title on the left, ‹ Month › on the right (moved in by hoistCycleControls) */
+.app-head-row .cycle-month-nav { display: flex; align-items: center; gap: var(--s-1); }
+.app-head-row .cycle-month { min-width: 0; font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); }
+/* "Jump to today": a snack bar above the tab bar, only while away from today */
+.cycle-today-snack { position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + var(--tabbar-clearance)); z-index: 300; translate: -50% var(--s-3); opacity: 0; pointer-events: none; min-height: var(--tap-min); padding: 0 var(--s-5); border: 0; border-radius: var(--r-pill); background: var(--c-raised); color: var(--c-ink); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; transition: opacity .2s ease, translate .2s ease; }
+.cycle-today-snack.is-away { opacity: 1; translate: -50% 0; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .cycle-today-snack { transition: none; } }

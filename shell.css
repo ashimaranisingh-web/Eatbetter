@@ -832,7 +832,7 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 /* Home: What to expect, collapsed into the top-right of the cycle card */
 /* Home Eaten/Burned: one line, "1,072 of 1,840 eaten" */
 /* Home cards: 16px apart */
-#pageHome .week-card, #pageHome .app-home-body > .app-card { margin-bottom: var(--s-4) !important; }
+#pageHome .week-card, #pageHome .app-home-body > .app-card:not(.app-coach) { margin-bottom: var(--s-4) !important; }
 
 /* Home: weekly summary sits on the gradient (no card); week nav replaces "This week" */
 #pageHome .week-card {
@@ -1131,9 +1131,9 @@ body.has-tabs { padding-left: var(--s-4) !important; padding-right: var(--s-4) !
     linear-gradient(170deg, color-mix(in srgb, var(--c-tap) 74%, var(--c-page)), color-mix(in srgb, var(--c-tap) 84%, var(--c-page)));
   overflow: hidden; margin: 0 0 0 !important; padding-left: var(--s-4) !important; padding-right: var(--s-4) !important; }
 body .app-page:not(#pageHome) .app-band { background: none !important; padding-top: var(--s-4) !important; padding-bottom: var(--s-2) !important; margin-bottom: var(--s-2) !important; }
-.app-page .app-card, .app-page .tracker, .app-page .slot-card, .app-page .drawer-group, .app-page .app-goals,
+.app-page .app-card:not(.app-coach), .app-page .tracker, .app-page .slot-card, .app-page .drawer-group, .app-page .app-goals,
 .app-page .app-tile, .app-page .insight-card, .app-page .mode-toggle-bar, .app-page .craving-wrap, .app-page .app-tiles,
-.app-page .survival-badge, #pageHome .app-home-body > .app-card { margin-bottom: var(--s-4) !important; }
+.app-page .survival-badge, #pageHome .app-home-body > .app-card:not(.app-coach) { margin-bottom: var(--s-4) !important; }
 .app-page .app-card:not(.app-expect), .app-page .tracker, .app-page .app-goals, .app-log-card { padding: var(--s-4) !important; }
 .app-page .app-card:not(.app-expect) { gap: var(--s-3) !important; }
 /* label → rail: 8px with the card's 12px gap */

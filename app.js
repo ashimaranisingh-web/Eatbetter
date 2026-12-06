@@ -396,7 +396,8 @@
     const first = firstName(), now = new Date();
     const st = info && PHASE_STYLE[info.phase];
     // Same header as the other tabs; the calendar below says which day this is.
-    page.querySelector('.app-home-head').innerHTML = '<div class="app-head-row"><h1>Home</h1></div>';
+    const homeHead = page.querySelector('.app-home-head');
+    if (!homeHead.querySelector('h1')) { homeHead.innerHTML = '<div class="app-head-row"><h1>Home</h1></div>'; try { hoistCycleControls(); } catch {} }
     // Read-only context, so no card. Today the coach says it; other days, two lines at the top.
     const heroHTML = st ? `<p class="app-cycle-line"><b>Day ${info.dayNum} of your cycle · ${esc(st.word)}.</b> ${PHASE_LINE[info.phase] || ''}</p>`
       : `<button type="button" class="app-card app-today-setup" data-go="cycle">Add your last period date to see your phase</button>`;
@@ -563,6 +564,7 @@
   function setSharedDate(ds) {
     sharedDs = !ds || ds === dateToStr(new Date()) ? null : ds;
     applySharedDate();
+    setTimeout(() => { try { updateCycleMonth(); } catch {} }, 0);   // show or hide "Jump to today"
   }
   const viewDs = () => cycleDate || dateToStr(new Date());
   function draftFor(ds) {

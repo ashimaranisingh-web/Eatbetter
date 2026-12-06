@@ -4332,6 +4332,7 @@ function renderCycleCalendar() {
   // The one shared date (all four tabs) stays picked whenever the strip redraws, e.g. after saving a mood.
   const sharedDay = typeof window.sharedViewDate === 'function' ? window.sharedViewDate() : null;
   if (sharedDay) document.querySelectorAll('#cycleSection .cycle-day-cell').forEach(c => c.classList.toggle('picked', c.dataset.date === sharedDay));
+  hoistCycleControls();
 
   requestAnimationFrame(() => {
     const wrap = document.getElementById('cycleCalWrap');
@@ -4375,6 +4376,21 @@ function jumpCycleMonth(dir) {
 }
 
 // Month label above the strip follows whichever day sits in the middle.
+// One header row per tab: title on the left, ‹ Month › on the right. "Jump to today"
+// is a snack bar above the tab bar, shown only when today is off screen or another day is picked.
+function hoistCycleControls() {
+  const sec = document.getElementById('cycleSection'); if (!sec) return;
+  const row = sec.querySelector('.cycle-month-row');
+  const nav = sec.querySelector('.cycle-month-nav'), btn = sec.querySelector('.cycle-today-btn');
+  const head = sec.closest('.app-page')?.querySelector('.app-head-row');
+  if (nav && head) { document.querySelectorAll('.app-head-row .cycle-month-nav').forEach(n => n.remove()); head.appendChild(nav); }
+  if (btn) {
+    document.querySelectorAll('.cycle-today-snack').forEach(b => b.remove());
+    btn.className = 'cycle-today-snack'; btn.textContent = 'Jump to today';
+    document.body.appendChild(btn);
+  }
+  if (row && !row.children.length) row.remove();
+}
 function updateCycleMonth() {
   const wrap = document.getElementById('cycleCalWrap');
   const label = document.getElementById('cycleMonth');
@@ -4391,11 +4407,13 @@ function updateCycleMonth() {
     y === new Date().getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
   if (label.textContent !== text) label.textContent = text;
   // "Go to today" only shows once today has scrolled out of view.
-  const btn = wrap.closest('#cycleSection')?.querySelector('.cycle-today-btn');
+  const btn = document.querySelector('.cycle-today-snack');
   const t = wrap.querySelector('.cycle-day-cell.today');
   if (btn && t) {
     const w = wrap.getBoundingClientRect(), r = t.getBoundingClientRect();
-    const away = r.right <= w.left + 4 || r.left >= w.right - 4;
+    const shown = !!wrap.offsetParent && !document.body.classList.contains('fl-page-open');
+    const picked = typeof window.sharedViewDate === 'function' ? window.sharedViewDate() : null;
+    const away = shown && (r.right <= w.left + 4 || r.left >= w.right - 4 || (picked && picked !== t.dataset.date));
     btn.classList.toggle('is-away', away);
     btn.tabIndex = away ? 0 : -1;
     btn.setAttribute('aria-hidden', away ? 'false' : 'true');
