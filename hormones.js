@@ -30,9 +30,10 @@
   const toCanon = (d, len) => { const o = ovuDay(len); return d <= o ? 1 + (d - 1) * 13 / (o - 1) : 14 + (d - o) * 14 / (len - o); };
   const fromCanon = (c, len) => { const o = ovuDay(len); return c <= 14 ? 1 + (c - 1) * (o - 1) / 13 : o + (c - 14) * (len - o) / 14; };
   const female = (k, d, len) => lerp(KEY[k], toCanon(d, len));
-  // Men: flat all month (sperm is made every day, so there is no monthly peak).
+  // Men: no monthly peak (sperm is made every day). Four lines are flat; testosterone keeps a small
+  // daily rhythm (highest each morning, lowest at night), the same every day.
   const MALE = { e2: .12, p4: .05, lh: .3, fsh: .24, t: .58 };
-  const male = k => MALE[k];
+  const male = (k, d = 1) => k === 't' ? MALE.t + .08 * Math.cos(2 * Math.PI * (d - 1)) : MALE[k];
 
   // One x-scale (her days) and one y-scale (0–1) for both charts; only the height differs.
   const W = 320, PH_F = 96, PH_M = 60, PAD = 6;
@@ -54,8 +55,12 @@
     const pts = []; for (let d = 1; d <= len + 1e-9; d += .25) pts.push([xOf(d, len), yOf(female(k, d, len), PH_F)]);
     return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="${path(pts)}"/>`;
   }).join('');
-  const hisLines = (len, sel) => H.map(([k]) => { const y = yOf(male(k), PH_M).toFixed(1);
-    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="M${xOf(1, len).toFixed(1)},${y}L${xOf(len, len).toFixed(1)},${y}"/>`; }).join('');
+  const hisLines = (len, sel) => H.map(([k]) => {
+    let d;
+    if (k === 't') { const pts = []; for (let x = 1; x <= len + 1e-9; x += 1 / 12) pts.push([xOf(x, len), yOf(male(k, x), PH_M)]); d = path(pts); }
+    else { const y = yOf(male(k), PH_M).toFixed(1); d = `M${xOf(1, len).toFixed(1)},${y}L${xOf(len, len).toFixed(1)},${y}`; }
+    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="${d}"/>`;
+  }).join('');
 
   // Phases and what's lit.
   function phaseFor(d, len, per) {
@@ -126,10 +131,10 @@
         <p class="hc-label">Men · same ${len} days</p>
         <div class="hc-plot hc-men" style="aspect-ratio:${W} / ${PH_M}">
           <svg viewBox="0 0 ${W} ${PH_M}" preserveAspectRatio="none" aria-hidden="true">${hisLines(len, sel)}${scrub(PH_M)}</svg>
-          ${dot(k => male(k), PH_M)}
+          ${dot((k, d) => male(k, d), PH_M)}
         </div>
         <p class="hc-dayline">No monthly peak</p>
-        <p class="hc-desc">Men make sperm every day, so their levels stay flat all month.</p>
+        <p class="hc-desc">Men make sperm every day, so their levels stay flat all month. Only testosterone moves: it rises each morning and dips at night.</p>
       </div>
       <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels. Different bodies, not better or worse.</span></button>
     </div>`;
@@ -167,7 +172,7 @@
     card.querySelectorAll('.hc-cursor').forEach(c => { c.style.transform = `translateX(${x.toFixed(1)}px)`; });
     card.querySelectorAll('.hc-plot').forEach(pl => {
       const men = pl.classList.contains('hc-men'), ph = men ? PH_M : PH_F;
-      pl.querySelectorAll('.hc-dot.on').forEach(dot => { const k = dot.dataset.k, v = men ? male(k) : female(k, d, len);
+      pl.querySelectorAll('.hc-dot.on').forEach(dot => { const k = dot.dataset.k, v = men ? male(k, d) : female(k, d, len);
         dot.style.left = pct(x, W); dot.style.top = pct(yOf(v, ph), ph); });
     });
     const t = card.querySelector('.hc-today'); t.style.left = pct(x, W);
@@ -276,7 +281,7 @@
           <div class="hzi-title"><i></i><div><h3>${n}</h3><p>${a.what}</p></div></div>
           <div class="hzi-art">
             <div><span class="hzi-who her">Women</span>${spark(k, female, .25)}</div>
-            <div><span class="hzi-who him">Men</span>${spark(k, (kk) => male(kk), 1)}</div>
+            <div><span class="hzi-who him">Men</span>${spark(k, (kk, dd) => male(kk, dd), 1 / 12)}</div>
             <small>One month · day 1 to 28</small>
           </div>
           <dl class="hzi-dl">

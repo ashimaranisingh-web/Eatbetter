@@ -720,7 +720,7 @@ html.noir body .app-energy-card .app-time { margin-top: var(--s-2); }
 .cyc-history { margin: 0; }
 .cyc-history > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; }
 .cyc-history > summary::-webkit-details-marker { display: none; }
-.cyc-history > summary::after { content: '›'; font-size: var(--t-header); font-weight: var(--w-regular); transition: transform .2s ease; }
+.cyc-history > summary::after { content: '\203A'; font-size: var(--t-header); font-weight: var(--w-regular); transition: transform .2s ease; }
 .cyc-history[open] > summary::after { transform: rotate(90deg); }
 .cyc-history > summary span { margin-left: auto; margin-right: var(--s-3); font-size: var(--t-small); font-weight: var(--w-regular); }
 html.noir body .cyc-now-label { border-top: .5px solid var(--c-edge); padding-top: var(--s-4); margin-top: var(--s-2); }
