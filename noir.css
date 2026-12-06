@@ -100,7 +100,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.ml-row, .ml-add) { background: tr
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-add { color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-budget-bar, .wk-bar) { background: var(--c-raised) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.eb-seg-btn.on, .eb-seg-btn[aria-pressed="true"], .eb-seg-btn[aria-checked="true"], .eb-seg-btn.active) { background: var(--c-tap) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b) :is(.app-date, .app-budget-line, .fitness-name, .app-week-more, .app-link, .reset-btn, .fitness-tally, p, span, li, label, button) { color: inherit; }
+html.noir body:not(#_a):not(#_b) :is(.app-date, .app-budget-line, .fitness-name, .app-week-more, .app-link, .reset-btn, .fitness-tally, p, span, li, label, button):not(.hz-card *) { color: inherit; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-date, .app-budget-line, .fitness-name) { color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-week-more, .reset-btn, .fitness-tally, .app-link) { color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.cycle-setup-btn, .activity-add-btn) { background: var(--c-tap) !important; color: var(--c-ink) !important; }
@@ -1074,32 +1074,6 @@ html.noir body .app-page .app-head > .app-head-row { flex: 1; }
 /* Home date matches the other tab titles exactly (same tracking), so switching tabs doesn't shift the text. */
 
 /* ═══ Hormones card (hormones.js): hers vs his, same days ═══ */
-.hz-card { padding: var(--s-4); }
-.hz-card .hz-title { margin: var(--s-1) 0 var(--s-4); font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); letter-spacing: -.2px; }
-.hz-panel { position: relative; margin-bottom: var(--s-4); padding: var(--s-3) var(--s-3) var(--s-2); border-radius: var(--r-inner); background: var(--c-raised); }
-.hz-tag { display: inline-block; padding: var(--s-1) var(--s-2); border-radius: var(--r-pill); font-size: var(--t-tiny); font-weight: var(--w-bold); letter-spacing: .04em; text-transform: uppercase; }
-.hz-tag.her { background: rgba(255,111,174,.16); color: #ff8fc0; }
-.hz-tag.him { background: rgba(123,216,143,.14); color: #8fe0a1; }
-.hz-plot { position: relative; height: 112px; margin-top: var(--s-3); touch-action: pan-y; }
-.hz-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.hz-line { fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hz-band.per { fill: rgba(255,92,92,.12); }
-.hz-band.ovu { fill: rgba(79,195,247,.12); }
-.hz-cursor { transition: transform .12s ease-out; }
-.hz-cursor line { stroke: var(--c-ink-2); stroke-width: 1.5; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-.hz-flag { position: absolute; top: -2px; transform: translateX(-2px); font-size: var(--t-tiny); font-weight: var(--w-semibold); letter-spacing: .03em; padding: 0 var(--s-2); border-radius: var(--r-small); pointer-events: none; }
-.hz-flag.per { color: #ff8a8a; background: rgba(255,92,92,.14); }
-.hz-flag.ovu { color: #7fd3fa; background: rgba(79,195,247,.14); transform: translateX(-50%); }
-.hz-days { position: relative; height: 18px; margin-top: var(--s-1); }
-.hz-days span { position: absolute; transform: translateX(-50%); font-size: var(--t-tiny); color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
-.hz-days span.hide { opacity: 0; }
-.hz-badge { position: absolute; top: -1px; transform: translateX(-50%); font-size: var(--t-tiny); font-weight: var(--w-bold); color: var(--c-btn-primary-text); background: var(--c-tap); border-radius: var(--r-small); padding: 0 var(--s-1); font-variant-numeric: tabular-nums; }
-.hz-note { margin: var(--s-2) var(--s-1) 0; font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2); }
-.hz-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-3); padding: 0; list-style: none; font-size: var(--t-small); color: var(--c-ink-2); }
-.hz-legend i { display: inline-block; width: 14px; height: 3px; border-radius: var(--r-small); margin-right: var(--s-2); vertical-align: middle; }
-@keyframes hz-fade { to { opacity: 1; } }
-.hz-dots { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; transition: left .12s ease-out; }
-.hz-dots i { position: absolute; left: 0; width: 9px; height: 9px; margin: 0 0 0 0; border-radius: 50%; box-shadow: none; transition: top .12s ease-out; }
 
 /* ═══ Cycle log drawer (app.js logSheetHTML) ═══ */
 .cl-sheet { display: flex; flex-direction: column; max-height: 88vh; }
@@ -1120,24 +1094,45 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.likely { box-shadow: inset 0 
 .cl-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); padding-top: var(--s-3); border-top: .5px solid var(--c-divider, var(--c-divider)); }
 
 /* Title row with the play button; the sweep hides the cursor transition so it tracks smoothly. */
-.hz-head { display: flex; align-items: flex-start; gap: var(--s-3); margin: var(--s-2) 0 var(--s-4); }
-.hz-card .hz-head .hz-title { flex: 1; margin: 0; }
-.hz-play { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--c-raised); color: var(--c-ink); cursor: pointer; padding: 0 0 0 var(--s-1); box-shadow: none; }
-.hz-play:active { transform: scale(.94); }
-.hz-playing .hz-play { color: var(--c-ink); background: var(--cy-glass-strong); }
-.hz-sweep .hz-cursor, .hz-sweep .hz-dots, .hz-sweep .hz-dots i { transition: none !important; }
-.hz-badge { transition: left .12s ease-out; }
-.hz-sweep .hz-badge { transition: none; }
 /* One component: a single card with a fine white edge; the two graphs sit inside without their own boxes. */
+/* ══ Hormones card: Women and Men on one scale, one lit line (DESIGN_SYSTEM.md §14) ══ */
+.hc-head { display: flex; align-items: center; gap: var(--s-3); }
+.hc-head > div { flex: 1; min-width: 0; }
+.hc-title { margin: 0; font-size: var(--t-header); font-weight: var(--w-semibold); line-height: var(--lh-tight); color: var(--c-ink); }
+.hc-sub { margin: var(--s-1) 0 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); }
+.hc-play { flex: none; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--c-glass); color: var(--c-ink); cursor: pointer; }
+.hc-playing .hc-play { color: var(--cy-accent); }
+.hc-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0; }
+.hc-chip { position: relative; padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-pill); font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); background: var(--c-glass); color: var(--c-ink-2); cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
+.hc-chip::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%; }
+.hc-chip.on { background: color-mix(in oklch, var(--cy-accent) 18%, transparent); color: var(--cy-accent); }
+.hc-block + .hc-block { margin-top: var(--s-6); }
+.hc-label { margin: 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); }
+.hc-plot { position: relative; width: 100%; margin-top: var(--s-5); touch-action: pan-y; }
+.hc-plot[data-hz-scrub] { cursor: ew-resize; }
+.hc-plot.hc-men { margin-top: var(--s-3); }
+.hc-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hc-band { fill: var(--c-chart-band); }
+.hc-flag { position: absolute; bottom: 100%; padding-bottom: var(--s-1); font-size: var(--t-tiny); line-height: var(--lh-body); color: var(--c-ink-2); white-space: nowrap; pointer-events: none; }
+.hc-line { fill: none; stroke: var(--c-chart-line-dim); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke 300ms ease, stroke-width 300ms ease; }
+.hc-line.on { stroke: var(--cy-accent); stroke-width: 2.5; }
+.hc-scrub { stroke: var(--c-chart-scrub); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.hc-dot { position: absolute; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--cy-accent); box-shadow: 0 0 0 2px var(--c-page); translate: -50% -50%; pointer-events: none; }
+.hc-days { position: relative; height: var(--s-4); margin-top: var(--s-2); }
+.hc-days span, .hc-today { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
+.hc-today { font-weight: var(--w-semibold); color: var(--c-ink); }
+.hc-slider { display: block; width: 100%; height: var(--tap-min); margin: 0; accent-color: var(--cy-accent); }
+.hc-dayline { margin: var(--s-4) 0 0; font-size: var(--t-body); font-weight: var(--w-semibold); line-height: var(--lh-body); color: var(--c-ink); }
+.hc-slider + .hc-dayline { margin-top: var(--s-2); }
+.hc-desc { margin: var(--s-1) 0 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); }
+.hc-key { color: var(--c-ink); }
+.hc-swap { transition: opacity 200ms ease; }
+.hc-swap.out { opacity: 0; }
+.hc-disclaimer { display: flex; align-items: flex-start; gap: var(--s-2); width: 100%; min-height: var(--tap-min); margin-top: var(--s-6); padding: 0; border: 0; background: none; text-align: left; font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); cursor: pointer; }
+.hc-disclaimer svg { flex: none; }
+@media (prefers-reduced-motion: reduce) { .hc-line, .hc-chip, .hc-swap { transition: none; } }
 html.noir body .hz-card.hz-card { background: transparent; box-shadow: none; border-radius: var(--r-card); padding: var(--s-4); }
-.hz-card .hz-head { margin-top: 0; }
-.hz-card .hz-panel { background: none; padding: 0; border-radius: 0; margin-bottom: var(--s-4); }
-.hz-card .hz-legend-row { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-4); padding: var(--s-2) 0; border-top: .5px solid var(--c-edge); border-bottom: .5px solid var(--c-edge); }
-.hz-card .hz-legend { flex: 1; margin: 0; padding: 0; border: 0; }
-.hz-info-btn { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; background: none; color: var(--c-ink-2); cursor: pointer; }
-.hz-info-btn:active { color: var(--c-ink); transform: scale(.92); }
 /* Panel labels: coloured text only, no pill. */
-.hz-card .hz-tag { background: none; padding: 0; border-radius: 0; }
 
 /* ═══ Hormones explained (full page) ═══ */
 .hzi-overlay { position: fixed; inset: 0; z-index: 9000; background: var(--c-page); transform: translateX(100%); transition: transform .28s cubic-bezier(.3,.7,.2,1); }
@@ -1179,8 +1174,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-swap .app-opt-btn:active { backgr
 /* Cycle: the log is a full-width button, matching "+ New challenge". */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .app-logbtn.eb-btn.primary:active { opacity: .85; }
 /* Hormone card spacing: 16px between title, Women, legend and Men; 12px before the disclaimer. */
-html.noir body .hz-card > :is(.hz-head, .hz-panel, .hz-legend-row) { margin: 0 0 var(--s-4); }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > .hz-panel:last-of-type { margin-bottom: var(--s-3) !important; }
 /* Log drawer: period section */
 #cycLogSheet .cl-past { display: inline-block; margin: var(--s-2) 0 0; padding: var(--s-2) 0; min-height: 44px; background: none; border: 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap, var(--c-tap)); cursor: pointer; }
 #cycLogSheet .cl-check { margin: var(--s-1) 0 0; font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2, var(--c-ink-2)); }
@@ -1189,8 +1182,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > .hz-panel:last-of-
 .mood-logged { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0 0 var(--s-3); }
 .mood-logged .eb-chip { pointer-events: none; }
 /* Period / Ovulation flags sit in their own row above the plot, clear of the curves. */
-.hz-plot[data-hz-scrub] { cursor: ew-resize; margin-top: var(--s-6); }
-.hz-plot[data-hz-scrub] .hz-flag { top: -24px; }
 /* Hormone card: no outline, content lines up with the Log button and the cards below. */
 html.noir body:not(#_a) .hz-card.hz-card { gap: 0 !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
 
@@ -1270,12 +1261,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .cycle-mood-hint { font-size:
 /* ── Menstruation tab ── */
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-head .app-hero-line, .app-head .app-hero-line b) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
 html.noir body #pageCycle .app-logbtn.eb-btn.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-tap); color: var(--c-ink); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); cursor: pointer; font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
-html.noir body .hz-title { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
-html.noir body .hz-tag { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; }  /* keeps pink/green: it names the chart */
-html.noir body :is(.hz-flag, .hz-badge) { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; }
-html.noir body .hz-days span { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; }
-html.noir body .hz-note { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
-html.noir body .hz-note b { font-size: var(--t-body); font-weight: var(--w-semibold); }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle dt { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle dd { color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageCycle dd span b, .app-food-list li > span > b) { font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
@@ -1356,8 +1341,8 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(
 ) { font-weight: var(--w-regular) !important; }
 /* …and the labels: small grey or coloured labels are regular too */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(
-  .wkm-d, .wkm-n, .cycle-day-name, .hz-days span, #pageCycle dt, .app-rail-label, .eb-group-label, .type-label,
-  .app-daylog-sec > p, .modal-label, .hz-tag, .hz-flag, .hz-badge, .cyc-now-tag, .ml-head span, .ml-slot-edit, .ch-manage,
+  .wkm-d, .wkm-n, .cycle-day-name, #pageCycle dt, .app-rail-label, .eb-group-label, .type-label,
+  .app-daylog-sec > p, .modal-label, .cyc-now-tag, .ml-head span, .ml-slot-edit, .ch-manage,
   .cal-term-label, .tracker-mini-day, .tracker-mini .cal-term-label
 ) { font-weight: var(--w-regular) !important; }
 /* Plan / Log / Guide are item names: body */
@@ -1445,7 +1430,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.pf-danger-link,
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) { background: var(--c-raised) !important; box-shadow: none !important; }
 /* ── Colour clean-up found by the audit ── */
 /* outlines and light-theme lines → one divider, or none */
-html.noir body:not(#_a):not(#_b):not(#_c) :is(.hz-legend-row, .cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note) { border-color: var(--c-divider) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) :is(.cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note) { border-color: var(--c-divider) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-row + .ml-row { border-top: .5px solid var(--c-divider) !important; }
 /* rows inside a glass card don't get their own fill */
 html.noir body .ml-group .ml-row { background: transparent; }
@@ -1513,7 +1498,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #page
 
 /* §7 Buttons and chips on the main tabs */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary) { background: var(--cy-glass-strong) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn, .hz-play) { background: var(--cy-glass) !important; color: var(--c-ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn) { background: var(--cy-glass) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-chip, .eb-seg-btn, .wk-chip, .mode-toggle-bar .mode-btn):not(.on):not(.active):not(.selected):not([aria-pressed="true"]):not([aria-checked="true"]):not(:has(input:checked)) { background: var(--cy-glass) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked)) { background-color: var(--c-btn-primary) !important; color: var(--c-btn-primary-text) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-btn, .modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn, .eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .phase-popup-close) { border-radius: var(--r-pill) !important; }
@@ -1582,14 +1567,12 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-band 
 html.noir body .app-rail { margin: 0; padding: 0 var(--card-padding) 0 0; width: calc(100% + var(--card-padding)); box-sizing: border-box; gap: var(--s-2); scroll-padding: 0; }
 html.noir body .app-rail-label { margin: 0; }
 /* Hormone chart dots: centred on their point with a transform instead of negative margins */
-html.noir body .hz-dots i { margin: 0; translate: -50% -50%; }
 /* Small text buttons keep a 44px tap area with an invisible overlay, not negative margins */
-html.noir body :is(.ch-manage, .app-x, .ml-slot-edit, .cycle-today-btn, .app-back-today, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .hz-play, .hz-info-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell) { position: relative; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ch-manage, .ml-slot-edit, .cycle-today-btn, .app-back-today, .app-x, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .hz-play, .hz-info-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%; }
+html.noir body :is(.ch-manage, .app-x, .ml-slot-edit, .cycle-today-btn, .app-back-today, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell) { position: relative; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ch-manage, .ml-slot-edit, .cycle-today-btn, .app-back-today, .app-x, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%; }
 html.noir body .ch-head .ch-manage { padding: 0 !important; margin: 0 !important; }
 /* Text inside cards starts on the 32px content edge */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cyc-next-body { padding-left: 0 !important; }
-html.noir body .hz-note { margin-left: 0; margin-right: 0; }
 /* Fields and the button beside them are 44px tall (a field can't take an invisible tap area) */
 html.noir body :is(.activity-input, .activity-add-btn, .modal-input, .eb-input) { min-height: var(--tap-min); }
 /* Task screens use the same page edge as the tabs: --page-margin on each side */

@@ -34,6 +34,7 @@ It fits her own cycle: red lands on period day 1 and deep purple on her ovulatio
 | `--cy-accent` (via `--c-tap`) | Tappable text, the active tab's icon and label, the cycle day number, selected states, meal and slot highlights (one colour for all meals), the user's progress bars |
 | `--cy-tint` (via `--c-ink-2`) | All secondary text, small labels, inactive tab icons and labels, past-day calorie bars |
 | `--cy-glass` | Cards and secondary buttons on main tabs |
+| `--c-glass` (neutral, not cycle-tinted) | Chips and icon buttons that must stay neutral, e.g. the hormone chips and the play button |
 | `--cy-glass-strong` | Main button on main tabs, active tab pill |
 
 **Never follow the cycle (fixed):**
@@ -163,3 +164,17 @@ Only use the spacing tokens `--s-1` to `--s-7` (4, 8, 12, 16, 24, 32, 48). No ot
 | Buttons, chips, tab pill, search bars | `--r-pill` |
 
 **Nesting rule:** something inside a rounded box always has *smaller* corners than the box it sits in (card 20 → tile 12 → bar 8). Never the same or bigger.
+
+## 14. Charts
+The standard for every chart in the app.
+| Part | Value |
+|---|---|
+| Selected line (only one per chart) | `--cy-accent`, 2.5px |
+| Other lines | `--c-chart-line-dim`, 1.5px |
+| Highlighted ranges (period, ovulation) | `--c-chart-band`, labelled above in `--t-tiny` `--c-ink-2`; no pills |
+| Day scrubber | 1px dashed `--c-chart-scrub` |
+| Dot (only one per chart) | 9px, `--cy-accent`, 2px `--c-page` ring, on the selected line |
+| Axis labels | `--t-tiny` `--c-ink-2`; the current value `--t-tiny` `--w-semibold` `--c-ink` |
+| Series picker | Chips above the chart: `--c-glass` / `--c-ink-2`; selected: `--cy-accent` at 18% / `--cy-accent` |
+
+Text in a chart uses only `--c-ink` and `--c-ink-2`. Series never get their own colours; the picker decides which one is lit.

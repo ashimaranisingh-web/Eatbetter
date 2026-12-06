@@ -11,6 +11,12 @@
   --c-tabbar:   rgba(0,0,0,0.35);         /* tab bar background (with blur) */
   --c-ink:      #ffffff;                  /* important text */
   --c-ink-off:  #8e8e93;                  /* disabled text and placeholders only */
+  --c-glass:    rgba(255,255,255,0.07);   /* neutral glass: chips and icon buttons that must not follow the cycle */
+
+  /* Charts: the standard for every chart in the app (the selected line is always --cy-accent) */
+  --c-chart-line-dim: rgba(255,255,255,0.18);   /* non-selected lines */
+  --c-chart-band:     rgba(255,255,255,0.04);   /* highlighted ranges, e.g. period and ovulation */
+  --c-chart-scrub:    rgba(255,255,255,0.30);   /* dashed day scrubber line */
 
   /* Buttons */
   --c-btn-primary:      #ffffff;
