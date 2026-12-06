@@ -651,7 +651,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-macros li b { color: var(--c-
 /* Home: Today + This week in one card, at the top */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum .app-card-label { margin: 0 0 var(--s-2) !important; }
 /* Home: no calendar strip (the other tabs keep it) */
-html.noir body #pageHome #cycleSection :is(.cycle-month-row, .cycle-calendar-wrap, .cycle-mood-hint) { display: none !important; }
 
 /* ══ Groceries: tile on Nutrition + To buy / Stocked sheet ══ */
 .app-grocery { display: flex; align-items: center; gap: var(--s-3); width: 100%; margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4); border: 0; border-radius: var(--r-inner); font: inherit; text-align: left; cursor: pointer; }
@@ -1619,3 +1618,13 @@ html.noir body #cycleSection .cycle-month-row { justify-content: space-between !
 html.noir body #cycleSection .cycle-month-row .cycle-today-btn { position: relative; right: auto; top: auto; transform: none; margin: 0; }
 /* Profile → Nutrition plan: the note sits under its header, above the options */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-track-note { margin: var(--s-1) var(--s-4) var(--s-3) !important; }
+/* Previous cycles: label, number and note each on one line, top-aligned in every column */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-stats3 > div { align-content: start !important; gap: var(--s-1) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-stats3 > div > :is(span, b, small) { line-height: var(--lh-body) !important; margin: 0 !important; padding: 0 !important; white-space: nowrap; }
+/* Previous cycles is a section of the cycle card, not a card inside it */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle .app-cycle-card .cyc-history { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; margin: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle .app-cycle-card .cyc-history-body { padding-bottom: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle .app-cycle-card .cyc-history + .cyc-now-label { margin-top: 0 !important; padding-top: var(--s-3) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle .app-cycle-card .cyc-history .app-period-list > li:last-child { padding-bottom: var(--s-1) !important; }
+/* Home's header is the same as the other tabs' */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-head h1 { margin: 0 !important; }
