@@ -12,7 +12,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ob, html.noir body:not(#_a):not(#_b):
 html.noir body:not(#_a):not(#_b):not(#_c) .app-subpage, html.noir body:not(#_a):not(#_b):not(#_c) .app-subpage-body {
   background: var(--c-page) !important; color: var(--c-ink) !important;
 }
-html.noir body.has-tabs::after, html.noir body[data-tab="food"]::after { background: linear-gradient(transparent, var(--c-page) calc(100% - var(--tabbar-gap, 0px))) !important; }
+html.noir body.has-tabs::after, html.noir body[data-tab="food"]::after { background: linear-gradient(transparent, var(--c-page) calc(100% - var(--tabbar-gap, 0px))); }
 
 /* ── Text ── */
 html.noir body:not(#_a):not(#_b):not(#_c) :is(h1, h2, h3, h4, .ob-title, .pf-title, .app-head h1, .app-date, .eb-list-label, .slot-food, .ml-name, .app-card-title, b, strong) { color: var(--c-ink) !important; }
@@ -32,7 +32,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(#tracker:not(.is-stuck), .week-car
   border-left: 3px solid var(--c-tap) !important;
 }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.tracker-mini, .week-mini, #tracker.is-stuck) { background: var(--c-tabbar) !important; color: var(--c-ink) !important; box-shadow: none !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .cal-term-val.burned, html.noir body:not(#_a):not(#_b):not(#_c) .burned { color: var(--c-tap) !important; }
+html.noir body .cal-term-val.burned, html.noir body .burned { color: var(--c-tap); }
 html.noir body:not(#_a):not(#_b) .bar, html.noir body:not(#_a):not(#_b) .wk-bar, html.noir body:not(#_a):not(#_b) .week-bar { background: var(--c-raised) !important; }
 
 /* ── Controls ── */
@@ -46,7 +46,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.eb-seg button.on, .eb-seg button[
 html.noir body:not(#_a):not(#_b):not(#_c) .eb-btn.primary:disabled { background: var(--c-raised) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.eb-btn.secondary, .eb-btn.ghost) { background: var(--c-raised) !important; color: var(--c-ink) !important; border: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.eb-link, .app-opt-btn, .ml-add, .builder-open-btn) { color: var(--c-tap) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .eb-icon-btn { color: var(--c-ink) !important; }
+html.noir body .eb-icon-btn { color: var(--c-ink) !important; }
 /* Chips */
 html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip { background: var(--c-raised) !important; color: var(--c-ink) !important; border-color: var(--c-edge) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.on { background: var(--cy-glass-strong) !important; color: var(--c-tap) !important; border-color: var(--c-tap) !important; }
@@ -54,7 +54,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.on { background: var(--cy-gla
 html.noir body:not(#_a):not(#_b) :is(.ml-tick, .slot-check, .app-tick, .ch-tick, .eb-check) { border-color: var(--c-edge) !important; background-color: transparent !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.ml-tick.on, .ml-tick[aria-checked="true"], .slot-check:checked, .app-tick.on, .ch-tick.on) { background-color: var(--c-tap) !important; border-color: var(--c-tap) !important; }
 /* Switch */
-html.noir body:not(#_a):not(#_b) .pf-switch { background: var(--c-raised) !important; }
+html.noir body .pf-switch { background: var(--c-raised); }
 html.noir body:not(#_a):not(#_b):not(#_c) .pf-switch.on { background: var(--c-tap) !important; }
 
 /* ── Meal list: coloured edge + chip label per meal, like the original slot cards ── */
@@ -63,9 +63,9 @@ html.noir body .ml-sec[data-slot="coffee"], html.noir body .ml-sec[data-slot="pr
 html.noir body .ml-sec[data-slot="breakfast"] { --slot-accent: var(--c-tap); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-tap); }
 html.noir body .ml-sec[data-slot="lunch"]     { --slot-accent: var(--c-tap); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-tap); }
 html.noir body .ml-sec[data-slot="dinner"]    { --slot-accent: var(--c-tap); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-tap); }
-html.noir body:not(#_a):not(#_b):not(#_c) .ml-sec[data-slot] .ml-head > span {
+html.noir body .ml-sec[data-slot] .ml-head > span {
   display: inline-block; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); background: var(--slot-chip, var(--c-raised));
-  color: var(--slot-chip-tx, var(--c-ink-2)) !important; font-size: var(--t-tiny) !important; font-weight: var(--w-bold) !important; letter-spacing: .09em;
+  color: var(--slot-chip-tx, var(--c-ink-2)); font-size: var(--t-tiny); font-weight: var(--w-bold); letter-spacing: .09em;
 }
 
 /* ── Calendar strip ── */
@@ -84,7 +84,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-toast, html.noir body:not(#_a):not
 
 /* ── Account highlights ── */
 html.noir body:not(#_a):not(#_b):not(#_c) .pf-test-card { background: var(--c-tap) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .pf-avatar-img { background: var(--c-raised) !important; color: var(--c-ink) !important; }
+html.noir body .pf-avatar-img { background: var(--c-raised); color: var(--c-ink); }
 html.noir body:not(#_a):not(#_b):not(#_c) .eb-explore-bar { background: var(--c-raised) !important; box-shadow: none !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .dish-list .dish-x { background: var(--c-raised) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .dish-tag { background: var(--cy-glass-strong) !important; color: var(--c-tap) !important; }
@@ -105,7 +105,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-date, .app-budget-line, .fitn
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-week-more, .reset-btn, .fitness-tally, .app-link) { color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.cycle-setup-btn, .activity-add-btn) { background: var(--c-tap) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #cycleStartInput { background: var(--c-raised) !important; color: var(--c-ink) !important; color-scheme: dark; }
-html.noir body:not(#_a):not(#_b):not(#_c) .stub { background: transparent !important; border-color: var(--c-edge) !important; }
+html.noir body .stub { background: transparent; border-color: var(--c-edge); }
 html.noir body:not(#_a):not(#_b):not(#_c) .stub.filled { background: var(--c-tap) !important; border-color: var(--c-tap) !important; }
 /* Ticks drawn with ::before: empty = dark ring, done = accent */
 html.noir body:not(#_a) :is(.ml-tick, .ch-done.ch-tick, .app-tick)::before { background: transparent !important; border: 1.5px solid var(--cy-glass-strong) !important; }
@@ -132,8 +132,8 @@ html.noir body:not(#_a) .ob-foot::before { background: linear-gradient(transpare
 /* "Why Menufi" list: no card behind it */
 html.noir body:not(#_a):not(#_b):not(#_c) .ob-why { background: transparent !important; box-shadow: none !important; }
 /* Meal sections: 8px from label to card, 16px between cards */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec .ml-head { margin: 0 var(--s-4) var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec { margin: 0 !important; }
+html.noir body #slotSection .ml-sec .ml-head { margin: 0 var(--s-4) var(--s-2); }
+html.noir body #slotSection .ml-sec { margin: 0; }
 /* the list already puts 4px between sections, so 12 + 4 = 16 */
 /* Done tick: the circle fills, not the whole 44px button */
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-tick.on { background: transparent !important; }
@@ -155,19 +155,19 @@ html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .app-crave-link { margin:
 
 /* Meal label chip inside the card (like the original slot cards):
    the whole section is the card; the inner list loses its own box. */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot] {
-  background: var(--c-card) !important; box-shadow: 0 0 0 .5px var(--c-edge) !important;
-  border-left: 3px solid var(--slot-accent, var(--c-edge)) !important; border-radius: var(--r-inner) !important; overflow: hidden; padding-top: var(--s-3) !important;
+html.noir body #slotSection .ml-sec[data-slot] {
+  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge);
+  border-left: 3px solid var(--slot-accent, var(--c-edge)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3);
 }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot] .ml-head { margin: 0 var(--s-4) var(--s-1) !important; display: flex; align-items: center; justify-content: space-between; }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot] .ml-group { background: transparent !important; box-shadow: none !important; border-left: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+html.noir body:not(#_a):not(#_b) #slotSection .ml-sec[data-slot] .ml-group { background: transparent !important; box-shadow: none !important; border-left: 0 !important; border-radius: 0 !important; margin: 0 !important; }
 
 /* 20px between meal cards (12 here + the list's own 4px … made 16; now 16 + 4) */
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec + .ml-sec,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .app-crave-link + .ml-sec { margin-top: var(--s-4) !important; }
 /* Planned meal actions along the bottom of the card, like the original */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts { display: flex; border-top: .5px solid var(--c-divider); }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button {
+html.noir body #slotSection .ml-acts { display: flex; border-top: .5px solid var(--c-divider); }
+html.noir body #slotSection .ml-acts button {
   flex: 1; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2);
   text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer;
 }
@@ -182,27 +182,27 @@ html.noir body:not(#_a):not(#_b):not(#_c) .fl-replace strong { color: var(--c-in
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-replace .eb-link { flex: none; font-size: var(--t-small); }
 
 /* Quiet grey actions at the bottom of meal cards (left / right), no underline */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button { color: var(--c-ink-2) !important; text-decoration: none !important; font-size: var(--t-small) !important; }
+html.noir body #slotSection .ml-acts button { color: var(--c-ink-2) !important; text-decoration: none !important; font-size: var(--t-small) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-add { color: var(--c-ink-2) !important; }
 
 /* Food names like the original cards: 15px medium */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-name { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; line-height: 1.35 !important; }
+html.noir body #slotSection .ml-name { font-size: var(--t-small); font-weight: var(--w-regular); line-height: 1.35; }
 /* CTA colours like the original: secondary grey, the main action green + semibold */
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection :is([data-ml-add], .ml-add[onclick^="openBuilder"]) { color: var(--c-tap) !important; font-weight: var(--w-semibold) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection :is([data-ml-restore], [data-ml-part], .ml-acts [data-ml-replace], .ml-add[onclick^="repeatLastBuild"]) { color: var(--c-ink-2) !important; font-weight: var(--w-regular) !important; }
 
 /* Two actions per row across meal cards: equal halves, each centred */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts { display: flex !important; justify-content: stretch !important; }
+html.noir body #slotSection .ml-acts { display: flex; justify-content: stretch; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button:first-child,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button:last-child:not(:first-child),
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts.ml-acts-one button {
-  flex: 1 1 0 !important; text-align: center !important; padding: 0 var(--s-2) !important; min-height: 48px; white-space: nowrap; font-size: var(--t-small) !important;
+  flex: 1 1 0; text-align: center; padding: 0 var(--s-2); min-height: 48px; white-space: nowrap; font-size: var(--t-small);
 }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-repeat { color: var(--c-ink-2) !important; font-weight: var(--w-regular) !important; }
 
 /* ── Craving page ── */
-html.noir body:not(#_a):not(#_b):not(#_c) .craving-btn { background: var(--c-tap) !important; color: var(--c-ink) !important; border: 0 !important; }
+html.noir body .craving-btn { background: var(--c-tap) !important; color: var(--c-ink) !important; border: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .craving-result { background: transparent !important; box-shadow: none !important; border: 0 !important; overflow: visible !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .craving-result-label { padding: var(--s-4) 0 var(--s-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .craving-logic { margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.5; color: var(--c-ink-2); }
@@ -213,7 +213,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .craving-clear { display: none !import
 /* ── Period log: Save and Cancel side by side ── */
 
 /* ── Cycle history bars: dark track, red period part ── */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-hist-bar { background: var(--c-raised) !important; }
+html.noir body .app-hist-bar { background: var(--c-raised); }
 
 /* ── Readability fixes found by the contrast audit ── */
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.hero-phase, .cyc-guide dd, .cyc-next-body p) { color: var(--c-ink) !important; }
@@ -227,11 +227,11 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-cal-day.today:not(.on) { box-shado
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-daylog-sec, .app-period-list li, .app-hist-top) { border-color: var(--c-edge) !important; }
 
 /* ── Food drawer: dark groups, controls and menus ── */
-html.noir body:not(#_a):not(#_b):not(#_c) #flSheet .fl-group { background: var(--c-raised) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #flSheet .fl-grow + .fl-grow, html.noir body:not(#_a):not(#_b):not(#_c) #flSheet .fl-grow { border-color: var(--c-edge) !important; box-shadow: none; }
-html.noir body:not(#_a):not(#_b):not(#_c) #flSheet .fl-step button { background: var(--c-raised) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #flSheet :is(.fl-menu, .fl-menu select, .fl-grow > span) { background-color: transparent !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #flSheet .fl-menu select option { background: var(--c-raised); color: var(--c-ink); }
+html.noir body #flSheet .fl-group { background: var(--c-raised); }
+html.noir body #flSheet .fl-grow + .fl-grow, html.noir body #flSheet .fl-grow { border-color: var(--c-edge); box-shadow: none; }
+html.noir body #flSheet .fl-step button { background: var(--c-raised) !important; color: var(--c-ink) !important; }
+html.noir body #flSheet :is(.fl-menu, .fl-menu select, .fl-grow > span) { background-color: transparent !important; color: var(--c-ink) !important; }
+html.noir body #flSheet .fl-menu select option { background: var(--c-raised); color: var(--c-ink); }
 html.noir body:not(#_a):not(#_b):not(#_c) #flSheet .fl-menu-one { color: var(--c-ink-2) !important; }
 
 /* ── Cycle guide: highlighted terms white, the rest a soft grey ── */
@@ -239,7 +239,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .cyc-guide dd { color: var(--c-ink-2) 
 html.noir body:not(#_a):not(#_b):not(#_c) .cyc-guide dd :is(b, strong) { color: var(--c-ink) !important; }
 
 /* ── Energy options: each one a visible chip on the card ── */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-energy { background: transparent !important; gap: var(--s-2) !important; padding: 0 !important; }
+html.noir body:not(#_a) .app-energy { background: transparent !important; gap: var(--s-2) !important; padding: 0 !important; }
 
 /* ── Readability: tile details and small text ── */
 
@@ -247,8 +247,8 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-energy { background: transparent 
 html.noir body:not(#_a):not(#_b):not(#_c) .ch-home { box-shadow: none !important; background: transparent !important; border: 0 !important; outline: 0 !important; }
 
 /* ── Paired actions: one row, secondary on the left, the main action on the right ── */
-.eb-cta-row { display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--s-2); align-items: stretch; }
-.eb-cta-row > .eb-btn { width: 100%; margin: 0 !important; min-width: 0; padding-left: var(--s-3); padding-right: var(--s-3); white-space: nowrap; }
+.eb-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); align-items: stretch; }
+.eb-cta-row > .eb-btn { width: 100%; margin: 0; min-width: 0; padding-left: var(--s-3); padding-right: var(--s-3); white-space: nowrap; }
 .eb-cta-row > .eb-btn.primary { order: 2; }
 
 /* ── Setup sections: no box around them, just spacing ── */
@@ -286,7 +286,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-week-insight { color: var(--c-ink
 /* Open: the card's own 12px padding replaces the row's, so the title and arrow stay put */
 
 /* ── Cycle history: every bar spans the full width ── */
-.app-hist-bar { width: 100% !important; }
+.app-hist-bar { width: 100%; }
 
 /* ── Account: destructive action as a small link at the very bottom ── */
 .pf-danger-link { display: block; margin: var(--s-1) auto var(--s-5); padding: var(--s-3) var(--s-4); min-height: 44px; background: none; border: 0; font: var(--w-regular) var(--t-small) var(--font-text, inherit); font-family: inherit; color: var(--c-ink, var(--c-tap)); cursor: pointer; }
@@ -303,7 +303,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-btn.primary.danger { background: v
 @keyframes ebAskIn { from { opacity: 0; } }
 
 /* ── Mood sheet: date beside the title ── */
-.mood-head > div { display: flex !important; align-items: baseline; gap: var(--s-2); flex-wrap: wrap; }
+.mood-head > div { display: flex; align-items: baseline; gap: var(--s-2); flex-wrap: wrap; }
 .mood-empty { grid-auto-flow: row; align-content: center; gap: var(--s-1); text-align: center; }
 .mood-empty small { font-size: var(--t-small); opacity: .8; }
 
@@ -325,9 +325,9 @@ html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"
    with a dot on each side so the two colours are always visible. The day's
    numbers below lose their box and sit on the black page, so the switch is
    the only strong shape at the top. */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .mode-toggle-bar {
-  display: grid !important; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: var(--s-1) 0 var(--s-4) !important; padding: var(--s-1) !important;
-  border-radius: var(--r-small) !important; background: var(--c-card) !important; box-shadow: 0 0 0 .5px var(--c-edge) !important;
+html.noir body #pageFood .mode-toggle-bar {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: var(--s-1) 0 var(--s-4); padding: var(--s-1);
+  border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge);
 }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .mode-toggle-bar .mode-btn {
   display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: 0 var(--s-3) !important;
@@ -337,15 +337,15 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .mode-toggle-bar .mode-btn {
 html.noir body #pageFood .mode-toggle-bar .mode-btn::before {
   content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c-tap);
 }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .mode-toggle-bar #btnPMS::before { background: var(--c-tap); }
+html.noir body #pageFood .mode-toggle-bar #btnPMS::before { background: var(--c-tap); }
 html.noir body #pageFood .mode-toggle-bar .mode-btn.active::before { background: var(--c-btn-primary); }
 /* No explanation line under the switch: the switch speaks for itself */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood #modeNote { display: none !important; }
+html.noir body #pageFood #modeNote { display: none; }
 
 /* Day numbers: no box, straight on the black page */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood #tracker:not(.is-stuck) {
-  background: transparent !important; box-shadow: none !important; border: 0 !important; border-left: 0 !important;
-  padding: var(--s-1) 0 var(--s-3) !important; margin-bottom: var(--s-2) !important;
+html.noir body #pageFood #tracker:not(.is-stuck) {
+  background: transparent; box-shadow: none; border: 0; border-left: 0;
+  padding: var(--s-1) 0 var(--s-3); margin-bottom: var(--s-2);
 }
 /* The day's target takes the mode's colour, so it reads as set by the switch above */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood #tracker .cal-term-sub { color: var(--c-tap) !important; font-weight: var(--w-semibold); }
@@ -357,7 +357,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageFood #tracker .cal-term-sub { col
 .app-tools-crave { padding: var(--s-3) 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2, var(--c-ink-2)); text-align: left; cursor: pointer; }
 .app-tools-icons { display: flex; gap: var(--s-1); flex: none; }
 .app-tools-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-small); background: var(--c-raised, var(--c-raised)); color: var(--c-ink, var(--c-ink)); cursor: pointer; }
-#pageFood[data-dayview="plan"]:not(.tools-open) #dayModeSearch { display: none !important; }
+#pageFood[data-dayview="plan"]:not(.tools-open) #dayModeSearch { display: none; }
 #pageFood[data-dayview="plan"].tools-open #dayModeTools { display: none !important; }
 .fl-bar-row { display: flex; align-items: center; gap: var(--s-2); }
 .fl-bar-row .fl-search { flex: 1; min-width: 0; }
@@ -367,10 +367,10 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-tools-crave { color: var(--c-ink-
 /* One × only: the close button beside the bar also clears the search */
 .fl-bar-row .fl-clear { display: none !important; }
 /* Search / scan icons: no grey box, just the icons on black */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-tools-btn { background: transparent !important; box-shadow: none !important; }
+html.noir body .app-tools-btn { background: transparent; box-shadow: none; }
 
 /* ── Nutrition: switch + day numbers in one grey block ── */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard {
+html.noir body #pageFood .app-modecard {
   margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small);
   background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge);
 }
@@ -401,8 +401,8 @@ html.noir body:not(#_a):not(#_b):not(#_c) .craving-option.rec .craving-log { bac
 /* Food search: meal-time choices were white with white text in the dark design */
 /* The divider above the numbers is a straight line: no rounded corners on the numbers block */
 /* Inside the mode block: no lines around the numbers, and the Macros toggle sits under the macros */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard :is(.tracker-head, #calEquation) { border-bottom: 0 !important; box-shadow: none !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard #tracker { border-radius: 0 !important; display: flex !important; flex-direction: column; }
+html.noir body #pageFood .app-modecard :is(.tracker-head, #calEquation) { border-bottom: 0; box-shadow: none; }
+html.noir body #pageFood .app-modecard #tracker { border-radius: 0; display: flex; flex-direction: column; }
 html.noir body #pageFood .app-modecard #macrosToggle { order: 10; align-self: center; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard #tracker.macros-open #trackerGrid { margin-bottom: var(--s-1); }
 
@@ -425,13 +425,13 @@ html.noir body:not(#_a):not(#_b):not(#_c) .wrap-fine { margin: 0; font-size: var
 html.noir body:not(#_a):not(#_b):not(#_c) .wrap-sheet .app-sheet-head { padding: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .wrap-sheet .app-sheet-head b { text-align: left !important; }
 /* Normal / PMS: no dots, the fill colour carries the mode */
-html.noir body #pageFood .mode-toggle-bar .mode-btn::before { content: none !important; display: none !important; }
+html.noir body #pageFood .mode-toggle-bar .mode-btn::before { content: none; display: none; }
 
 /* ── Wrap up: a quiet text action at the bottom (tertiary) ── */
 #pageFood .app-wrapup { display: flex; align-items: center; justify-content: center; gap: var(--s-1); width: 100%; min-height: 44px; margin: var(--s-4) 0 var(--s-5); padding: var(--s-2) 0;
   background: none; border: 0; font: inherit; cursor: pointer; }
 #pageFood .app-wrapup small { display: none; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-wrapup b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-tap) !important; }
+html.noir body:not(#_a):not(#_b) #pageFood .app-wrapup b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-wrapup i { font-style: normal; font-size: var(--t-body); color: var(--c-tap) !important; }
 
 /* ── "Want different meals? Change your plan's foods": same style as the craving line ── */
@@ -476,13 +476,13 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ch-bar { margin: 0 !important; }
 /* Header row is only as tall as its text; Manage keeps a 44px tap area through padding that overlaps */
 .ch-head { margin: 0 !important; min-height: 0; line-height: 16px; }
 .ch-head .app-card-label { margin: 0 !important; line-height: 16px !important; }
-.ch-head .ch-manage { min-height: 0 !important; line-height: 16px; padding: var(--s-4) var(--s-2) !important; margin: 0 0 !important; }
+.ch-head .ch-manage { min-height: 0; line-height: 16px; padding: var(--s-4) var(--s-2); margin: 0 0; }
 /* Burned today: a 0.5px white line at 20% between items */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-burned-list li { border-top: 0 !important; }
+html.noir body .app-burned-list li { border-top: 0; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-burned-list li + li { border-top: .5px solid var(--c-edge) !important; }
 /* Burned today: 16px above and below each line */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-burned-list li:first-child { padding-top: var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-burned-list li:last-child { padding-bottom: 0 !important; }
+html.noir body .app-burned-list li:first-child { padding-top: var(--s-2); }
+html.noir body .app-burned-list li:last-child { padding-bottom: 0; }
 
 /* ── Fitness: logged list labels, goals Manage sheet ── */
 .activity-item-name { display: grid; gap: var(--s-1); }
@@ -510,7 +510,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-card.app-energy-card,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot],
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-sec[data-slot] .ml-group { border-left: 0 !important; }
 /* …except the main meals: Breakfast, Lunch and Dinner keep their coloured edge */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec:is([data-slot="breakfast"], [data-slot="lunch"], [data-slot="dinner"]) { border-left: 3px solid var(--slot-accent) !important; }
+html.noir body #slotSection .ml-sec:is([data-slot="breakfast"], [data-slot="lunch"], [data-slot="dinner"]) { border-left: 3px solid var(--slot-accent); }
 
 /* ── Current weight under the dates (Profile → Show Current Weight): a slim banner in the mode's colour ── */
 .cycle-weight { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin: var(--s-3) 0 0; padding: var(--s-3); border-radius: var(--r-small); font-size: var(--t-small); }
@@ -528,31 +528,31 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-energy-card.compact { g
 #pageHome .app-energy-card .ch-head { margin: 0 !important; }
 
 /* ── Coach card on Home: she stands on the left, her line in a bubble ── */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach {
-  display: grid !important; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2);
-  padding: var(--s-3) var(--s-3) 0 0 !important; overflow: hidden; cursor: pointer; min-height: 132px;
-  background: var(--c-card) !important; box-shadow: 0 0 0 .5px var(--c-edge) !important; border: 0 !important;
+html.noir body .app-coach {
+  display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2);
+  padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px;
+  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0;
 }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-img { width: 118px; height: auto; align-self: end; margin-left: 0; display: block; filter: drop-shadow(0 6px 14px var(--c-tabbar)); }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble {
+html.noir body .app-coach .coach-img { width: 118px; height: auto; align-self: end; margin-left: 0; display: block; filter: drop-shadow(0 6px 14px var(--c-tabbar)); }
+html.noir body .app-coach .coach-bubble {
   position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner);
   background: var(--c-raised); box-shadow: 0 0 0 .5px var(--c-edge);
 }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble p { margin: 0; font-size: var(--t-small); line-height: 1.4; font-weight: var(--w-regular); color: var(--c-ink) !important; }
+html.noir body .app-coach .coach-bubble p { margin: 0; font-size: var(--t-small); line-height: 1.4; font-weight: var(--w-regular); color: var(--c-ink); }
 /* Coach: no card behind her, she stands on the page itself */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-coach { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; overflow: visible !important; }
 
 /* Coach line: no bubble, just a thin line from her to the words */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble { background: transparent !important; box-shadow: none !important; padding: 0 0 0 var(--s-5) !important; margin: 0 0 var(--s-5) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble::before {
+html.noir body .app-coach .coach-bubble { background: transparent !important; box-shadow: none !important; padding: 0 0 0 var(--s-5) !important; margin: 0 0 var(--s-5) !important; }
+html.noir body .app-coach .coach-bubble::before {
   content: ''; position: absolute; left: -6px; top: 22px; width: 12px; height: 12px; transform: rotate(45deg);
   background: var(--c-raised); box-shadow: -0.5px 0.5px 0 var(--c-edge);
-  left: -8px !important; top: 50% !important; width: 22px !important; height: 1px !important; transform: none !important;
-  background: var(--cy-glass-strong) !important; box-shadow: none !important;
+  left: -8px; top: 50%; width: 22px; height: 1px; transform: none;
+  background: var(--cy-glass-strong); box-shadow: none;
 }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble small { display: block; margin-top: var(--s-2); font-size: var(--t-tiny); color: var(--c-ink-2) !important; display: none !important; }
 /* She stands behind the Today card: it overlaps her a little */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach { position: relative; z-index: 0; margin-bottom: 0 !important; }
+html.noir body .app-coach { position: relative; z-index: 0; margin-bottom: 0; }
 html.noir body:not(#_a) .app-coach + .app-card { position: relative; z-index: 1; }
 
 /* ── Coach motion ── */
@@ -614,8 +614,8 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-sum-bar i { display: block; heigh
 /* Time today + meal idea */
 
 /* Meal card header: kcal · protein */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-head em { color: var(--c-ink-2) !important; font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; text-transform: none !important; letter-spacing: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-head em b { color: var(--c-ink) !important; font-weight: var(--w-semibold); }
+html.noir body #slotSection .ml-head em { color: var(--c-ink-2); font-size: var(--t-small); font-weight: var(--w-regular); text-transform: none; letter-spacing: 0; }
+html.noir body #slotSection .ml-head em b { color: var(--c-ink); font-weight: var(--w-semibold); }
 /* Show N more / Show less */
 .ml-more { display: block; width: 100%; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-more { color: var(--c-tap) !important; border-top: .5px solid var(--c-divider) !important; }
@@ -628,23 +628,23 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ml-tag-worth, html.noir body:not(#_a)
 .ml-edit .app-sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
 .ml-edit-live { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-1) 0 var(--s-2); }
 .ml-edit-live b { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-header); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; }
-html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-live span { color: var(--c-ink-2) !important; font-size: var(--t-small); }
+html.noir body .ml-edit-live span { color: var(--c-ink-2) !important; font-size: var(--t-small); }
 .ml-edit-label { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-tiny); font-weight: var(--w-semibold); text-transform: uppercase; letter-spacing: .06em; }
 .ml-edit-label span { text-transform: none; letter-spacing: 0; font-weight: var(--w-regular); }
 .ml-edit-qty { display: grid; grid-template-columns: 48px 1fr 48px; gap: var(--s-2); }
-.ml-edit-qty input { text-align: center; font-size: var(--t-body) !important; min-height: 48px; }
+.ml-edit-qty input { text-align: center; font-size: var(--t-body); min-height: 48px; }
 .ml-step { min-height: 48px; border-radius: var(--r-inner); border: 0; font-size: var(--t-header); font-weight: var(--w-regular); cursor: pointer; }
-html.noir body:not(#_a):not(#_b):not(#_c) .ml-step { background: var(--c-raised) !important; color: var(--c-ink) !important; }
+html.noir body .ml-step { background: var(--c-raised); color: var(--c-ink); }
 .ml-edit-units { margin-top: var(--s-2); }
-html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-unit { margin: var(--s-2) 0 0; font-size: var(--t-small); color: var(--c-ink-2) !important; }
+html.noir body .ml-edit-unit { margin: var(--s-2) 0 0; font-size: var(--t-small); color: var(--c-ink-2) !important; }
 .ml-edit-acts { display: grid; gap: var(--s-1); margin-top: var(--s-5); }
 .ml-edit-acts .eb-link { min-height: 44px; }
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-acts .del { color: var(--c-ink) !important; }
 
 /* End-of-day review */
 .ml-review { margin-top: var(--s-4); padding: var(--s-3) var(--s-4) var(--s-4); border-radius: var(--r-inner); }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-review { background: var(--c-card) !important; box-shadow: 0 0 0 .5px var(--c-edge) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-review .ml-head { margin: 0 0 var(--s-2) !important; }
+html.noir body #slotSection .ml-review { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); }
+html.noir body #slotSection .ml-review .ml-head { margin: 0 0 var(--s-2); }
 .ml-review dl { margin: 0; display: grid; gap: var(--s-3); }
 .ml-review dl > div { display: grid; gap: var(--s-1); }
 .ml-review dt { font-size: var(--t-small); font-weight: var(--w-semibold); }
@@ -655,12 +655,12 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.ml-review dd, .ml-review > p) { c
 
 /* Search: its own full-screen page */
 body.fl-page-open { overflow: hidden; }
-#dayModeSearch.fl-page { position: fixed; inset: 0; z-index: 250; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(env(safe-area-inset-top) + var(--s-2)) var(--s-4) calc(env(safe-area-inset-bottom) + var(--s-5)); margin: 0 !important; max-width: none !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #dayModeSearch.fl-page { background: var(--c-page) !important; }
+#dayModeSearch.fl-page { position: fixed; inset: 0; z-index: 250; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(env(safe-area-inset-top) + var(--s-2)) var(--s-4) calc(env(safe-area-inset-bottom) + var(--s-5)); margin: 0; max-width: none; }
+html.noir body #dayModeSearch.fl-page { background: var(--c-page); }
 .flp-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 44px; margin-bottom: var(--s-2); }
 .flp-head b { font-size: var(--t-body); font-weight: var(--w-semibold); }
 .flp-back { justify-self: start; display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; padding: 0 var(--s-2) 0 0; border: 0; background: none; font: inherit; font-size: var(--t-body); cursor: pointer; }
-html.noir body:not(#_a):not(#_b):not(#_c) .flp-back { color: var(--c-tap) !important; }
+html.noir body .flp-back { color: var(--c-tap) !important; }
 /* Guide days: a tap target that looks like the search bar */
 .fl-fakebar { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 44px; padding: 0 var(--s-3); border-radius: var(--r-inner); border: 0; font: inherit; font-size: var(--t-body); text-align: left; cursor: pointer; }
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-fakebar { background: var(--c-raised) !important; color: var(--c-ink-2) !important; }
@@ -684,14 +684,14 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-macros li b { color: var(--c-
 html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum { background: transparent !important; box-shadow: none !important; padding: 0 0 var(--s-3) !important; margin: 0 0 var(--s-3) !important; border-radius: 0 !important; border-bottom: .5px solid var(--c-edge) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum .app-card-label { margin: 0 0 var(--s-2) !important; }
 /* Home: no calendar strip (the other tabs keep it) */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome #cycleSection :is(.cycle-month-row, .cycle-calendar-wrap, .cycle-mood-hint) { display: none !important; }
+html.noir body #pageHome #cycleSection :is(.cycle-month-row, .cycle-calendar-wrap, .cycle-mood-hint) { display: none !important; }
 
 /* ══ Groceries: tile on Nutrition + To buy / Stocked sheet ══ */
 .app-grocery { display: flex; align-items: center; gap: var(--s-3); width: 100%; margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4); border: 0; border-radius: var(--r-inner); font: inherit; text-align: left; cursor: pointer; }
 .app-grocery-t { flex: 1; min-width: 0; display: grid; gap: var(--s-1); }
 .app-grocery-t b { font-size: var(--t-small); font-weight: var(--w-semibold); }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-grocery-t span { color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-grocery .app-tile-ico { color: var(--c-tap) !important; }
+html.noir body .app-grocery-t span { color: var(--c-ink-2) !important; }
+html.noir body .app-grocery .app-tile-ico { color: var(--c-tap) !important; }
 
 .gr-sheet { max-height: 88vh; display: flex; flex-direction: column; }
 html.noir body:not(#_a):not(#_b):not(#_c) .gr-sheet .app-sheet-head { display: flex !important; justify-content: space-between !important; align-items: center; padding: 0 !important; margin: 0 0 var(--s-2) !important; width: auto !important; }
@@ -748,7 +748,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ch-sheet-head :is([data-acct="close"]
 /* Home: Current weight sits under the coach (in the cards), not in the shared strip */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome #cycleSection .cycle-weight { display: none !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-home-weight { margin: 0 0 var(--s-4) !important; position: relative; z-index: 1; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-energy-card .app-time { margin-top: var(--s-2) !important; }
+html.noir body .app-energy-card .app-time { margin-top: var(--s-2); }
 
 /* Menstruation: one "Your cycle" card; history folded under "See history" */
 .cyc-history { margin: 0; }
@@ -757,7 +757,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-energy-card .app-time { margin-to
 .cyc-history > summary::after { content: '›'; font-size: var(--t-header); font-weight: var(--w-regular); transition: transform .2s ease; }
 .cyc-history[open] > summary::after { transform: rotate(90deg); }
 .cyc-history > summary span { margin-left: auto; margin-right: var(--s-3); font-size: var(--t-small); font-weight: var(--w-regular); }
-html.noir body:not(#_a):not(#_b):not(#_c) .cyc-now-label { border-top: .5px solid var(--c-edge) !important; padding-top: var(--s-4) !important; margin-top: var(--s-2) !important; }
+html.noir body .cyc-now-label { border-top: .5px solid var(--c-edge); padding-top: var(--s-4); margin-top: var(--s-2); }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.cyc-history > summary span, .cyc-history > summary::after) { color: var(--c-ink-2) !important; }
 .cyc-history-body { display: grid; gap: var(--s-3); padding-bottom: var(--s-2); }
 
@@ -775,7 +775,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .activity-check.wk-chip:has(input:focu
 
 /* Rule of 8: the calendar strip (and Current weight) to the first card = 16, like every card gap */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-band:has(.app-shared) { padding-bottom: 0 !important; margin-bottom: var(--s-4) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-band:has(.app-shared) #cycleSection { margin-bottom: 0 !important; }
+html.noir body .app-band:has(.app-shared) #cycleSection { margin-bottom: 0 !important; }
 /* Workout chips: 8 between chips, 8 between name and duration */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-log-card .activity-check.wk-chip { border-radius: var(--r-card) !important; width: auto !important; flex: none; border-bottom-width: 1px !important; column-gap: var(--s-2) !important; row-gap: 0 !important; }
 
@@ -801,7 +801,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-glint {
 }
 
 /* ══ Tab bar: icons only; the selected tab grows a pill and its name slides in on the right ══ */
-html.noir body:not(#_a):not(#_b):not(#_c) .eb-tabbar-pill { display: flex !important; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) var(--s-4) !important; grid-template-columns: none !important; }
+html.noir body .eb-tabbar-pill { display: flex !important; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) var(--s-4) !important; grid-template-columns: none !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .eb-tabbar-pill button {
   flex: 0 0 auto; display: inline-flex !important; flex-direction: row !important; align-items: center; justify-content: center; gap: 0;
   height: 44px !important; min-width: 44px; padding: 0 var(--s-3) !important; border-radius: var(--r-pill) !important;
@@ -817,7 +817,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-tabbar-pill button.on {
   gap: var(--s-2); padding: 0 var(--s-4) 0 var(--s-3) !important; background: var(--cy-glass-strong) !important; color: var(--c-tap) !important;
 }
 html.noir body:not(#_a):not(#_b):not(#_c) .eb-tabbar-pill button.on span { max-width: 120px; opacity: 1; }
-html.noir body .eb-tabbar-pill button.on::before, html.noir body .eb-tabbar-pill button.on::after { display: none !important; }
+html.noir body .eb-tabbar-pill button.on::before, html.noir body .eb-tabbar-pill button.on::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html.noir body :is(.eb-tabbar-pill button, .eb-tabbar-pill button span) { transition: none !important; }
 }
@@ -831,21 +831,21 @@ html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot] { padd
 /* Calendar strip */
 /* Segmented controls (Energy & Time, Normal/PMS, units) */
 /* Nutrition */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-tiles { gap: var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .ml-main { padding-top: var(--s-2) !important; padding-bottom: var(--s-2) !important; }
+html.noir body .app-tiles { gap: var(--s-2); }
+html.noir body .ml-main { padding-top: var(--s-2) !important; padding-bottom: var(--s-2) !important; }
 /* Fitness */
-html.noir body:not(#_a):not(#_b):not(#_c) .activity-custom { margin: 0 0 var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) :is(.fitness-list, .fitness-row-top) { gap: var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .fitness-week-note { padding-top: var(--s-2) !important; margin-bottom: var(--s-2) !important; }
+html.noir body .activity-custom { margin: 0 0 var(--s-2); }
+html.noir body :is(.fitness-list, .fitness-row-top) { gap: var(--s-2); }
+html.noir body .fitness-week-note { padding-top: var(--s-2); margin-bottom: var(--s-2); }
 /* Home */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-budget { margin-bottom: var(--s-4) !important; }
 /* Menstruation */
 html.noir body:not(#_a):not(#_b):not(#_c) .cyc-next-body { padding-left: var(--s-5) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-x { padding: 0 var(--s-2) !important; }
+html.noir body .app-x { padding: 0 var(--s-2); }
 html.noir body:not(#_a):not(#_b):not(#_c) .activity-check.wk-chip :is(.activity-check-name, .preset-dur) { font-weight: var(--w-regular) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .activity-item { padding-top: var(--s-2) !important; padding-bottom: var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .activity-item-remove { padding: 0 var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .tracker-goal-row { display: block; margin: var(--s-2) 0 0; text-align: center; }
+html.noir body .activity-item { padding-top: var(--s-2) !important; padding-bottom: var(--s-2) !important; }
+html.noir body .activity-item-remove { padding: 0 var(--s-2); }
+html.noir body .tracker-goal-row { display: block; margin: var(--s-2) 0 0; text-align: center; }
 html.noir body:not(#_a):not(#_b):not(#_c) .tracker-goal-row:empty { display: none; }
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-fix-name { display: grid; gap: var(--s-1); margin: var(--s-2) 0; }
 
@@ -862,7 +862,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum-line { display:
 html.noir body:not(#_a):not(#_b):not(#_c) .app-wkmini li.future .wkm-bar { background: transparent !important; box-shadow: inset 0 0 0 1px var(--c-edge); }
 .app-wk-verdict { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.4; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-wk-verdict { color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-wk-verdict b { color: var(--c-ink) !important; font-weight: var(--w-semibold); }
+html.noir body .app-wk-verdict b { color: var(--c-ink); font-weight: var(--w-semibold); }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-budget { margin: var(--s-4) 0 !important; }
 
 /* ══ One label style everywhere: 13px, semibold, grey, sentence case ══
@@ -872,12 +872,12 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-card-label, .eb-group-label, 
 }
 
 /* ══ Nutrition numbers card: no empty header; 8 padding, 16 between sections, 8 within ══ */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard { padding: var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #tracker #calEquation { margin: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #tracker #trackerGrid { margin: var(--s-4) 0 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #tracker #macrosToggle { margin: var(--s-2) 0 0 !important; min-height: 40px; }
+html.noir body #pageFood .app-modecard { padding: var(--s-2); }
+html.noir body #tracker #calEquation { margin: 0; }
+html.noir body #tracker #trackerGrid { margin: var(--s-4) 0 0; }
+html.noir body #tracker #macrosToggle { margin: var(--s-2) 0 0 !important; min-height: 40px; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard #modeToggleBar { margin-bottom: var(--s-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #tracker { padding: var(--s-4) 0 0 !important; row-gap: 0 !important; padding-top: var(--s-2) !important; }
+html.noir body:not(#_a) #tracker { padding: var(--s-4) 0 0 !important; row-gap: 0 !important; padding-top: var(--s-2) !important; }
 
 /* Groceries: swipe a row left to reveal Delete (Hide on plan suggestions) */
 .gr-swipe-wrap { position: relative; overflow: hidden; list-style: none; }
@@ -906,30 +906,30 @@ html.noir body:not(#_a):not(#_b):not(#_c) .gr-swipe-wrap + .gr-swipe-wrap { bord
 .app-wkmini .wkm[aria-pressed="true"] .wkm-n { visibility: visible; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-wkmini .wkm[aria-pressed="true"] .wkm-bar { box-shadow: 0 0 0 1.5px var(--c-ink-2); }
 /* Nutrition equation now reads like Home: Target − Eaten + Burned = Left */
-html.noir body:not(#_a):not(#_b):not(#_c) .cal-equation { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr !important; gap: var(--s-1) !important; }
+html.noir body .cal-equation { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: var(--s-1); }
 /* "Eat in a 400 cal deficit…" shows only with Macros open */
-html.noir body:not(#_a):not(#_b):not(#_c) #tracker:not(.macros-open) #planGapLabel { display: none !important; }
+html.noir body #tracker:not(.macros-open) #planGapLabel { display: none !important; }
 /* Week bars, stacked: green up to the target, orange only for what went over it */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-wkmini li .wkm-bar i.wkm-x { background: var(--c-ink) !important; border-radius: var(--r-small) var(--r-small) 0 0; }
+html.noir body .app-wkmini li .wkm-bar i.wkm-x { background: var(--c-ink); border-radius: var(--r-small) var(--r-small) 0 0; }
 .app-wkmini .wkm-bar i.wkm-ok.cut { border-radius: 0 0 var(--r-small) var(--r-small); }
 /* Over the day's target: orange everywhere (Home number + bar, Nutrition Left) */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-sum.over .app-sum-big b { color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-sum.over .app-sum-bar i { background: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .cal-term-val.net.over-warn { color: var(--c-ink) !important; }
 /* Groceries + kitchen tiles read as one group: 8px between them */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-grocery + .app-tiles { margin-top: var(--s-4) !important; }
+html.noir body #pageFood .app-grocery + .app-tiles { margin-top: var(--s-4); }
 /* Text links above/below the kitchen group carry tap padding (12px / 8px);
    subtract it so the visible gap matches the page's 16px rhythm */
 html.noir body:not(#_a):not(#_b):not(#_c) #mealPlanFoot:not(:empty) + .app-grocery { margin-top: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-tiles + .app-food-search:not([hidden]) ~ .app-wrapup, html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-tiles ~ .app-wrapup { margin-top: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-tiles { margin-bottom: 0 !important; column-gap: var(--s-3) !important; }
+html.noir body:not(#_a):not(#_b) #pageFood .app-tiles { margin-bottom: 0 !important; column-gap: var(--s-3) !important; }
 /* Current weight lives on Home only */
 html.noir body:not(#_a):not(#_b):not(#_c) #cycleSection .cycle-weight { display: none !important; }
 /* Every meal card keeps its coloured left edge (Wake up, Coffee, Protein too) */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot] { border-left: 3px solid var(--slot-accent, var(--c-edge)) !important; }
+html.noir body #slotSection .ml-sec[data-slot] { border-left: 3px solid var(--slot-accent, var(--c-edge)); }
 /* Edit on the regulars, next to the calorie target */
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-head em { margin-left: auto; }
-html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-slot-edit { min-height: 32px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap) !important; cursor: pointer; }
+html.noir body #slotSection .ml-head em { margin-left: auto; }
+html.noir body #slotSection .ml-slot-edit { min-height: 32px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); cursor: pointer; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-head:not(:has(em)) .ml-slot-edit { margin-left: auto; }
 /* Hidden regulars: add them back */
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-hidden { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: var(--s-4) 0 0; font-size: var(--t-small); color: var(--c-ink-2) !important; }
@@ -972,17 +972,17 @@ html.noir body:not(#_a):not(#_b):not(#_c) .pb-page .pb-search { color: var(--c-i
 html.noir body:not(#_a):not(#_b):not(#_c) .pb-page .pb-search input { color: var(--c-ink) !important; }
 .pb-page .pb-search input::-webkit-search-cancel-button { display: none; }
 /* One header height on Nutrition, Menstruation and Fitness, so the title and date strip don't jump between tabs */
-html.noir body:not(#_a):not(#_b):not(#_c) :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { margin: 0 !important; line-height: 25px; }
+html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { margin: 0; line-height: 25px; }
 /* Rule of 8 for the tab headers: 16 above · 24 title line · 16 below = 56 */
-html.noir body:not(#_a):not(#_b):not(#_c) :is(#pageFood, #pageCycle, #pageFitness) .app-head { min-height: 56px; padding-top: var(--s-4) !important; padding-bottom: var(--s-4) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) :is(#pageFood, #pageFitness) .app-head .app-head-row { height: 24px; }
-html.noir body:not(#_a):not(#_b):not(#_c) :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { line-height: 24px !important; height: 24px; }
+html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head { min-height: 56px; padding-top: var(--s-4) !important; padding-bottom: var(--s-4) !important; }
+html.noir body :is(#pageFood, #pageFitness) .app-head .app-head-row { height: 24px; }
+html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { line-height: 24px; height: 24px; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(#pageFood, #pageCycle, #pageFitness) .app-head + .app-shared { margin-top: 0 !important; }
 
 /* ══ Type scale: 11 · 14 · 16 · 20 · 24 · 32 (11 = small text; WCAG: small grey text keeps ≥4.5:1 contrast) ══ */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.activity-item-src, .app-muted, .app-cycle-bar-ends span, .app-hist-top em, .app-macros-toggle span, .app-meta, .app-quick-sub, .app-tolog-line, .app-tile > span, .ch-note, .ch-day, .ch-tag, .cycle-mood-hint, .fitness-name, .fitness-tally, .fitness-tally span, .ml-sub, .wkm-d, dt, dd small, small) { font-size: var(--t-tiny) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.activity-add-btn, .eb-seg-btn, .cycle-today-btn, .cycle-month, .app-card-label, .preset-dur, .app-grocery-t > span, .app-sum-line, .cal-term-label, .cyc-sub, .cyc-history summary > span, .ml-slot-edit, .ml-head > em) { font-size: var(--t-small) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.app-grocery-t > b, .app-sum-big > span, .cyc-history > summary) { font-size: var(--t-body) !important; }
+html.noir body .app-page :is(.app-grocery-t > b, .app-sum-big > span, .cyc-history > summary) { font-size: var(--t-body); }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.cal-op, .ch-target > b, .cycle-month-btn, .app-card > i) { font-size: var(--t-header) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .hero-num { font-size: var(--t-hero) !important; }
 
@@ -990,11 +990,11 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-page .hero-num { font-size: var(-
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.app-logrow-text, .app-cycle-bar, .activity-item-name, .cal-equation, .ml-main, .app-grocery-t, .app-tile, .hero-stack) { row-gap: var(--s-1) !important; column-gap: var(--s-1) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.cal-term-label, .app-tolog-line) { margin-top: var(--s-1) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.cyc-now-tag, .cal-op, .hero-stack) { padding-top: var(--s-1) !important; padding-bottom: var(--s-1) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page dt { padding-top: 0 !important; padding-bottom: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-coach { margin-bottom: 0 !important; }
+html.noir body .app-page dt { padding-top: 0; padding-bottom: 0; }
+html.noir body #pageHome .app-coach { margin-bottom: 0; }
 
 /* ══ Rule of 8, round 2 (11px stays as the one small-text exception) ══ */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .coach-bubble p, html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .coach-bubble p span { font-size: var(--t-body) !important; }
+html.noir body #pageHome .coach-bubble p, html.noir body #pageHome .coach-bubble p span { font-size: var(--t-body); }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page :is(.ch-home > span, .app-food-list > li > span) { row-gap: var(--s-1) !important; column-gap: var(--s-1) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .ch-home > span > small { margin-bottom: var(--s-1) !important; }
 
@@ -1009,15 +1009,15 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageFood[data-dayview="log"] #foodLog
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood #flResults:empty { margin: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .fl-note { margin: var(--s-4) 0 0 !important; margin-top: var(--s-3) !important; } /* + the list's 4px gap = 16 */
 /* Meal picker everywhere: radio + text, no background or border; selected turns accent (3 columns) */
-html.noir body:not(#_a):not(#_b):not(#_c) .fl-meal-radio { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 0 var(--s-2) !important; margin: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .fl-meal-radio .fl-radio-opt { min-height: 44px; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; font-size: var(--t-small) !important; color: var(--c-ink) !important; white-space: nowrap; }
-html.noir body:not(#_a):not(#_b):not(#_c) .fl-meal-radio .fl-radio-opt i { border-color: var(--c-ink-2) !important; background: none !important; }
+html.noir body .fl-meal-radio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--s-2); margin: 0; }
+html.noir body .fl-meal-radio .fl-radio-opt { min-height: 44px; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; font-size: var(--t-small) !important; color: var(--c-ink) !important; white-space: nowrap; }
+html.noir body .fl-meal-radio .fl-radio-opt i { border-color: var(--c-ink-2); background: none; }
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-meal-radio .fl-radio-opt.on { color: var(--c-tap) !important; font-weight: var(--w-semibold); }
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-meal-radio .fl-radio-opt.on i { border-color: var(--c-tap) !important; background: radial-gradient(circle, var(--c-tap) 0 4px, transparent 4.5px) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .fl-grow-meal { padding: 0 var(--s-2) !important; }
+html.noir body .fl-grow-meal { padding: 0 var(--s-2) !important; }
 /* The amount drawer sits above every page and the builders */
-#flSheet .fl-sheet-bg { z-index: 1100 !important; }
-#flSheet .fl-sheet { z-index: 1101 !important; }
+#flSheet .fl-sheet-bg { z-index: 1100; }
+#flSheet .fl-sheet { z-index: 1101; }
 /* New food page (step 1 of 2) */
 .nf-page { position: fixed; inset: 0; z-index: 300; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(env(safe-area-inset-top) + var(--s-2)) var(--s-4) calc(env(safe-area-inset-bottom) + var(--s-5)); left: 0 !important; right: 0 !important; max-width: 430px; margin: 0 auto !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .nf-page { background: var(--c-page) !important; }
@@ -1056,10 +1056,10 @@ html.noir body:not(#_a):not(#_b):not(#_c) .cycle-setup-hint { color: var(--c-ink
 /* Clover always pinned top right (Home had a rule pulling it into the page flow) */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-band > .app-clover { position: absolute !important; display: block !important; left: auto !important; right: var(--s-4) !important; bottom: auto !important; margin: 0 !important; width: 32px; height: 32px; }
 /* One header for all four tabs: 16 above · 24 title line (20px, medium) · 16 below; content starts at 72px */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-band { padding-bottom: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head { box-sizing: border-box; min-height: 56px; padding: var(--s-4) var(--s-1) var(--s-4) var(--s-1) !important; margin: 0 !important; display: flex; align-items: center; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-head-row { height: 24px; margin: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { font-size: var(--t-header) !important; font-weight: var(--w-regular) !important; line-height: 24px !important; margin: 0 !important; color: var(--c-ink) !important; letter-spacing: 0 !important; }
+html.noir body #pageHome .app-band { padding-bottom: 0 !important; }
+html.noir body #pageHome .app-head { box-sizing: border-box; min-height: 56px; padding: var(--s-4) var(--s-1) var(--s-4) var(--s-1) !important; margin: 0 !important; display: flex; align-items: center; }
+html.noir body #pageHome .app-head .app-head-row { height: 24px; margin: 0; }
+html.noir body #pageHome .app-head .app-date { font-size: var(--t-header); font-weight: var(--w-regular); line-height: 24px; margin: 0; color: var(--c-ink); letter-spacing: 0; }
 /* Every header is 16 + 56 tall, so the clover's centre is the title's centre: 16 + 16 + 12 − 16 = 28 */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-band > .app-clover { top: 28px !important; }
 /* Launch splash: the same clover story as onboarding, once per launch */
@@ -1088,9 +1088,9 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-band > .app-clover { to
 @media (prefers-reduced-motion: reduce) { .clv-anim .clv-piece { animation: none !important; scale: 1; rotate: 0deg; opacity: 1; } }
 .ob-splash .ob-splash-mark .clv, .launch-splash .clv { margin-bottom: var(--s-2); }
 /* Nutrition bottom row: Reset day (quiet, left) · Ready to wrap up? (accent, right) */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-day-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: var(--s-4) 0 var(--s-5); }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-day-actions .app-wrapup { width: auto !important; margin: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-day-actions .reset-btn { min-height: 44px; padding: 0 !important; margin: 0 !important; font-size: var(--t-body) !important; color: var(--c-ink-2) !important; background: none !important; }
+html.noir body #pageFood .app-day-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: var(--s-4) 0 var(--s-5); }
+html.noir body #pageFood .app-day-actions .app-wrapup { width: auto; margin: 0; }
+html.noir body #pageFood .app-day-actions .reset-btn { min-height: 44px; padding: 0; margin: 0; font-size: var(--t-body); color: var(--c-ink-2); background: none; }
 /* Splash text: Menufi, the three words, then the line in the same small size */
 .eb-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
 .ob-splash .ob-splash-copy { margin-top: 0; animation-delay: 2.9s !important; }
@@ -1099,16 +1099,16 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-day-actions .reset-btn 
 .launch-splash .launch-tag span + span { margin-left: var(--s-2); }
 .launch-splash .launch-copy { margin-top: 0; animation-delay: 2.45s; }
 /* Clover sits in the title row (in the flow), at its right end, centred on the title */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head .app-clover { position: static !important; top: auto !important; right: auto !important; display: block !important; flex: none; width: 32px; height: 32px; margin: 0 0 0 auto !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head, html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head .app-head-row { display: flex !important; align-items: center !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head { padding-right: var(--s-1) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head > .app-head-row { flex: 1; }
+html.noir body .app-page .app-head .app-clover { position: static; top: auto; right: auto; display: block; flex: none; width: 32px; height: 32px; margin: 0 0 0 auto; }
+html.noir body .app-page .app-head, html.noir body .app-page .app-head .app-head-row { display: flex !important; align-items: center !important; }
+html.noir body .app-page .app-head { padding-right: var(--s-1); }
+html.noir body .app-page .app-head > .app-head-row { flex: 1; }
 
 /* Home date matches the other tab titles exactly (same tracking), so switching tabs doesn't shift the text. */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { letter-spacing: -0.6px !important; }
 
 /* ═══ Hormones card (hormones.js): hers vs his, same days ═══ */
-.hz-card { padding: var(--s-4) !important; }
+.hz-card { padding: var(--s-4); }
 .hz-card .hz-title { margin: var(--s-1) 0 var(--s-4); font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); letter-spacing: -.2px; }
 .hz-panel { position: relative; margin-bottom: var(--s-4); padding: var(--s-3) var(--s-3) var(--s-2); border-radius: var(--r-inner); background: var(--c-raised); }
 .hz-tag { display: inline-block; padding: var(--s-1) var(--s-2); border-radius: var(--r-pill); font-size: var(--t-tiny); font-weight: var(--w-bold); letter-spacing: .04em; text-transform: uppercase; }
@@ -1163,7 +1163,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .eb-chip.likely { box-shadow: inset 0 
 .hz-badge { transition: left .12s ease-out; }
 .hz-sweep .hz-badge { transition: none; }
 /* One component: a single card with a fine white edge; the two graphs sit inside without their own boxes. */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { background: transparent !important; box-shadow: none !important; border-radius: var(--r-card) !important; padding: var(--s-4) !important; }
+html.noir body .hz-card.hz-card { background: transparent; box-shadow: none; border-radius: var(--r-card); padding: var(--s-4); }
 .hz-card .hz-head { margin-top: 0; }
 .hz-card .hz-panel { background: none; padding: 0; border-radius: 0; margin-bottom: var(--s-4); }
 .hz-card .hz-legend-row { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-4); padding: var(--s-2) 0; border-top: .5px solid var(--c-edge); border-bottom: .5px solid var(--c-edge); }
@@ -1211,23 +1211,23 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-swap .app-opt-btn:active { backgr
 /* "Now" tag on the current phase: tinted dark pill, not the light theme's pastel one. */
 
 /* Cycle: the log is a full-width button, matching "+ New challenge". */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .app-logbtn.eb-btn.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-tap) !important; color: var(--c-ink) !important; box-shadow: none !important; font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); cursor: pointer; }
+html.noir body #pageCycle .app-logbtn.eb-btn.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-tap); color: var(--c-ink); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); cursor: pointer; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .app-logbtn.eb-btn.primary:active { opacity: .85; }
 /* Hormone card spacing: 16px between title, Women, legend and Men; 12px before the disclaimer. */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > :is(.hz-head, .hz-panel, .hz-legend-row) { margin: 0 0 var(--s-4) !important; }
+html.noir body .hz-card > :is(.hz-head, .hz-panel, .hz-legend-row) { margin: 0 0 var(--s-4); }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card > .hz-panel:last-of-type { margin-bottom: var(--s-3) !important; }
 /* Log drawer: period section */
 #cycLogSheet .cl-past { display: inline-block; margin: var(--s-2) 0 0; padding: var(--s-2) 0; min-height: 44px; background: none; border: 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap, var(--c-tap)); cursor: pointer; }
 #cycLogSheet .cl-check { margin: var(--s-1) 0 0; font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2, var(--c-ink-2)); }
 /* Mood sheet: header centred with the close button; what was logged that day as chips. */
-.mood-head { align-items: center !important; }
+.mood-head { align-items: center; }
 .mood-logged { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0 0 var(--s-3); }
 .mood-logged .eb-chip { pointer-events: none; }
 /* Period / Ovulation flags sit in their own row above the plot, clear of the curves. */
-.hz-plot[data-hz-scrub] { cursor: ew-resize; margin-top: var(--s-6) !important; }
+.hz-plot[data-hz-scrub] { cursor: ew-resize; margin-top: var(--s-6); }
 .hz-plot[data-hz-scrub] .hz-flag { top: -24px; }
 /* Hormone card: no outline, content lines up with the Log button and the cards below. */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .hz-card.hz-card { gap: 0 !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+html.noir body:not(#_a) .hz-card.hz-card { gap: 0 !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
 
 /* ═══ Clean pass (Dec 2026) ═════════════════════════════════════════════
    Same noir language (black page, green accent, phase and meal colours),
@@ -1240,7 +1240,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .draw
   box-shadow: none !important; border-radius: var(--r-card) !important;
 }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card, .app-energy-card, .app-week) { margin-bottom: var(--s-3) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.app-rail-tile, .app-card .app-rail-tile, .app-energy-card .app-rail-tile) { box-shadow: none !important; border-radius: var(--r-inner) !important; }
+html.noir body :is(.app-rail-tile, .app-card .app-rail-tile, .app-energy-card .app-rail-tile) { box-shadow: none !important; border-radius: var(--r-inner) !important; }
 
 /* One card title */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card-label, .cyc-history > summary) {
@@ -1259,7 +1259,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .draw
   border-color: transparent !important; box-shadow: none !important; background: var(--c-raised) !important;
 }
 /* Normal / PMS switch: rounder, flat fill (no glow) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard .mode-toggle-bar { border-radius: var(--r-inner) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .app-modecard .mode-toggle-bar { border-radius: var(--r-inner) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .app-modecard .mode-btn { border-radius: var(--r-inner) !important; box-shadow: none !important; }
 
 /* TYPE SYSTEM — final, do not override ═══════════════════════════════════
@@ -1272,78 +1272,78 @@ html.noir body {
 }
 
 /* ── Home (exact mapping) ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-head .app-date { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome .coach-bubble p, #pageHome .coach-bubble p span) { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
+html.noir body :is(#pageHome .coach-bubble p, #pageHome .coach-bubble p span) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card-label, .app-energy-card > .app-card-label) { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-big b { font-size: var(--t-hero) !important; font-weight: var(--w-bold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
+html.noir body .app-sum-big b { font-size: var(--t-hero); font-weight: var(--w-bold); color: var(--c-ink); line-height: 1.25; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-big span { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-line { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.wkm-d, .wkm-n) { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.wkm-d, .wkm-n) { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.wkm-today .wkm-d, .wkm-d.today, .is-today .wkm-d) { color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wk-verdict { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wk-verdict b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome .app-week-more, #pageHome .app-week-more i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
+html.noir body .app-wk-verdict b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); }
+html.noir body:not(#_a):not(#_b) :is(#pageHome .app-week-more, #pageHome .app-week-more i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-num { font-size: var(--t-header) !important; font-weight: var(--w-bold) !important; color: var(--c-tap, var(--c-tap)) !important; line-height: 1.25 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-kicker { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-phase { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.25 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-hero-feel { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-meta { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-next-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; line-height: 1.4 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .app-meta { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
+html.noir body .app-next-name { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-tolog-line { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-tap) !important; }  /* has data-go="food": tappable */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-quick-sub { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-energy .eb-seg-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; white-space: nowrap !important; padding-left: var(--s-1) !important; padding-right: var(--s-1) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-tile b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-quick-sub { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body .app-energy .eb-seg-btn { font-size: var(--t-small); font-weight: var(--w-semibold); white-space: nowrap; padding-left: var(--s-1); padding-right: var(--s-1); }
+html.noir body .app-rail-tile b { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) span { color: var(--c-tap) !important; }
 
 /* ── Shared across tabs ── */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-head :is(h1, .app-title) { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-month { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-day-name { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-day-num { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-mood-hint { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .cycle-month { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
+html.noir body .cycle-day-name { font-size: var(--t-tiny); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; }
+html.noir body .cycle-day-num { font-size: var(--t-body); font-weight: var(--w-regular); }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .cycle-mood-hint { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
 
 /* ── Menstruation tab ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-head .app-hero-line, .app-head .app-hero-line b) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle .app-logbtn.eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-title { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-tag { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }  /* keeps pink/green: it names the chart */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.hz-flag, .hz-badge) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-days span { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-note { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; line-height: 1.4 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-note b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle dt { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-head .app-hero-line, .app-head .app-hero-line b) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body #pageCycle .app-logbtn.eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body .hz-title { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
+html.noir body .hz-tag { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; }  /* keeps pink/green: it names the chart */
+html.noir body :is(.hz-flag, .hz-badge) { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; }
+html.noir body .hz-days span { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; }
+html.noir body .hz-note { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
+html.noir body .hz-note b { font-size: var(--t-body); font-weight: var(--w-semibold); }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle dt { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle dd { color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageCycle dd span b, .app-food-list li > span > b) { font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
 
 /* ── Nutrition tab ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mode-toggle-bar .mode-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cal-term-val { font-weight: var(--w-semibold) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .mode-toggle-bar .mode-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+html.noir body .cal-term-val { font-weight: var(--w-semibold) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-tools-crave, .app-mp-text) { color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head span { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }  /* keeps its meal colour: it names the meal */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head em { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-sub, .ml-cal) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .ml-head span { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; text-transform: none !important; letter-spacing: normal !important; }  /* keeps its meal colour: it names the meal */
+html.noir body .ml-head em { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .ml-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.ml-sub, .ml-cal) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-swipe, .ml-acts) button { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-tap) !important; }
 
 /* ── Fitness tab ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-card > .eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .activity-add-btn { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+html.noir body .app-card > .eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body .activity-add-btn { font-size: var(--t-small); font-weight: var(--w-semibold); }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.preset-dur, .fitness-tally, .fitness-tally span) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-health-text b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .fitness-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .fitness-name { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
 
 /* ── Sticky mini bars (Nutrition / Fitness, shown while scrolling) ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .tracker-mini .cal-term-val { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body .tracker-mini .cal-term-val { font-size: var(--t-body); font-weight: var(--w-semibold); }
 
 /* ── Profile ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-title { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-avatar-edit { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-tap) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-list-label { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-group-note, .pf-track-opt small) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body .pf-title { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
+html.noir body .pf-avatar-edit { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-tap) !important; }
+html.noir body .eb-list-label { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+html.noir body :is(.eb-group-note, .pf-track-opt small) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
 
 /* ── Role classes for markup that used inline font styles ── */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-label { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-secondary { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .type-label { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body .type-secondary { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-body { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
 
 /* ── Sheets and modals ── */
@@ -1357,7 +1357,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.cl-actions, .eb
 /* Tappable text that used inline styles */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-action { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-tap) !important; text-decoration: none !important; }
 /* "Now": pink is only for the cycle day number, so the text is white; the pill keeps its phase tint */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle .cyc-now-tag { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; font-style: normal !important; }
+html.noir body #pageCycle .cyc-now-tag { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); font-style: normal; }
 /* Week in words: three steps instead of 14–36px */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-1 { font-size: var(--t-header) !important; font-weight: var(--w-bold) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-2 { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
@@ -1368,15 +1368,15 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-budget .end
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-week-lines button > b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekdays .wk-n { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
 /* Secondary text everywhere (an older rule shrank some of it to 11px) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-muted, .fitness-week-note) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.app-muted, .fitness-week-note) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
 /* Leftovers an older rule held at 11px (small, stat labels, tile sub-lines) → secondary */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-page, .app-sheet, .ch-sheet, .app-subpage) small,
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-stats3 span, .app-hist-top em, .app-cycle-bar-ends span, .app-tile > span) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; font-style: normal !important; text-transform: none !important; letter-spacing: normal !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-stats3 b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
+html.noir body .app-stats3 b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); }
 /* "Macros ▾" works like "Show more" */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-macros-toggle, .app-macros-toggle span, .app-macros-toggle i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; font-style: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.app-macros-toggle, .app-macros-toggle span, .app-macros-toggle i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; font-style: normal !important; }
 /* Glyphs (‹ › − + =) sit at body size in grey */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.cycle-month-btn, .cal-op, .app-card > i) { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; font-style: normal !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.cycle-month-btn, .cal-op, .app-card > i) { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; font-style: normal !important; }
 
 /* ── Bold for titles only (decided Dec 6) ──
    Weight 600 stays on: screen headers, card titles, summary statements and
@@ -1397,13 +1397,13 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(
   .cal-term-label, .tracker-mini-day, .tracker-mini .cal-term-label
 ) { font-weight: var(--w-regular) !important; }
 /* Plan / Log / Guide are item names: body */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-track-opt b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
+html.noir body .pf-track-opt b { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
 /* Emphasis inside grey sentences: white, not bold */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-budget b, .app-budget-line b, .app-week-insight b, #pageCycle dd b) { font-size: inherit !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle :is(.cyc-now-tag, .cyc-next-body > p, .cyc-meals-label) { font-weight: var(--w-regular) !important; }
 /* Tiles (Bedside Snack Drinks, Meal Prep Jars): item names → body */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-tile > b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .week-mini b { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body .app-tile > b { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+html.noir body .week-mini b { font-size: var(--t-body); font-weight: var(--w-semibold); }
 /* Nutrition numbers sit straight under Normal / PMS: no divider line */
 
 /* ── One surface, one padding, one edge (Dec 6) ──
@@ -1415,7 +1415,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-weekcard, .
 }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard #tracker:not(.is-stuck) { border-top: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.app-card:not(.app-coach), .drawer-group, .app-modecard) { padding: var(--s-4) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-head { padding-left: 0 !important; padding-right: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .app-head { padding-left: 0 !important; padding-right: 0 !important; }
 /* Cycle day is a key number too: hero size (one hero per card, not per screen).
    The old -6px pull-left put it outside the card's 16px padding. */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-num { font-size: var(--t-hero) !important; font-weight: var(--w-bold) !important; line-height: 1 !important; margin: 0 !important; }
@@ -1447,7 +1447,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-list-row + .
 
 /* ── Buttons ── */
 /* Primary: white pill on tasks, glass pill on main places. One per screen. */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-btn.primary, .modal-save) {
+html.noir body :is(.eb-btn.primary, .modal-save) {
   background: var(--c-btn-primary) !important; color: var(--c-btn-primary-text) !important;
   border: 0 !important; border-radius: var(--r-pill) !important; box-shadow: none !important;
 }
@@ -1455,9 +1455,9 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #page
   background: var(--cy-glass-strong) !important; color: var(--c-ink) !important;
 }
 /* Secondary: raised pill on tasks, glass pill on main places */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-btn.secondary, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn) {
-  background: var(--c-raised) !important; color: var(--c-ink) !important;
-  border: 0 !important; border-radius: var(--r-pill) !important; box-shadow: none !important;
+html.noir body :is(.eb-btn.secondary, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn) {
+  background: var(--c-raised); color: var(--c-ink);
+  border: 0; border-radius: var(--r-pill); box-shadow: none;
 }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn) {
   background: var(--cy-glass-strong) !important;
@@ -1481,29 +1481,29 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.pf-danger-link,
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) { background: var(--c-raised) !important; box-shadow: none !important; }
 /* ── Colour clean-up found by the audit ── */
 /* outlines and light-theme lines → one divider, or none */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.hz-legend-row, .cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note) { border-color: var(--c-divider) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) :is(.hz-legend-row, .cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note) { border-color: var(--c-divider) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-row + .ml-row { border-top: .5px solid var(--c-divider) !important; }
 /* rows inside a glass card don't get their own fill */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .ml-group .ml-row { background: transparent !important; }
+html.noir body .ml-group .ml-row { background: transparent; }
 /* swipe actions on a meal row: raised */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-swipe button { background: var(--c-raised) !important; color: var(--c-ink) !important; }
 /* the search button over Log mode: raised, no border, no shadow */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-food-search { background: var(--c-raised) !important; border: 0 !important; }
+html.noir body .app-food-search { background: var(--c-raised); border: 0; }
 /* the chart's play button is a control, not data: glass */
 /* "Now": raised pill */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle .cyc-now-tag { background: var(--c-raised) !important; }
+html.noir body #pageCycle .cyc-now-tag { background: var(--c-raised); }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle :is(details.cyc-now, details.cyc-now li, .cyc-next-body li, .app-food-list li, .cyc-next > li, .app-period-list > li) { border-color: var(--c-divider) !important; }
 /* ── Task screens: sheets, modals and popups are plain black, no shadow ── */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.modal, .app-sheet, .ch-sheet, .eb-cal, .talk-popup, .phase-popup, .mood-sheet) { background: var(--c-page) !important; box-shadow: none !important; border: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.quick-pick-acc, .quick-pick-list) { border: 0 !important; box-shadow: none !important; }
+html.noir body :is(.quick-pick-acc, .quick-pick-list) { border: 0; box-shadow: none; }
 /* Forms and popups sit above the tab bar (a later dark-theme rule had brought it back) */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is(:has(.modal-overlay.open), :has(.phase-popup-overlay)) .eb-tabbar { display: none !important; }
 
 /* ── Date strip: one selected day ──
    The picked day gets the raised highlight; today loses its own highlight while
    another day is picked (it keeps its bold number so you can still find it). */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked) { background: transparent !important; box-shadow: none !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.today .cycle-day-num { font-weight: var(--w-semibold) !important; }
+html.noir body #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked) { background: transparent; box-shadow: none; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) #cycleSection .cycle-day-cell.today .cycle-day-num { font-weight: var(--w-semibold) !important; }
 /* "Go to today" is a text action */
 
 /* ── Fixes found by the cleanup (Dec 6) ── */
@@ -1516,12 +1516,12 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-pill { 
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .phase-popup-close { background: var(--c-btn-primary) !important; color: var(--c-btn-primary-text) !important; border: 0 !important; border-radius: var(--r-pill) !important; box-shadow: none !important; font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
 
 /* Add / Edit meal form */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.quick-pick-summary > span:not(.quick-pick-caret), .quick-pick-acc summary > span:first-child) { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .quick-pick-caret { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mf-n { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .mf-main > b { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.mf-main > span, .mf-macros, .mf-side, .mf-side > b, .mf-side > span, .modal-macro-label) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
+html.noir body :is(.quick-pick-summary > span:not(.quick-pick-caret), .quick-pick-acc summary > span:first-child) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); }
+html.noir body .quick-pick-caret { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body .mf-n { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body .mf-main > b { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+html.noir body:not(#_a):not(#_b):not(#_c) :is(.mf-main > span, .mf-macros, .mf-side, .mf-side > b, .mf-side > span, .modal-macro-label) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
+html.noir body :is(.modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn) { font-size: var(--t-small); font-weight: var(--w-semibold); }
 
 /* Text actions that can't be tapped right now are grey, not dim green */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled]):not(#_f) { color: var(--c-ink-2) !important; opacity: 1 !important; }
@@ -1560,8 +1560,8 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) ::placeholder { color: var(--c-ink-off) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled]):not(#_f) { color: var(--c-ink-off) !important; }
 /* meal cards: same edge as every other card; the label carries the meal */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-sec[data-slot]:not(#_f) { border-left: 0 !important; }   /* no one-sided edge: the meal label names the meal */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head span:first-child { color: var(--c-tap) !important; background: var(--cy-glass-strong) !important; }
+html.noir body .ml-sec[data-slot] { border-left: 0; }   /* no one-sided edge: the meal label names the meal */
+html.noir body:not(#_a):not(#_b):not(#_c) .ml-head span:first-child { color: var(--c-tap) !important; background: var(--cy-glass-strong) !important; }
 
 /* §3 Status: no red, orange or yellow. Destructive and over-target use --c-ink */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger], .reset-btn) { color: var(--c-ink) !important; background: transparent !important; }
@@ -1582,14 +1582,14 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-sum-bar > i
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wkmini li.today .wkm-d { color: var(--c-ink) !important; }
 
 /* §3 Dots: each day's own accent (set per dot by cycleAccentFor) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-dot { background: var(--dot, var(--c-ink-off)) !important; box-shadow: none !important; }
+html.noir body .cycle-dot { background: var(--dot, var(--c-ink-off)); box-shadow: none; }
 /* "Today" (back to today on Home): a secondary button on a main tab */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-back-today { background: var(--cy-glass) !important; color: var(--c-ink) !important; border-radius: var(--r-pill) !important; }
+html.noir body .app-back-today { background: var(--cy-glass) !important; color: var(--c-ink) !important; border-radius: var(--r-pill) !important; }
 /* Picked date on the strip: the "selected" style (DESIGN_SYSTEM §7), so it stands out on black and on the gradient */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked:not(#_f) { background: var(--c-btn-primary) !important; box-shadow: none !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num) { color: var(--c-btn-primary-text) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num) { color: var(--c-btn-primary-text) !important; }
 /* Clover: sits on a small dark glass circle (same-colour glass vanished on the gradient) so it reads on every day (same clover size; the circle adds 4px around it) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-clover { box-sizing: content-box; padding: var(--s-1); top: var(--s-5); right: var(--s-3); border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); }
+html.noir body .app-clover { box-sizing: content-box; padding: var(--s-1); top: var(--s-5); right: var(--s-3); border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); }
 
 /* Seamless top on every main tab: a blur-only band behind the status bar that fades out,
    so content scrolling under it softens instead of hitting a hard edge. No colour of its own,
@@ -1600,13 +1600,13 @@ html.noir:has(body[data-tab]:is([data-tab="home"], [data-tab="cycle"], [data-tab
   -webkit-mask-image: linear-gradient(var(--c-page) 50%, transparent); mask-image: linear-gradient(var(--c-page) 50%, transparent);
 }
 /* Sticky summary bars (Nutrition, Fitness): same blur, and a soft bottom edge instead of a hard line */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.tracker-mini, .week-mini) {
-  background: var(--c-tabbar) !important; box-shadow: none !important; border: 0 !important;
+html.noir body :is(.tracker-mini, .week-mini) {
+  background: var(--c-tabbar); box-shadow: none; border: 0;
   -webkit-mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent);
-  padding-bottom: var(--s-5) !important;
+  padding-bottom: var(--s-5);
 }
 /* Meal rows are see-through on glass cards, so their swipe actions only show while a row is swiped */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-row-wrap:not(:has(> .ml-row.open)):not(:has(> .ml-row[style*="translate"])) > .ml-swipe { visibility: hidden; }
+html.noir body .ml-row-wrap:not(:has(> .ml-row.open)):not(:has(> .ml-row[style*="translate"])) > .ml-swipe { visibility: hidden; }
 /* Ticks on the accent fill: the accent is light, so the mark is dark (like text on the white primary button) */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-tick.on, .gr-check.on, .app-tick[aria-checked="true"]) { color: var(--c-btn-primary-text) !important; }
 
@@ -1616,23 +1616,23 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-tick.on, .gr
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-band { margin: 0 0 var(--s-4) !important; padding-left: 0 !important; padding-right: 0 !important; padding-top: var(--safe-top) !important; }
 /* Coach image starts at the page edge */
 /* Rails: first tile on the card's content edge; the rail runs on to the card's right edge so the next tile peeks in */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail { margin: 0 !important; padding: 0 var(--card-padding) 0 0 !important; width: calc(100% + var(--card-padding)); box-sizing: border-box; gap: var(--s-2) !important; scroll-padding: 0; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-rail-label { margin: 0 !important; }
+html.noir body .app-rail { margin: 0; padding: 0 var(--card-padding) 0 0; width: calc(100% + var(--card-padding)); box-sizing: border-box; gap: var(--s-2); scroll-padding: 0; }
+html.noir body .app-rail-label { margin: 0; }
 /* Hormone chart dots: centred on their point with a transform instead of negative margins */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-dots i { margin: 0 !important; translate: -50% -50%; }
+html.noir body .hz-dots i { margin: 0; translate: -50% -50%; }
 /* Small text buttons keep a 44px tap area with an invisible overlay, not negative margins */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ch-manage, .app-x, .ml-slot-edit, .cycle-today-btn, .app-back-today, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .hz-play, .hz-info-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell) { position: relative; }
+html.noir body :is(.ch-manage, .app-x, .ml-slot-edit, .cycle-today-btn, .app-back-today, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .hz-play, .hz-info-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell) { position: relative; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ch-manage, .ml-slot-edit, .cycle-today-btn, .app-back-today, .app-x, .eb-seg-btn, .mode-btn, .app-opt-btn, .app-week-more, .cycle-month-btn, .hz-play, .hz-info-btn, .app-macros-toggle, .activity-item-remove, .stub, .wkm, .cycle-day-cell)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ch-head .ch-manage { padding: 0 !important; margin: 0 !important; }
+html.noir body .ch-head .ch-manage { padding: 0 !important; margin: 0 !important; }
 /* Text inside cards starts on the 32px content edge */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cyc-next-body { padding-left: 0 !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .hz-note { margin-left: 0 !important; margin-right: 0 !important; }
+html.noir body .hz-note { margin-left: 0; margin-right: 0; }
 /* Fields and the button beside them are 44px tall (a field can't take an invisible tap area) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.activity-input, .activity-add-btn, .modal-input, .eb-input) { min-height: var(--tap-min) !important; }
+html.noir body :is(.activity-input, .activity-add-btn, .modal-input, .eb-input) { min-height: var(--tap-min); }
 /* Task screens use the same page edge as the tabs: --page-margin on each side */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ob-body, .ob-top, .ob-foot, .modal, .app-sheet, .ch-sheet, .mood-sheet, .phase-popup, .talk-popup, .eb-cal, #flSheet .fl-sheet, #foodsSheet .fl-sheet, .as-sheet) { padding-left: var(--page-margin) !important; padding-right: var(--page-margin) !important; }
 /* The "Meals" picker in Add meal is a card: contents start at the card's padding */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.quick-pick-summary, .quick-pick) { padding-left: var(--card-padding) !important; padding-right: var(--card-padding) !important; }
+html.noir body :is(.quick-pick-summary, .quick-pick) { padding-left: var(--card-padding); padding-right: var(--card-padding); }
 /* Title to content is --s-3 in every card that starts with a title (DESIGN_SYSTEM §11) */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card):has(> .app-card-label:first-child, > .app-row:first-child > .app-card-label, > .ch-head:first-child) { row-gap: var(--s-3) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card) > :is(.app-card-label, .app-row, .ch-head):first-child { margin-top: 0 !important; margin-bottom: 0 !important; }
@@ -1640,15 +1640,15 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekcard > .app
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-log-card > .app-card-label:first-child { margin-bottom: var(--s-3) !important; }
 
 /* Every tab's header is the same height: the clover sits beside the title without stretching the row */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-head { position: relative !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-head .app-clover { position: absolute !important; right: 0 !important; top: 50% !important; translate: 0 -50%; margin: 0 !important; }
+html.noir body .app-page .app-head { position: relative; }
+html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head .app-clover { position: absolute !important; right: 0 !important; top: 50% !important; translate: 0 -50%; margin: 0 !important; }
 /* Home is the overview: the whole clover is lit (each tab still lights only its own leaf) */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-clover .clv.clv-lit .clv-piece { opacity: 1 !important; }
+html.noir body #pageHome .app-clover .clv.clv-lit .clv-piece { opacity: 1; }
 /* Home: where she is in her cycle, as two lines of text under the header (read-only, so not a card) */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-cycle-line { margin: 0 0 var(--s-3) !important; padding: 0 !important; font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; line-height: var(--lh-body) !important; color: var(--c-ink-2) !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-cycle-line b { font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
+html.noir body #pageHome .app-cycle-line { margin: 0 0 var(--s-3) !important; padding: 0 !important; font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; line-height: var(--lh-body) !important; color: var(--c-ink-2) !important; }
+html.noir body #pageHome .app-cycle-line b { font-weight: var(--w-semibold); color: var(--c-ink); }
 /* Coach bubble: the cycle day as a small label above her line */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble .coach-day { display: block; margin: 0 0 var(--s-1); font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-body); color: var(--c-ink-2) !important; }
+html.noir body .app-coach .coach-bubble .coach-day { display: block; margin: 0 0 var(--s-1); font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-body); color: var(--c-ink-2) !important; }
 /* Month row: month and arrows on the left, "Go to today" in the right corner of the same row */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-month-row { justify-content: space-between !important; }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-month-row .cycle-today-btn { position: relative !important; right: auto !important; top: auto !important; transform: none !important; margin: 0 !important; }
+html.noir body #cycleSection .cycle-month-row { justify-content: space-between !important; }
+html.noir body #cycleSection .cycle-month-row .cycle-today-btn { position: relative; right: auto; top: auto; transform: none; margin: 0; }
