@@ -57,21 +57,13 @@
   .reset-btn { font-size: var(--t-small); color: var(--c-ink-2); background: none; border: none; cursor: pointer; padding: var(--s-1) var(--s-2); font-family: inherit; border-radius: var(--r-small); }
   .reset-btn:hover { background: var(--c-raised); }
   .tracker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); }
-  .metric { min-width: 0; }
   .metric-label { font-size: var(--t-tiny); color: var(--c-ink-2); text-transform: uppercase; letter-spacing: 0.4px; margin: 0 0 var(--s-1); font-weight: var(--w-regular); }
   .metric-val { font-size: var(--t-small); font-weight: var(--w-regular); margin: 0 0 var(--s-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .metric-val .target { color: var(--c-ink-2); font-weight: var(--w-regular); font-size: var(--t-small); }
   .bar { height: 4px; background: var(--c-raised); border-radius: var(--r-small); overflow: hidden; }
   .bar-fill { height: 100%; width: 0%; transition: width 0.25s ease, background 0.25s ease; border-radius: var(--r-small); }
   .bar-fill.cal { background: var(--c-ink-2); }
-  .bar-fill.p { background: var(--c-ink-2); }
-  .bar-fill.c { background: var(--c-ink-2); }
-  .bar-fill.f { background: var(--c-ink-2); }
-  .bar-fill.fib { background: var(--c-ink-2); }
-  .bar-fill.over { background: var(--c-ink) !important; }
   .over-note { font-size: var(--t-tiny); color: var(--c-ink); margin-top: var(--s-1); font-weight: var(--w-regular); }
   @media (max-width: 420px) {
-    .metric-val { font-size: var(--t-small); }
     .metric-val .target { font-size: var(--t-tiny); }
   }
 
@@ -89,7 +81,6 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     line-height: 1.1;
   }
-  .cal-term-val.net { color: var(--c-ink); }
   .cal-term-val.net.over { color: var(--c-ink); }
   .cal-term-val.net.deficit { color: var(--c-ink); }
   
@@ -128,12 +119,6 @@
     overflow: hidden;
     margin-bottom: var(--s-5);
   }
-  .drawer-group .activity:last-child { border-bottom: none; }
-  .drawer-group .activity[open] { margin: 0; border-radius: 0; border-left: none; border-right: none; }
-  .activity[open] { background: var(--c-card);
-    border: 0.5px solid var(--c-edge);
-    border-radius: var(--r-inner);
-    margin: var(--s-3) 0; border-color: var(--c-edge); }
   .activity-summary {
     display: flex; justify-content: space-between; align-items: center;
     padding: var(--s-3) var(--s-4); cursor: pointer; list-style: none;
@@ -157,13 +142,11 @@
     display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     max-width: calc(100vw - 140px);
   }
-  .activity-summary-text.has-burn { color: var(--c-tap); }
   
   .activity-caret {
     font-size: var(--t-small); color: var(--c-ink-2);
     transition: transform 0.15s; flex: 0 0 auto;
   }
-  .activity[open] .activity-caret { transform: rotate(180deg); }
 
   .activity-body {
     padding: 0 var(--s-4) var(--s-4);
@@ -202,9 +185,6 @@
     font-size: var(--t-small); color: var(--c-ink-2);
     margin: var(--s-3) 0 var(--s-3); line-height: 1.5;
   }
-  .activity-presets {
-    display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3);
-  }
   .activity-preset {
     font-size: var(--t-small); padding: var(--s-2) var(--s-3);
     background: var(--c-raised);
@@ -220,10 +200,6 @@
     font-size: var(--t-tiny); color: var(--c-ink-2); font-weight: var(--w-regular);
   }
 
-  .activity-custom {
-    display: grid; grid-template-columns: 1fr 80px auto; gap: var(--s-2);
-    margin-bottom: var(--s-3);
-  }
   .activity-input {
     padding: var(--s-2) var(--s-3); font-size: var(--t-small);
     background: var(--c-raised);
@@ -731,7 +707,6 @@
   .quick-pick-acc .quick-pick { padding: var(--s-3) var(--s-3) var(--s-3); margin-bottom: 0; }
 
   /* Quick pick section in Add Meal modal */
-  .quick-pick { margin-bottom: var(--s-4); }
   .quick-pick-search { margin-bottom: var(--s-2); }
   .quick-pick-list {
     max-height: 280px; overflow-y: auto;
@@ -847,7 +822,6 @@
   
 
   /* Edit meal modal */
-  .edit-modal .modal-title { font-size: var(--t-small); }
   .reset-original-btn {
     width: 100%; padding: var(--s-3);
     font-size: var(--t-small); font-weight: var(--w-regular);
@@ -879,17 +853,8 @@
     font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: var(--s-1);
     transition: all 0.15s;
   }
-  .day-tab.active { background: var(--c-tap); color: var(--c-ink); border-color: var(--c-tap); }
   /* ── Mode toggle (Normal / PMS) ── */
   /* ── Day / Week view toggle ── */
-  .mode-toggle-bar {
-    display: flex;
-    background: var(--c-raised);
-    border-radius: var(--r-inner);
-    padding: var(--s-1);
-    margin: 0 0 var(--s-5);
-    gap: var(--s-1);
-  }
   .mode-btn {
     flex: 1;
     padding: var(--s-3) 0;
@@ -902,10 +867,6 @@
     background: transparent;
     color: var(--c-ink-2);
     transition: all 0.2s;
-  }
-  .mode-btn#btnPMS.active {
-    background: var(--c-tap);
-    color: var(--c-ink);
   }
   
   .pms-mode-banner {
@@ -961,12 +922,6 @@
     cursor: pointer;
     font-family: inherit;
   }
-  .cycle-month {
-    font-size: var(--t-small);
-    font-weight: var(--w-semibold);
-    color: var(--c-ink-2);
-    padding: 0 var(--s-1) var(--s-1);
-  }
   .cycle-calendar-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -991,19 +946,13 @@
     border-radius: var(--r-inner);
     transition: background 0.15s;
   }
-  .cycle-day-cell.today {
-    background: var(--c-raised);
-  }
   .cycle-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--c-edge);
   }
-  .cycle-dot.menstrual  { background: var(--c-tap); }
-  .cycle-dot.follicular { background: var(--c-tap); }
-  .cycle-dot.ovulation  { background: var(--c-tap); }   /* pink: green is "on track", red is the period, blue follicular */
-  .cycle-dot.luteal     { background: var(--c-tap); }
+/* pink: green is "on track", red is the period, blue follicular */
 
   /* ── Smart insights ── */
   .insight-card {
@@ -1221,9 +1170,6 @@
   .supp-drawer-note {
     font-size: var(--t-tiny);
     color: var(--c-ink-2);
-  }
-  .supp-drawer-item .supp-name {
-    font-size: var(--t-small);
   }
 
   /* ── Supplement drawer ── */
@@ -1586,9 +1532,6 @@
   }
 
   /* ── Craving redirector ── */
-  .craving-wrap {
-    margin-bottom: var(--s-5);
-  }
   .craving-row {
     display: flex;
     gap: var(--s-2);
@@ -1710,13 +1653,6 @@
   /* Cards sit on pure black with a hairline stroke instead of a grey fill —
      the stroke defines the edge far more crisply than a near-black-on-black
      fill ever did. */
-  .slot-card {
-    background: var(--c-page);
-    border: 0.5px solid var(--c-edge);
-    border-radius: var(--r-inner);
-    overflow: hidden;
-    margin-bottom: var(--s-4);
-  }
   .slot-header {
     padding: var(--s-3) var(--s-4);
     display: flex;
@@ -1745,13 +1681,6 @@
 
   /* Each slot type gets its own tinted name chip so you can tell the
      cards apart while scrolling. */
-  .slot-card[data-slot="coffee"],
-  .slot-card[data-slot="protein"],
-  .slot-card[data-slot="snack"]   { --slot-accent:var(--c-tap); --slot-chip-bg:var(--c-raised); }
-  .slot-card[data-slot="breakfast"]{ --slot-accent:var(--c-tap); --slot-chip-bg:var(--c-card); }
-  .slot-card[data-slot="lunch"]    { --slot-accent:var(--c-tap); --slot-chip-bg:var(--c-card); }
-  .slot-card[data-slot="dinner"]   { --slot-accent:var(--c-tap); --slot-chip-bg:var(--c-card); }
-  .slot-card[data-slot="wakeup"]   { --slot-accent:var(--c-tap); --slot-chip-bg:var(--c-raised); }
 
   /* Food name — the thing you're actually looking for. */
   .slot-food {
@@ -1835,10 +1764,6 @@
   .replace-btn:active { color: var(--c-ink); }
   /* Native <option> renders with the OS default (black text) unless told
      otherwise — unreadable on the dark card background. */
-  .slot-select option, .qty-select option {
-    background: var(--c-card);
-    color: var(--c-ink);
-  }
   .qty-select {
     width: 100%;
     padding: var(--s-3);
@@ -1852,7 +1777,6 @@
   }
   /* Native select options render with UA default colors on some browsers —
      force them to the dark palette so text is never dark-on-dark. */
-  .slot-select option { background: var(--c-card); color: var(--c-ink); }
 
   /* Quantity popup */
   .qty-input {
@@ -1966,8 +1890,6 @@
     cursor: pointer;
   }
   .wake-row:first-child { border-top: none; }
-  .wake-info { flex: 1; min-width: 0; }
-  .wake-name { font-size: var(--t-small); color: var(--c-ink); }
   .wake-unit { font-size: var(--t-tiny); color: var(--c-ink-2); }
   .wake-macros { font-size: var(--t-tiny); color: var(--c-ink-2); white-space: nowrap; flex-shrink: 0; }
   .wake-row.on .wake-macros { color: var(--c-tap); }
@@ -2068,11 +1990,6 @@
     display: flex; align-items: baseline; gap: var(--s-2);
     margin: var(--s-1) 0 var(--s-3);
   }
-  .week-card-val {
-    font-size: var(--t-header); font-weight: var(--w-bold);
-    color: var(--c-ink); line-height: 1;
-  }
-  .week-card-sub { font-size: var(--t-small); color: var(--c-ink-2); }
   .week-bar {
     height: 6px; background: var(--c-raised);
     border-radius: var(--r-small); overflow: hidden; margin-bottom: var(--s-3);
