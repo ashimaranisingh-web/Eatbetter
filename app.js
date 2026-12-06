@@ -300,25 +300,59 @@
     'Believe in the woman you’re becoming.',
     'Tiny habits, big change.',
   ];
-  function coachLines() {
-    // Start on a different line each day, so it never feels stuck.
-    const now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
-    const k = day % COACH_QUOTES.length;
-    return COACH_QUOTES.slice(k).concat(COACH_QUOTES.slice(0, k));
+  // Her line matches where she is in her cycle: each phase has its own lines,
+  // and the cycle day picks which one leads, so it changes every day.
+  const COACH_BY_PHASE = {
+    menstrual: [
+      'Rest is part of the plan, not a step back.',
+      'Go gently today. Warm food, slow walks, early night.',
+      'Your body is doing a lot right now. Be kind to it.',
+      'A slow day is still a step forward.',
+      'Listen in today. Your body knows what it needs.',
+    ],
+    follicular: [
+      'Energy is coming back. Try something new today.',
+      'Start where you are. Today is enough, and it’s a good one.',
+      'This is your building week. Small steps add up fast.',
+      'Fresh start energy. Use it on one thing you’ve put off.',
+      'Strong is built one ordinary day at a time.',
+    ],
+    ovulation: [
+      'Often your strongest days. Push a little harder if you feel like it.',
+      'You’re at your peak. Go for the harder workout.',
+      'Confidence is high this week. Say yes to the challenge.',
+      'Your body is ready for more. Make today count.',
+      'Believe in the woman you’re becoming.',
+    ],
+    luteal: [
+      'Cravings are normal. Steady meals keep them in check.',
+      'Slower is fine. Consistency beats intensity, every time.',
+      'Fuel your body like you love it, because you do.',
+      'Be patient with yourself this week. You’re doing great.',
+      'One good choice makes the next one easier.',
+    ],
+  };
+  function coachLines(ctx) {
+    const pool = (ctx && COACH_BY_PHASE[ctx.phase]) || COACH_QUOTES;
+    // The cycle day picks the first line (or the day of the year, with no cycle set).
+    const now = new Date(), yday = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+    const k = ((ctx && ctx.dayNum) || yday) % pool.length;
+    return pool.slice(k).concat(pool.slice(0, k));
   }
   // Motion: she rises from behind the card once per session, breathes and
   // sways while idle, catches a glint now and then, and hops when tapped while
   // her new line appears word by word. All off with Reduce Motion (noir.css).
   let coachEntered = false, coachSaid = false;
   function coachHTML(ctx) {
-    const lines = coachLines();
+    const lines = coachLines(ctx);
     const line = lines[coachTap % lines.length];
+    const dayLabel = ctx.dayNum ? `Day ${ctx.dayNum} · ${esc(ctx.phaseWord)}` : '';
     const enter = !coachEntered; coachEntered = true;
     const say = coachSaid; coachSaid = false;
     const words = esc(line).split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
-    return `<div class="app-card app-coach${enter ? ' coach-enter' : ''}${say ? ' coach-say' : ''}" data-coach-next role="button" tabindex="0" aria-label="Coach says: ${esc(line)}. Tap for another.">
+    return `<div class="app-card app-coach${enter ? ' coach-enter' : ''}${say ? ' coach-say' : ''}" data-coach-next role="button" tabindex="0" aria-label="${dayLabel ? `${dayLabel} of your cycle. ` : ''}Coach says: ${esc(line)}. Tap for another.">
         <span class="coach-fig" aria-hidden="true"><img class="coach-img" src="img/coach-bust.png" alt=""><i class="coach-glint"></i></span>
-        <div class="coach-bubble"><p>${words}</p></div>
+        <div class="coach-bubble">${dayLabel ? `<span class="coach-day" aria-hidden="true">${dayLabel}</span>` : ''}<p>${words}</p></div>
       </div>`;
   }
 
@@ -366,7 +400,7 @@
       <div class="app-head-row app-head-top">
         <p class="app-date">${first ? `${esc(first)}’s ` : ''}${dayDate.toLocaleDateString(undefined, { weekday: 'long' })} · ${dayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${isToday ? '' : ` <button type="button" class="app-back-today" data-home-today>Today</button>`}</p>
       </div>`;
-    // Read-only context, so no card: two lines at the top saying where she is in her cycle.
+    // Read-only context, so no card. Today the coach says it; other days, two lines at the top.
     const heroHTML = st ? `<p class="app-cycle-line"><b>Day ${info.dayNum} of your cycle · ${esc(st.word)}.</b> ${PHASE_LINE[info.phase] || ''}</p>`
       : `<button type="button" class="app-card app-today-setup" data-go="cycle">Add your last period date to see your phase</button>`;
     const chLine = isToday && window.EBChallenges ? EBChallenges.homeLine() : '';
@@ -376,12 +410,13 @@
     if (weekSec && homeBody.contains(weekSec)) homeBody.after(weekSec);
     // Order: context (cycle) → do (today's checklist) → adjust (energy) → review (the week).
     const coach = isToday ? coachHTML({
-      first, phase: info ? info.phase : 'none', eaten, target, left: Math.round(left),
+      first, phase: info ? info.phase : 'none', dayNum: st ? info.dayNum : 0, phaseWord: st ? st.word : '',
+      eaten, target, left: Math.round(left),
       next: nm && !nm.missed ? nm.name : '', allDone: !nm,
       energy: energyFor(ds), challengeDone: !!(chLine && /ch-home-dot done/.test(chLine)),
     }) : '';
     page.querySelector('.app-home-body').innerHTML = `
-      ${heroHTML}
+      ${coach && st ? '' : heroHTML}
       ${coach}
       ${weightShown() && typeof currentWeightHTML === 'function' ? currentWeightHTML().replace('cycle-weight', 'cycle-weight app-home-weight') : ''}
       ${(homeSum = todaySumHTML(eaten, burned, target, cons.p, pTarget, isToday), weekCardHTML(eaten, target))}

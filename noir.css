@@ -1782,3 +1782,5 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-clover .clv.clv-lit .cl
 /* Home: where she is in her cycle, as two lines of text under the header (read-only, so not a card) */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-cycle-line { margin: 0 0 var(--s-3) !important; padding: 0 !important; font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; line-height: var(--lh-body) !important; color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-cycle-line b { font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
+/* Coach bubble: the cycle day as a small label above her line */
+html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble .coach-day { display: block; margin: 0 0 var(--s-1); font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-body); color: var(--c-ink-2) !important; }
