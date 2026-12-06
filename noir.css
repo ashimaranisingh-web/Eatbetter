@@ -1614,3 +1614,5 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle 
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-head h1 { margin: 0 !important; }
 /* One title style on every tab: same size, weight and line box, so switching tabs never moves anything */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) .app-page .app-head h1 { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-tight) !important; margin: 0 !important; }
+/* A mood face on the picked (white) date is drawn dark so it stays visible */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked .cycle-face { stroke: var(--c-btn-primary-text); color: var(--c-btn-primary-text); filter: none; }

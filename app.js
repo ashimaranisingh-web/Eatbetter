@@ -558,6 +558,7 @@
     const key = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][(d.getDay() + 6) % 7];
     if (currentDay !== key || selectedDateStr() !== ds) { currentDay = key; try { renderTabs(); } catch {} }
   }
+  window.sharedViewDate = () => sharedDs || dateToStr(new Date());
   function setSharedDate(ds) {
     sharedDs = !ds || ds === dateToStr(new Date()) ? null : ds;
     applySharedDate();
