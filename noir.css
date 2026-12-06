@@ -1126,7 +1126,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .nf-intro .nf-step { color: var(--c-ta
 .pb-own-link { display: block; margin: var(--s-4) 0 0; min-height: 44px; font-weight: var(--w-semibold); }
 /* Clover mark, top right of each page: that page's leaf lit, the rest dimmed */
 .app-band { position: relative; }
-.app-clover { position: absolute; top: 28px; right: 16px; width: 32px; height: 32px; pointer-events: none; z-index: 2; }
+.app-clover { position: absolute; top: 28px; right: var(--s-4); width: 32px; height: 32px; pointer-events: none; z-index: 2; }
 .app-clover svg { display: block; }
 .app-clover .clv-leaf { opacity: .28; transition: opacity .3s ease; }
 .app-clover .clv-leaf.on { opacity: 1; }
@@ -1149,7 +1149,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .cycle-setup-hint { color: var(--c-ink
 .ob-splash .ob-title.ob-splash-tag { animation-delay: 3.2s !important; }
 .ob-splash .ob-splash-cta { animation-delay: 3.6s !important; }
 /* Clover always pinned top right (Home had a rule pulling it into the page flow) */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-band > .app-clover { position: absolute !important; display: block !important; left: auto !important; right: 16px !important; bottom: auto !important; margin: 0 !important; width: 32px; height: 32px; }
+html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-band > .app-clover { position: absolute !important; display: block !important; left: auto !important; right: var(--s-4) !important; bottom: auto !important; margin: 0 !important; width: 32px; height: 32px; }
 /* One header for all four tabs: 16 above · 24 title line (20px, medium) · 16 below; content starts at 72px */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-band { padding-bottom: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head { box-sizing: border-box; min-height: 56px; padding: var(--s-4) var(--s-1) var(--s-4) var(--s-1) !important; margin: 0 !important; display: flex; align-items: center; }
@@ -1723,7 +1723,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-back-today { ba
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked:not(#_f) { background: var(--c-btn-primary) !important; box-shadow: none !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num) { color: var(--c-btn-primary-text) !important; }
 /* Clover: sits on a small dark glass circle (same-colour glass vanished on the gradient) so it reads on every day (same clover size; the circle adds 4px around it) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-clover { box-sizing: content-box; padding: var(--s-1); top: 24px; right: 12px; border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-clover { box-sizing: content-box; padding: var(--s-1); top: var(--s-5); right: var(--s-3); border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); }
 
 /* Seamless top on every main tab: a blur-only band behind the status bar that fades out,
    so content scrolling under it softens instead of hitting a hard edge. No colour of its own,
@@ -1768,3 +1768,8 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.activity-input,
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ob-body, .ob-top, .ob-foot, .modal, .app-sheet, .ch-sheet, .mood-sheet, .phase-popup, .talk-popup, .eb-cal, #flSheet .fl-sheet, #foodsSheet .fl-sheet, .as-sheet) { padding-left: var(--page-margin) !important; padding-right: var(--page-margin) !important; }
 /* The "Meals" picker in Add meal is a card: contents start at the card's padding */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.quick-pick-summary, .quick-pick) { padding-left: var(--card-padding) !important; padding-right: var(--card-padding) !important; }
+/* Title to content is --s-3 in every card that starts with a title (DESIGN_SYSTEM §11) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card):has(> .app-card-label:first-child, > .app-row:first-child > .app-card-label, > .ch-head:first-child) { row-gap: var(--s-3) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card) > :is(.app-card-label, .app-row, .ch-head):first-child { margin-top: 0 !important; margin-bottom: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekcard > .app-sum { margin-top: 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-log-card > .app-card-label:first-child { margin-bottom: var(--s-3) !important; }
