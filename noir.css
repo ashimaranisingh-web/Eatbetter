@@ -1716,3 +1716,5 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wkmini li.today
 
 /* §3 Dots: each day's own accent (set per dot by cycleAccentFor) */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-dot { background: var(--dot, var(--c-ink-off)) !important; box-shadow: none !important; }
+/* "Today" (back to today on Home): a secondary button on a main tab */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-back-today { background: var(--cy-glass) !important; color: var(--c-ink) !important; border-radius: 999px !important; }
