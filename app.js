@@ -366,14 +366,9 @@
       <div class="app-head-row app-head-top">
         <p class="app-date">${first ? `${esc(first)}’s ` : ''}${dayDate.toLocaleDateString(undefined, { weekday: 'long' })} · ${dayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${isToday ? '' : ` <button type="button" class="app-back-today" data-home-today>Today</button>`}</p>
       </div>`;
-    // Under the calendar: the cycle day, set big, and how she might feel.
-    const heroHTML = st ? `<div class="app-card app-hero-card">
-        <h1 class="hero-cycle" aria-label="Day ${info.dayNum} of your cycle, ${esc(meta.label === 'PMS' ? 'luteal phase (PMS)' : meta.label)}">
-          <span class="hero-num" aria-hidden="true">${info.dayNum}</span>
-          <span class="hero-stack" aria-hidden="true"><span class="hero-phase">${st.word}</span></span>
-        </h1>
-        <p class="app-hero-feel">${PHASE_LINE[info.phase] || ''}</p>
-      </div>` : `<button type="button" class="app-card app-today-setup" data-go="cycle">Add your last period date to see your phase</button>`;
+    // Read-only context, so no card: two lines at the top saying where she is in her cycle.
+    const heroHTML = st ? `<p class="app-cycle-line"><b>Day ${info.dayNum} of your cycle · ${esc(st.word)}.</b> ${PHASE_LINE[info.phase] || ''}</p>`
+      : `<button type="button" class="app-card app-today-setup" data-go="cycle">Add your last period date to see your phase</button>`;
     const chLine = isToday && window.EBChallenges ? EBChallenges.homeLine() : '';
     // The week card is a live element (Nutrition's code keeps it up to date):
     // lift it out before Home is redrawn, then put it back in its slot.
@@ -386,10 +381,10 @@
       energy: energyFor(ds), challengeDone: !!(chLine && /ch-home-dot done/.test(chLine)),
     }) : '';
     page.querySelector('.app-home-body').innerHTML = `
+      ${heroHTML}
       ${coach}
       ${weightShown() && typeof currentWeightHTML === 'function' ? currentWeightHTML().replace('cycle-weight', 'cycle-weight app-home-weight') : ''}
       ${(homeSum = todaySumHTML(eaten, burned, target, cons.p, pTarget, isToday), weekCardHTML(eaten, target))}
-      ${heroHTML}
       <div class="app-card app-shortcuts app-todaylist">
         <p class="app-card-label">${isToday ? 'Today' : dayDate.toLocaleDateString(undefined, { weekday: 'long' })}</p>
         ${!isToday ? dayFoodHTML(ds, target) : nm ? `<div class="app-today-next" data-go="food" role="button" tabindex="0" aria-label="${nm.now ? 'Now' : 'Up next'}: ${esc(nm.name)}">

@@ -1779,3 +1779,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-head 
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-head .app-clover { position: absolute !important; right: 0 !important; top: 50% !important; translate: 0 -50%; margin: 0 !important; }
 /* Home is the overview: the whole clover is lit (each tab still lights only its own leaf) */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-clover .clv.clv-lit .clv-piece { opacity: 1 !important; }
+/* Home: where she is in her cycle, as two lines of text under the header (read-only, so not a card) */
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-cycle-line { margin: 0 0 var(--s-3) !important; padding: 0 !important; font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; line-height: var(--lh-body) !important; color: var(--c-ink-2) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-cycle-line b { font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
