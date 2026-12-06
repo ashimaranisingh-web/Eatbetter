@@ -2268,8 +2268,8 @@
 
 <!-- 8. Normal & PMS tabs -->
 <div class="mode-toggle-bar" id="modeToggleBar">
-  <button type="button" class="mode-btn active" id="btnNormal" onclick="setMode(false, true)">Normal</button>
-  <button type="button" class="mode-btn" id="btnPMS" onclick="setMode(true, true)">PMS</button>
+  <button type="button" class="mode-btn active" id="btnNormal" onclick="choosePMS(false)">Normal</button>
+  <button type="button" class="mode-btn" id="btnPMS" onclick="choosePMS(true)">PMS</button>
 </div>
 <p class="mode-note" id="modeNote"></p>
 
@@ -6488,6 +6488,30 @@ function modeSubtitle(pms) {
   const deficit = TDEE - TARGETS.cal;
   return `${TARGETS.cal.toLocaleString()} cal · ${TARGETS.p}g protein` +
     (deficit > 0 ? ` · ${deficit} cal deficit · ${r2(deficit * 7 / CAL_PER_KG)}kg/week` : '');
+}
+
+// PMS days = the luteal phase. First PMS day on or after a date (today if she's in it already).
+function firstPMSDay(fromStr) {
+  const start = getCycleStart(); if (!start) return null;
+  const d = new Date(fromStr + 'T00:00');
+  for (let i = 0; i < 60; i++) {
+    const ds = dateToStr(d), info = getPhaseForDate(ds, start);
+    if (info && info.phase === 'luteal') return ds;
+    d.setDate(d.getDate() + 1);
+  }
+  return null;
+}
+// Normal / PMS switch. PMS jumps the strip to the first PMS day, so the plan and the
+// colour show the days it's made for; Normal comes back to today.
+function choosePMS(on) {
+  setMode(on, true);
+  const today = todayStr(), target = on ? (firstPMSDay(today) || today) : today;
+  const cell = document.querySelector(`#cycleSection .cycle-day-cell[data-date="${target}"]`);
+  if (cell) { scrollCycleTo(cell); cell.click(); }
+  if (on && window.EB && EB.toast) {
+    const when = target === today ? 'today' : 'from ' + new Date(target + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+    EB.toast(`PMS plan for your PMS days (${when}): ${PMS_TARGETS.cal.toLocaleString()} cal a day and comforting meals.`);
+  }
 }
 
 function setMode(pms, manual) {

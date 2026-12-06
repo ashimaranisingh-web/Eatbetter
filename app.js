@@ -229,7 +229,12 @@
     // Cycle colours (design/cycle-theme.js) for the day this tab is showing:
     // the date picked on the strip, else today. Dev preview: ?cycleday=N.
     const seen = viewedDate();
-    const c = (seen === todayStr() && devCycleDay()) || cycleDayInfo(seen);   // the preview only stands in for today
+    let c = (seen === todayStr() && devCycleDay()) || cycleDayInfo(seen);   // the preview only stands in for today
+    // On Nutrition with the PMS plan on, the page wears the PMS colour even on a non-PMS date
+    if (active === 'food' && typeof isPMSMode === 'function' && isPMSMode()) {
+      const vi = phaseOf(seen);
+      if (!vi || vi.phase !== 'luteal') { const p = typeof firstPMSDay === 'function' && firstPMSDay(seen); if (p) c = cycleDayInfo(p) || c; }
+    }
     // On <html>, not <body>: --c-tap and --c-ink-2 are defined on :root from the --cy-* values,
     // so the day's colours must be set at that same level for the roles to follow them.
     const root = document.documentElement;
