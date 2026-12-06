@@ -1494,15 +1494,14 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-link, .app-o
 /* ═══ DESIGN SYSTEM (design/DESIGN_SYSTEM.md) — last layer, wins over everything above ═══
    Every value comes from design/tokens.css; cycle colours from design/cycle-theme.js. */
 
-/* §2 + §4 Gradients: full on Home, whisper on Nutrition and Fitness, none on Menstruation */
+/* §2 + §4 Gradients: full on Home; a very subtle one, the same on Menstruation, Nutrition and Fitness */
 html.noir:has(body[data-tab]) { background: var(--c-page) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)[data-tab="home"] {
   background: linear-gradient(in oklab 180deg, var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px, var(--cy-abyss) 480px, var(--c-page) 820px) no-repeat, var(--c-page) !important;
 }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is([data-tab="food"], [data-tab="fitness"]) {
-  background: linear-gradient(in oklab 180deg, color-mix(in oklab, var(--cy-deep) 45%, var(--cy-abyss)) 0px, var(--cy-abyss) 180px, var(--c-page) 520px) no-repeat, var(--c-page) !important;
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is([data-tab="cycle"], [data-tab="food"], [data-tab="fitness"]) {
+  background: linear-gradient(in oklab 180deg, var(--cy-abyss) 0px, color-mix(in oklab, var(--cy-abyss) 50%, var(--c-page)) 160px, var(--c-page) 360px) no-repeat, var(--c-page) !important;
 }
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)[data-tab="cycle"] { background: var(--c-page) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)[data-tab] :is(.container, .app-page, .app-band, .app-head, #cycleSection) { background: transparent !important; }
 
 /* §5 Surfaces on the main tabs: glass cards with a thin bright edge; glass tiles and chips */
@@ -1628,3 +1627,5 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle 
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) #pageCycle .app-cycle-card .cyc-history .app-period-list > li:last-child { padding-bottom: var(--s-1) !important; }
 /* Home's header is the same as the other tabs' */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-head h1 { margin: 0 !important; }
+/* One title style on every tab: same size, weight and line box, so switching tabs never moves anything */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f) .app-page .app-head h1 { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; line-height: var(--lh-tight) !important; margin: 0 !important; }

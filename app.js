@@ -916,7 +916,7 @@
     const runs = info ? phaseRuns(ds) : [];
     const cur = runs[0], short = d => fmtDay(new Date(d + 'T00:00'));
     const left = cur ? Math.round((new Date(cur.end) - new Date(ds)) / 86400000) + 1 : 0;
-    sub.innerHTML = meta
+    if (sub) sub.innerHTML = meta
       ? `<span class="app-hero-line"><b>Day ${info.dayNum}</b> · ${PHASE_NAME[info.phase]}${isToday ? '' : ` · ${short(ds)}`}</span>`
       : '';   // no cycle yet: the hint sits under the date input instead
     // "13–15 Nov", or "29 Nov – 3 Dec" across months.
@@ -1272,7 +1272,7 @@
 
     // Menstruation
     const cyc = mk('pageCycle');
-    cyc.innerHTML = `<header class="app-head"><h1>Menstruation</h1><p class="subtitle app-cycle-sub"></p></header>
+    cyc.innerHTML = `<header class="app-head"><div class="app-head-row"><h1>Menstruation</h1></div></header>
       <div class="app-shared"></div><div class="app-cycle-insight"></div><div class="app-cycle-body"></div>`;
     // "PMS week done" lives with the cycle, at the top of the Menstruation sheet.
     cyc.querySelector('.app-cycle-body').before($('survivalBadgeSection'));

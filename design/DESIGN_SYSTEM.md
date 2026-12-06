@@ -14,8 +14,7 @@ The single source of truth. Values live in `design/tokens.css`; cycle colours co
 | Screen | Colour level | Why |
 |---|---|---|
 | Home | **Full gradient** (section 4) | The first fold answers "where am I today?" |
-| Nutrition, Fitness | **Whisper gradient** (section 4) | Browsing and choosing; a hint keeps the app feeling like one family |
-| Menstruation | **No gradient** (`--c-page`) | The calendar dots and hormone chart already show the phase; a gradient would compete with the chart colours |
+| Menstruation, Nutrition, Fitness | **Whisper gradient** (section 4), the same on all three | A very subtle hint keeps the app feeling like one family without competing with the content |
 | Tasks: modals, sheets, Add/Edit meal, logging, onboarding, Account/settings | **No gradient** (`--c-page`) | Focus on the task |
 
 Cards, buttons and text follow the "main tabs" column in sections 5 and 7 on all four tabs, whatever their colour level.
@@ -56,11 +55,12 @@ background: linear-gradient(in oklab 180deg,
   var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px,
   var(--cy-abyss) 480px, var(--c-page) 820px) no-repeat, var(--c-page);
 ```
-**Whisper (Nutrition, Fitness):** starts already deep and sinks the same way.
+**Whisper (Menstruation, Nutrition, Fitness):** very subtle: the darkest cycle shade fading to black over 360px.
 ```
 background: linear-gradient(in oklab 180deg,
-  color-mix(in oklab, var(--cy-deep) 45%, var(--cy-abyss)) 0px,
-  var(--cy-abyss) 180px, var(--c-page) 520px) no-repeat, var(--c-page);
+  var(--cy-abyss) 0px,
+  color-mix(in oklab, var(--cy-abyss) 50%, var(--c-page)) 160px,
+  var(--c-page) 360px) no-repeat, var(--c-page);
 ```
 Both scroll with the content and never sit behind the tab bar.
 
