@@ -1699,7 +1699,9 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head span:first-
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger], .reset-btn) { color: var(--c-ink) !important; background: transparent !important; }
 
 /* §5 Tab bar: blur; active pill; icon and label of each tab share one colour */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-tabbar, .eb-tabbar-pill) { background: var(--c-tabbar) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar { background: var(--c-tabbar) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: none !important; }
+/* one layer only: the row of tabs sits on the bar's background (two layers left a lighter strip below) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill { background: transparent !important; box-shadow: none !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button { color: var(--c-ink-2) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) { background: var(--cy-glass-strong) !important; color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .eb-tabbar-pill button :is(span, svg) { color: inherit !important; }
@@ -1718,3 +1720,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wkmini li.today
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .cycle-dot { background: var(--dot, var(--c-ink-off)) !important; box-shadow: none !important; }
 /* "Today" (back to today on Home): a secondary button on a main tab */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-back-today { background: var(--cy-glass) !important; color: var(--c-ink) !important; border-radius: 999px !important; }
+/* Picked date on the strip: the "selected" style (DESIGN_SYSTEM §7), so it stands out on black and on the gradient */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked:not(#_f) { background: var(--c-btn-primary) !important; box-shadow: none !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num) { color: var(--c-btn-primary-text) !important; }

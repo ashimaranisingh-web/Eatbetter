@@ -4630,7 +4630,10 @@ function renderCycleCalendar() {
     // Measured, so changing the cell spacing never breaks "centre on today".
     const cellsEl = wrap.querySelectorAll('.cycle-day-cell');
     const cellW = cellsEl.length > 1 ? cellsEl[1].offsetLeft - cellsEl[0].offsetLeft : 48;
-    const offset = todayIdx * cellW - (wrap.clientWidth / 2) + cellW / 2;
+    // Centre on the picked day if this tab has one, else on today.
+    const picked = wrap.querySelector('.cycle-day-cell.picked');
+    const idx = picked ? [...cellsEl].indexOf(picked) : todayIdx;
+    const offset = idx * cellW - (wrap.clientWidth / 2) + cellW / 2;
     wrap.scrollLeft = Math.max(0, offset);
     updateCycleMonth();
     wrap.addEventListener('scroll', updateCycleMonth, { passive: true });
