@@ -549,6 +549,22 @@
 
   // ── The day's log: opened from a button, edited as a draft, kept on Save ──
   let cycleDate = null, logDraft = null;   // cycleDate: the day picked on the strip (null = today)
+  // One date for Menstruation, Nutrition and Fitness: picking a day on any of them
+  // picks it on all three (null = today). Home keeps its own week view.
+  let sharedDs = null;
+  function applySharedDate() {
+    const today = dateToStr(new Date()), ds = sharedDs || today;
+    cycleDate = sharedDs;
+    const d = new Date(ds + 'T00:00');
+    const monday = x => { const m = new Date(x); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return m; };
+    viewWeekOffset = Math.round((monday(d) - monday(new Date())) / (7 * 86400000));
+    const key = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][(d.getDay() + 6) % 7];
+    if (currentDay !== key || selectedDateStr() !== ds) { currentDay = key; try { renderTabs(); } catch {} }
+  }
+  function setSharedDate(ds) {
+    sharedDs = !ds || ds === dateToStr(new Date()) ? null : ds;
+    applySharedDate();
+  }
   const viewDs = () => cycleDate || dateToStr(new Date());
   function draftFor(ds) {
     const d = dayLog()[ds] || {};
@@ -943,7 +959,7 @@
     const cell = e.target.closest('#cycleSection .cycle-day-cell'); if (!cell || !cell.dataset.date) return;
     e.stopPropagation(); e.preventDefault();
     const ds = cell.dataset.date;
-    cycleDate = ds === dateToStr(new Date()) ? null : ds;
+    setSharedDate(ds);
     if (logDraft && logDraft.ds !== ds) logDraft = null;
     renderCyclePage(); applyTint();
   }, true);
@@ -2108,10 +2124,8 @@
     const cell = e.target.closest('#cycleSection .cycle-day-cell'); if (!cell || !cell.dataset.date) return;
     e.stopPropagation(); e.preventDefault();
     // Any date, past or ahead: move to its week, then open that day.
-    const d = new Date(cell.dataset.date + 'T00:00');
-    const monday = x => { const m = new Date(x); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return m; };
-    viewWeekOffset = Math.round((monday(d) - monday(new Date())) / (7 * 86400000));
-    switchDay(WEEK[(d.getDay() + 6) % 7]); markPicked(); applyTint();
+    setSharedDate(cell.dataset.date);
+    switchDay(currentDay); markPicked(); applyTint();
   }, true);
 
   function closeOverlays() {
@@ -2163,7 +2177,9 @@
     if (!initial && tab !== active) window.EBAnalytics && EBAnalytics.track('tab_viewed', { tab });
     if (tab !== 'home' && active === 'home' && homeDs) { homeDs = null; currentDay = todayKey(); try { renderTabs(); } catch {} }
     // Home and Menstruation always show this week; Nutrition / Fitness keep the week she picked.
-    if ((tab === 'home' || tab === 'cycle') && viewWeekOffset) { viewWeekOffset = 0; currentDay = todayKey(); try { renderTabs(); } catch {} }
+    // Home shows this week; Menstruation, Nutrition and Fitness all show the one shared date.
+    if (tab === 'home' && viewWeekOffset) { viewWeekOffset = 0; currentDay = todayKey(); try { renderTabs(); } catch {} }
+    if (tab === 'cycle' || tab === 'food' || tab === 'fitness') applySharedDate();
     active = tab;
     document.body.dataset.tab = tab;
     PAGES.forEach(t => { pageEl(t).hidden = t !== tab; });
@@ -2238,7 +2254,7 @@
     if (t.closest('[data-cyclog-cancel]')) { logDraft = null; return renderCyclePage(); }
     if (t.closest('[data-cyclog-save]')) { saveLog(); return renderCyclePage(); }
     const cd = t.closest('[data-cyclog-day]');
-    if (cd) { const x = cd.dataset.cyclogDay; cycleDate = x === dateToStr(new Date()) ? null : x; logDraft = draftFor(x); return renderCyclePage(); }
+    if (cd) { const x = cd.dataset.cyclogDay; setSharedDate(x); logDraft = draftFor(x); return renderCyclePage(); }
     if (logDraft) {
       const d = logDraft;
       if (t.closest('[data-cyclog-start]')) { d.start = !d.start; return syncLogSheet(); }
