@@ -1101,7 +1101,7 @@
       const q = e.target.closest('[data-q]'); toggleQuick(false); if (!q) return;
       const k = q.dataset.q;
       if (k === 'luna') go('chat');
-      if (k === 'food') { if (window.EBMeals) EBMeals.openSearch(); }
+      if (k === 'food') { go('food'); if (window.EBFoodLog) EBFoodLog.focusSearch(); }
       if (k === 'workout') workoutSheet();
       if (k === 'period') periodSheet();
     });
@@ -2233,7 +2233,7 @@
     const tb = t.closest('[data-time]');
     if (tb) { setTime(selectedDateStr(), +tb.dataset.time); window.EBAnalytics && EBAnalytics.track('time_logged'); return repaint(); }
     const fi = t.closest('[data-food-idea]');
-    if (fi) { if (window.EBFoodLog) { go('food'); EBFoodLog.focusSearch(fi.dataset.ideaSlot || null, fi.dataset.foodIdea, { cal: +fi.dataset.ideaCal || null }); } else if (window.EBMeals) EBMeals.openSearch(fi.dataset.foodIdea); return; }
+    if (fi) { if (window.EBFoodLog) { go('food'); EBFoodLog.focusSearch(fi.dataset.ideaSlot || null, fi.dataset.foodIdea, { cal: +fi.dataset.ideaCal || null }); } return; }
     if (t.closest('[data-cyclog-open]')) { logDraft = draftFor(viewDs()); return renderCyclePage(); }
     if (t.closest('[data-cyclog-cancel]')) { logDraft = null; return renderCyclePage(); }
     if (t.closest('[data-cyclog-save]')) { saveLog(); return renderCyclePage(); }
@@ -2273,7 +2273,7 @@
       return;
     }
     if (t.closest('[data-food-search]')) {
-      if (window.EBFoodLog) { go('food'); EBFoodLog.focusSearch(); } else if (window.EBMeals) EBMeals.openSearch();
+      go('food'); if (window.EBFoodLog) EBFoodLog.focusSearch();
     }
   }
 

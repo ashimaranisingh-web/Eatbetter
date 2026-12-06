@@ -2268,59 +2268,6 @@
 
 
 
-<!-- Add Meal Modal -->
-<div class="modal-overlay" id="addMealModal">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <p class="modal-title">Add a meal</p>
-
-    <details class="quick-pick-acc" id="quickPickAcc">
-      <summary class="quick-pick-summary">
-        <span>Quick pick from the week</span>
-        <span class="quick-pick-caret">▾</span>
-      </summary>
-      <div class="quick-pick">
-        <input type="text" class="modal-input quick-pick-search" id="quickPickSearch" placeholder="Search ingredients (e.g. dosa, paneer, banana)…">
-        <div class="quick-pick-list" id="quickPickList"></div>
-      </div>
-    </details>
-
-    <p class="modal-label">Meal name</p>
-    <input type="text" class="modal-input" id="newMealTitle" placeholder="e.g. Dal rice + curd">
-
-    <p class="modal-label">When did you eat it?</p>
-    <div class="slot-picker" id="newMealSlotPicker">
-      <button type="button" class="slot-chip" data-slot="breakfast">🍳 Breakfast</button>
-      <button type="button" class="slot-chip" data-slot="lunch">🍚 Lunch</button>
-      <button type="button" class="slot-chip" data-slot="snack">🥔 Snack</button>
-      <button type="button" class="slot-chip" data-slot="dinner">🌙 Dinner</button>
-    </div>
-
-    <p class="modal-label">Calories</p>
-    <input type="number" class="modal-input" id="newMealCal" placeholder="Calories">
-    <p class="ai-status" id="aiStatus"></p>
-
-    <p class="modal-label">Macros (optional)</p>
-    <div class="modal-row-5">
-      <input type="number" class="modal-input" id="newMealP" placeholder="P (g)">
-      <input type="number" class="modal-input" id="newMealC" placeholder="C (g)">
-      <input type="number" class="modal-input" id="newMealF" placeholder="F (g)">
-      <input type="number" class="modal-input" id="newMealFib" placeholder="Fib (g)">
-    </div>
-    <p class="modal-macro-label">Protein · Carbs · Fat · Fiber</p>
-
-    <label style="display:flex; align-items:center; gap:var(--s-2); margin:var(--s-1) 0 var(--s-4); font-size:var(--t-small); color:var(--c-ink-2); cursor:pointer;">
-      <input type="checkbox" id="newMealSaveToDropdown" style="width:18px; height:18px; accent-color:var(--c-tap); flex-shrink:0; cursor:pointer;">
-      Also save this as a permanent option in the ingredient dropdowns
-    </label>
-
-    <div class="modal-actions">
-      <button class="modal-cancel" id="addMealCancel">Cancel</button>
-      <button class="modal-save" id="addMealSave">Add meal</button>
-    </div>
-  </div>
-</div>
-
 <!-- Edit Meal Modal -->
 <div class="modal-overlay" id="editMealModal">
   <div class="modal edit-modal">
@@ -3402,10 +3349,6 @@ function renderPanel(day) {
   return `<div class="day-panel active" id="panel-${day}">
     ${pmsBanner}
     ${mealsHtml}
-    <button type="button" class="add-meal-btn" id="addMealBtn">
-      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg>
-      Add a meal
-    </button>
     <div class="day-totals">
       <div><p class="tot-label">Calories</p><p class="tot-val">${totals.cal.toLocaleString()}</p></div>
       <div><p class="tot-label">Protein</p><p class="tot-val">${totals.p}g</p></div>
@@ -3531,228 +3474,11 @@ function attachHandlers() {
     });
   });
 
-  const addBtn = document.getElementById('addMealBtn');
-  if (addBtn) addBtn.addEventListener('click', openAddModal);
-
   document.querySelectorAll('[data-edit-meal]').forEach(btn => {
     btn.addEventListener('click', () => openEditModal(btn.dataset.editMeal));
   });
 }
 
-function openAddModal(preSlot) {
-  ['newMealTitle','newMealCal','newMealP','newMealC','newMealF','newMealFib'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = '';
-  });
-  document.getElementById('newMealSaveToDropdown').checked = false;
-  document.getElementById('aiStatus').textContent = '';
-  document.getElementById('quickPickSearch').value = '';
-  renderQuickPick('');
-  // Pre-select the slot chip if opened from a specific slot's "+ Add a meal".
-  selectedCustomSlot = (preSlot && typeof preSlot === 'string') ? preSlot : null;
-  document.querySelectorAll('#newMealSlotPicker .slot-chip').forEach(ch => {
-    ch.classList.toggle('selected', ch.dataset.slot === selectedCustomSlot);
-  });
-  document.getElementById('addMealModal').classList.add('open');
-}
-
-function renderQuickPick(searchTerm) {
-  const term = (searchTerm || '').trim().toLowerCase();
-  const container = document.getElementById('quickPickList');
-  if (!container) return;
-
-  // Group 1 — every ingredient from the slot dropdowns (deduped by name, since
-  // several appear in both the main and snack lists).
-  const seen = new Set();
-  const ingItems = [];
-  [...INGREDIENTS, ...SNACK_INGREDIENTS, ...getCustomIngredients()].forEach(ing => {
-    const key = ing.name.toLowerCase();
-    if (seen.has(key)) return;
-    seen.add(key);
-    if (!term || key.includes(term)) {
-      ingItems.push({
-        item: { n: ing.name, cal: ing.cal, p: ing.p, c: ing.c, f: ing.f, fib: ing.fib || 0 },
-        mealTitle: ing.unit
-      });
-    }
-  });
-
-  // Groups 2..n — items from each day's planned meals.
-  const byDay = {};
-  DAY_ORDER.forEach(d => {
-    byDay[d] = [];
-    MEAL_PLAN[d].meals.forEach(meal => {
-      (meal.items || []).forEach(it => {
-        if (!term || it.n.toLowerCase().includes(term)) {
-          byDay[d].push({ item: it, mealTitle: meal.title });
-        }
-      });
-    });
-  });
-
-  const totalCount = ingItems.length + DAY_ORDER.reduce((s2,d) => s2 + byDay[d].length, 0);
-  if (totalCount === 0) {
-    container.innerHTML = `<p class="quick-pick-empty">No items match "${escapeHtml(term)}". Try a different word — or enter manually below.</p>`;
-    return;
-  }
-
-  const renderGroup = (label, arr) => {
-    if (arr.length === 0) return '';
-    let h = `<div class="quick-pick-day"><p class="quick-pick-day-label">${escapeHtml(label)}</p>`;
-    arr.forEach(({item, mealTitle}) => {
-      const cal = itemCal(item);
-      const macros = `
-        <span class="pill pill-p">P ${item.p}g</span>
-        <span class="pill pill-c">C ${item.c}g</span>
-        <span class="pill pill-f">F ${item.f}g</span>
-        ${item.fib ? `<span class="pill pill-fib">Fib ${item.fib}g</span>` : ''}`;
-      h += `<button type="button" class="quick-pick-item" data-meal-title="${escapeHtml(mealTitle)}" data-item-name="${escapeHtml(item.n)}" data-cal="${cal}" data-p="${item.p}" data-c="${item.c}" data-f="${item.f}" data-fib="${item.fib || 0}">
-        <span class="quick-pick-item-top">
-          <span class="quick-pick-item-name">${escapeHtml(item.n)}</span>
-          <span class="quick-pick-item-cal">${cal} cal · ${escapeHtml(mealTitle)}</span>
-        </span>
-        <span class="quick-pick-item-macros">${macros}</span>
-        <span class="quick-pick-qty">
-          <button type="button" class="quick-pick-qty-btn" data-qty="0.5">½×</button>
-          <button type="button" class="quick-pick-qty-btn" data-qty="1">+1</button>
-          <button type="button" class="quick-pick-qty-btn" data-qty="2">+2</button>
-          <button type="button" class="quick-pick-qty-btn" data-qty="3">+3</button>
-        </span>
-      </button>`;
-    });
-    return h + `</div>`;
-  };
-
-  let html = renderGroup('Ingredients', ingItems);
-  DAY_ORDER.forEach(d => { html += renderGroup(DAY_NAMES[d], byDay[d]); });
-  container.innerHTML = html;
-
-  container.querySelectorAll('.quick-pick-item').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      if (e.target.classList.contains('quick-pick-qty-btn')) return;
-      container.querySelectorAll('.quick-pick-item.expanded').forEach(o => { if (o !== btn) o.classList.remove('expanded'); });
-      btn.classList.toggle('expanded');
-    });
-  });
-
-  container.querySelectorAll('.quick-pick-qty-btn').forEach(qbtn => {
-    qbtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!selectedCustomSlot) {
-        document.getElementById('aiStatus').textContent = 'Pick when you ate it (breakfast / lunch / snack / dinner) before adding.';
-        document.getElementById('aiStatus').className = 'ai-status error';
-        return;
-      }
-      const itemBtn = qbtn.closest('.quick-pick-item');
-      const qty = parseFloat(qbtn.dataset.qty);
-      const itemName = itemBtn.dataset.itemName;
-      const mealTitle = itemBtn.dataset.mealTitle;
-      const r1 = (n) => Math.round(n * 10) / 10;
-      const cal = Math.round(parseFloat(itemBtn.dataset.cal) * qty);
-      const p = r1(parseFloat(itemBtn.dataset.p) * qty);
-      const c = r1(parseFloat(itemBtn.dataset.c) * qty);
-      const f = r1(parseFloat(itemBtn.dataset.f) * qty);
-      const fib = r1(parseFloat(itemBtn.dataset.fib) * qty);
-
-      const qtyLabel = qty === 1 ? '' : qty === 0.5 ? '½ ' : `${qty}× `;
-      const niceTitle = `${qtyLabel}${itemName}`;
-
-      // FIX: this used to write to the separate legacy custom-meal store,
-      // which the weekly total only re-adds via a same-day dedupe heuristic
-      // (matching name+cal against the slot log). That heuristic could
-      // false-positive and silently drop a real entry — e.g. a Quick Pick add
-      // that happened to share a name+cal with something already logged that
-      // day. Writing straight into the slot log (like every other add path)
-      // removes the split storage entirely, so there's nothing left to dedupe.
-      const ds3 = selectedDateStr();
-      const meal = { name: niceTitle, qty: `${mealTitle} — ${qty}× portion`, cal, p, c, f, fib };
-      const log3 = getSlotLog(ds3);
-      if (!Array.isArray(log3[selectedCustomSlot])) log3[selectedCustomSlot] = log3[selectedCustomSlot] ? [log3[selectedCustomSlot]] : [];
-      log3[selectedCustomSlot].push(meal);
-      setSlotLog(ds3, log3);
-
-      document.getElementById('addMealModal').classList.remove('open');
-      renderSlotSection();
-      renderTracker();
-      renderWeeklyTracker();
-      renderTabs();
-    });
-  });
-}
-
-document.getElementById('quickPickSearch').addEventListener('input', (e) => {
-  renderQuickPick(e.target.value);
-});
-
-document.getElementById('addMealCancel').addEventListener('click', () => {
-  document.getElementById('addMealModal').classList.remove('open');
-});
-
-document.getElementById('addMealModal').addEventListener('click', (e) => {
-  if (e.target === document.getElementById('addMealModal'))
-    document.getElementById('addMealModal').classList.remove('open');
-});
-
-
-document.getElementById('addMealSave').addEventListener('click', () => {
-  const title = document.getElementById('newMealTitle').value.trim();
-  const desc = '';
-  const cal = parseInt(document.getElementById('newMealCal').value) || 0;
-  const p = parseInt(document.getElementById('newMealP').value) || 0;
-  const c = parseInt(document.getElementById('newMealC').value) || 0;
-  const f = parseInt(document.getElementById('newMealF').value) || 0;
-  const fib = parseInt(document.getElementById('newMealFib').value) || 0;
-
-  if (!title) {
-    document.getElementById('aiStatus').textContent = 'Please enter a meal name.';
-    document.getElementById('aiStatus').className = 'ai-status error';
-    return;
-  }
-  if (!selectedCustomSlot) {
-    document.getElementById('aiStatus').textContent = 'Pick when you ate it (breakfast / lunch / snack / dinner).';
-    document.getElementById('aiStatus').className = 'ai-status error';
-    return;
-  }
-
-  // Custom meals now log into the chosen slot, exactly like an ingredient, so
-  // an added breakfast shows UNDER breakfast — not in a separate bottom card.
-  const ds = selectedDateStr();
-  const meal = { name: title, qty: desc || '', cal, p, c, f, fib };
-  const log = getSlotLog(ds);
-  if (!Array.isArray(log[selectedCustomSlot])) log[selectedCustomSlot] = log[selectedCustomSlot] ? [log[selectedCustomSlot]] : [];
-  log[selectedCustomSlot].push(meal);
-  setSlotLog(ds, log);
-
-  if (document.getElementById('newMealSaveToDropdown').checked) {
-    const customIngs = getCustomIngredients();
-    customIngs.push({ id: 'custom-ing-' + Date.now(), name: title, unit: '1 serving', cal, p, c, f, fib });
-    setCustomIngredients(customIngs);
-  }
-
-  document.getElementById('addMealModal').classList.remove('open');
-  // Clear the form so the next custom meal starts blank.
-  ['newMealTitle','newMealCal','newMealP','newMealC','newMealF','newMealFib'].forEach(id => {
-    const el = document.getElementById(id); if (el) el.value = '';
-  });
-  selectedCustomSlot = null;
-  document.querySelectorAll('#newMealSlotPicker .slot-chip').forEach(ch => ch.classList.remove('selected'));
-  const saveToggle = document.getElementById('newMealSaveToDropdown');
-  if (saveToggle) saveToggle.checked = false;
-  const st = document.getElementById('aiStatus'); if (st) { st.textContent=''; st.className='ai-status'; }
-  renderSlotSection();
-  renderTracker();
-  renderWeeklyTracker();
-  renderTabs();
-});
-
-// Which slot a new custom meal will be filed under.
-let selectedCustomSlot = null;
-document.querySelectorAll('#newMealSlotPicker .slot-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    selectedCustomSlot = chip.dataset.slot;
-    document.querySelectorAll('#newMealSlotPicker .slot-chip').forEach(c => c.classList.remove('selected'));
-    chip.classList.add('selected');
-  });
-});
 
 function openEditModal(mealId) {
   editingMealId = mealId;
@@ -5962,11 +5688,7 @@ function renderSlotSection() {
         </div>`).join('')}
     </div>` : '';
 
-  const addCustomBtn = `
-    <button class="add-meal-btn" onclick="openAddMeal()" style="width:100%;text-align:center;margin-top:var(--s-1)">
-      + Add a custom meal
-    </button>`;
-  el.innerHTML = `<div class="slot-section">${slots}${legacyCard}${addCustomBtn}</div>`;
+  el.innerHTML = `<div class="slot-section">${slots}${legacyCard}</div>`;
  
   // Keep the weekly counter and day dots in lockstep with the meal log —
   // several mutation paths used to skip these and left stale numbers.
@@ -6225,9 +5947,6 @@ function deleteCustomMealSlot(idx) {
 // FIX: paired with the "Custom meal" card checkbox added above — this was
 // entirely missing before, so the checkbox had nothing to call.
 
-function openAddMeal(preSlot) {
-  openAddModal(preSlot);
-}
 
 
 // NOTE: this is the ONLY renderWeeklyTracker in the file now. The earlier
