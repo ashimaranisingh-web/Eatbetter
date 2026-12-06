@@ -2,15 +2,6 @@
 /* ── Light theme ─────────────────────────────────────────────────────
    The meal plan was built dark-only on CSS variables, so light mode is
    mostly a token swap. The few hard-coded dark tints are overridden below. */
-:root[data-theme="light"] body.pms-mode {
-  --accent: #d0237f;
-  --accent-light: #b61c6e;
-  --accent-dim: #fbe5f0;
-  --counter-bg: #ffffff;
-  --success: #d0237f;
-  --success-light: #b61c6e;
-  --success-dim: #fbe5f0;
-}
 :root[data-theme="light"] .tracker.is-stuck { box-shadow: 0 10px 24px -10px rgba(0,0,0,0.18), 0 2px 0 0 var(--accent-dim); }
 :root[data-theme="light"] .insight-card.menstrual,
 :root[data-theme="light"] .daily-msg-card.menstrual  { background: #fcebec; }
@@ -420,7 +411,6 @@ body.has-tabs .day-tabs-inner { max-width: none; }
 .app-muted { font-size: 14px; color: var(--text-secondary); margin: 0; }
 /* Day name is already on the selected day tab */
 body.has-tabs #trackerDayLabel { display: none; }
-body.has-tabs .tracker-head { justify-content: space-between; }
 
 /* Day card: maintenance top-left, planned deficit/surplus top-right */
 .tracker-stat { display: grid; gap: 1px; }
@@ -674,12 +664,11 @@ body.has-tabs .pf-body { padding-bottom: calc(var(--tabbar-h) + 40px); }
 .app-food-search { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px); }
 /* Profile as a tab page: big left title like Home / Food / Fitness */
 body.has-tabs .pf .ob-top [data-pf="close"], body.has-tabs .pf .ob-top > span { display: none; }
-body.has-tabs .pf .ob-top { padding: 16px 20px 0; min-height: 0; }
 body.has-tabs .pf .pf-title { text-align: left; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 
 /* ── Profile opens from the Home avatar: back arrow returns, tab bar hides ── */
 body.has-tabs .pf .ob-top [data-pf="close"] { display: grid !important; visibility: visible !important; }
-body.has-tabs .pf .ob-top { padding: 8px 12px 0; gap: 4px; }
+body.has-tabs .pf .ob-top { padding: 16px 20px 0; min-height: 0; padding: 8px 12px 0; gap: 4px; }
 .app-head-top { align-items: flex-start; }
 
 /* Tabs: four labels incl. "Menstruation" */
@@ -779,7 +768,6 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
 .app-tip p .app-tag, .app-phase-row > p .app-tag { margin: 2px 0 0; justify-self: start; }
 
 /* Home: cycle day beside the date; week Reset removed; one-row Up next */
-#pageHome .week-reset-ghost { display: none; }
 .app-next-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .app-next-text .app-next-name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -797,7 +785,6 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
 /* Home "Today" card: Eaten, Burned, then Up next */
 .app-today { gap: 0 !important; padding: 8px 16px !important; }
 .app-today-next { display: flex; align-items: center; gap: 12px; padding: 14px 0 8px; margin-top: 6px; border-top: 1px solid var(--card-stroke); cursor: pointer; }
-.app-today-next .app-opt-btn { padding: 0 16px; min-width: 0; }
 /* Cycle "what to expect" card under This week */
 
 /* ── Home: mode-coloured gradient at the top (green Normal, pink PMS) ── */
@@ -827,7 +814,7 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
 .app-today { padding: 4px 14px !important; }
 .app-today-next { padding: 10px 0 6px; margin-top: 4px; }
 .app-next-text { gap: 0; }
-.app-today-next .app-opt-btn { min-height: 34px; }
+.app-today-next .app-opt-btn { padding: 0 16px; min-width: 0; min-height: 34px; }
 
 /* ── Home: energy is the black contrast card; This week goes white ── */
 #pageHome .week-card {
@@ -889,10 +876,9 @@ body.has-tabs[data-tab="home"] {
 
 /* Home: stronger contrast on the week card and week nav */
 #pageHome .week-nav { gap: 24px; }
-#pageHome .week-nav-label { flex: 0 0 auto; }
 #pageHome .week-nav-btn { padding: 4px 0; }
 #pageHome .week-nav-btn:disabled { opacity: 1; color: rgba(255,255,255,.6) !important; }
-#pageHome .week-reset-ghost { margin-left: auto; }
+#pageHome .week-reset-ghost { display: none; margin-left: auto; }
 
 /* Nutrition/Fitness: calendar and day tabs back to unboxed */
 .app-shared #cycleSection {
@@ -916,14 +902,13 @@ body.has-tabs[data-tab="home"] {
 .slot-check:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Nutrition: smaller Maintenance / Weight loss / Deficit row with a hairline below */
-body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 0.5px solid var(--border-secondary, rgba(20,20,20,.09)); }
+body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 0.5px solid var(--border-secondary, rgba(20,20,20,.09)); }
 .tracker-stat small { font-size: 11px !important; }
 .tracker-stat b { font-size: 14px !important; }
 /* Rail tiles: wide and short, action on the right */
 .app-rail-tile { flex: 0 0 72%; flex-direction: row; align-items: center; gap: 12px; padding: 12px; }
 .app-rail-tile > div { flex: 1; min-width: 0; }
 .app-rail-tile span { display: block; margin-top: 1px; }
-.app-rail-tile .app-opt-btn, .app-rail-tile .app-opt-btn:not(.done):not(:disabled) { align-self: center; margin-top: 0; }
 /* Section label → its content: 8px (the card's grid gap) */
 /* Accent icons follow the mode: green normally, pink in PMS */
 .app-ico.green { background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 65%, #fff), var(--accent)) !important; }
@@ -941,7 +926,7 @@ body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-
 }
 #pageHome .week-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #pageHome .week-top .week-nav { margin: 0 !important; gap: 16px; }
-#pageHome .week-nav-label { font-size: 14px; }
+#pageHome .week-nav-label { flex: 0 0 auto; font-size: 14px; }
 #pageHome .week-summary-nums { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
 #pageHome .week-card .week-card-val { color: #fff !important; }
 #pageHome .week-card .week-bar-fill { background: #fff !important; }
@@ -967,14 +952,9 @@ body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-
 .eb-tabbar-pill button { position: relative; }
 .eb-tabbar-pill button.on span { font-weight: 500; }
 .eb-tabbar-pill button.on svg path, .eb-tabbar-pill button.on svg circle { fill: currentColor; }
-.eb-tabbar-pill button.on::after {
-  content: ''; position: absolute; left: 50%; bottom: 2px; width: 24px; height: 3px;
-  transform: translateX(-50%); border-radius: 2px; background: var(--accent);
-}
-.eb-tabbar-pill button.on::after { bottom: 1px; }
 /* What to expect card: 40px tall when closed */
-.eb-tabbar-pill button.on::after { left: 8px; right: 8px; width: auto; transform: none; }
-.eb-tabbar-pill button.on::after { left: 0; right: 0; }
+.eb-tabbar-pill button.on::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 24px; height: 3px;
+  transform: translateX(-50%); border-radius: 2px; background: var(--accent); bottom: 1px; left: 8px; right: 8px; width: auto; transform: none; left: 0; right: 0; }
 
 /* ══ Radius scale: 12px containers · 8px controls · 4px small bits (circles stay round) ══ */
 /* 12 — cards, lists, sheets, bars that hold things */
@@ -1009,7 +989,7 @@ body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-
   box-shadow: 0 1px 2px rgba(20,20,20,.04), 0 6px 20px rgba(20,20,20,.06) !important;
 }
 /* Rail links on light cards (Fitness) were white-on-grey */
-.app-rail-tile .app-opt-btn, .app-rail-tile .app-opt-btn:not(.done):not(:disabled) { color: var(--ink) !important; }
+.app-rail-tile .app-opt-btn, .app-rail-tile .app-opt-btn:not(.done):not(:disabled) { align-self: center; margin-top: 0; color: var(--ink) !important; }
 .app-rail-tile .app-opt-btn.done { text-decoration: none; color: var(--accent-light) !important; }
 
 /* ══ v9: every tab gets Home's treatment — accent gradient header, hero number,
@@ -1106,6 +1086,13 @@ body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-
 
 /* ══ Contrast pass (WCAG AA 4.5:1 for text) ══ */
 :root[data-theme="light"] body.pms-mode {
+  --accent: #d0237f;
+  --accent-light: #b61c6e;
+  --accent-dim: #fbe5f0;
+  --counter-bg: #ffffff;
+  --success: #d0237f;
+  --success-light: #b61c6e;
+  --success-dim: #fbe5f0;
   --accent: #d22f6c; --accent-light: #b0265b; --accent-dim: #fde8f0;
   --success: #d22f6c; --success-light: #b0265b; --success-dim: #fde8f0;
 }
@@ -1152,7 +1139,6 @@ body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-
 }
 .ob-splash .ob-foot { background: #0b0b0c !important; box-shadow: none !important; }
 .ob-splash .ob-body { background: none !important; }
-.ob-splash .ob-splash-mark { z-index: 2; }
 .ob-splash .ob-foot::before, .ob-splash .ob-foot::after { display: none !important; }
 
 /* ══ Nutrition: meals as a timeline — check in a left gutter, dashed line between ══ */
@@ -1161,7 +1147,6 @@ body.has-tabs .tracker-head { padding-bottom: 12px; margin-bottom: 12px; border-
 #slotSection .slot-gutter .slot-check { margin: 0 !important; width: 26px; height: 26px; }
 .slot-mark { width: 26px; height: 26px; border-radius: 8px; border: 2px dashed #a9adb5; box-sizing: border-box; display: grid; place-content: center; }
 .slot-mark.done { border: 0; background: var(--accent); }
-.slot-mark.done::after { content: ''; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
 
 /* Nutrition: floating food search removed for now (Add a meal stays in the + menu) */
 .app-food-search { display: none !important; }
@@ -1309,22 +1294,14 @@ body .app-page:not(#pageHome) .app-band { margin-bottom: 8px !important; }
 .app-page .app-card.app-today { padding: 4px 16px !important; gap: 0 !important; }
 
 /* Nutrition: every meal's tick sits inside the card, top-right (no left rail) */
-#slotSection .slot-gutter { left: auto !important; right: 16px; top: 14px !important; z-index: 1; }
 .wake-row .slot-check { width: 26px !important; height: 26px !important; }
 
 /* Nutrition timeline, mirrored to the right (Superpower format):
    card, then a column on its right with the tick, joined by a hairline dashed rail */
 #slotSection .slot-card { margin-left: 0 !important; margin-right: 44px !important; }
-#slotSection .slot-gutter { left: auto !important; right: -44px !important; top: 16px !important; width: 28px; }
-#slotSection .slot-card .slot-header { padding-right: 0 !important; }
-#slotSection .slot-card::before {
-  display: block !important; content: ''; position: absolute; left: auto !important;
-  right: -31px; top: 50px; bottom: -12px; border-left: 1px dashed rgba(20,20,20,.16) !important;
-}
 #slotSection .slot-card:last-of-type::before { display: none !important; }
 /* Wake-up items: their ticks also sit out on the right rail, level with each row */
 #slotSection .wake-row { position: relative; }
-#slotSection .wake-row .slot-check { position: absolute; right: -57px; top: 50%; transform: translateY(-50%); margin: 0 !important; z-index: 1; }
 
 /* Ticks: 20×20 visible box, 44×44 touch area (Apple / Material minimum).
    The extra 12px each side is a transparent border; the box itself is the content area. */
@@ -1337,12 +1314,12 @@ body .app-page:not(#pageHome) .app-band { margin-bottom: 8px !important; }
 .slot-check:checked { background: var(--accent) !important; box-shadow: none !important; }
 .slot-check:checked::after { width: 5px !important; height: 9px !important; border-width: 0 2px 2px 0 !important; }
 .slot-mark { width: 20px !important; height: 20px !important; border-radius: 6px !important; }
-.slot-mark.done::after { width: 5px; height: 9px; border-width: 0 2px 2px 0; }
+.slot-mark.done::after { content: ''; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); width: 5px; height: 9px; border-width: 0 2px 2px 0; }
 /* Rail column: box centres stay on the dashed line 29px right of the card */
-#slotSection .slot-gutter { width: 44px !important; height: 44px; right: -51px !important; top: 7px !important; place-items: center; }
-#slotSection .slot-card::before { top: 43px !important; }
-#slotSection .wake-row .slot-check { right: -66px !important; width: 20px !important; height: 20px !important; }
-#slotSection .slot-gutter { right: -52px !important; }
+#slotSection .slot-card::before { display: block !important; content: ''; position: absolute; left: auto !important;
+  right: -31px; top: 50px; bottom: -12px; border-left: 1px dashed rgba(20,20,20,.16) !important; top: 43px !important; }
+#slotSection .wake-row .slot-check { position: absolute; right: -57px; top: 50%; transform: translateY(-50%); margin: 0 !important; z-index: 1; right: -66px !important; width: 20px !important; height: 20px !important; }
+#slotSection .slot-gutter { left: auto !important; right: 16px; top: 14px !important; z-index: 1; left: auto !important; right: -44px !important; top: 16px !important; width: 28px; width: 44px !important; height: 44px; right: -51px !important; top: 7px !important; place-items: center; right: -52px !important; }
 
 /* ══ Selection = accent again (green in Normal, pink in PMS); black stays for action buttons only ══ */
 body .mode-btn.active, body.pms-mode .mode-btn#btnPMS.active { background: var(--accent) !important; color: #fff !important; box-shadow: none !important; }
@@ -1955,7 +1932,6 @@ html body .bar-fill:is(.cal, .p, .c, .f, .fib):not(.over) { background: var(--ac
 #pageFood .app-motto, #pageFood #foodHero { display: none !important; }
 
 /* Day card: weight-loss target and deficit on the left, Reset day on the right */
-#tracker .tracker-head > span:last-child { width: 100%; display: flex; align-items: flex-start; gap: 16px; }
 #tracker .tracker-stat:has(#tdeeLabel) { display: none !important; }
 #tracker #resetBtn { margin-left: auto; }
 
@@ -2010,7 +1986,7 @@ html body #pageCycle .app-cycle-card { background: #fff !important; border: 1px 
 #pageFood .app-head-row .reset-btn { font-size: 14px; padding: 10px 0 10px 12px; color: #424242; background: none; }
 
 /* Day card: Deficit and Weight loss grouped on the left, 12 px apart; tighter overall */
-#tracker .tracker-head > span:last-child { width: auto; gap: 12px !important; justify-content: flex-start; }
+#tracker .tracker-head > span:last-child { width: 100%; display: flex; align-items: flex-start; gap: 16px; width: auto; gap: 12px !important; justify-content: flex-start; }
 #tracker .tracker-right { margin: 0 !important; gap: 12px; }
 html body #pageFood #tracker { padding: 12px 16px !important; margin-bottom: 16px; }
 html body #pageFood #tracker .cal-equation { padding: 8px 0 !important; margin: 0 0 8px !important; }
@@ -2214,7 +2190,7 @@ body.fl-sheet-open { overflow: hidden; }
 .slot-check:checked, .wake-row .slot-check:checked { border-color: transparent !important; background-clip: content-box !important; }
 .app-page #slotSection .slot-card { margin-bottom: 16px !important; }
 :root:not([data-theme="dark"]) body .app-page #slotSection .slot-card { box-shadow: 0 0 0 1px rgba(20,20,20,.1), 0 1px 2px rgba(20,20,20,.04), 0 10px 30px -12px rgba(20,20,20,.14) !important; }
-#slotSection .slot-card .slot-header { align-items: flex-start; }
+#slotSection .slot-card .slot-header { padding-right: 0 !important; align-items: flex-start; }
 #slotSection .slot-more { position: relative; flex: none; margin: -10px -8px 0 auto; }
 #slotSection .slot-more > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; font-size: 20px; line-height: 1; color: #6f6f6f; cursor: pointer; }
 #slotSection .slot-more > summary::-webkit-details-marker { display: none; }
@@ -2316,7 +2292,6 @@ html body #pageCycle details.cyc-now { margin: 8px 0 0 !important; border-top: 1
 html body #pageCycle details.cyc-now > summary.cyc-now-head { display: flex !important; align-items: center !important; flex-wrap: nowrap !important; gap: 12px !important; min-height: 56px; padding: 0 !important; position: static !important; }
 html body #pageCycle .cyc-now-head i { flex: none; width: 10px !important; height: 10px !important; align-self: center !important; }
 html body #pageCycle .cyc-now-head > span { flex: 1 !important; flex-basis: auto !important; display: grid; margin: 0 !important; }
-html body #pageCycle .cyc-now-head b { font-size: 16px !important; font-weight: 600; }
 html body #pageCycle .cyc-now-head small { font-size: 12px; color: #6f6f6f; }
 #pageCycle .cyc-now-tag { margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: color-mix(in srgb, var(--phase) 22%, #fff); color: #141414; font-weight: 600; font-size: 11px; line-height: 1.4; font-family: inherit; font-style: normal; vertical-align: 2px; }
 html body #pageCycle details.cyc-now > summary::after { position: static !important; content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid #8a8a8a; border-bottom: 2px solid #8a8a8a; transform: rotate(45deg); margin-right: 4px; transition: transform .2s; }
@@ -2329,7 +2304,7 @@ html body .app-page .app-card.app-cycle-card, html body #pageCycle .app-card.app
   background: #fff !important; border: 0 !important;
   box-shadow: 0 0 0 1px rgba(20,20,20,.055), 0 1px 2px rgba(20,20,20,.03), 0 10px 30px -12px rgba(20,20,20,.12) !important;
 }
-html body #pageCycle .cyc-now-head b { color: #141414 !important; }
+html body #pageCycle .cyc-now-head b { font-size: 16px !important; font-weight: 600; color: #141414 !important; }
 
 /* ── Every card: 12px padding, 8px gap ── */
 html body .app-page :is(.app-card, .tracker, .drawer-group, .app-goals, .ch-card, .week-card, .insight-card, .daily-msg-card):not(.app-shortcuts):not(.ch-home) {
@@ -2346,31 +2321,27 @@ html body #pageFood #tracker, html:not([data-theme="dark"]) body #pageHome .app-
 html body #pageHome .app-energy-card .app-rail { margin-right: -12px !important; padding-right: 12px !important; }
 
 /* Challenge: a tickbox instead of the black Done button (24px box, 44px tap area) */
-html body .ch-done.ch-tick { min-width: 44px !important; width: 44px !important; height: 44px !important; padding: 10px !important; border-radius: 0 !important; background: none !important; display: grid; place-items: center; }
 html body .ch-done.ch-tick::before { content: ''; grid-area: 1 / 1; width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; border: 1.5px solid rgba(20,20,20,.35); background: #fff; }
-html body .ch-done.ch-tick.on::before { border: 0; background: var(--accent); }
 html body .ch-done.ch-tick svg { grid-area: 1 / 1; position: relative; width: 16px; height: 16px; color: #fff; stroke: #fff; }
 :root:not([data-theme="dark"]) body #pageHome .app-home-body > .app-card.app-energy-card, :root[data-theme="dark"] body #pageHome .app-home-body > .app-card.app-energy-card { padding: 12px !important; gap: 8px !important; }
 
 /* ── One tickbox everywhere on Home and Fitness: 24px box, 6px corners, 1.5px border, 44px tap area ── */
 html body .app-tick { flex: none; width: 44px; height: 44px; margin: 0 -10px 0 0; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
 html body .app-tick::before { content: ''; width: 24px; height: 24px; border-radius: 6px; box-sizing: border-box; border: 1.5px solid rgba(20,20,20,.35); background: #fff; }
-html body .ch-done.ch-tick { margin-right: -10px !important; }
+html body .ch-done.ch-tick { min-width: 44px !important; width: 44px !important; height: 44px !important; padding: 10px !important; border-radius: 0 !important; background: none !important; display: grid; place-items: center; margin-right: -10px !important; }
 html body #pageHome .ch-home .ch-home-dot { width: 24px !important; height: 24px !important; box-shadow: inset 0 0 0 1.5px rgba(20,20,20,.35) !important; }
 html body #pageHome .ch-home .ch-home-dot.done { box-shadow: none !important; }
 html body #pageHome .app-quick-done { width: 24px !important; height: 24px !important; }
 html body #pageHome .app-quick-done::after { left: 9px !important; top: 4px !important; }
-html body #pageHome .app-week-lines button { border-bottom: 0 !important; }
-html body #pageHome .app-weekcard .app-week-insight { margin: 0 !important; padding-top: 8px !important; border-top: 1px solid rgba(20,20,20,.09); }
 
 /* Month row centred on every page; "Jump to today" pinned right so it never shifts the month */
 html body #cycleSection .cycle-month-row { position: relative; display: flex !important; justify-content: center !important; }
 html body #cycleSection .cycle-month-row .cycle-today-btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
-html body #pageHome .app-weekcard .app-week-insight { border-radius: 0 !important; }
+html body #pageHome .app-weekcard .app-week-insight { margin: 0 !important; padding-top: 8px !important; border-top: 1px solid rgba(20,20,20,.09); border-radius: 0 !important; }
 
 /* Week stats side by side: label above number, no divider between */
 html body #pageHome .app-week-lines { grid-template-columns: 1fr 1fr; column-gap: 12px; padding-top: 8px; }
-html body #pageHome .app-week-lines button { display: grid !important; justify-content: start !important; align-content: center; gap: 2px; min-height: 52px; text-align: left; }
+html body #pageHome .app-week-lines button { border-bottom: 0 !important; display: grid !important; justify-content: start !important; align-content: center; gap: 2px; min-height: 52px; text-align: left; }
 html body #pageHome .app-week-lines button > * { display: block !important; min-height: 0 !important; }
 html body #pageHome .app-week-lines span { font-size: 12px; }
 html body #pageHome .app-week-lines b { font-size: 16px; }
@@ -2588,12 +2559,11 @@ html body #flSheet .fl-step { display: flex; align-items: center; gap: 2px; }
 html body #flSheet .fl-step button { width: 36px; height: 32px; border: 0; border-radius: 8px; background: rgba(118,118,128,.12); font-size: 20px; line-height: 1; color: #141414; cursor: pointer; }
 html body #flSheet .fl-step .fl-amt-in { width: 52px !important; height: 32px !important; border: 0 !important; box-shadow: none !important; background: none !important; text-align: center; font-size: 16px !important; font-weight: 600 !important; }
 /* Unit menu */
-html body #flSheet .fl-menu select { -webkit-appearance: none; appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5l3-3' fill='none' stroke='%238a8a8e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center / 12px; padding: 0 18px 0 0; font: inherit; font-size: 16px; color: #8a8a8e; text-align: right; text-align-last: right; cursor: pointer; }
 html body #flSheet .fl-menu-one { color: #8a8a8e; }
 /* Button + quiet link */
 html body #flSheet .fl-sheet-detail .fl-add { min-height: 52px; border-radius: 14px !important; font-size: 16px; }
 html body #flSheet .fl-editnut { justify-self: center; min-height: 32px; padding: 0 !important; margin-top: -8px; font-size: 14px !important; color: #8a8a8e !important; text-decoration: none !important; }
-html body #flSheet .fl-menu select { background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5l3-3' fill='none' stroke='%238a8a8e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center / 12px !important; box-shadow: none !important; border: 0 !important; min-height: 0 !important; height: auto !important; padding: 0 18px 0 0 !important; border-radius: 0 !important; width: auto !important; }
+html body #flSheet .fl-menu select { -webkit-appearance: none; appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5l3-3' fill='none' stroke='%238a8a8e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center / 12px; padding: 0 18px 0 0; font: inherit; font-size: 16px; color: #8a8a8e; text-align: right; text-align-last: right; cursor: pointer; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5l3-3' fill='none' stroke='%238a8a8e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center / 12px !important; box-shadow: none !important; border: 0 !important; min-height: 0 !important; height: auto !important; padding: 0 18px 0 0 !important; border-radius: 0 !important; width: auto !important; }
 
 /* ══ One sheet style for the whole app (from the food drawer) ══
    Light grey sheet attached to the bottom, grabber, centred title, round grey ✕,
@@ -2640,11 +2610,10 @@ html body :is(.eb-cal, .modal, .phase-popup, #flSheet .fl-sheet) .eb-btn { min-h
 html body .phase-popup .phase-popup-close { min-height: 52px; border-radius: 14px; }
 /* Scan / label states in the food drawer: content in a white group */
 html body #flSheet .fl-scanbox, html body #flSheet .fl-create { background: var(--sheet-group); border-radius: 12px; padding: 12px 16px !important; }
-html body #flSheet .fl-scan-head .fl-label { margin: 0 !important; }
 html body .eb-cal .ch-sheet-body .ch-field .eb-input:not(select) { background: rgba(118,118,128,.12) !important; box-shadow: none !important; }
 html body #flSheet .fl-scanbox { background: none !important; padding: 0 !important; display: grid; gap: 12px; }
 html body #flSheet .fl-scan-head { position: relative; display: flex !important; justify-content: center; align-items: center; min-height: 44px; margin: 0 !important; }
-html body #flSheet .fl-scan-head .fl-label { font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #141414 !important; }
+html body #flSheet .fl-scan-head .fl-label { margin: 0 !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #141414 !important; }
 html body #flSheet .fl-scan-x { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 30px !important; height: 30px !important; border-radius: 50%; background: rgba(120,120,128,.16) !important; color: #6c6c70 !important; font-size: 16px !important; display: grid; place-items: center; }
 html body #flSheet .fl-scanbox > .fl-create, html body #flSheet .fl-scanbox > .fl-hint, html body #flSheet .fl-scanbox > .fl-list { background: var(--sheet-group); border-radius: 12px; padding: 12px 16px !important; margin: 0 !important; }
 html body #flSheet .fl-scanbox .fl-create .eb-input { background: rgba(118,118,128,.12) !important; box-shadow: none !important; }
@@ -2739,14 +2708,13 @@ html body .app-page :is(.eb-seg-btn.on, .mode-btn.active) { background: #fff !im
 html body.has-tabs #pageFood .mode-toggle-bar { background: rgba(118,118,128,.12) !important; }
 /* Round ticks everywhere (same as the meal list) */
 html body .app-tick::before, html body .ch-done.ch-tick::before { border-radius: 50% !important; border-color: rgba(60,60,67,.3) !important; }
-html body .ch-done.ch-tick.on::before { background: var(--accent) !important; }
+html body .ch-done.ch-tick.on::before { border: 0; background: var(--accent); background: var(--accent) !important; }
 html body #pageHome .ch-home .ch-home-dot { border-radius: 50% !important; }
 html body #pageHome .app-quick-done { border-radius: 50% !important; }
-html body #activityPresets .activity-check input { -webkit-appearance: none; appearance: none; width: 24px !important; height: 24px !important; border-radius: 50%; border: 1.5px solid rgba(60,60,67,.3); background: #fff; display: grid; place-items: center; cursor: pointer; }
 html body #activityPresets .activity-check input:checked { border: 0; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
 /* Fitness workout rows: tick on the right, like meals */
 html body #activityPresets .activity-check { grid-template-columns: 1fr auto 24px !important; padding: 0 16px !important; }
-html body #activityPresets .activity-check input { order: 3; grid-column: 3; grid-row: 1; }
+html body #activityPresets .activity-check input { -webkit-appearance: none; appearance: none; width: 24px !important; height: 24px !important; border-radius: 50%; border: 1.5px solid rgba(60,60,67,.3); background: #fff; display: grid; place-items: center; cursor: pointer; order: 3; grid-column: 3; grid-row: 1; }
 html body #activityPresets .activity-check-name { grid-column: 1; grid-row: 1; font-size: 14px !important; }
 html body #activityPresets .preset-cal { grid-column: 2; grid-row: 1; font-size: 14px !important; }
 /* Inputs on white cards: soft grey fill, no outline */
