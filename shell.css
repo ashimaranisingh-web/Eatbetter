@@ -1789,7 +1789,7 @@ html body #pageCycle .app-swap .app-opt-btn, html body #pageCycle .app-swap .app
 .app-guide-tick { all: unset; width: 24px; height: 24px; border-radius: 50%; box-shadow: none; cursor: pointer; position: relative; }
 .app-guide-tick::before { content: ''; position: absolute; inset: -10px; }
 li.done .app-guide-tick { background: var(--c-tap); box-shadow: none; }
-li.done .app-guide-tick::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid var(--c-btn-primary); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+li.done .app-guide-tick::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border-style: solid; border-color: var(--c-btn-primary-text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 li.done .app-guide-head b { color: var(--c-ink-2); }
 @media (max-width: 380px) { .app-guide-list li { grid-template-columns: 28px 1fr; }  }
 
@@ -2064,7 +2064,7 @@ a.eb-list-row { text-decoration: none; color: inherit; }
 #pageHome .app-quick-row .app-next-text { flex: 1; min-width: 0; }
 #pageHome .app-quick-sub { display: block; font-size: var(--t-small); color: var(--c-ink-2); }
 #pageHome .app-quick-done { flex: none; width: 20px; height: 20px; border-radius: 6px; background: var(--c-tap); position: relative; }
-#pageHome .app-quick-done::after { content: ''; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid var(--c-btn-primary); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#pageHome .app-quick-done::after { content: ''; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border-style: solid; border-color: var(--c-btn-primary-text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 /* Menstruation: log card text gets the room, the button sizes to its label */
 #pageFood .app-guide-size { color: var(--c-ink-2); font-weight: var(--w-regular); }
 /* Fitness: common workouts as a two-column tick list */

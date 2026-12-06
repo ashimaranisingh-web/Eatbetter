@@ -1742,5 +1742,4 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.tracker-mini, .
 /* Meal rows are see-through on glass cards, so their swipe actions only show while a row is swiped */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-row-wrap:not(:has(> .ml-row.open)):not(:has(> .ml-row[style*="translate"])) > .ml-swipe { visibility: hidden; }
 /* Ticks on the accent fill: the accent is light, so the mark is dark (like text on the white primary button) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageHome .app-quick-done::after { border-color: var(--c-btn-primary-text) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.ml-tick.on, .gr-check.on, .app-tick[aria-checked="true"]) { color: var(--c-btn-primary-text) !important; }
