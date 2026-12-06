@@ -20,6 +20,7 @@
   --cy-top:          oklch(0.627 0.165 287);
   --cy-mid:          oklch(0.470 0.181 282);
   --cy-deep:         oklch(0.387 0.180 276);
+  --cy-abyss:        oklch(0.170 0.075 273);
   --cy-tint:         oklch(0.880 0.090 287);
   --cy-accent:       oklch(0.820 0.120 287);
   --cy-glass:        oklch(0.627 0.165 287 / 0.16);

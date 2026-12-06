@@ -31,7 +31,7 @@ It fits her own cycle: red lands on period day 1 and deep purple on her ovulatio
 
 | Token | Use |
 |---|---|
-| `--cy-top`, `--cy-mid`, `--cy-deep` | The gradient only (section 4) |
+| `--cy-top`, `--cy-mid`, `--cy-deep`, `--cy-abyss` | The gradient only (section 4) |
 | `--cy-accent` (via `--c-tap`) | Tappable text, the active tab's icon and label, the cycle day number, selected states, meal and slot highlights (one colour for all meals), the user's progress bars |
 | `--cy-tint` (via `--c-ink-2`) | All secondary text, small labels, inactive tab icons and labels, past-day calorie bars |
 | `--cy-glass` | Cards and secondary buttons on main tabs |
@@ -50,15 +50,17 @@ It fits her own cycle: red lands on period day 1 and deep purple on her ovulatio
 - Over target: a `--c-ink` cap on the bar, plus words ("Over by 172 on Thu").
 
 ## 4. Gradients
-**Full (Home only):**
+**Full (Home only):** bright at the top, then it sinks like deep water: the colour stays saturated as it darkens (`--cy-abyss`) before it reaches black. Interpolated in oklab so the fade never turns grey.
 ```
-background: linear-gradient(180deg,
-  var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px, var(--c-page) 460px) no-repeat, var(--c-page);
+background: linear-gradient(in oklab 180deg,
+  var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px,
+  var(--cy-abyss) 480px, var(--c-page) 820px) no-repeat, var(--c-page);
 ```
-**Whisper (Nutrition, Fitness):**
+**Whisper (Nutrition, Fitness):** starts already deep and sinks the same way.
 ```
-background: linear-gradient(180deg,
-  color-mix(in oklch, var(--cy-deep) 55%, var(--c-page)) 0px, var(--c-page) 260px) no-repeat, var(--c-page);
+background: linear-gradient(in oklab 180deg,
+  color-mix(in oklab, var(--cy-deep) 45%, var(--cy-abyss)) 0px,
+  var(--cy-abyss) 180px, var(--c-page) 520px) no-repeat, var(--c-page);
 ```
 Both scroll with the content and never sit behind the tab bar.
 

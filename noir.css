@@ -1664,10 +1664,10 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) details > summary > 
 /* §2 + §4 Gradients: full on Home, whisper on Nutrition and Fitness, none on Menstruation */
 html.noir:has(body[data-tab]) { background: var(--c-page) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)[data-tab="home"] {
-  background: linear-gradient(180deg, var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px, var(--c-page) 460px) no-repeat, var(--c-page) !important;
+  background: linear-gradient(in oklab 180deg, var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px, var(--cy-abyss) 480px, var(--c-page) 820px) no-repeat, var(--c-page) !important;
 }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):is([data-tab="food"], [data-tab="fitness"]) {
-  background: linear-gradient(180deg, color-mix(in oklch, var(--cy-deep) 55%, var(--c-page)) 0px, var(--c-page) 260px) no-repeat, var(--c-page) !important;
+  background: linear-gradient(in oklab 180deg, color-mix(in oklab, var(--cy-deep) 45%, var(--cy-abyss)) 0px, var(--cy-abyss) 180px, var(--c-page) 520px) no-repeat, var(--c-page) !important;
 }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)[data-tab="cycle"] { background: var(--c-page) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e)[data-tab] :is(.container, .app-page, .app-band, .app-head, #cycleSection) { background: transparent !important; }
@@ -1773,3 +1773,9 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .draw
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card, .drawer-group, .ch-card) > :is(.app-card-label, .app-row, .ch-head):first-child { margin-top: 0 !important; margin-bottom: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekcard > .app-sum { margin-top: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-log-card > .app-card-label:first-child { margin-bottom: var(--s-3) !important; }
+
+/* Every tab's header is the same height: the clover sits beside the title without stretching the row */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-head { position: relative !important; }
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-page .app-head .app-clover { position: absolute !important; right: 0 !important; top: 50% !important; translate: 0 -50%; margin: 0 !important; }
+/* Home is the overview: the whole clover is lit (each tab still lights only its own leaf) */
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-clover .clv.clv-lit .clv-piece { opacity: 1 !important; }

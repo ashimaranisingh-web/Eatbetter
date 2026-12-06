@@ -44,6 +44,7 @@ function cycleTheme(day, cycleLen, ovuDay) {
     '--cy-top':    ok(L, C, H),
     '--cy-mid':    ok(L * 0.75, Math.min(0.20, C * 1.1), H - 5),
     '--cy-deep':   ok(Math.min(0.387, 0.387 * L / 0.627), 0.18, H - 11),
+    '--cy-abyss':  ok(0.17, 0.075, H - 14),   // the dark water the gradient sinks into
     '--cy-tint':   ok(0.88, 0.09, H),
     '--cy-accent': ok(0.82, 0.12, H),
     '--cy-glass':  ok(L, C, H, 0.16),
