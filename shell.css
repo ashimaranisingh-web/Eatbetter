@@ -73,7 +73,6 @@ html.eb-locked, html.eb-locked body { overflow: hidden; }
   max-width: 560px; width: 100%; margin: 0 auto;
 }
 .ob-progress { flex: 1; height: 4px; border-radius: var(--r-small); background: var(--c-raised); overflow: hidden; }
-.ob-progress span { display: block; height: 100%; background: var(--c-tap); border-radius: var(--r-small); transition: width .35s var(--eb-ease); }
 .ob-body { flex: 1; overflow-y: auto; padding: var(--s-3) var(--s-5) var(--s-5); max-width: 560px; width: 100%; margin: 0 auto; -webkit-overflow-scrolling: touch; }
 .ob-title { font-size: var(--t-header); line-height: 1.15; font-weight: var(--w-bold); letter-spacing: -0.02em; margin: var(--s-2) 0 var(--s-5); outline: none; }
 .ob-foot::before { content: ''; position: absolute; left: 0; right: 0; top: -24px; height: 24px; background: linear-gradient(transparent, var(--c-page)); pointer-events: none; }
@@ -114,17 +113,11 @@ input[type="date"].eb-input { min-height: 52px; }
 }
 
 .eb-rows { display: grid; gap: var(--s-2); }
-.eb-row {
-  display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-3) var(--s-4); text-align: left;
-  border-radius: var(--r-inner); background: var(--c-card); border: 1px solid var(--c-edge);
-  color: var(--c-ink); cursor: pointer; font-family: inherit;
-}
 .eb-row.on { border-color: var(--c-tap); background: var(--cy-glass-strong); }
 .eb-row-text { flex: 1; display: grid; gap: var(--s-1); min-width: 0; }
 .eb-row-title { font-size: var(--t-body); font-weight: var(--w-regular); }
 .eb-row-desc { font-size: var(--t-small); color: var(--c-ink-2); }
 .eb-radio { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--c-edge); flex-shrink: 0; }
-.eb-row.on .eb-radio { border: 7px solid var(--c-tap); }
 
 .eb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
 .eb-num { position: relative; }
@@ -159,11 +152,6 @@ input[type="date"].eb-input { min-height: 52px; }
 
 /* ── Grouped list (review + profile) ── */
 .eb-list { border-radius: var(--r-inner); background: var(--c-card); border: 0.5px solid var(--c-edge); overflow: hidden; }
-.eb-list-row {
-  display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-4);
-  background: none; border: 0; border-top: 0.5px solid var(--c-divider); color: var(--c-ink-2);
-  text-align: left; cursor: pointer; font-family: inherit;
-}
 .eb-list-row:first-child { border-top: 0; }
 .eb-list-row > svg { color: var(--c-ink-2); flex-shrink: 0; }
 .eb-list-value { font-size: var(--t-small); color: var(--c-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -222,12 +210,10 @@ input[type="date"].pf-inline { -webkit-appearance: none; appearance: none; justi
   padding-bottom: env(safe-area-inset-bottom);
 }
 .as-overlay.open .as-sheet { transform: none; }
-.as-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-2) var(--s-2) var(--s-5); }
 .as-head h2 { font-size: var(--t-body); font-weight: var(--w-semibold); margin: 0; }
 .as-log { flex: 1; overflow-y: auto; padding: var(--s-2) var(--s-4) var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
 .as-msg { max-width: 85%; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); font-size: var(--t-small); line-height: 1.4; }
 .as-msg.bot { align-self: flex-start; background: var(--c-card); border: 0.5px solid var(--c-edge); border-bottom-left-radius: var(--r-small); }
-.as-msg.me { align-self: flex-end; background: var(--c-tap); color: var(--c-ink); border-bottom-right-radius: var(--r-small); white-space: pre-wrap; }
 .as-msg.muted { color: var(--c-ink-2); }
 .as-msg.card { max-width: 100%; width: 100%; padding: var(--s-2) var(--s-4) var(--s-4); }
 .as-meal { padding: var(--s-2) 0 var(--s-1); border-top: 0.5px solid var(--c-divider); }
@@ -292,7 +278,6 @@ input[type="date"].pf-inline { -webkit-appearance: none; appearance: none; justi
   display: grid; place-items: center; color: transparent;
 }
 .eb-check svg { width: 14px; height: 14px; }
-.eb-row.on .eb-check { background: var(--c-tap); border-color: var(--c-tap); color: var(--c-ink); }
 
 .eb-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
 .eb-card {
@@ -357,20 +342,11 @@ input[type="date"].pf-inline { -webkit-appearance: none; appearance: none; justi
 .eb-field-note { font-size: var(--t-small); color: var(--c-ink-2); margin: 0 0 var(--s-1); }
 
 /* ── Tabs: Home · Food · Fitness · Chat · Profile ── */
-.eb-tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 240;
-  display: grid; grid-template-columns: repeat(5, 1fr);
-  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--c-page) 92%, transparent);
-  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-top: 0.5px solid var(--c-divider);
-}
 .eb-tabbar button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-1);
   background: none; border: 0; color: var(--c-ink-2); font: var(--w-regular) var(--t-tiny) var(--font-text); cursor: pointer;
 }
 /* Chat and Profile open above the content but keep the tab bar visible */
-body.has-tabs .as-sheet { padding-bottom: 0; }
 body.has-tabs .eb-header-actions { display: none; }
 body.has-tabs .day-tabs {
   position: static; padding: 0 0 var(--s-4); background: none; border: 0;
@@ -382,7 +358,6 @@ body.has-tabs .day-tabs-inner { max-width: none; }
 }
 
 /* ── Pages ── */
-.app-date { font-size: var(--t-small); font-weight: var(--w-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-2); margin: 0 0 var(--s-1); }
 .app-card {
   background: var(--c-card); border: 0.5px solid var(--c-edge); border-radius: var(--r-inner, var(--r-inner));
   padding: var(--s-4); margin-bottom: var(--s-4); display: grid; gap: var(--s-3);
@@ -438,22 +413,18 @@ body.has-tabs .tracker.is-stuck {
 
 /* ── Chat as a full page (above the tab bar) ── */
 body.has-tabs .as-overlay, body.has-tabs .as-overlay.open { background: var(--c-page); align-items: stretch; transition: none; }
-body.has-tabs .as-sheet {
-  height: auto; max-width: none; border: 0; border-radius: 0; transform: none; transition: none;
-  padding-top: env(safe-area-inset-top); animation: ebIn .2s ease;
-}
+body.has-tabs .as-sheet { padding-bottom: 0; height: auto; max-width: none; border: 0; border-radius: 0; transform: none; transition: none;
+  padding-top: env(safe-area-inset-top); animation: ebIn .2s ease; }
 body.has-tabs .as-head { padding: var(--s-4) var(--s-4) var(--s-2) var(--s-5); }
 body.has-tabs .as-head [data-as="close"] { display: none; }
 
 /* ── v3: Home, Fitness, Food details ── */
 #pageHome #weeklyTrackerSection { margin-bottom: var(--s-1); }
 .app-stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
-.app-stats b { display: block; font-size: var(--t-header); font-weight: var(--w-bold); letter-spacing: -0.02em; }
 .app-stats b.burn { color: var(--c-tap); }
 .app-stats b.over { color: var(--c-ink); }
 
 /* Energy: label, sub-copy, switch, then workout options */
-.app-opt { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 0.5px solid var(--c-divider); }
 .app-opt:last-child { border-bottom: 0; padding-bottom: 0; }
 .app-opt > div { flex: 1; min-width: 0; }
 .app-opt b { display: block; font-size: var(--t-small); font-weight: var(--w-semibold); }
@@ -473,10 +444,6 @@ body.has-tabs .as-head [data-as="close"] { display: none; }
 .app-goals .fitness-divider .activity-label { display: none; }
 
 /* Calendar in a box on Food and Fitness */
-.app-shared #cycleSection {
-  background: var(--c-card); border: 0.5px solid var(--c-edge); border-radius: var(--r-inner, var(--r-inner));
-  padding: var(--s-3) var(--s-2) var(--s-2); margin-bottom: var(--s-3);
-}
 
 /* Food header line + tiles + search */
 .app-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: var(--s-2) 0 var(--s-4); }
@@ -486,13 +453,6 @@ body.has-tabs .as-head [data-as="close"] { display: none; }
 }
 .app-sheet { max-height: 80vh; display: flex; flex-direction: column; }
 .app-sheet-body { overflow-y: auto; padding-bottom: var(--s-2); }
-.app-food-search {
-  display: none; position: fixed; z-index: 35; left: var(--s-4); right: var(--s-4);
-  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
-  align-items: center; gap: var(--s-2); min-height: 46px; padding: 0 var(--s-4); border-radius: var(--r-pill); cursor: pointer;
-  background: var(--c-card); color: var(--c-ink-2); border: 0.5px solid var(--c-edge);
-  box-shadow: none; font: var(--w-regular) var(--t-small) var(--font-text);
-}
 @media (min-width: 480px) {
   .app-food-search { left: calc(50% - var(--phone-w) / 2 + var(--s-4)); right: calc(50% - var(--phone-w) / 2 + var(--s-4)); }
 }
@@ -513,7 +473,7 @@ body.has-tabs .week-caret.open::before { content: 'Hide \25B4'; }
 
 /* Luna page subtitle; dev link */
 .as-sub { font-size: var(--t-small); color: var(--c-ink-2); margin: var(--s-1) 0 0; }
-.as-head { flex-wrap: wrap; }
+.as-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-2) var(--s-2) var(--s-5); flex-wrap: wrap; }
 .as-head > h2 + .as-sub { flex-basis: 100%; order: 3; }
 
 /* ── Add a meal: grouped meals + search ── */
@@ -572,7 +532,7 @@ body.has-tabs .week-caret.open::before { content: 'Hide \25B4'; }
 }
 
 /* Type scale: page 30 · card title 17 · body 15 · label 13 · caption 12 */
-.app-date { font-size: var(--t-small); font-weight: var(--w-regular); letter-spacing: 0; text-transform: none; color: var(--c-ink-2); }
+.app-date { font-size: var(--t-small); font-weight: var(--w-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-2); margin: 0 0 var(--s-1); font-size: var(--t-small); font-weight: var(--w-regular); letter-spacing: 0; text-transform: none; color: var(--c-ink-2); }
 .app-card-label, .eb-group-label, .week-card-label, .tracker-label, .metric-label, .cal-term-label,
 .tracker-stat small, .app-stats span, .tracker-mini-day {
   text-transform: none; letter-spacing: 0;
@@ -584,11 +544,15 @@ body.has-tabs .week-caret.open::before { content: 'Hide \25B4'; }
 .slot-name .slot-time { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; letter-spacing: 0 !important; color: var(--c-ink-2) !important; }
 
 /* Filled grey rows (Family / Public) */
-.eb-row { border-radius: var(--r-card); min-height: 60px; }
+.eb-row { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-3) var(--s-4); text-align: left;
+  border-radius: var(--r-inner); background: var(--c-card); border: 1px solid var(--c-edge);
+  color: var(--c-ink); cursor: pointer; font-family: inherit; border-radius: var(--r-card); min-height: 60px; }
 .eb-input:focus, .craving-input:focus, .modal-input:focus, .as-input textarea:focus { border-color: var(--c-tap) !important; }
 
 /* Lists inside cards: thin dividers, no inner boxes (Neo) */
-.eb-list-row { min-height: 56px; border-top-color: var(--c-divider); }
+.eb-list-row { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 52px; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-4);
+  background: none; border: 0; border-top: 0.5px solid var(--c-divider); color: var(--c-ink-2);
+  text-align: left; cursor: pointer; font-family: inherit; min-height: 56px; border-top-color: var(--c-divider); }
 
 /* Buttons: pill shaped */
 
@@ -598,11 +562,6 @@ body.has-tabs .week-caret.open::before { content: 'Hide \25B4'; }
 .day-tab { border-radius: var(--r-inner); border: 0; background: var(--c-card); box-shadow: none; }
 
 /* ── Floating tab bar + round Luna button (Sumeria) ── */
-.eb-tabbar {
-  left: var(--s-3); right: var(--s-3); bottom: calc(env(safe-area-inset-bottom) + 10px); height: auto; padding: 0;
-  display: flex; align-items: center; gap: var(--s-3); background: none; border: 0;
-  backdrop-filter: none; -webkit-backdrop-filter: none;
-}
 .eb-tabbar-pill {
   flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-1); padding: var(--s-2); border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--c-card) 92%, transparent);
@@ -610,7 +569,11 @@ body.has-tabs .week-caret.open::before { content: 'Hide \25B4'; }
   box-shadow: none;
 }
 body.has-tabs .as-input { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-4)); }
-.app-food-search { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px); }
+.app-food-search { display: none; position: fixed; z-index: 35; left: var(--s-4); right: var(--s-4);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+  align-items: center; gap: var(--s-2); min-height: 46px; padding: 0 var(--s-4); border-radius: var(--r-pill); cursor: pointer;
+  background: var(--c-card); color: var(--c-ink-2); border: 0.5px solid var(--c-edge);
+  box-shadow: none; font: var(--w-regular) var(--t-small) var(--font-text); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px); }
 /* Profile as a tab page: big left title like Home / Food / Fitness */
 body.has-tabs .pf .ob-top [data-pf="close"], body.has-tabs .pf .ob-top > span { display: none; }
 body.has-tabs .pf .pf-title { text-align: left; font-size: var(--t-header); font-weight: var(--w-bold); letter-spacing: -0.02em; }
@@ -676,27 +639,32 @@ body.has-tabs .pf .ob-top { padding: var(--s-4) var(--s-5) 0; min-height: 0; pad
 .app-lsheet-row > svg { color: var(--c-ink-2); }
 body:has(.app-lsheet) .eb-tabbar, body:has(.app-quick) .app-food-search { display: none; }
 body:has(.app-quick) .eb-tabbar { z-index: 240; }
-.eb-tabbar { gap: var(--s-2); }
+.eb-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 240;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--c-page) 92%, transparent);
+  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-top: 0.5px solid var(--c-divider); left: var(--s-3); right: var(--s-3); bottom: calc(env(safe-area-inset-bottom) + 10px); height: auto; padding: 0;
+  display: flex; align-items: center; gap: var(--s-3); background: none; border: 0;
+  backdrop-filter: none; -webkit-backdrop-filter: none; gap: var(--s-2); }
 
 /* ══ v6: one palette (Fuse) — white, black, green accent; pink in PMS mode ══ */
 /* Primary actions are black, like Fuse; the accent marks state and progress */
 .eb-btn.primary, .modal-save, .cycle-setup-btn, .activity-add-btn, .craving-btn, .as-send,
 .skip-done-btn, .app-opt-btn:not(.done):not(:disabled) { background: var(--c-ink) !important; color: var(--c-ink) !important; }
-.as-msg.me { background: var(--c-ink); }
-.eb-tabbar-pill button b { color: var(--c-tap); font-weight: var(--w-bold); }
+.as-msg.me { align-self: flex-end; background: var(--c-tap); color: var(--c-ink); border-bottom-right-radius: var(--r-small); white-space: pre-wrap; background: var(--c-ink); }
 .app-ico.black { background: linear-gradient(145deg, var(--c-raised), var(--c-card)); }
-.eb-row.on .eb-radio { border-color: var(--c-ink); }
-.eb-row.on .eb-check { background: var(--c-ink); border-color: var(--c-ink); }
+.eb-row.on .eb-radio { border: 7px solid var(--c-tap); border-color: var(--c-ink); }
+.eb-row.on .eb-check { background: var(--c-tap); border-color: var(--c-tap); color: var(--c-ink); background: var(--c-ink); border-color: var(--c-ink); }
 .eb-chip.on, .eb-row.on, .eb-card.on { background: var(--cy-glass-strong) !important; box-shadow: inset 0 0 0 1.5px var(--c-tap) !important; }
-.ob-progress span { background: var(--c-ink); }
+.ob-progress span { display: block; height: 100%; background: var(--c-tap); border-radius: var(--r-small); transition: width .35s var(--eb-ease); background: var(--c-ink); }
 
 /* ── v7: calmer type, compact tiles ── */
 .app-big span:last-child:not(:first-child) { font-size: var(--t-small); font-weight: var(--w-regular); }
-.app-stats b { font-size: var(--t-header); font-weight: var(--w-semibold); }
+.app-stats b { display: block; font-size: var(--t-header); font-weight: var(--w-bold); letter-spacing: -0.02em; font-size: var(--t-header); font-weight: var(--w-semibold); }
 
 /* Menstruation: symptom tips + phase guide */
 .app-tips { display: grid; gap: var(--s-3); }
-.app-tip { background: var(--c-btn-primary); border-radius: var(--r-card); padding: var(--s-3) var(--s-4); display: grid; gap: var(--s-2); }
 .app-tip b { font-size: var(--t-small); font-weight: var(--w-semibold); }
 .app-tip p, .app-phase-row p { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--c-ink-2); }
 .app-tag {
@@ -707,11 +675,10 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
 .app-tip p .app-tag, .app-phase-row > p .app-tag { margin: var(--s-1) 0 0; justify-self: start; }
 
 /* Home: cycle day beside the date; week Reset removed; one-row Up next */
-.app-next-text { flex: 1; min-width: 0; display: grid; gap: var(--s-1); }
 .app-next-text .app-next-name { font-size: var(--t-body); font-weight: var(--w-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Symptom tips: collapsible, roomier */
-.app-tip { padding: var(--s-4) var(--s-4); gap: var(--s-3); }
+.app-tip { background: var(--c-btn-primary); border-radius: var(--r-card); padding: var(--s-3) var(--s-4); display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-4); gap: var(--s-3); }
 .app-tip summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: var(--t-small); font-weight: var(--w-semibold); }
 .app-tip summary::-webkit-details-marker { display: none; }
 .app-tip summary::after { content: '\25BE'; font-size: var(--t-small); color: var(--c-ink-2); }
@@ -722,7 +689,6 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
 /* Selected tab follows the mode: green (Normal) / pink (PMS) */
 
 /* Home "Today" card: Eaten, Burned, then Up next */
-.app-today { gap: 0 !important; padding: var(--s-2) var(--s-4) !important; }
 .app-today-next { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) 0 var(--s-2); margin-top: var(--s-2); border-top: 1px solid var(--c-edge); cursor: pointer; }
 /* Cycle "what to expect" card under This week */
 
@@ -740,18 +706,13 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
 }
 
 /* Tighter cards */
-#pageHome .week-nav { margin-bottom: var(--s-1); }
 .app-energy-card .app-card-label + .app-muted { margin-top: 0; font-size: var(--t-small); }
-.app-opt { padding: var(--s-2) 0; }
-.app-today { padding: var(--s-1) var(--s-4) !important; }
-.app-next-text { gap: 0; }
+.app-opt { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 0.5px solid var(--c-divider); padding: var(--s-2) 0; }
+.app-today { gap: 0 !important; padding: var(--s-2) var(--s-4) !important; padding: var(--s-1) var(--s-4) !important; }
+.app-next-text { flex: 1; min-width: 0; display: grid; gap: var(--s-1); gap: 0; }
 .app-today-next .app-opt-btn { padding: 0 var(--s-4); min-width: 0; min-height: 34px; }
 
 /* ── Home: energy is the black contrast card; This week goes white ── */
-#pageHome .week-card {
-  background: var(--cy-glass-strong) !important; border-color: var(--cy-glass-strong) !important; color: var(--c-ink);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-}
 #pageHome .week-card .week-card-label, #pageHome .week-card .week-card-val { color: var(--c-ink) !important; }
 
 #pageHome .app-energy-card .app-opt { border-bottom-color: var(--c-divider); }
@@ -767,51 +728,31 @@ body:has(.app-quick) .eb-tabbar { z-index: 240; }
   margin: 0 0; padding: 0 var(--s-4); scroll-padding: 0 var(--s-4); scrollbar-width: none;
 }
 .app-rail::-webkit-scrollbar { display: none; }
-.app-rail-tile {
-  flex: 0 0 42%; scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--s-1);
-  padding: var(--s-3); border-radius: var(--r-card); background: var(--c-raised);
-}
-.app-rail-tile span { font-size: var(--t-small); line-height: 1.35; color: var(--c-ink-2); flex: 1; }
-.app-rail-tile .app-opt-btn, .app-rail-tile .app-opt-btn:not(.done):not(:disabled) {
-  align-self: flex-start; margin-top: var(--s-2); padding: 0; min-height: 0; min-width: 0;
-  background: none !important; text-decoration: underline; text-underline-offset: 3px; font-weight: var(--w-semibold); font-size: var(--t-small);
-}
 #pageHome .app-energy-card .app-rail-tile span { color: var(--c-ink-2); }
 #pageHome .app-energy-card .app-rail-tile .app-opt-btn.done { text-decoration: none; color: color-mix(in srgb, var(--c-tap) 60%, var(--c-ink)) !important; }
 
 /* Home: stronger contrast on the week card and week nav */
-#pageHome .week-nav { gap: var(--s-5); }
+#pageHome .week-nav { margin-bottom: var(--s-1); gap: var(--s-5); }
 #pageHome .week-nav-btn { padding: var(--s-1) 0; }
-#pageHome .week-nav-btn:disabled { opacity: 1; color: var(--c-ink-2) !important; }
 #pageHome .week-reset-ghost { display: none; margin-left: auto; }
 
 /* Nutrition/Fitness: calendar and day tabs back to unboxed */
-.app-shared #cycleSection {
-  background: none !important; border: 0 !important; box-shadow: none !important;
-  border-radius: 0 !important; padding: 0 !important;
-}
+.app-shared #cycleSection { background: var(--c-card); border: 0.5px solid var(--c-edge); border-radius: var(--r-inner, var(--r-inner));
+  padding: var(--s-3) var(--s-2) var(--s-2); margin-bottom: var(--s-3); background: none !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 0 !important; padding: 0 !important; }
 .day-tab:not(.active), :root[data-theme="light"] .day-tab:not(.active) { background: none !important; box-shadow: none !important; border: 0 !important; }
 
 /* Not-yet-eaten: a dashed box that fills with the accent once ticked */
-.slot-check {
-  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin: 0 0 0 var(--s-2);
-  border: 2px dashed var(--c-edge); border-radius: var(--r-small); background: none;
-  display: grid; place-content: center; cursor: pointer;
-}
-.slot-check:checked { border: 0; background: var(--c-tap); }
-.slot-check:checked::after {
-  content: ''; width: 6px; height: 11px; border: solid var(--c-btn-primary); border-width: 0 2.5px 2.5px 0;
-  transform: translateY(-1px) rotate(45deg);
-}
 .slot-check:focus-visible { outline: 2px solid var(--c-tap); outline-offset: 2px; }
 
 /* Nutrition: smaller Maintenance / Weight loss / Deficit row with a hairline below */
 body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: var(--s-3); margin-bottom: var(--s-3); border-bottom: 0.5px solid var(--c-edge, var(--c-divider)); }
 .tracker-stat b { font-size: var(--t-small); }
 /* Rail tiles: wide and short, action on the right */
-.app-rail-tile { flex: 0 0 72%; flex-direction: row; align-items: center; gap: var(--s-3); padding: var(--s-3); }
+.app-rail-tile { flex: 0 0 42%; scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--s-1);
+  padding: var(--s-3); border-radius: var(--r-card); background: var(--c-raised); flex: 0 0 72%; flex-direction: row; align-items: center; gap: var(--s-3); padding: var(--s-3); }
 .app-rail-tile > div { flex: 1; min-width: 0; }
-.app-rail-tile span { display: block; margin-top: 0; }
+.app-rail-tile span { font-size: var(--t-small); line-height: 1.35; color: var(--c-ink-2); flex: 1; display: block; margin-top: 0; }
 /* Section label → its content: 8px (the card's grid gap) */
 /* Accent icons follow the mode: green normally, pink in PMS */
 .app-ico.green { background: linear-gradient(145deg, color-mix(in srgb, var(--c-tap) 65%, var(--c-btn-primary)), var(--c-tap)) !important; }
@@ -821,28 +762,22 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 /* Home cards: 16px apart */
 
 /* Home: weekly summary sits on the gradient (no card); week nav replaces "This week" */
-#pageHome .week-card {
-  background: none !important; border: 0 !important; box-shadow: none !important;
+#pageHome .week-card { background: var(--cy-glass-strong) !important; border-color: var(--cy-glass-strong) !important; color: var(--c-ink);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: none !important; border: 0 !important; box-shadow: none !important;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  padding: 0 !important; color: var(--c-ink);
-}
+  padding: 0 !important; color: var(--c-ink); }
 #pageHome .week-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
 #pageHome .week-top .week-nav { margin: 0 !important; gap: var(--s-4); }
 #pageHome .week-nav-label { flex: 0 0 auto; font-size: var(--t-small); }
 #pageHome .week-summary-nums { display: flex; align-items: baseline; gap: var(--s-2); margin-top: var(--s-1); }
 #pageHome .week-card .week-card-val { color: var(--c-ink) !important; }
 #pageHome .week-card .week-bar-fill { background: var(--c-btn-primary) !important; }
-#pageHome .week-card .week-caret { border: 0; cursor: pointer; font-family: inherit; background: var(--c-btn-primary) !important; }
 #pageHome .week-detail-panel {
   margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); background: var(--c-btn-primary); color: var(--c-ink);
 }
 
 /* Calendar: month on the left, Jump to today on the right */
 .cycle-month-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
-.cycle-today-btn {
-  border: 0; background: none; padding: var(--s-1); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold);
-  color: var(--c-tap); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
-}
 .cycle-month-nav { display: flex; align-items: center; gap: var(--s-1); }
 .cycle-month-nav .cycle-month { padding: 0; min-width: 64px; text-align: center; }
 .cycle-month-btn { border: 0; background: none; padding: var(--s-1) var(--s-2); font: inherit; font-size: var(--t-body); line-height: 1; color: var(--c-ink-2); cursor: pointer; }
@@ -880,7 +815,8 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 
 /* Home: white cards need an edge once the gradient fades to white */
 /* Rail links on light cards (Fitness) were white-on-grey */
-.app-rail-tile .app-opt-btn, .app-rail-tile .app-opt-btn:not(.done):not(:disabled) { align-self: center; margin-top: 0; color: var(--c-ink) !important; }
+.app-rail-tile .app-opt-btn, .app-rail-tile .app-opt-btn:not(.done):not(:disabled) { align-self: flex-start; margin-top: var(--s-2); padding: 0; min-height: 0; min-width: 0;
+  background: none !important; text-decoration: underline; text-underline-offset: 3px; font-weight: var(--w-semibold); font-size: var(--t-small); align-self: center; margin-top: 0; color: var(--c-ink) !important; }
 .app-rail-tile .app-opt-btn.done { text-decoration: none; color: var(--c-tap) !important; }
 
 /* ══ v9: every tab gets Home's treatment — accent gradient header, hero number,
@@ -888,7 +824,6 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 /* Header text in white on the gradient */
 
 /* Hero number under the page title */
-.app-hero { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-2) 0 var(--s-1); color: var(--c-ink); }
 
 /* Day tabs on the gradient */
 .app-page .day-tab.active { background: var(--c-btn-primary) !important; color: var(--c-ink) !important; }
@@ -920,10 +855,6 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 .app-log-card > details > summary.activity-summary { display: none; }
 .app-log-card .activity-body { padding: 0; border: 0; }
 .app-log-card .activity-hint { display: none; }
-.app-log-card .activity-preset {
-  display: inline-flex !important; flex-direction: row !important; align-items: baseline; gap: var(--s-2) !important;
-  padding: var(--s-2) var(--s-3) !important; background: var(--c-btn-primary) !important; border: 0 !important; font-size: var(--t-small); color: var(--c-ink);
-}
 .app-log-card .preset-cal { font-size: var(--t-small); color: var(--c-ink-2); }
 .app-log-card .activity-list { margin: var(--s-3) 0 0; padding: 0; display: grid; gap: 0; }
 .app-log-card .activity-item {
@@ -933,7 +864,8 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 .activity-item-ico { width: 32px; height: 32px; border-radius: var(--r-small); display: grid; place-items: center; flex-shrink: 0; color: var(--c-ink);
   background: linear-gradient(145deg, var(--c-raised), var(--c-card)); }
 .app-log-card .activity-item-cal { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); }
-.app-log-card .activity-preset { width: auto !important; }
+.app-log-card .activity-preset { display: inline-flex !important; flex-direction: row !important; align-items: baseline; gap: var(--s-2) !important;
+  padding: var(--s-2) var(--s-3) !important; background: var(--c-btn-primary) !important; border: 0 !important; font-size: var(--t-small); color: var(--c-ink); width: auto !important; }
 /* Weekly goals: flat rows with hairlines, no boxes-in-a-box */
 .app-page .app-goals .fitness-row { background: none; border: 0; border-top: 1px solid var(--c-divider); border-radius: 0; padding: var(--s-3) 0; margin: 0; }
 .app-page .app-goals #fitnessSummaryText, .app-page .app-goals .fitness-divider { display: none; }
@@ -949,15 +881,11 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 /* Your cycle (black card): two flat columns with a soft divider, quieter button */
 
 /* Page heroes: title, big number, one supporting line — stacked on one left edge */
-.app-hero { display: grid !important; gap: var(--s-1); margin: 0 !important; }
+.app-hero { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-2) 0 var(--s-1); color: var(--c-ink); display: grid !important; gap: var(--s-1); margin: 0 !important; }
 .app-hero span { font-size: var(--t-small); font-weight: var(--w-regular); line-height: 1.35; color: var(--c-ink) !important; }
 
 /* ══ Splash welcome: black screen, Menufi mark springs in and turns, then name → tagline → CTA ══ */
 .ob.ob-splash { background: var(--c-card) !important; color: var(--c-ink); }
-.ob-splash .ob-splash-mark {
-  position: absolute; left: 0; right: 0; top: 30%; transform: translateY(-50%);
-  display: grid; justify-items: center; gap: var(--s-4); text-align: center; pointer-events: none;
-}
 @keyframes ob-petal-in { to { transform: rotate(var(--r)) scale(1); opacity: 1; } }
 /* One spring-y turn over 2s: overshoots a little, settles at 240° */
 @keyframes ob-spin { 0% { transform: rotate(-60deg) scale(.85); } 70% { transform: rotate(250deg) scale(1.04); } 100% { transform: rotate(240deg) scale(1); } }
@@ -985,10 +913,7 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 .ob-splash .ob-foot::before, .ob-splash .ob-foot::after { display: none !important; }
 
 /* ══ Nutrition: meals as a timeline — check in a left gutter, dashed line between ══ */
-#slotSection .slot-card { position: relative; margin-left: var(--s-7); overflow: visible; }
-#slotSection .slot-gutter { position: absolute; left: -44px; top: var(--s-4); width: 28px; display: grid; justify-items: center; }
 #slotSection .slot-gutter .slot-check { margin: 0 !important; width: 26px; height: 26px; }
-.slot-mark { width: 26px; height: 26px; border-radius: var(--r-small); border: 2px dashed var(--c-edge); box-sizing: border-box; display: grid; place-content: center; }
 .slot-mark.done { border: 0; background: var(--c-tap); }
 
 /* Nutrition: floating food search removed for now (Add a meal stays in the + menu) */
@@ -1008,7 +933,7 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 
 /* ══ Header hierarchy on the gradient: primary white, secondary 78% white.
    The header band is the accent darkened 20%, so 78% white still passes AA. ══ */
-#pageHome .week-nav-btn:disabled { color: var(--c-ink-2) !important; }
+#pageHome .week-nav-btn:disabled { opacity: 1; color: var(--c-ink-2) !important; color: var(--c-ink-2) !important; }
 
 /* ══ Timeline, quieter (Superpower-style): soft filled boxes, hairline dashed rail ══
    The reference reads as subtle because the box is a light fill with a 1px edge
@@ -1053,7 +978,7 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 
 /* ══ Colour band on Home only; Menstruation / Nutrition / Fitness go back to plain ══ */
 /* Me·Nu·Fi letters follow the mode too: green normally, pink in PMS */
-.eb-tabbar-pill button b { color: var(--c-tap) !important; }
+.eb-tabbar-pill button b { color: var(--c-tap); font-weight: var(--w-bold); color: var(--c-tap) !important; }
 /* Page hero number: smaller now the plain pages have no band */
 
 /* ══ Type scale (mobile guidelines, capped at 20px) ══
@@ -1070,11 +995,9 @@ body.has-tabs .tracker-head { justify-content: space-between; padding-bottom: va
 /* emoji glyphs follow the same cap */
 
 /* Home: Details pill — light green glass, dark green text (pink in PMS) */
-#pageHome .week-card .week-caret {
-  background: color-mix(in srgb, var(--cy-glass-strong) 82%, transparent) !important;
+#pageHome .week-card .week-caret { border: 0; cursor: pointer; font-family: inherit; background: var(--c-btn-primary) !important; background: color-mix(in srgb, var(--cy-glass-strong) 82%, transparent) !important;
   backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%);
-  box-shadow: none;
-}
+  box-shadow: none; }
 #pageHome .week-card .week-caret::before { color: var(--c-tap) !important; font-weight: var(--w-semibold); }
 
 /* ══ Spacing system (8-pt grid) on every page ══
@@ -1094,28 +1017,29 @@ body.has-tabs { padding-left: var(--s-4) !important; padding-right: var(--s-4) !
 
 /* Nutrition timeline, mirrored to the right (Superpower format):
    card, then a column on its right with the tick, joined by a hairline dashed rail */
-#slotSection .slot-card { margin-left: 0 !important; margin-right: var(--s-7) !important; }
+#slotSection .slot-card { position: relative; margin-left: var(--s-7); overflow: visible; margin-left: 0 !important; margin-right: var(--s-7) !important; }
 #slotSection .slot-card:last-of-type::before { display: none !important; }
 /* Wake-up items: their ticks also sit out on the right rail, level with each row */
 #slotSection .wake-row { position: relative; }
 
 /* Ticks: 20×20 visible box, 44×44 touch area (Apple / Material minimum).
    The extra 12px each side is a transparent border; the box itself is the content area. */
-.slot-check {
-  box-sizing: content-box; width: 20px; height: 20px;
+.slot-check { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin: 0 0 0 var(--s-2);
+  border: 2px dashed var(--c-edge); border-radius: var(--r-small); background: none;
+  display: grid; place-content: center; cursor: pointer; box-sizing: content-box; width: 20px; height: 20px;
   border: 12px solid transparent; border-radius: var(--r-card);
   background: var(--c-btn-primary); background-clip: content-box;
-  box-shadow: none; margin: 0;
-}
-.slot-check:checked { background: var(--c-tap) !important; box-shadow: none !important; }
-.slot-check:checked::after { width: 5px !important; height: 9px !important; border-width: 0 2px 2px 0 !important; }
-.slot-mark { width: 20px !important; height: 20px !important; border-radius: var(--r-small) !important; }
+  box-shadow: none; margin: 0; }
+.slot-check:checked { border: 0; background: var(--c-tap); background: var(--c-tap) !important; box-shadow: none !important; }
+.slot-check:checked::after { content: ''; width: 6px; height: 11px; border: solid var(--c-btn-primary); border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg); width: 5px !important; height: 9px !important; border-width: 0 2px 2px 0 !important; }
+.slot-mark { width: 26px; height: 26px; border-radius: var(--r-small); border: 2px dashed var(--c-edge); box-sizing: border-box; display: grid; place-content: center; width: 20px !important; height: 20px !important; border-radius: var(--r-small) !important; }
 .slot-mark.done::after { content: ''; width: 6px; height: 11px; border: solid var(--c-btn-primary); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); width: 5px; height: 9px; border-width: 0 2px 2px 0; }
 /* Rail column: box centres stay on the dashed line 29px right of the card */
 #slotSection .slot-card::before { display: block; content: ''; position: absolute; left: auto;
   right: -31px; top: 50px; bottom: -12px; border-left: 1px dashed var(--c-divider); top: 43px; }
 #slotSection .wake-row .slot-check { position: absolute; right: -57px; top: 50%; transform: translateY(-50%); margin: 0 !important; z-index: 1; right: -66px !important; width: 20px !important; height: 20px !important; }
-#slotSection .slot-gutter { left: auto !important; right: var(--s-4); top: 14px !important; z-index: 1; left: auto !important; right: -44px !important; top: var(--s-4) !important; width: 28px; width: 44px !important; height: 44px; right: -51px !important; top: 7px !important; place-items: center; right: -52px !important; }
+#slotSection .slot-gutter { position: absolute; left: -44px; top: var(--s-4); width: 28px; display: grid; justify-items: center; left: auto !important; right: var(--s-4); top: 14px !important; z-index: 1; left: auto !important; right: -44px !important; top: var(--s-4) !important; width: 28px; width: 44px !important; height: 44px; right: -51px !important; top: 7px !important; place-items: center; right: -52px !important; }
 
 /* ══ Selection = accent again (green in Normal, pink in PMS); black stays for action buttons only ══ */
 body .day-tab.active { background: var(--c-tap) !important; color: var(--c-ink) !important; }
@@ -1192,7 +1116,6 @@ body .app-page:not(#pageCycle) .cycle-reset-btn { display: none !important; }
 .app-cycle-bar-ends { display: flex; justify-content: space-between; margin-top: 0; font-size: var(--t-small); color: var(--c-ink-2); }
 
 .app-period-list { list-style: none; margin: 0; padding: 0; }
-.app-period-list li { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; border-top: 1px solid var(--c-btn-primary); }
 .app-period-list li span { flex: 1; font-size: var(--t-small); color: var(--c-ink); }
 .app-period-list .app-x { width: 44px; height: 44px; margin-right: 0; display: grid; place-items: center;
   background: none; border: 0; color: var(--c-ink-2); cursor: pointer; }
@@ -1220,7 +1143,7 @@ body .app-page:not(#pageCycle) .cycle-reset-btn { display: none !important; }
 .app-insights li::before { content: ''; position: absolute; left: 2px; top: var(--s-2); width: 6px; height: 6px; border-radius: 50%; background: var(--c-tap); }
 .app-insights b { color: var(--c-ink); font-weight: var(--w-semibold); }
 
-.app-period-list li { display: grid; gap: var(--s-1); padding: var(--s-2) 0 var(--s-3); min-height: 0; }
+.app-period-list li { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; border-top: 1px solid var(--c-btn-primary); display: grid; gap: var(--s-1); padding: var(--s-2) 0 var(--s-3); min-height: 0; }
 .app-hist-top { display: flex; align-items: center; gap: var(--s-3); }
 .app-hist-top span { flex: 1; font-size: var(--t-small); color: var(--c-ink); }
 .app-hist-top .app-x { width: 32px; height: 32px; margin: 0 0 0 0; }
@@ -1329,7 +1252,6 @@ body .app-opt-btn.ghost { background: var(--c-btn-primary); color: var(--c-ink);
 
 /* ── Week progress: now on Nutrition, under the day card ── */
 #pageFood #weeklyTrackerSection { margin: 0 0 var(--s-4); }
-#pageFood .week-card { padding: var(--s-4) !important; display: grid; gap: var(--s-2); }
 #pageFood .week-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin: 0; }
 #pageFood .week-nav { display: flex; align-items: center; gap: var(--s-1); margin: 0; flex: 1; min-width: 0; }
 #pageFood .week-nav-label { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); white-space: nowrap; }
@@ -1337,7 +1259,7 @@ body .app-opt-btn.ghost { background: var(--c-btn-primary); color: var(--c-ink);
 #pageFood .week-caret { order: 2; flex-shrink: 0; margin: 0; }
 #pageFood .week-summary-nums { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; }
 #pageFood .week-bar { margin-top: var(--s-1) !important; }
-#pageFood .week-card { background: var(--c-btn-primary) !important; border: 1px solid var(--c-divider) !important; min-height: 0 !important; box-shadow: none; }
+#pageFood .week-card { padding: var(--s-4) !important; display: grid; gap: var(--s-2); background: var(--c-btn-primary) !important; border: 1px solid var(--c-divider) !important; min-height: 0 !important; box-shadow: none; }
 #pageFood .week-nav-btn { padding: var(--s-1); min-width: 0; }
 
 /* ════ Consistency pass ════ */
@@ -1375,7 +1297,6 @@ html body #pageFitness .activity-add-btn { padding: 0 var(--s-4); min-width: 0; 
 .hero-stack { display: flex; flex-direction: column; gap: var(--s-2); padding-bottom: var(--s-1); min-width: 0; }
 .hero-kicker { font-size: var(--t-small); font-weight: var(--w-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-2); }
 .hero-phase { font-size: var(--t-header); font-weight: var(--w-bold); letter-spacing: -0.01em; text-transform: uppercase; line-height: .9; }
-.hero-line { margin: 0 0 var(--s-1); font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2); max-width: 34ch; }
 
 
 /* Nutrition: this week in words */
@@ -1403,14 +1324,15 @@ html body #pageFitness .activity-add-btn { padding: 0 var(--s-4); min-width: 0; 
 }
 
 /* ── v11: today's plan in the header, lighter Today card ── */
-.hero-line { margin: 0 0 var(--s-3); font-size: var(--t-small); color: var(--c-ink-2); }
+.hero-line { margin: 0 0 var(--s-1); font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2); max-width: 34ch; margin: 0 0 var(--s-3); font-size: var(--t-small); color: var(--c-ink-2); }
 
 /* Lighter cards on Home: no shadow, hairline edge, quieter secondary bits */
 #pageHome .app-today-next .app-opt-btn { min-height: 32px; padding: 0 var(--s-4); font-size: var(--t-small); }
 
 
 /* Jump to today: hidden while today is on screen, fades in when scrolled away */
-.cycle-today-btn { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.cycle-today-btn { border: 0; background: none; padding: var(--s-1); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold);
+  color: var(--c-tap); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .cycle-today-btn.is-away { opacity: 1; pointer-events: auto; }
 
 /* ── v12: Home is two quiet cards ── */
@@ -1478,7 +1400,6 @@ html body #pageFitness .activity-add-btn { padding: 0 var(--s-4); min-width: 0; 
 
 /* v14: phase foods as a list, phases inside "Your cycle", craving link */
 .app-food-list { list-style: none; margin: 0; padding: 0; }
-.app-food-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 48px; }
 .app-food-list li + li { border-top: 1px solid var(--c-divider); }
 .app-food-list b { font-size: var(--t-small); font-weight: var(--w-regular); }
 .app-swap-more { background: none; border: 0; padding: var(--s-1) 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -1496,7 +1417,7 @@ html body #pageCycle .cycle-reset-btn { display: block !important; min-height: 4
 .app-nutrients small { display: block; font-size: var(--t-small); color: var(--c-ink-2); }
 .app-phasefood .app-rail-label { margin: var(--s-2) 0 0; }
 .app-food-list li > span { display: grid; gap: var(--s-1); min-width: 0; }
-.app-food-list li { padding: var(--s-2) 0; }
+.app-food-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 48px; padding: var(--s-2) 0; }
 /* Add is a text link here; the screen's one black button stays elsewhere */
 html body .app-food-list .app-opt-btn, html body .app-food-list .app-opt-btn:not(.done):not(:disabled) {
   flex-shrink: 0; padding: 0; min-height: 44px; min-width: 44px; background: none !important; box-shadow: none !important;
@@ -1654,7 +1575,6 @@ html body #pageFood .craving-wrap { margin: 0 0 var(--s-4); padding: var(--s-3);
 .fl-radio-opt.on i { border-color: var(--c-tap); background: radial-gradient(circle, var(--c-tap) 0 4px, transparent 4.5px); }
 
 /* Home: this week, energy, up next */
-#pageHome .app-week-more { font-size: var(--t-small); color: var(--c-ink-2); background: none; border: 0; padding: var(--s-3) 0; cursor: pointer; }
 #pageHome .app-week-more i { font-style: normal; font-size: var(--t-tiny); display: inline-block; transition: transform .2s; }
 #pageHome .app-week-more[aria-expanded="true"] i { transform: rotate(180deg); }
 
@@ -1735,7 +1655,7 @@ html body .tracker-mini .tracker-mini-day { margin-bottom: var(--s-2); }
 
 /* Home week card: one summary, days on demand */
 #pageHome .app-weekcard .app-row { align-items: baseline; }
-#pageHome .app-week-more { display: block; width: 100%; margin: var(--s-2) 0 0; padding: var(--s-3) 0; text-align: center; border-top: 1px solid var(--c-divider); }
+#pageHome .app-week-more { font-size: var(--t-small); color: var(--c-ink-2); background: none; border: 0; padding: var(--s-3) 0; cursor: pointer; display: block; width: 100%; margin: var(--s-2) 0 0; padding: var(--s-3) 0; text-align: center; border-top: 1px solid var(--c-divider); }
 #pageHome .app-weekdays { list-style: none; margin: var(--s-3) 0 0; padding: var(--s-3) 0 0; border-top: 1px solid var(--c-divider); display: grid; gap: var(--s-2); }
 #pageHome .app-weekdays li { display: grid; grid-template-columns: 36px 1fr 52px 52px; align-items: center; gap: var(--s-2); font-size: var(--t-small); }
 #pageHome .app-weekdays li.today .wk-d { font-weight: var(--w-bold); color: var(--c-tap); }
@@ -1774,7 +1694,6 @@ html body #pageHome .app-shortcuts .app-today-setup { margin: var(--s-3) 0 0; }
   box-shadow: none; }
 /* Home challenge tick: far right, 20 px, like the meal's Log it */
 html body #pageHome .ch-home > span:not(.ch-home-dot) { flex: 1; min-width: 0; }
-html body #pageHome .ch-home .ch-home-dot { order: 2; margin-left: auto; width: 20px !important; height: 20px !important; flex: none; }
 a.eb-list-row { text-decoration: none; color: inherit; }
 
 /* ══ Round 4 ══ */
@@ -1818,15 +1737,12 @@ a.eb-list-row { text-decoration: none; color: inherit; }
 #flSheet .fl-row em { font-style: normal; font-size: var(--t-small); font-weight: var(--w-semibold); white-space: nowrap; }
 #flSheet .fl-star, #flSheet .fl-del { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--c-ink-2); cursor: pointer; font-size: var(--t-header); }
 #flSheet .fl-star.on { color: var(--c-tap); }
-#flSheet .fl-detail { display: grid; gap: var(--s-2); padding: var(--s-1) 0 var(--s-4); }
 #flSheet .fl-amt { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
 #flSheet .fl-amt .eb-stepper { display: flex; align-items: center; gap: var(--s-1); }
 #flSheet .fl-amt-in { width: 72px; height: 44px; border-radius: var(--r-small); border: 0; box-shadow: none; background: var(--c-btn-primary); text-align: center; font: var(--w-semibold) var(--t-body) inherit; font-family: inherit; color: var(--c-ink, var(--c-btn-primary-text)); -moz-appearance: textfield; }
 #flSheet .fl-amt-in::-webkit-inner-spin-button, #flSheet .fl-amt-in::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 #flSheet .fl-unit { flex: 1; min-width: 112px; min-height: 44px; height: 44px; padding: 0 var(--s-3); font-size: var(--t-body); }
 #flSheet .fl-unit-one { font-size: var(--t-small); color: var(--c-ink-2); }
-#flSheet .fl-total { margin: var(--s-1) 0 0; display: grid; gap: var(--s-1); font-size: var(--t-small); color: var(--c-ink-2); }
-#flSheet .fl-total b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink, var(--c-btn-primary-text)); }
 #flSheet .fl-src { margin: 0; font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2); }
 #flSheet .fl-fixlink, #flSheet .fl-make { justify-self: start; min-height: 44px; padding: var(--s-3) 0; font-size: var(--t-small); }
 #flSheet .fl-make { margin: var(--s-1) var(--s-1) 0; }
@@ -1860,7 +1776,7 @@ a.eb-list-row { text-decoration: none; color: inherit; }
 #flSheet .fl-sheet-head, #foodsSheet .fl-sheet-head { display: flex; align-items: center; gap: var(--s-1); margin: 0 0 var(--s-2); }
 #flSheet .fl-sheet-head b, #foodsSheet .fl-sheet-head b { flex: 1; min-width: 0; font-size: var(--t-body); font-weight: var(--w-semibold); overflow-wrap: anywhere; }
 #flSheet .fl-sheet-x, #foodsSheet .fl-sheet-x { flex: none; width: 44px; height: 44px; margin-right: 0; border: 0; background: none; font-size: var(--t-body); color: var(--c-ink-2); cursor: pointer; }
-#flSheet .fl-detail { padding: 0; }
+#flSheet .fl-detail { display: grid; gap: var(--s-2); padding: var(--s-1) 0 var(--s-4); padding: 0; }
 body.fl-sheet-open { overflow: hidden; }
 #foodLog .fl-item.on .fl-row b { color: var(--c-tap); }
 @keyframes flUp { from { transform: translateY(100%); } to { transform: none; } }
@@ -1892,13 +1808,6 @@ body.fl-sheet-open { overflow: hidden; }
 
 /* Tab bar: stuck to the bottom edge of the phone screen (never wider than the
    app column), translucent white, hairline on top, home-indicator space below. */
-html body .eb-tabbar {
-  left: 0 !important; right: 0 !important; bottom: 0 !important; height: auto !important; display: block !important;
-  max-width: var(--phone-w, 430px); margin: 0 auto !important;
-  padding: 0 0 env(safe-area-inset-bottom, 0) !important;
-  background: var(--cy-glass-strong) !important; border: 0 !important; border-top: 0.5px solid var(--c-divider) !important; box-shadow: none !important;
-  backdrop-filter: saturate(180%) blur(20px) !important; -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-}
 html body .eb-tabbar-pill { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 0 !important; padding: 0 var(--s-1) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html.safe-fallback body.has-tabs { padding-bottom: calc(var(--tabbar-h) + var(--s-6) + var(--s-5)) !important; }
 /* Account opens above the content but keeps the tab bar */
@@ -1909,15 +1818,6 @@ html.safe-fallback #flSheet .fl-sheet, html.safe-fallback #foodsSheet .fl-sheet 
 .eb-cards:has(> [data-path="trackMode"]) { grid-template-columns: 1fr !important; }
 
 /* Log a workout: compact one-line rows (tick · name · cal), 12px text, hairline between */
-html body #activityPresets .activity-check {
-  grid-template-columns: 18px 1fr auto !important; grid-template-rows: auto !important; column-gap: var(--s-3) !important;
-  min-height: 44px !important; height: auto !important; padding: 0 var(--s-1) !important; margin: 0 !important;
-  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
-  border-bottom: 0.5px solid var(--c-divider) !important;
-}
-html body #activityPresets .activity-check input { grid-row: auto !important; width: 18px !important; height: 18px !important; }
-html body #activityPresets .activity-check-name { font-size: var(--t-small); font-weight: var(--w-regular); line-height: 1.3; min-width: 0; }
-html body #activityPresets .preset-cal { grid-column: auto !important; font-size: var(--t-small) !important; color: var(--c-ink-2); white-space: nowrap; }
 html body #activityPresets .activity-check.on { background: none !important; box-shadow: none !important; }
 html body #activityPresets .activity-check.on .activity-check-name { color: var(--c-tap); }
 
@@ -1933,8 +1833,6 @@ html body #activityPresets .activity-check.on .activity-check-name { color: var(
 html body #pageHome .app-week-insight { background: none !important; padding: 0 !important; margin: 0 0 var(--s-3) !important; font-size: var(--t-tiny) !important; line-height: 1.45; color: var(--c-ink-2) !important; }
 html body #pageHome .app-week-insight b { color: var(--c-ink-2); font-weight: var(--w-semibold); }
 /* Stats stacked, one line each: label left, number right */
-#pageHome .app-week-lines { display: grid; border-top: 1px solid var(--c-divider); }
-#pageHome .app-week-lines button { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--c-divider); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 #pageHome .app-week-lines span { font-size: var(--t-small); color: var(--c-ink-2); }
 #pageHome .app-week-lines b { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-btn-primary-text); white-space: nowrap; }
 /* "Today" link when Home shows another day */
@@ -1946,8 +1844,8 @@ html body #pageHome .app-week-insight b { color: var(--c-ink-2); font-weight: va
 #pageHome .app-budget-mark span { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: var(--t-tiny) !important; font-weight: var(--w-regular); line-height: 1; font-family: inherit; color: var(--c-ink-2); white-space: nowrap; }
 #pageHome .app-budget-mark span.end { left: auto; right: -1px; transform: none; }
 #pageHome .app-budget-mark span.start { left: -1px; transform: none; }
-#pageHome .app-week-lines { border-top: 1px solid var(--c-divider); }
-#pageHome .app-week-lines button { align-items: center !important; line-height: 1.2; }
+#pageHome .app-week-lines { display: grid; border-top: 1px solid var(--c-divider); border-top: 1px solid var(--c-divider); }
+#pageHome .app-week-lines button { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--c-divider); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; align-items: center !important; line-height: 1.2; }
 #pageHome .app-week-lines button > * { display: flex; align-items: center; min-height: 44px; }
 html body #pageHome .app-weekcard .app-week-more { margin: 0; }
 
@@ -1983,9 +1881,7 @@ html body .ch-done.ch-tick svg { grid-area: 1 / 1; position: relative; width: 16
 html body .app-tick { flex: none; width: 44px; height: 44px; margin: 0 0 0 0; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
 html body .app-tick::before { content: ''; width: 24px; height: 24px; border-radius: var(--r-small); box-sizing: border-box; border: 1.5px solid var(--c-divider); background: var(--c-btn-primary); }
 html body .ch-done.ch-tick { min-width: 44px !important; width: 44px !important; height: 44px !important; padding: var(--s-3) !important; border-radius: 0 !important; background: none !important; display: grid; place-items: center; margin-right: 0 !important; }
-html body #pageHome .ch-home .ch-home-dot { width: 24px !important; height: 24px !important; box-shadow: none !important; }
 html body #pageHome .ch-home .ch-home-dot.done { box-shadow: none !important; }
-html body #pageHome .app-quick-done { width: 24px; height: 24px; }
 html body #pageHome .app-quick-done::after { left: 9px; top: var(--s-1); }
 
 /* Month row centred on every page; "Jump to today" pinned right so it never shifts the month */
@@ -2016,9 +1912,7 @@ html body #pageHome .app-today-setup.app-card { width: 100%; text-align: left; f
 html body #pageFitness #activityPresets[hidden] { display: none !important; }
 
 /* ── Pages inside the app (craving finder, meal plan) ── */
-html body .app-subpage .ob-top { padding: calc(env(safe-area-inset-top, 0) + var(--s-2)) var(--s-4) var(--s-2); }
 html.safe-fallback body .app-subpage .ob-top { padding-top: 62px; }
-html body .app-subpage .app-subpage-body { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-2) var(--s-4) var(--s-5); overflow-y: auto; }
 html body .app-subpage .eb-label { margin: var(--s-3) 0 0; font-size: var(--t-small); font-weight: var(--w-semibold); }
 html body #pageFood > #cravingWrap:not(.in-page) { display: none; }
 html body .app-subpage #cravingWrap { margin: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
@@ -2040,7 +1934,8 @@ html body #pageFood .app-crave-link { display: block; justify-self: start; min-h
 .ob-splash .ob-splash-meaning { display: flex; justify-content: center; gap: var(--s-3); opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
 .ob-splash .ob-splash-meaning > span { opacity: 0; animation: ob-fade .5s ease both; animation-delay: calc(var(--i) * 600ms + 150ms); }
 .ob-splash .ob-splash-name { animation-delay: 2.4s !important; }
-.ob-splash .ob-splash-mark { animation: ob-mark-rise .7s cubic-bezier(.2,.8,.2,1) 3.2s both !important; }
+.ob-splash .ob-splash-mark { position: absolute; left: 0; right: 0; top: 30%; transform: translateY(-50%);
+  display: grid; justify-items: center; gap: var(--s-4); text-align: center; pointer-events: none; animation: ob-mark-rise .7s cubic-bezier(.2,.8,.2,1) 3.2s both !important; }
 @media (prefers-reduced-motion: reduce) {
   .ob-splash .ob-splash-meaning > span { animation-delay: calc(var(--i) * 500ms + 100ms); }
   .ob-splash .ob-splash-name { animation: ob-fade .5s ease 1.6s both !important; }
@@ -2105,16 +2000,13 @@ html body:has(> .ob:not(.pf)) .eb-tabbar, html body:has(> .eb-cal-overlay) .eb-t
 html body .tracker-mini, html body .week-mini { padding-top: calc(var(--safe-top) + var(--s-3)); }
 
 /* Full-screen flows: onboarding, Account, pages inside the app */
-html body .ob .ob-foot { padding-bottom: calc(var(--s-4) + var(--safe-bottom)) !important; }
-html body .app-subpage .ob-top { padding-top: var(--s-2) !important; }
+html body .app-subpage .ob-top { padding: calc(env(safe-area-inset-top, 0) + var(--s-2)) var(--s-4) var(--s-2); padding-top: var(--s-2) !important; }
 
 /* Bottom sheets: content clears the home bar, and the sheet never runs under the status bar */
 html body :is(#flSheet .fl-sheet, #foodsSheet .fl-sheet, .eb-cal, .modal, .phase-popup, .talk-popup) {
   padding-bottom: calc(var(--s-4) + var(--safe-bottom));
   max-height: calc(100dvh - var(--safe-top) - 12px); overflow-y: auto;
 }
-html body .as-sheet { max-height: calc(100dvh - var(--safe-top) - 12px) !important; padding-bottom: var(--safe-bottom) !important; }
-html body .app-lsheet { margin-bottom: calc(var(--safe-bottom) + var(--s-3)) !important; max-height: calc(100dvh - var(--safe-top) - 24px) !important; overflow-y: auto; }
 
 /* Floating bits above the tab bar */
 html body .eb-consent { bottom: calc(var(--s-4) + var(--safe-bottom)) !important; }
@@ -2143,8 +2035,8 @@ html body #pageFood #calEquation .cal-term:has(.burned) .cal-term-label::after {
 @keyframes burnFlash { 0%, 100% { box-shadow: none; } 30% { box-shadow: none; } }
 
 /* Food drawer: one line for calories + macros, meal choices without borders, help at the bottom */
-#flSheet .fl-total { display: flex !important; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin: var(--s-1) 0 0 !important; }
-#flSheet .fl-total b { font-size: var(--t-header) !important; font-weight: var(--w-bold); white-space: nowrap; }
+#flSheet .fl-total { margin: var(--s-1) 0 0; display: grid; gap: var(--s-1); font-size: var(--t-small); color: var(--c-ink-2); display: flex !important; align-items: baseline; justify-content: space-between; gap: var(--s-3); margin: var(--s-1) 0 0 !important; }
+#flSheet .fl-total b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink, var(--c-btn-primary-text)); font-size: var(--t-header) !important; font-weight: var(--w-bold); white-space: nowrap; }
 #flSheet .fl-total b small { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
 #flSheet .fl-macros { font-size: var(--t-small); color: var(--c-ink-2); white-space: nowrap; }
 /* Meal choice in the food drawer: plain radio + text */
@@ -2238,7 +2130,6 @@ html body .app-lsheet-row + .app-lsheet-row { box-shadow: inset 0 0.5px 0 var(--
 html body .ch-sheet-body { display: grid; gap: var(--s-3); }
 html body .ch-sheet-body .ch-field { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); background: var(--c-card); }
 html body .ch-sheet-body .ch-field > span { font-size: var(--t-small); color: var(--c-ink-2); }
-html body .app-sheet-body > * { background: var(--c-card); border-radius: var(--r-inner); }
 html body .eb-cal :is(.eb-cal-grid:not(.eb-cal-wd)) { background: var(--c-card); border-radius: var(--r-inner); padding: var(--s-2); }
 html body .eb-cal-head { padding: 0 var(--s-1); }
 html body .phase-popup .phase-popup-body, html body .phase-popup .phase-popup-pills { background: var(--c-card); border-radius: var(--r-inner); padding: var(--s-3) var(--s-4); }
@@ -2260,7 +2151,7 @@ html body #flSheet .fl-scan-head .fl-label { margin: 0 !important; font-size: va
 html body #flSheet .fl-scan-x { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 30px !important; height: 30px !important; border-radius: 50%; background: var(--c-tabbar) !important; color: var(--c-ink-2) !important; font-size: var(--t-body) !important; display: grid; place-items: center; }
 html body #flSheet .fl-scanbox > .fl-create, html body #flSheet .fl-scanbox > .fl-hint, html body #flSheet .fl-scanbox > .fl-list { background: var(--c-card); border-radius: var(--r-inner); padding: var(--s-3) var(--s-4) !important; margin: 0 !important; }
 html body #flSheet .fl-scanbox .fl-create .eb-input { background: var(--c-tabbar) !important; box-shadow: none !important; }
-html body .app-sheet-body > * { padding: var(--s-3) var(--s-4) !important; margin: 0 !important; box-shadow: none !important; }
+html body .app-sheet-body > * { background: var(--c-card); border-radius: var(--r-inner); padding: var(--s-3) var(--s-4) !important; margin: 0 !important; box-shadow: none !important; }
 html body .eb-cal.app-sheet .app-sheet-body > :is(.activity-body, div, ul, section) { padding: var(--s-3) var(--s-4) !important; }
 
 /* Full-screen pages (Account, Your meal plan, Craving) use the sheet style too: grey page, white groups */
@@ -2287,7 +2178,6 @@ html body #slotSection .ml-tick svg { grid-area: 1/1; position: relative; }
 html body #slotSection .ml-main { flex: 1; min-width: 0; display: grid; gap: var(--s-1); padding: var(--s-3) 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 html body #slotSection .ml-name { font-size: var(--t-body); line-height: 1.3; color: var(--c-btn-primary-text); overflow-wrap: anywhere; }
 html body #slotSection .ml-cal { flex: none; font-size: var(--t-small); color: var(--c-ink-2); font-variant-numeric: tabular-nums; }
-html body #slotSection .ml-add { display: block; width: 100%; min-height: 48px; padding: 0 var(--s-4) 0 var(--s-4); border: 0; background: var(--c-btn-primary); text-align: left; font: inherit; font-size: var(--t-small); color: var(--c-tap); cursor: pointer; }
 html body #slotSection .ml-swipe { position: absolute; inset: 0 0 0 auto; display: flex; z-index: 0; }
 html body #slotSection .ml-swipe button { min-width: 84px; border: 0; color: var(--c-ink); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); background: var(--c-raised); cursor: pointer; }
 html body #slotSection .ml-partial { display: grid; gap: var(--s-3); padding: var(--s-3) var(--s-4) var(--s-4); box-shadow: none; }
@@ -2307,7 +2197,7 @@ html body #slotSection .ml-partial .eb-btn { min-height: 48px; border-radius: va
 
 /* Tick on the right of each meal row (thumb side) */
 html body #slotSection .ml-row { padding: 0 var(--s-2) 0 var(--s-4) !important; gap: var(--s-2) !important; }
-html body #slotSection .ml-add { padding-left: var(--s-4) !important; }
+html body #slotSection .ml-add { display: block; width: 100%; min-height: 48px; padding: 0 var(--s-4) 0 var(--s-4); border: 0; background: var(--c-btn-primary); text-align: left; font: inherit; font-size: var(--t-small); color: var(--c-tap); cursor: pointer; padding-left: var(--s-4) !important; }
 
 /* Nutrition page: grey background, white cards and groups (like Settings / Health) */
 html body[data-tab="food"] #pageFood .fl-search { background: var(--c-btn-primary) !important; box-shadow: none !important; }
@@ -2325,14 +2215,17 @@ html body .app-page :is(.eb-seg-btn, .mode-btn) { min-height: 32px !important; b
 /* Round ticks everywhere (same as the meal list) */
 html body .app-tick::before, html body .ch-done.ch-tick::before { border-radius: 50% !important; border-color: var(--c-divider) !important; }
 html body .ch-done.ch-tick.on::before { border: 0; background: var(--c-tap); background: var(--c-tap) !important; }
-html body #pageHome .ch-home .ch-home-dot { border-radius: 50% !important; }
-html body #pageHome .app-quick-done { border-radius: 50%; }
+html body #pageHome .ch-home .ch-home-dot { order: 2; margin-left: auto; width: 20px !important; height: 20px !important; flex: none; width: 24px !important; height: 24px !important; box-shadow: none !important; border-radius: 50% !important; }
+html body #pageHome .app-quick-done { width: 24px; height: 24px; border-radius: 50%; }
 html body #activityPresets .activity-check input:checked { border: 0; background: var(--c-tap) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
 /* Fitness workout rows: tick on the right, like meals */
-html body #activityPresets .activity-check { grid-template-columns: 1fr auto 24px !important; padding: 0 var(--s-4) !important; }
-html body #activityPresets .activity-check input { -webkit-appearance: none; appearance: none; width: 24px !important; height: 24px !important; border-radius: 50%; border: 1.5px solid var(--c-divider); background: var(--c-btn-primary); display: grid; place-items: center; cursor: pointer; order: 3; grid-column: 3; grid-row: 1; }
-html body #activityPresets .activity-check-name { grid-column: 1; grid-row: 1; font-size: var(--t-small); }
-html body #activityPresets .preset-cal { grid-column: 2; grid-row: 1; font-size: var(--t-small) !important; }
+html body #activityPresets .activity-check { grid-template-columns: 18px 1fr auto !important; grid-template-rows: auto !important; column-gap: var(--s-3) !important;
+  min-height: 44px !important; height: auto !important; padding: 0 var(--s-1) !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  border-bottom: 0.5px solid var(--c-divider) !important; grid-template-columns: 1fr auto 24px !important; padding: 0 var(--s-4) !important; }
+html body #activityPresets .activity-check input { grid-row: auto !important; width: 18px !important; height: 18px !important; -webkit-appearance: none; appearance: none; width: 24px !important; height: 24px !important; border-radius: 50%; border: 1.5px solid var(--c-divider); background: var(--c-btn-primary); display: grid; place-items: center; cursor: pointer; order: 3; grid-column: 3; grid-row: 1; }
+html body #activityPresets .activity-check-name { font-size: var(--t-small); font-weight: var(--w-regular); line-height: 1.3; min-width: 0; grid-column: 1; grid-row: 1; font-size: var(--t-small); }
+html body #activityPresets .preset-cal { grid-column: auto !important; font-size: var(--t-small) !important; color: var(--c-ink-2); white-space: nowrap; grid-column: 2; grid-row: 1; font-size: var(--t-small) !important; }
 /* Inputs on white cards: soft grey fill, no outline */
 html body .app-page .app-card :is(input.eb-input, input.activity-input, textarea.eb-input) { background: var(--c-tabbar) !important; box-shadow: none !important; border: 0 !important; }
 html body.has-tabs #pageHome .app-band, html body[data-phase] #pageHome .app-band, html body:not([data-phase]) #pageHome .app-band, html body[data-phase=""] #pageHome .app-band { background: transparent !important; transition: none !important; }
@@ -2354,7 +2247,7 @@ html body .ob.pf .pf-test-card { display: flex; align-items: center; gap: var(--
 .pf-switch.on::after { transform: translateX(20px); }
 
 /* Onboarding: Skip in the header (first run only); footer link sits under the button */
-html body .ob .ob-foot { gap: var(--s-2); }
+html body .ob .ob-foot { padding-bottom: calc(var(--s-4) + var(--safe-bottom)) !important; gap: var(--s-2); }
 html body .ob .ob-foot .eb-link.center { padding: var(--s-2) 0 0 !important; }
 
 /* Looking around (skipped setup) */
@@ -2368,13 +2261,17 @@ body:has(> .ob:not(.pf)) .eb-explore-bar { display: none; }
 .eb-explore-card p { margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.45; color: var(--c-ink-2); }
 
 /* 16px above the home bar everywhere */
-html body .eb-tabbar { padding-bottom: calc(var(--safe-bottom) + var(--s-4)) !important; }
+html body .eb-tabbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: auto !important; display: block !important;
+  max-width: var(--phone-w, 430px); margin: 0 auto !important;
+  padding: 0 0 env(safe-area-inset-bottom, 0) !important;
+  background: var(--cy-glass-strong) !important; border: 0 !important; border-top: 0.5px solid var(--c-divider) !important; box-shadow: none !important;
+  backdrop-filter: saturate(180%) blur(20px) !important; -webkit-backdrop-filter: saturate(180%) blur(20px) !important; padding-bottom: calc(var(--safe-bottom) + var(--s-4)) !important; }
 html.safe-fallback body .eb-tabbar { padding-bottom: 50px !important; }  /* 34 home bar + 16 */
 html body.has-tabs { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-4) + var(--s-5)) !important; }
 html body.has-tabs .ob.pf { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-4)); }
 html body .eb-toast, html body .app-undo { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-4) + var(--s-4)); }
-html body .as-sheet { padding-bottom: calc(var(--s-4) + var(--safe-bottom)) !important; }
-html body .app-lsheet { margin-bottom: calc(var(--safe-bottom) + var(--s-4)) !important; }
+html body .as-sheet { max-height: calc(100dvh - var(--safe-top) - 12px) !important; padding-bottom: var(--safe-bottom) !important; padding-bottom: calc(var(--s-4) + var(--safe-bottom)) !important; }
+html body .app-lsheet { margin-bottom: calc(var(--safe-bottom) + var(--s-3)) !important; max-height: calc(100dvh - var(--safe-top) - 24px) !important; overflow-y: auto; margin-bottom: calc(var(--safe-bottom) + var(--s-4)) !important; }
 html body .ob:not(:has(.ob-foot)) .ob-body { padding-bottom: calc(var(--s-4) + var(--safe-bottom)); }
 @keyframes ebFade { from { opacity: 0; } to { opacity: 1; } }
 /* Room for the "looking around" bar so it never covers the last row */
@@ -2389,7 +2286,7 @@ html body:has(> .eb-explore-bar) .ob.pf .ob-body { padding-bottom: var(--tabbar-
 .dish-list .dish-row.out .dish-x { color: var(--c-tap, var(--c-tap)); background: var(--c-btn-primary); }
 .dish-tag { display: inline-block; padding: 0 var(--s-2); margin-right: var(--s-1); border-radius: var(--r-small); background: var(--c-btn-primary); color: var(--c-tap, var(--c-tap)); font-size: var(--t-tiny); font-weight: var(--w-semibold); }
 .app-subpage-body .dish-list + .eb-group-label, .app-subpage-body .eb-btn.app-mp-go { margin-top: var(--s-4); }
-html body .app-subpage .app-subpage-body { grid-auto-rows: max-content; }
+html body .app-subpage .app-subpage-body { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-2) var(--s-4) var(--s-5); overflow-y: auto; grid-auto-rows: max-content; }
 
 /* Nutrition day card: compact — equation hugs the card, Macros is a slim line */
 html body #pageFood #tracker #calEquation { padding: 0 !important; }
