@@ -218,20 +218,26 @@
   // It tints the header of every tab, the widget and the weekly poster.
   // word: the big word on Home. The pattern lives in shell.css (body[data-phase]).
   const PHASE_STYLE = {
-    menstrual:  { deep: '#b23a3c', word: 'Period' },
-    follicular: { deep: '#2f6fb0', word: 'Follicular' },
-    ovulation:  { deep: '#ad1457', word: 'Ovulation' },
-    luteal:     { deep: '#8a6500', word: 'PMS' },
+    menstrual:  { get deep() { return phaseAccent('menstrual', '--cy-deep'); }, word: 'Period' },
+    follicular: { get deep() { return phaseAccent('follicular', '--cy-deep'); }, word: 'Follicular' },
+    ovulation:  { get deep() { return phaseAccent('ovulation', '--cy-deep'); }, word: 'Ovulation' },
+    luteal:     { get deep() { return phaseAccent('luteal', '--cy-deep'); }, word: 'PMS' },
   };
   function applyTint() {
     const info = phaseOf(todayStr()), st = info && PHASE_STYLE[info.phase];
     document.body.dataset.phase = st ? info.phase : '';
-    if (st) document.body.style.setProperty('--tint', st.deep); else document.body.style.removeProperty('--tint');
-    // --phase: the phase colour of the day this tab is showing (the date picked
-    // on the strip, else today). It tints the gradient at the top of the main tabs.
-    const seen = viewedDate(), vi = seen === todayStr() ? info : phaseOf(seen);
-    const pc = vi && typeof PHASE_META !== 'undefined' && PHASE_META[vi.phase] && PHASE_META[vi.phase].color;
-    if (pc) document.body.style.setProperty('--phase', pc); else document.body.style.removeProperty('--phase');
+    // Cycle colours (design/cycle-theme.js) for the day this tab is showing:
+    // the date picked on the strip, else today. Dev preview: ?cycleday=N.
+    const c = devCycleDay() || cycleDayInfo(viewedDate());
+    if (c && typeof applyCycleTheme === 'function') applyCycleTheme(document.body, c.day, c.len, c.ovu);
+    else ['--cy-top', '--cy-mid', '--cy-deep', '--cy-tint', '--cy-accent', '--cy-glass', '--cy-glass-strong'].forEach(k => document.body.style.removeProperty(k));
+  }
+  // Dev only (served from localhost over http, never in the app): ?cycleday=N previews day N
+  function devCycleDay() {
+    if (!/^https?:$/.test(location.protocol) || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return null;
+    const n = +new URLSearchParams(location.search).get('cycleday'); if (!n) return null;
+    let len = 28, period = 5; try { const s = cycleSettings(); len = s.len || 28; period = s.period || 5; } catch {}
+    return { day: n, len, ovu: Math.max(period + 2, len - 14) };
   }
   function viewedDate() {
     try {
@@ -352,7 +358,7 @@
         <p class="app-date">${first ? `${esc(first)}’s ` : ''}${dayDate.toLocaleDateString(undefined, { weekday: 'long' })} · ${dayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${isToday ? '' : ` <button type="button" class="app-back-today" data-home-today>Today</button>`}</p>
       </div>`;
     // Under the calendar: the cycle day, set big, and how she might feel.
-    const heroHTML = st ? `<div class="app-card app-hero-card" style="--phase:${meta.color}">
+    const heroHTML = st ? `<div class="app-card app-hero-card">
         <h1 class="hero-cycle" aria-label="Day ${info.dayNum} of your cycle, ${esc(meta.label === 'PMS' ? 'luteal phase (PMS)' : meta.label)}">
           <span class="hero-num" aria-hidden="true">${info.dayNum}</span>
           <span class="hero-stack" aria-hidden="true"><span class="hero-kicker">Day of your cycle${info.phase === 'luteal' ? ' · luteal' : ''}</span><span class="hero-phase">${st.word}</span></span>
@@ -555,7 +561,7 @@
     const isToday = ds === dateToStr(new Date());
     const when = isToday ? 'Today' : fmtDay(new Date(ds + 'T00:00'));
     // A full-width button like "+ New challenge"; the drawer shows what's logged and likely.
-    const label = isToday ? 'Log period and symptoms' : `Log ${when}`;
+    const label = isToday ? 'Log how you feel' : `Log ${when}`;
     return `<button type="button" class="eb-btn primary app-logbtn" data-cyclog-open aria-haspopup="dialog">${label}</button>`;
   }
   // The log itself, in a bottom drawer: predicted items dotted, past logs underneath.
@@ -878,7 +884,7 @@
         ${periodLogHTML(p, patternsHTML(p))}
         <p class="app-card-label cyc-now-label">Your cycle</p>
         ${info ? cycleBar(info) : ''}
-        ${cur ? `<details class="cyc-now" style="--phase:${PHASE_META[cur.phase].color}"${nowOpen ? ' open' : ''} data-cyc-now>
+        ${cur ? `<details class="cyc-now"${nowOpen ? ' open' : ''} data-cyc-now>
             <summary class="cyc-now-head"><i></i><span><b>${PHASE_NAME[cur.phase]} <em class="cyc-now-tag">Now</em></b><small>${span(cur)}</small></span></summary>
             <div class="cyc-next-body">${phaseDetail(cur.phase, diet, true)}</div>
           </details>
@@ -1366,7 +1372,7 @@
   // calories and protein. Tap a row for details and actions; swipe left for quick ones.
   const r1n = v => Math.round((+v || 0) * 10) / 10;
   const plainName = t => String(t || '').replace(/<[^>]*>/g, '');
-  const TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const ML_SHOW = 2, mlOpen = new Set();   // meals she's opened with "Show N more"
   const TAGS = { worth: 'Worth it', skip: 'Skip' };
   const WHYS = { hungry: 'Hungry', craving: 'Craving', bored: 'Bored', stressed: 'Stressed', social: 'Social', notime: 'No time' };
@@ -2437,7 +2443,7 @@
       <p class="wk-burn"><b>${n0(S.burned)}</b> cal · ${S.workouts} workout${S.workouts === 1 ? '' : 's'}</p>
       <p class="wk-k">Your week by cycle</p>
       <div class="wk-week" role="img" aria-label="Calories each day, coloured by cycle phase">${d.map((x, i) => `
-        <div><span class="wk-bar" style="height:${x.eat.cal ? Math.max(8, 72 * x.eat.cal / top) : 4}px;background:${x.info ? PHASE_META[x.info.phase].color : 'var(--card-stroke)'}"></span>
+        <div><span class="wk-bar" style="height:${x.eat.cal ? Math.max(8, 72 * x.eat.cal / top) : 4}px;background:${x.info ? PHASE_META[x.info.phase].color : 'var(--c-edge)'}"></span>
           <b>${'MTWTFSS'[i]}</b><small>${x.info ? `D${x.info.dayNum}` : ''}</small></div>`).join('')}</div>
       <div class="wk-key">${[...new Set(d.filter(x => x.info).map(x => x.info.phase))].map(ph => `<span><i style="background:${PHASE_META[ph].color}"></i>${PHASE_STYLE[ph].word}</span>`).join('')}</div>
       <button type="button" class="eb-btn primary" data-week-share>Share as image</button>
@@ -2465,10 +2471,11 @@
     const F = (w, px) => `${w} ${px}px -apple-system, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif`;
     const n0 = v => Math.round(v).toLocaleString();
     const today = phaseOf(todayStr()), st = today && PHASE_STYLE[today.phase];
-    g.fillStyle = st ? st.deep : '#ad1457'; g.fillRect(0, 0, W, H);
-    if (today) { g.fillStyle = 'rgba(255,255,255,.07)'; g.font = F(900, 900); g.textAlign = 'right'; g.fillText(String(today.dayNum), W + 140, 820); g.textAlign = 'left'; }
+    const tok = k => getComputedStyle(document.body).getPropertyValue(k).trim();   // poster colours come from the tokens
+    g.fillStyle = st ? st.deep : tok('--cy-deep'); g.fillRect(0, 0, W, H);
+    if (today) { g.fillStyle = tok('--c-track'); g.font = F(900, 900); g.textAlign = 'right'; g.fillText(String(today.dayNum), W + 140, 820); g.textAlign = 'left'; }
     const text = (str, x, y, w, px, a = 1, align = 'left') => { g.globalAlpha = a; g.font = F(w, px); g.textAlign = align; g.fillText(str, x, y); g.globalAlpha = 1; g.textAlign = 'left'; };
-    g.fillStyle = '#fff';
+    g.fillStyle = tok('--c-ink');
 
     // Header
     const first = firstName();
@@ -2506,10 +2513,10 @@
     const top = Math.max(T.cal, ...d.map(x => x.eat.cal));
     d.forEach((x, i) => {
       const X = 72 + i * (colW + gap), h = x.eat.cal ? Math.max(16, maxH * x.eat.cal / top) : 12;
-      g.fillStyle = x.info ? PHASE_META[x.info.phase].color : 'rgba(255,255,255,.3)';
+      g.fillStyle = x.info ? PHASE_META[x.info.phase].color : tok('--c-edge');
       g.beginPath(); g.roundRect ? g.roundRect(X, base - h, colW, h, 10) : g.rect(X, base - h, colW, h); g.fill();
-      g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.9)'; g.stroke();
-      g.fillStyle = '#fff';
+      g.lineWidth = 4; g.strokeStyle = tok('--c-ink'); g.stroke();
+      g.fillStyle = tok('--c-ink');
       text('MTWTFSS'[i], X + colW / 2, base + 38, 700, 28, 1, 'center');
       if (x.info) text(`D${x.info.dayNum}`, X + colW / 2, base + 70, 600, 22, .75, 'center');
     });
@@ -2518,7 +2525,7 @@
     let kx = 72;
     seen.forEach(ph => {
       g.fillStyle = PHASE_META[ph].color; g.beginPath(); g.arc(kx + 9, 1310, 9, 0, Math.PI * 2); g.fill();
-      g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff';
+      g.lineWidth = 2; g.strokeStyle = tok('--c-ink'); g.stroke(); g.fillStyle = tok('--c-ink');
       const nm = PHASE_STYLE[ph].word; text(nm, kx + 26, 1318, 600, 24, .85);
       g.font = F(600, 24); kx += 26 + g.measureText(nm).width + 28;
     });

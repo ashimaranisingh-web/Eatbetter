@@ -5,7 +5,7 @@
 // the rest of the cycle log by sync.js).
 (function () {
   const KEY = 'eb_moodfaces';
-  const GREY = '#8e8e93';
+  const GREY = 'var(--c-ink-off)';
   const DOUBLE_MS = 300;          // second tap within this long = double tap
 
   // ── Storage: { 'YYYY-MM-DD': [stroke, …] }, a stroke is {c:[cx,cy,r]} or {p:[[x,y],…]}, 0–100 units ──
@@ -19,11 +19,7 @@
 
   // The day's phase colour, the same as its dot.
   function colorFor(ds) {
-    try {
-      const start = getCycleStart(); if (!start) return GREY;
-      const info = getPhaseForDate(ds, start);
-      return (info && PHASE_META[info.phase] && PHASE_META[info.phase].color) || GREY;
-    } catch { return GREY; }
+    try { return cycleAccentFor(ds) || GREY; } catch { return GREY; }   // that day's own accent
   }
 
   // ── Drawing as SVG: smooth curves through the midpoints of each pair of points ──
@@ -52,7 +48,8 @@
   // What the strip shows under a date: the face if there is one, else the phase dot.
   function cellMark(ds, dotClass) {
     const f = features(get(ds));
-    return f.length ? faceSVG(f, colorFor(ds), 'cycle-face', 6) : `<span class="cycle-dot ${dotClass}"></span>`;
+    if (f.length) return faceSVG(f, colorFor(ds), 'cycle-face', 6);
+    const c = colorFor(ds); return `<span class="cycle-dot ${dotClass}"${c !== GREY ? ` style="--dot:${c}"` : ''}></span>`;
   }
 
   // ── Smoothing: a light moving average takes the wobble out of a finger stroke ──

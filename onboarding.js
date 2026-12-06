@@ -371,7 +371,7 @@
   // questions (no answers, not shown on the review or profile pages).
   const firstName = p => (p.name || '').trim().split(/\s+/)[0];
   const pmsExtra = () => { try { return PMS_TARGETS.cal - TARGETS.cal; } catch { return 150; } };
-  const phaseColor = k => { try { return PHASE_META[k].color; } catch { return 'var(--accent)'; } };
+  const phaseColor = k => { try { return PHASE_META[k].color; } catch { return 'var(--c-tap)'; } };
 
   // Example foods for the cycle screen, matched to what the person eats.
   const ironFoods = p => ({
@@ -416,7 +416,7 @@
   // "Why Menufi": three steps, each with a small animated icon.
   function whyCarousel() {
     const steps = [
-      { ico: `<svg viewBox="0 0 48 48" width="44" height="44"><g class="why-ring"><circle cx="24" cy="24" r="17" fill="none" stroke="#ef5350" stroke-width="5" stroke-dasharray="19 88" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="#42a5f5" stroke-width="5" stroke-dasharray="25 82" stroke-dashoffset="-24" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="#f48fb1" stroke-width="5" stroke-dasharray="10 97" stroke-dashoffset="-53" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="#ffd600" stroke-width="5" stroke-dasharray="36 71" stroke-dashoffset="-67" stroke-linecap="round"/></g></svg>`,
+      { ico: `<svg viewBox="0 0 48 48" width="44" height="44"><g class="why-ring"><circle cx="24" cy="24" r="17" fill="none" stroke="${phaseColor('menstrual')}" stroke-width="5" stroke-dasharray="19 88" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="${phaseColor('follicular')}" stroke-width="5" stroke-dasharray="25 82" stroke-dashoffset="-24" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="${phaseColor('ovulation')}" stroke-width="5" stroke-dasharray="10 97" stroke-dashoffset="-53" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="none" stroke="${phaseColor('luteal')}" stroke-width="5" stroke-dasharray="36 71" stroke-dashoffset="-67" stroke-linecap="round"/></g></svg>`,
         t: 'Your body changes every month', d: 'Energy, hunger, mood and cravings shift through your cycle, sometimes within days.' },
       { ico: `<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="12" width="30" height="27" rx="4"/><path d="M9 20h30M17 8v7M31 8v7"/><path class="why-tick" d="M18 29l4 4 8-8"/></svg>`,
         t: 'Life doesn’t pause for it', d: 'Work, stress and busy days keep going. Month after month, it helps to have someone guiding you.' },

@@ -19,7 +19,7 @@
   const save = g => { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch {} };
   const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   const track = e => { try { window.EBAnalytics && EBAnalytics.track(e); } catch {} };
-  const TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // What the rest of this week's plan uses (today → Sunday), added up.
   // Plan items look like "Paneer (70 g)"; same food + same unit is summed.
