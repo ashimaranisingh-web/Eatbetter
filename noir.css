@@ -155,10 +155,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .app-crave-link { margin:
 
 /* Meal label chip inside the card (like the original slot cards):
    the whole section is the card; the inner list loses its own box. */
-html.noir body #slotSection .ml-sec[data-slot] {
-  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge);
-  border-left: 3px solid var(--slot-accent, var(--c-edge)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3);
-}
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec[data-slot] .ml-head { margin: 0 var(--s-4) var(--s-1) !important; display: flex; align-items: center; justify-content: space-between; }
 html.noir body:not(#_a):not(#_b) #slotSection .ml-sec[data-slot] .ml-group { background: transparent !important; box-shadow: none !important; border-left: 0 !important; border-radius: 0 !important; margin: 0 !important; }
 
@@ -166,11 +162,6 @@ html.noir body:not(#_a):not(#_b) #slotSection .ml-sec[data-slot] .ml-group { bac
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-sec + .ml-sec,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .app-crave-link + .ml-sec { margin-top: var(--s-4) !important; }
 /* Planned meal actions along the bottom of the card, like the original */
-html.noir body #slotSection .ml-acts { display: flex; border-top: .5px solid var(--c-divider); }
-html.noir body #slotSection .ml-acts button {
-  flex: 1; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2);
-  text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer;
-}
 /* Replacing a meal: target banner above the search */
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-replace {
   display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-2); padding: var(--s-3) var(--s-4);
@@ -182,7 +173,8 @@ html.noir body:not(#_a):not(#_b):not(#_c) .fl-replace strong { color: var(--c-in
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-replace .eb-link { flex: none; font-size: var(--t-small); }
 
 /* Quiet grey actions at the bottom of meal cards (left / right), no underline */
-html.noir body #slotSection .ml-acts button { color: var(--c-ink-2) !important; text-decoration: none !important; font-size: var(--t-small) !important; }
+html.noir body #slotSection .ml-acts button { flex: 1; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2);
+  text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; color: var(--c-ink-2) !important; text-decoration: none !important; font-size: var(--t-small) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-add { color: var(--c-ink-2) !important; }
 
 /* Food names like the original cards: 15px medium */
@@ -192,7 +184,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) #slotSection :is([data-ml-add], .ml-ad
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection :is([data-ml-restore], [data-ml-part], .ml-acts [data-ml-replace], .ml-add[onclick^="repeatLastBuild"]) { color: var(--c-ink-2) !important; font-weight: var(--w-regular) !important; }
 
 /* Two actions per row across meal cards: equal halves, each centred */
-html.noir body #slotSection .ml-acts { display: flex; justify-content: stretch; }
+html.noir body #slotSection .ml-acts { display: flex; border-top: .5px solid var(--c-divider); display: flex; justify-content: stretch; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button:first-child,
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-acts button:last-child:not(:first-child),
@@ -334,9 +326,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .mode-toggle-bar .mode-btn {
   border-radius: var(--r-small) !important; font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important;
   background: transparent !important; box-shadow: none !important; transition: background .2s, color .2s;
 }
-html.noir body #pageFood .mode-toggle-bar .mode-btn::before {
-  content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c-tap);
-}
 html.noir body #pageFood .mode-toggle-bar #btnPMS::before { background: var(--c-tap); }
 html.noir body #pageFood .mode-toggle-bar .mode-btn.active::before { background: var(--c-btn-primary); }
 /* No explanation line under the switch: the switch speaks for itself */
@@ -370,15 +359,10 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-tools-crave { color: var(--c-ink-
 html.noir body .app-tools-btn { background: transparent; box-shadow: none; }
 
 /* ── Nutrition: switch + day numbers in one grey block ── */
-html.noir body #pageFood .app-modecard {
-  margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small);
-  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge);
-}
 /* The switch sits on the block's grey, no second box around it */
 html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard .mode-toggle-bar { margin: 0 0 var(--s-3) !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard #tracker:not(.is-stuck) { margin: 0 !important; padding: 0 !important; }
 /* Switch → numbers: 16px of air and a hairline between them */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard #tracker:not(.is-stuck) { padding-top: var(--s-4) !important; border-top: .5px solid var(--c-edge) !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageFood .app-modecard #tracker:not(.is-stuck) { margin: 0 !important; padding: 0 !important; padding-top: var(--s-4) !important; border-top: .5px solid var(--c-edge) !important; }
 /* Food sheet: no macro split bar, the protein / carbs / fat line says it */
 .fl-macbar { display: none !important; }
 
@@ -425,7 +409,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .wrap-fine { margin: 0; font-size: var
 html.noir body:not(#_a):not(#_b):not(#_c) .wrap-sheet .app-sheet-head { padding: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .wrap-sheet .app-sheet-head b { text-align: left !important; }
 /* Normal / PMS: no dots, the fill colour carries the mode */
-html.noir body #pageFood .mode-toggle-bar .mode-btn::before { content: none; display: none; }
+html.noir body #pageFood .mode-toggle-bar .mode-btn::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c-tap); content: none; display: none; }
 
 /* ── Wrap up: a quiet text action at the bottom (tertiary) ── */
 #pageFood .app-wrapup { display: flex; align-items: center; justify-content: center; gap: var(--s-1); width: 100%; min-height: 44px; margin: var(--s-4) 0 var(--s-5); padding: var(--s-2) 0;
@@ -462,7 +446,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.ch-manage, .ch-new-out, .ch-text-
 
 /* Challenges card: 12px padding, 8px gaps, sizes on the type scale */
 html.noir body:not(#_a):not(#_b):not(#_c) .ch-card:not(.ch-empty) { display: grid !important; gap: var(--s-2) !important; padding: var(--s-3) !important; }
-.ch-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin: 0 0 0; }
 html.noir body:not(#_a):not(#_b):not(#_c) .ch-row { border-top-color: var(--c-divider) !important; padding: var(--s-2) 0 !important; gap: var(--s-2) !important; align-items: stretch !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .ch-row:first-child { padding-top: 0 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .ch-row:last-child { padding-bottom: 0 !important; }
@@ -474,7 +457,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ch-bar { margin: 0 !important; }
 .ch-side { gap: var(--s-2); }
 .ch-side .ch-done.ch-tick { margin: 0 0 0 0 !important; }
 /* Header row is only as tall as its text; Manage keeps a 44px tap area through padding that overlaps */
-.ch-head { margin: 0 !important; min-height: 0; line-height: 16px; }
+.ch-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin: 0 0 0; margin: 0 !important; min-height: 0; line-height: 16px; }
 .ch-head .app-card-label { margin: 0 !important; line-height: 16px !important; }
 .ch-head .ch-manage { min-height: 0; line-height: 16px; padding: var(--s-4) var(--s-2); margin: 0 0; }
 /* Burned today: a 0.5px white line at 20% between items */
@@ -528,22 +511,14 @@ html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-energy-card.compact { g
 #pageHome .app-energy-card .ch-head { margin: 0 !important; }
 
 /* ── Coach card on Home: she stands on the left, her line in a bubble ── */
-html.noir body .app-coach {
-  display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2);
-  padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px;
-  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0;
-}
 html.noir body .app-coach .coach-img { width: 118px; height: auto; align-self: end; margin-left: 0; display: block; filter: drop-shadow(0 6px 14px var(--c-tabbar)); }
-html.noir body .app-coach .coach-bubble {
-  position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner);
-  background: var(--c-raised); box-shadow: 0 0 0 .5px var(--c-edge);
-}
 html.noir body .app-coach .coach-bubble p { margin: 0; font-size: var(--t-small); line-height: 1.4; font-weight: var(--w-regular); color: var(--c-ink); }
 /* Coach: no card behind her, she stands on the page itself */
 html.noir body:not(#_a):not(#_b):not(#_c) .app-coach { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; overflow: visible !important; }
 
 /* Coach line: no bubble, just a thin line from her to the words */
-html.noir body .app-coach .coach-bubble { background: transparent !important; box-shadow: none !important; padding: 0 0 0 var(--s-5) !important; margin: 0 0 var(--s-5) !important; }
+html.noir body .app-coach .coach-bubble { position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner);
+  background: var(--c-raised); box-shadow: 0 0 0 .5px var(--c-edge); background: transparent !important; box-shadow: none !important; padding: 0 0 0 var(--s-5) !important; margin: 0 0 var(--s-5) !important; }
 html.noir body .app-coach .coach-bubble::before {
   content: ''; position: absolute; left: -6px; top: 22px; width: 12px; height: 12px; transform: rotate(45deg);
   background: var(--c-raised); box-shadow: -0.5px 0.5px 0 var(--c-edge);
@@ -552,7 +527,9 @@ html.noir body .app-coach .coach-bubble::before {
 }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-bubble small { display: block; margin-top: var(--s-2); font-size: var(--t-tiny); color: var(--c-ink-2) !important; display: none !important; }
 /* She stands behind the Today card: it overlaps her a little */
-html.noir body .app-coach { position: relative; z-index: 0; margin-bottom: 0; }
+html.noir body .app-coach { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2);
+  padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px;
+  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0; position: relative; z-index: 0; margin-bottom: 0; }
 html.noir body:not(#_a) .app-coach + .app-card { position: relative; z-index: 1; }
 
 /* ── Coach motion ── */
@@ -561,13 +538,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-fig {
   transform-origin: 50% 100%; animation: coachIdle 6s ease-in-out infinite;
 }
 /* a soft light sweep, clipped to her outline */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-glint {
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(112deg, transparent 42%, var(--cy-glass-strong) 50%, transparent 58%) no-repeat;
-  background-size: 260% 100%; background-position: 160% 0;
-  -webkit-mask: url(img/coach-bust.png) center / 100% 100% no-repeat; mask: url(img/coach-bust.png) center / 100% 100% no-repeat;
-  mix-blend-mode: screen; animation: coachGlint 7s ease-in-out 2s infinite;
-}
 @keyframes coachIdle {
   0%, 100% { transform: rotate(0deg) scale(1, 1); }
   25%      { transform: rotate(-.8deg) scale(1.004, 1.012); }
@@ -614,7 +584,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-sum-bar i { display: block; heigh
 /* Time today + meal idea */
 
 /* Meal card header: kcal · protein */
-html.noir body #slotSection .ml-head em { color: var(--c-ink-2); font-size: var(--t-small); font-weight: var(--w-regular); text-transform: none; letter-spacing: 0; }
 html.noir body #slotSection .ml-head em b { color: var(--c-ink); font-weight: var(--w-semibold); }
 /* Show N more / Show less */
 .ml-more { display: block; width: 100%; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; }
@@ -626,7 +595,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ml-tag-worth, html.noir body:not(#_a)
 
 /* Edit sheet */
 .ml-edit .app-sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
-.ml-edit-live { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-1) 0 var(--s-2); }
 .ml-edit-live b { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-header); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; }
 html.noir body .ml-edit-live span { color: var(--c-ink-2) !important; font-size: var(--t-small); }
 .ml-edit-label { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-tiny); font-weight: var(--w-semibold); text-transform: uppercase; letter-spacing: .06em; }
@@ -673,7 +641,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .wrap-review dt { color: var(--c-ink-2
 html.noir body:not(#_a):not(#_b):not(#_c) .wrap-review dd { color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit .app-sheet-head { display: flex !important; justify-content: space-between !important; align-items: center; padding: 0 !important; margin: 0 0 var(--s-1) !important; width: auto !important; }
 /* Edit sheet: kcal big, then all four macros in a row */
-.ml-edit-live { flex-wrap: wrap; }
+.ml-edit-live { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-1) 0 var(--s-2); flex-wrap: wrap; }
 .ml-edit-macros { flex-basis: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
 .ml-edit-macros li { display: grid; gap: var(--s-1); padding: var(--s-2); border-radius: var(--r-small); font-size: var(--t-small); }
 .ml-edit-macros li b { font-family: inherit !important; font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; }
@@ -681,7 +649,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-macros li { background: var(-
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit-macros li b { color: var(--c-ink) !important; }
 
 /* Home: Today + This week in one card, at the top */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum { background: transparent !important; box-shadow: none !important; padding: 0 0 var(--s-3) !important; margin: 0 0 var(--s-3) !important; border-radius: 0 !important; border-bottom: .5px solid var(--c-edge) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum .app-card-label { margin: 0 0 var(--s-2) !important; }
 /* Home: no calendar strip (the other tabs keep it) */
 html.noir body #pageHome #cycleSection :is(.cycle-month-row, .cycle-calendar-wrap, .cycle-mood-hint) { display: none !important; }
@@ -794,11 +761,13 @@ html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit .fl-radio-opt[aria-checked="t
 html.noir body:not(#_a):not(#_b):not(#_c) .ml-edit .fl-radio-opt[aria-checked="true"] i { border-color: var(--c-tap) !important; background: radial-gradient(circle, var(--c-tap) 0 4px, transparent 4.5px) !important; }
 
 /* Coach: the shine only crosses her sunglasses */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-glint {
-  clip-path: inset(21% 34% 71% 35% round 6px);
+html.noir body:not(#_a):not(#_b):not(#_c) .app-coach .coach-glint { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(112deg, transparent 42%, var(--cy-glass-strong) 50%, transparent 58%) no-repeat;
+  background-size: 260% 100%; background-position: 160% 0;
+  -webkit-mask: url(img/coach-bust.png) center / 100% 100% no-repeat; mask: url(img/coach-bust.png) center / 100% 100% no-repeat;
+  mix-blend-mode: screen; animation: coachGlint 7s ease-in-out 2s infinite; clip-path: inset(21% 34% 71% 35% round 6px);
   background: linear-gradient(112deg, transparent 44%, var(--cy-glass-strong) 50%, transparent 56%) no-repeat;
-  background-size: 260% 100%;
-}
+  background-size: 260% 100%; }
 
 /* ══ Tab bar: icons only; the selected tab grows a pill and its name slides in on the right ══ */
 html.noir body .eb-tabbar-pill { display: flex !important; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) var(--s-4) !important; grid-template-columns: none !important; }
@@ -850,7 +819,7 @@ html.noir body:not(#_a):not(#_b):not(#_c) .tracker-goal-row:empty { display: non
 html.noir body:not(#_a):not(#_b):not(#_c) .fl-fix-name { display: grid; gap: var(--s-1); margin: var(--s-2) 0; }
 
 /* ══ Home: Calories card ══ */
-html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum { border-bottom: 0 !important; padding: 0 !important; margin: var(--s-2) 0 0 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum { background: transparent !important; box-shadow: none !important; padding: 0 0 var(--s-3) !important; margin: 0 0 var(--s-3) !important; border-radius: 0 !important; border-bottom: .5px solid var(--c-edge) !important; border-bottom: 0 !important; padding: 0 !important; margin: var(--s-2) 0 0 !important; }
 .app-sum-big { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; }
 .app-sum-big b { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-hero); font-weight: var(--w-bold); line-height: 1.1; font-variant-numeric: tabular-nums; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-sum-big span { color: var(--c-ink-2) !important; font-size: var(--t-small); }
@@ -862,7 +831,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-sum-line { display:
 html.noir body:not(#_a):not(#_b):not(#_c) .app-wkmini li.future .wkm-bar { background: transparent !important; box-shadow: inset 0 0 0 1px var(--c-edge); }
 .app-wk-verdict { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.4; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-wk-verdict { color: var(--c-ink-2) !important; }
-html.noir body .app-wk-verdict b { color: var(--c-ink); font-weight: var(--w-semibold); }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-weekcard .app-budget { margin: var(--s-4) 0 !important; }
 
 /* ══ One label style everywhere: 13px, semibold, grey, sentence case ══
@@ -872,7 +840,8 @@ html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-card-label, .eb-group-label, 
 }
 
 /* ══ Nutrition numbers card: no empty header; 8 padding, 16 between sections, 8 within ══ */
-html.noir body #pageFood .app-modecard { padding: var(--s-2); }
+html.noir body #pageFood .app-modecard { margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small);
+  background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); padding: var(--s-2); }
 html.noir body #tracker #calEquation { margin: 0; }
 html.noir body #tracker #trackerGrid { margin: var(--s-4) 0 0; }
 html.noir body #tracker #macrosToggle { margin: var(--s-2) 0 0 !important; min-height: 40px; }
@@ -926,9 +895,10 @@ html.noir body:not(#_a):not(#_b) #pageFood .app-tiles { margin-bottom: 0 !import
 /* Current weight lives on Home only */
 html.noir body:not(#_a):not(#_b):not(#_c) #cycleSection .cycle-weight { display: none !important; }
 /* Every meal card keeps its coloured left edge (Wake up, Coffee, Protein too) */
-html.noir body #slotSection .ml-sec[data-slot] { border-left: 3px solid var(--slot-accent, var(--c-edge)); }
+html.noir body #slotSection .ml-sec[data-slot] { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge);
+  border-left: 3px solid var(--slot-accent, var(--c-edge)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3); border-left: 3px solid var(--slot-accent, var(--c-edge)); }
 /* Edit on the regulars, next to the calorie target */
-html.noir body #slotSection .ml-head em { margin-left: auto; }
+html.noir body #slotSection .ml-head em { color: var(--c-ink-2); font-size: var(--t-small); font-weight: var(--w-regular); text-transform: none; letter-spacing: 0; margin-left: auto; }
 html.noir body #slotSection .ml-slot-edit { min-height: 32px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); cursor: pointer; }
 html.noir body:not(#_a):not(#_b):not(#_c) #slotSection .ml-head:not(:has(em)) .ml-slot-edit { margin-left: auto; }
 /* Hidden regulars: add them back */
@@ -972,11 +942,10 @@ html.noir body:not(#_a):not(#_b):not(#_c) .pb-page .pb-search { color: var(--c-i
 html.noir body:not(#_a):not(#_b):not(#_c) .pb-page .pb-search input { color: var(--c-ink) !important; }
 .pb-page .pb-search input::-webkit-search-cancel-button { display: none; }
 /* One header height on Nutrition, Menstruation and Fitness, so the title and date strip don't jump between tabs */
-html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { margin: 0; line-height: 25px; }
 /* Rule of 8 for the tab headers: 16 above · 24 title line · 16 below = 56 */
 html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head { min-height: 56px; padding-top: var(--s-4) !important; padding-bottom: var(--s-4) !important; }
 html.noir body :is(#pageFood, #pageFitness) .app-head .app-head-row { height: 24px; }
-html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { line-height: 24px; height: 24px; }
+html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head h1 { margin: 0; line-height: 25px; line-height: 24px; height: 24px; }
 html.noir body:not(#_a):not(#_b):not(#_c) :is(#pageFood, #pageCycle, #pageFitness) .app-head + .app-shared { margin-top: 0 !important; }
 
 /* ══ Type scale: 11 · 14 · 16 · 20 · 24 · 32 (11 = small text; WCAG: small grey text keeps ≥4.5:1 contrast) ══ */
@@ -1101,11 +1070,9 @@ html.noir body #pageFood .app-day-actions .reset-btn { min-height: 44px; padding
 /* Clover sits in the title row (in the flow), at its right end, centred on the title */
 html.noir body .app-page .app-head .app-clover { position: static; top: auto; right: auto; display: block; flex: none; width: 32px; height: 32px; margin: 0 0 0 auto; }
 html.noir body .app-page .app-head, html.noir body .app-page .app-head .app-head-row { display: flex !important; align-items: center !important; }
-html.noir body .app-page .app-head { padding-right: var(--s-1); }
 html.noir body .app-page .app-head > .app-head-row { flex: 1; }
 
 /* Home date matches the other tab titles exactly (same tracking), so switching tabs doesn't shift the text. */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { letter-spacing: -0.6px !important; }
 
 /* ═══ Hormones card (hormones.js): hers vs his, same days ═══ */
 .hz-card { padding: var(--s-4); }
@@ -1211,7 +1178,6 @@ html.noir body:not(#_a):not(#_b):not(#_c) .app-swap .app-opt-btn:active { backgr
 /* "Now" tag on the current phase: tinted dark pill, not the light theme's pastel one. */
 
 /* Cycle: the log is a full-width button, matching "+ New challenge". */
-html.noir body #pageCycle .app-logbtn.eb-btn.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-tap); color: var(--c-ink); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); cursor: pointer; }
 html.noir body:not(#_a):not(#_b):not(#_c) #pageCycle .app-logbtn.eb-btn.primary:active { opacity: .85; }
 /* Hormone card spacing: 16px between title, Women, legend and Men; 12px before the disclaimer. */
 html.noir body .hz-card > :is(.hz-head, .hz-panel, .hz-legend-row) { margin: 0 0 var(--s-4); }
@@ -1272,7 +1238,7 @@ html.noir body {
 }
 
 /* ── Home (exact mapping) ── */
-html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
+html.noir body:not(#_a):not(#_b):not(#_c) #pageHome .app-head .app-date { letter-spacing: -0.6px !important; font-size: var(--t-header) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; line-height: 1.25 !important; }
 html.noir body :is(#pageHome .coach-bubble p, #pageHome .coach-bubble p span) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card-label, .app-energy-card > .app-card-label) { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
 html.noir body .app-sum-big b { font-size: var(--t-hero); font-weight: var(--w-bold); color: var(--c-ink); line-height: 1.25; }
@@ -1281,7 +1247,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-sum-line { font
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) :is(.wkm-d, .wkm-n) { font-size: var(--t-tiny) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.wkm-today .wkm-d, .wkm-d.today, .is-today .wkm-d) { color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-wk-verdict { font-size: var(--t-body) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; line-height: 1.4 !important; }
-html.noir body .app-wk-verdict b { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); }
+html.noir body .app-wk-verdict b { color: var(--c-ink); font-weight: var(--w-semibold); font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); }
 html.noir body:not(#_a):not(#_b) :is(#pageHome .app-week-more, #pageHome .app-week-more i) { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-num { font-size: var(--t-header) !important; font-weight: var(--w-bold) !important; color: var(--c-tap, var(--c-tap)) !important; line-height: 1.25 !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-kicker { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; text-transform: none !important; letter-spacing: normal !important; line-height: 1.4 !important; }
@@ -1304,7 +1270,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d) .cycle-mood-hint { font-size:
 
 /* ── Menstruation tab ── */
 html.noir body:not(#_a):not(#_b):not(#_c) :is(.app-head .app-hero-line, .app-head .app-hero-line b) { font-size: var(--t-small) !important; font-weight: var(--w-regular) !important; color: var(--c-ink-2) !important; }
-html.noir body #pageCycle .app-logbtn.eb-btn.primary { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
+html.noir body #pageCycle .app-logbtn.eb-btn.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-tap); color: var(--c-ink); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); cursor: pointer; font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; }
 html.noir body .hz-title { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; }
 html.noir body .hz-tag { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; }  /* keeps pink/green: it names the chart */
 html.noir body :is(.hz-flag, .hz-badge) { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; }
@@ -1357,7 +1323,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.cl-actions, .eb
 /* Tappable text that used inline styles */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .type-action { font-size: var(--t-small) !important; font-weight: var(--w-semibold) !important; color: var(--c-tap) !important; text-decoration: none !important; }
 /* "Now": pink is only for the cycle day number, so the text is white; the pill keeps its phase tint */
-html.noir body #pageCycle .cyc-now-tag { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); font-style: normal; }
 /* Week in words: three steps instead of 14–36px */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-1 { font-size: var(--t-header) !important; font-weight: var(--w-bold) !important; color: var(--c-ink) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-words-cloud .wc-2 { font-size: var(--t-body) !important; font-weight: var(--w-semibold) !important; color: var(--c-ink) !important; }
@@ -1491,7 +1456,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-swipe button { b
 html.noir body .app-food-search { background: var(--c-raised); border: 0; }
 /* the chart's play button is a control, not data: glass */
 /* "Now": raised pill */
-html.noir body #pageCycle .cyc-now-tag { background: var(--c-raised); }
+html.noir body #pageCycle .cyc-now-tag { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); font-style: normal; background: var(--c-raised); }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #pageCycle :is(details.cyc-now, details.cyc-now li, .cyc-next-body li, .app-food-list li, .cyc-next > li, .app-period-list > li) { border-color: var(--c-divider) !important; }
 /* ── Task screens: sheets, modals and popups are plain black, no shadow ── */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.modal, .app-sheet, .ch-sheet, .eb-cal, .talk-popup, .phase-popup, .mood-sheet) { background: var(--c-page) !important; box-shadow: none !important; border: 0 !important; }
@@ -1640,7 +1605,7 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-weekcard > .app
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-log-card > .app-card-label:first-child { margin-bottom: var(--s-3) !important; }
 
 /* Every tab's header is the same height: the clover sits beside the title without stretching the row */
-html.noir body .app-page .app-head { position: relative; }
+html.noir body .app-page .app-head { padding-right: var(--s-1); position: relative; }
 html.noir body:not(#_a):not(#_b):not(#_c) .app-page .app-head .app-clover { position: absolute !important; right: 0 !important; top: 50% !important; translate: 0 -50%; margin: 0 !important; }
 /* Home is the overview: the whole clover is lit (each tab still lights only its own leaf) */
 html.noir body #pageHome .app-clover .clv.clv-lit .clv-piece { opacity: 1; }
