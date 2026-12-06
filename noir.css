@@ -1562,7 +1562,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(#pageHome, #page
   background: var(--cy-glass) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
 }
 /* meal cards keep their coloured left edge (it names the meal) */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-sec[data-slot] { border-left: 3px solid var(--slot-accent, transparent) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-card.app-coach, .hz-card) { background: transparent !important; }
 /* things inside a card */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-rail-tile, .app-tile, .eb-input, .pf-inline, .eb-textarea, .modal-input, .activity-input, input[type="text"], input[type="email"], input[type="number"], input[type="date"], select, textarea) { background: var(--c-raised) !important; border-color: transparent !important; box-shadow: none !important; }
@@ -1691,8 +1690,8 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-btn, .modal-
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero-num { color: var(--c-tap) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) ::placeholder { color: var(--c-ink-off) !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled]):not(#_f) { color: var(--c-ink-off) !important; }
-/* one colour for all meals */
-html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-sec[data-slot] { border-left: 3px solid var(--c-tap) !important; }
+/* meal cards: same edge as every other card; the label carries the meal */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-sec[data-slot]:not(#_f) { border-left: 0 !important; }   /* no one-sided edge: the meal label names the meal */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .ml-head span:first-child { color: var(--c-tap) !important; background: var(--cy-glass-strong) !important; }
 
 /* §3 Status: no red, orange or yellow. Destructive and over-target use --c-ink */
