@@ -230,8 +230,11 @@
     // the date picked on the strip, else today. Dev preview: ?cycleday=N.
     const seen = viewedDate();
     const c = (seen === todayStr() && devCycleDay()) || cycleDayInfo(seen);   // the preview only stands in for today
-    if (c && typeof applyCycleTheme === 'function') applyCycleTheme(document.body, c.day, c.len, c.ovu);
-    else ['--cy-top', '--cy-mid', '--cy-deep', '--cy-tint', '--cy-accent', '--cy-glass', '--cy-glass-strong'].forEach(k => document.body.style.removeProperty(k));
+    // On <html>, not <body>: --c-tap and --c-ink-2 are defined on :root from the --cy-* values,
+    // so the day's colours must be set at that same level for the roles to follow them.
+    const root = document.documentElement;
+    if (c && typeof applyCycleTheme === 'function') applyCycleTheme(root, c.day, c.len, c.ovu);
+    else ['--cy-top', '--cy-mid', '--cy-deep', '--cy-tint', '--cy-accent', '--cy-glass', '--cy-glass-strong'].forEach(k => root.style.removeProperty(k));
   }
   // Dev only (served from localhost over http, never in the app): ?cycleday=N previews day N
   function devCycleDay() {
@@ -2472,7 +2475,7 @@
     const F = (w, px) => `${w} ${px}px -apple-system, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif`;
     const n0 = v => Math.round(v).toLocaleString();
     const today = phaseOf(todayStr()), st = today && PHASE_STYLE[today.phase];
-    const tok = k => getComputedStyle(document.body).getPropertyValue(k).trim();   // poster colours come from the tokens
+    const tok = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();   // poster colours come from the tokens
     g.fillStyle = st ? st.deep : tok('--cy-deep'); g.fillRect(0, 0, W, H);
     if (today) { g.fillStyle = tok('--c-track'); g.font = F(900, 900); g.textAlign = 'right'; g.fillText(String(today.dayNum), W + 140, 820); g.textAlign = 'left'; }
     const text = (str, x, y, w, px, a = 1, align = 'left') => { g.globalAlpha = a; g.font = F(w, px); g.textAlign = align; g.fillText(str, x, y); g.globalAlpha = 1; g.textAlign = 'left'; };
