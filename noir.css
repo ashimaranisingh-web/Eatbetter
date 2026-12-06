@@ -1723,3 +1723,5 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-back-today { ba
 /* Picked date on the strip: the "selected" style (DESIGN_SYSTEM §7), so it stands out on black and on the gradient */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked:not(#_f) { background: var(--c-btn-primary) !important; box-shadow: none !important; }
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num) { color: var(--c-btn-primary-text) !important; }
+/* Clover: sits on a small dark glass circle (same-colour glass vanished on the gradient) so it reads on every day (same clover size; the circle adds 4px around it) */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-clover { box-sizing: content-box; padding: 4px; top: 24px; right: 12px; border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); }

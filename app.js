@@ -365,7 +365,7 @@
     const heroHTML = st ? `<div class="app-card app-hero-card">
         <h1 class="hero-cycle" aria-label="Day ${info.dayNum} of your cycle, ${esc(meta.label === 'PMS' ? 'luteal phase (PMS)' : meta.label)}">
           <span class="hero-num" aria-hidden="true">${info.dayNum}</span>
-          <span class="hero-stack" aria-hidden="true"><span class="hero-kicker">Day of your cycle${info.phase === 'luteal' ? ' · luteal' : ''}</span><span class="hero-phase">${st.word}</span></span>
+          <span class="hero-stack" aria-hidden="true"><span class="hero-phase">${st.word}</span></span>
         </h1>
         <p class="app-hero-feel">${PHASE_LINE[info.phase] || ''}</p>
       </div>` : `<button type="button" class="app-card app-today-setup" data-go="cycle">Add your last period date to see your phase</button>`;
@@ -1850,9 +1850,10 @@
     const past = ds < dateToStr(new Date()), cal = dayCal(ds);
     const log = getSlotLog(ds) || {}, meals = Object.values(log).filter(v => Array.isArray(v) ? v.length : v).length;
     const title = past ? (cal ? `${cal.toLocaleString()} of ${target.toLocaleString()} cal` : 'Nothing logged') : 'Not here yet';
-    const sub = past ? (cal ? `${meals} meal${meals === 1 ? '' : 's'} logged` : 'Add what you ate in Nutrition') : 'Your meals for this day are in Nutrition';
+    // Only real information here: "Open" already says where to go, so no helper line
+    const sub = past && cal ? `${meals} meal${meals === 1 ? '' : 's'} logged` : '';
     return `<div class="app-today-next" data-go="food" role="button" tabindex="0">
-        <div class="app-next-text"><span class="app-meta">Food</span><b class="app-next-name">${title}</b><span class="app-quick-sub">${sub}</span></div>
+        <div class="app-next-text"><span class="app-meta">Food</span><b class="app-next-name">${title}</b>${sub ? `<span class="app-quick-sub">${sub}</span>` : ''}</div>
         <button type="button" class="app-opt-btn" data-go="food">${past ? 'Open' : 'See plan'}</button>
       </div>`;
   }
