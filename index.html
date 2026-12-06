@@ -3222,17 +3222,42 @@ function setSkippedItems(day, data) {
 }
 
 const ACTIVITY_PRESETS = [
-  // Conservative estimates for a ~55-65kg person. Strength training in
-  // particular is easy to over-count (long rest between sets), so these lean
-  // low on purpose — better to under-credit burn than to over-eat it back.
-  { name: 'Weight training (1hr)',       cal: 200, emoji: '🏋️' },
-  { name: 'Badminton (1.5hr)',           cal: 480, emoji: '🏸' },
-  { name: 'Dance class (1hr)',           cal: 280, emoji: '💃' },
-  { name: '10k steps walk',             cal: 290, emoji: '🚶' },
-  { name: 'Running (30min)',            cal: 250, emoji: '🏃' },
-  { name: 'Pilates (30min)',            cal: 150, emoji: '🧘' },
-  { name: 'Jump rope (1000 skips)',     cal: 120, emoji: '🪢' },
+  // Calories per minute for a ~55-65kg woman, kept conservative (strength
+  // training is easy to over-count), and the usual length she picks first.
+  { name: 'Weight training', perMin: 3.3, mins: 60 },
+  { name: 'Badminton',       perMin: 5.3, mins: 90 },
+  { name: 'Dance class',     perMin: 4.7, mins: 120 },
+  { name: 'Walk',            perMin: 2.9, mins: 60 },
+  { name: 'Running',         perMin: 8.3, mins: 30 },
+  { name: 'Pilates',         perMin: 5,   mins: 30 },
+  { name: 'Jump rope',       perMin: 12,  mins: 10 },
 ];
+const presetCal = (p, mins) => Math.round(p.perMin * mins);
+const fmtMins = m => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} hr ${m % 60} min` : `${m / 60} hr`;
+// Which frequent workout a logged activity came from (older logs were named "Dance class (1hr)").
+function presetOf(a) {
+  if (!a) return null;
+  return ACTIVITY_PRESETS.find(p => a.preset === p.name || a.name === p.name || String(a.name).startsWith(p.name + ' (')
+    || (p.name === 'Walk' && a.name === '10k steps walk')) || null;
+}
+// Log, change or remove a frequent workout for the picked day (one entry per workout).
+function savePresetActivity(p, mins) {
+  const list = getActivities(currentDay), i = list.findIndex(a => presetOf(a) === p);
+  const entry = { name: `${p.name} (${fmtMins(mins)})`, cal: presetCal(p, mins), preset: p.name, mins };
+  if (i >= 0) { list[i] = { ...list[i], ...entry }; setActivities(currentDay, list); renderActivity(); renderTracker(); }
+  else {
+    addActivity(entry.name, entry.cal, true);
+    const now = getActivities(currentDay); Object.assign(now[now.length - 1], entry); setActivities(currentDay, now);
+  }
+  try { renderWeeklyTracker(); } catch {}
+}
+function removePresetActivity(p) {
+  const list = getActivities(currentDay), i = list.findIndex(a => presetOf(a) === p); if (i < 0) return;
+  list.splice(i, 1); setActivities(currentDay, list);
+  const key = fitnessKeyForActivity(p.name), counts = getFitnessCounts();
+  if (key && counts[key]) { counts[key] -= 1; if (counts[key] <= 0) delete counts[key]; setFitnessCounts(counts); renderFitness(); }
+  renderActivity(); renderTracker(); try { renderWeeklyTracker(); } catch {}
+}
 function getActivities(day) {
   // `day` may be a day-name (legacy callers) or already a date string. Always
   // resolve to the selected tab's real date so activity is per-calendar-day.
@@ -4093,29 +4118,24 @@ function renderActivity() {
 
   const presetsEl = document.getElementById('activityPresets');
   if (!presetsEl) return;
-  // Common workouts as chips: name and duration only. Tapping logs it with its
-  // calories (worked out, not shown); tapping again removes it.
+  // Frequent workouts as chips, name only. Tapping one opens a sheet to pick
+  // how long it was, which sets the calories (app.js openPresetSheet).
   presetsEl.innerHTML = ACTIVITY_PRESETS.map((p, i) => {
-    const on = list.some(a => a.name === p.name);
-    const m = p.name.match(/^(.*?)\s*\((.*)\)$/), nm = m ? m[1] : p.name, dur = m ? m[2].replace(/(\d)(hr|min)/, '$1 $2') : '';
+    const on = list.some(a => presetOf(a) === p);
     return `<label class="activity-check wk-chip${on ? ' on' : ''}"><input type="checkbox" data-preset-idx="${i}"${on ? ' checked' : ''}>
-      <span class="activity-check-name">${escapeHtml(nm)}</span>${dur ? `<span class="preset-dur">${escapeHtml(dur)}</span>` : ''}</label>`;
+      <span class="activity-check-name">${escapeHtml(p.name)}</span></label>`;
   }).join('');
-  presetsEl.querySelectorAll('[data-preset-idx]').forEach(box => {
-    box.addEventListener('change', () => {
-      const p = ACTIVITY_PRESETS[parseInt(box.dataset.presetIdx)];
-      if (box.checked) { window.EBAnalytics && EBAnalytics.track('workout_logged', { source: 'preset', kind: p.name }); return addActivity(p.name, p.cal, true); }
-      window.EBAnalytics && EBAnalytics.track('workout_removed', { source: 'preset' });
-      const current = getActivities(currentDay), i = current.findIndex(a => a.name === p.name);
-      if (i >= 0) { current.splice(i, 1); setActivities(currentDay, current); }
-      renderActivity(); renderTracker(); try { renderWeeklyTracker(); } catch {}
+  presetsEl.querySelectorAll('.activity-check').forEach(chip => {
+    chip.addEventListener('click', e => {
+      e.preventDefault();
+      const idx = +chip.querySelector('[data-preset-idx]').dataset.presetIdx;
+      if (window.openPresetSheet) openPresetSheet(ACTIVITY_PRESETS[idx]);
     });
   });
 
   const listEl = document.getElementById('activityList');
   if (!listEl) return;
-  const presetNames = new Set(ACTIVITY_PRESETS.map(p => p.name));
-  listEl.innerHTML = list.map((a, i) => presetNames.has(a.name) ? '' :
+  listEl.innerHTML = list.map((a, i) => presetOf(a) ? '' :
     `<li class="activity-item">
       <span class="activity-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1.1 2.6 2 3 0-3-.2-5.2.5-8z"/></svg></span>
       <span class="activity-item-name">${escapeHtml(a.name)}${a.hk ? '<small class="activity-item-src">Synced from Apple Health</small>' : ''}</span>

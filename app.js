@@ -958,7 +958,7 @@
         ? row('Connected · workouts, weight and periods sync in', '<button type="button" class="app-opt-btn" data-health="sync">Sync</button>')
         : row('Bring in workouts, weight and period days', '<button type="button" class="app-opt-btn" data-health="connect">Connect</button>');
     }
-    return row('', '');
+    return '';   // Apple Health only exists in the iPhone app: no card without its button
   }
   function renderFitnessPage() {
     const page = $('pageFitness'); if (!page) return;
@@ -1135,6 +1135,50 @@
         { ico: icon('search', 'gray'), title: 'Something else', sub: 'Add any activity on the Fitness page', run: () => go('fitness') }]
     });
   }
+  // Frequent workout: pick how long it was; the minutes set the calories.
+  // Same layout as editing a food (live number, − / + stepper, one main button).
+  window.openPresetSheet = p => {
+    const logged = getActivities(currentDay).find(a => presetOf(a) === p);
+    let mins = logged && logged.mins ? +logged.mins : p.mins;
+    const ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay';
+    ov.innerHTML = `<div class="eb-cal app-sheet ml-edit" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
+      <div class="app-sheet-head"><b>${esc(p.name)}</b><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Close">${ICONS.close}</button></div>
+      <div class="ml-edit-live" aria-live="polite"><b data-ps-cal>${presetCal(p, mins)}</b><span>kcal burned</span></div>
+      <p class="ml-edit-label">How long</p>
+      <div class="ml-edit-qty">
+        <button type="button" class="ml-step" data-ps-step="-1" aria-label="15 minutes less">−</button>
+        <input class="eb-input" type="number" inputmode="numeric" min="1" step="1" value="${mins}" data-ps-mins aria-label="Minutes">
+        <button type="button" class="ml-step" data-ps-step="1" aria-label="15 minutes more">+</button>
+      </div>
+      <p class="ml-edit-unit">minutes</p>
+      <div class="ml-edit-acts">
+        <button type="button" class="eb-btn primary" data-ps-save>${logged ? 'Save changes' : 'Log workout'}</button>
+        ${logged ? '<button type="button" class="eb-link del" data-ps-del>Remove workout</button>' : ''}
+      </div></div>`;
+    document.body.appendChild(ov);
+    const live = () => { ov.querySelector('[data-ps-cal]').textContent = presetCal(p, mins); };
+    ov.addEventListener('input', e => { if (e.target.matches('[data-ps-mins]')) { mins = Math.max(0, Math.round(+e.target.value || 0)); live(); } });
+    ov.addEventListener('click', e => {
+      const at = q => e.target.closest(q); let n;
+      if (e.target === ov || at('[data-sheet-close]')) return ov.remove();
+      if ((n = at('[data-ps-step]'))) {
+        mins = Math.max(5, (Math.round(mins / 15) + +n.dataset.psStep) * 15 || 5);
+        ov.querySelector('[data-ps-mins]').value = mins; return live();
+      }
+      if (at('[data-ps-save]')) {
+        if (mins < 1) return;
+        window.EBAnalytics && EBAnalytics.track('workout_logged', { source: 'preset', kind: p.name });
+        savePresetActivity(p, mins); ov.remove(); renderFitnessPage();
+        window.EBNative && EBNative.haptic('success');
+        return;
+      }
+      if (at('[data-ps-del]')) {
+        window.EBAnalytics && EBAnalytics.track('workout_removed', { source: 'preset' });
+        removePresetActivity(p); ov.remove(); renderFitnessPage();
+      }
+    });
+  };
+
   // Every logged start is kept (any past date can be added), and the cycle
   // length becomes the average of the recent gaps, ignoring missed months
   // over 60 days, so predictions follow real cycles, not the onboarding guess.
