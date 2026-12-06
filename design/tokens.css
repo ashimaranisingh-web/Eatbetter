@@ -36,9 +36,30 @@
   --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;   /* hero numbers and screen headers */
 
+  /* Spacing scale: the only spacing values allowed */
+  --s-1: 4px;    /* icon to its label */
+  --s-2: 8px;    /* between chips, between tiles */
+  --s-3: 12px;   /* between cards; title to content inside a card */
+  --s-4: 16px;   /* page margin; card padding; between groups inside a card */
+  --s-5: 24px;   /* between sections; above a section label */
+  --s-6: 32px;   /* top of screen to the header */
+  --s-7: 48px;   /* large breaks, e.g. before a footer note */
+
+  /* Layout */
+  --page-margin: var(--s-4);
+  --card-padding: var(--s-4);
+  --card-gap: var(--s-3);
+  --tap-min: 44px;                 /* minimum tap target height and width */
+  --tabbar-clearance: 104px;       /* bottom space so content clears the tab bar; adjust to tab bar height + 24px */
+
+  /* Corner rounding */
+  --r-card: 20px;                  /* cards and sheets */
+  --r-inner: 12px;                 /* tiles, inputs and thumbnails inside a card */
+  --r-small: 8px;                  /* tiny elements: bars, badges, small images */
+  --r-pill: 999px;                 /* buttons, chips, tab pill, search bars */
+
   /* Not defined yet (DESIGN_SYSTEM.md §9): current values, kept as they are */
-  --radius-sm: 4px;  --radius-md: 8px;  --radius-lg: 12px;  --eb-radius: 12px;
-  --eb-tap: 48px;  --eb-ease: cubic-bezier(.2,.8,.2,1);
+  --eb-ease: cubic-bezier(.2,.8,.2,1);
   --phone-w: 430px;  --tabbar-h: 58px;  --tabbar-gap: 0px;
   --safe-top: env(safe-area-inset-top, 0px);  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
