@@ -6,7 +6,62 @@
    Switched on by html.noir (store.js). Loaded after shell.css and wins with
    html.noir specificity, so the light design can return by removing the class. */
 
-html.noir:not(#_a):not(#_b) {
+/* ═══ Design tokens: every app-wide variable, in one place ═══
+   (merged from 19 :root / html blocks; each keeps the value that used to win) */
+:root {
+  --bg-page: #000;
+  --bg-primary: #161618;
+  --bg-secondary: #232326;
+  --bg-info: #f3f3f2;
+  --bg-warning: #fbf5e9;
+  --text-primary: #fff;
+  --text-secondary: #b3b3b3;
+  --text-tertiary: #8e8e93;
+  --text-info: #424242;
+  --text-warning: #84601c;
+  --border-tertiary: rgba(255,255,255,.08);
+  --border-secondary: rgba(255,255,255,.16);
+  --border-info: #e0e0dc;
+  --border-warning: #ead8b2;
+  --accent: #007F44;
+  --accent-light: #00a857;
+  --accent-dim: #0d2a1f;
+  --counter-bg: #17191a;
+  --card-stroke: rgba(255,255,255,.18);
+  --success: #16803f;
+  --success-light: #12703f;
+  --danger: #d93636;
+  --partial: #c7731f;
+  --partial-light: #a85f16;
+  --pill-p-bg: #f3f3f2;
+  --pill-p-tx: #46464f;
+  --pill-c-bg: #f3f3f2;
+  --pill-c-tx: #55555e;
+  --pill-f-bg: #f3f3f2;
+  --pill-f-tx: #46464f;
+  --pill-fib-bg: #f3f3f2;
+  --pill-fib-tx: #55555e;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --eb-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --eb-radius: 12px;
+  --eb-tap: 48px;
+  --eb-ease: cubic-bezier(.2,.8,.2,1);
+  --phone-w: 430px;
+  --card-shadow: 0 0 0 1px rgba(20,20,20,.055), 0 1px 2px rgba(20,20,20,.03), 0 10px 30px -12px rgba(20,20,20,.12);
+  --sheet-shadow: 0 -8px 40px rgba(16,24,40,.12);
+  --ink: #fff;
+  --pink: #d22f6c;
+  --radius-sm: 4px;
+  --tabbar-h: 58px;
+  --tabbar-gap: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sheet-bg: #000000;
+  --sheet-group: #161618;
+  --sheet-hair: rgba(255,255,255,.12);
+  --sheet-muted: #8e8e93;
+  --card-edge: 0 0 0 .5px rgba(255,255,255,.18);
   --n-page: #000000;
   --n-card: #161618;
   --n-card2: #232326;
@@ -16,7 +71,7 @@ html.noir:not(#_a):not(#_b) {
   --n-hair2: rgba(255,255,255,.16);
   --n-ink: #ffffff;
   --n-ink2: #b3b3b3;
-  --n-ink3: #8e8e93;   /* small labels: ≥4.5:1 on every dark surface */
+  --n-ink3: #8e8e93;
   --n-accent: #007F44;
   --n-accent-l: #00a857;
   --n-accent-dim: #0d2a1f;
@@ -24,15 +79,33 @@ html.noir:not(#_a):not(#_b) {
   --n-pill-tx: #c9c9d2;
   --n-warn: #e0913f;
   --n-danger: #ff5c5c;
-  /* shared tokens other files already read */
-  --sheet-bg: #000000; --sheet-group: #161618; --sheet-hair: rgba(255,255,255,.12); --sheet-muted: #8e8e93;
-  --card-edge: 0 0 0 .5px rgba(255,255,255,.18);
-  --accent: #007F44; --accent-light: #00a857; --accent-dim: #0d2a1f;
-  --bg-page: #000; --bg-primary: #161618; --bg-secondary: #232326;
-  --text-primary: #fff; --text-secondary: #b3b3b3; --text-tertiary: #8e8e93;
-  --border-tertiary: rgba(255,255,255,.08); --border-secondary: rgba(255,255,255,.16);
-  --card-stroke: rgba(255,255,255,.18); --counter-bg: #17191a;
-  --ink: #fff;
+  --t-hero: 40px;
+  --t-header: 20px;
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-tiny: 11px;
+  --w-regular: 400;
+  --w-semibold: 600;
+  --w-bold: 700;
+  --ink-2: #8e8e93;
+  --tap: #00a857;
+  --font-display: ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, sans-serif;
+  --c-page: #000000;
+  --c-card: #161618;
+  --c-card-glass: rgba(255,255,255,0.08);
+  --c-raised: #232326;
+  --c-divider: rgba(255,255,255,0.08);
+  --c-ink: #ffffff;
+  --c-ink-2: #8e8e93;
+  --c-tap: #00a857;
+  --c-danger: #ff5c5c;
+  --c-btn-primary: #ffffff;
+  --c-btn-primary-text: #000000;
+  --c-btn-glass: rgba(255,255,255,0.16);
+  --c-btn-glass-text: #ffffff;
+}
+
+html.noir:not(#_a):not(#_b) {
   color-scheme: dark;
   background: #000;
 }
@@ -1422,11 +1495,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-modecard .mode-
    white + one grey, green = tappable, pink = cycle phase. No uppercase.
    Roles: hero 40/700 · header 20/600 · title 16/600 · body 16/400 ·
    secondary 14/400 grey · action 14/600 · label 14/600 grey · tiny 11/600 grey (chart axes only; tab labels are 14/600) */
-:root {
-  --t-hero: 40px; --t-header: 20px; --t-body: 16px; --t-small: 14px; --t-tiny: 11px;
-  --w-regular: 400; --w-semibold: 600; --w-bold: 700;
-  --ink: #ffffff; --ink-2: #8e8e93; --tap: #00a857;
-}
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) {
   --ts-case: none;
 }
@@ -1604,7 +1672,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .app-hero-card .hero
 /* ── Fonts ──
    Text: SF Pro (system). Display, for big moments only (hero numbers and screen
    headers): SF Pro Rounded, also built into iOS, so nothing is bundled. */
-:root { --font-display: ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, sans-serif; }
 /* Buttons and fields use the page font (one had fallen back to Arial) */
 html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(button, input, select, textarea) { font-family: inherit !important; }
 /* Big moments */
@@ -1615,14 +1682,6 @@ html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) :is(.app-sum-big b, 
    top, glass cards. Tasks (sheets, modals, forms, onboarding, Account): plain
    black, solid cards. Green = tappable text (and the active tab). Pink/phase =
    cycle only. Orange = over target. Red = destructive. Chart colours unchanged. */
-:root {
-  --c-page: #000000; --c-card: #161618; --c-card-glass: rgba(255,255,255,0.08);
-  --c-raised: #232326; --c-divider: rgba(255,255,255,0.08);
-  --c-ink: #ffffff; --c-ink-2: #8e8e93; --c-tap: #00a857;
-  --c-phase: var(--phase); --c-warning: #e0913f; --c-danger: #ff5c5c;
-  --c-btn-primary: #ffffff; --c-btn-primary-text: #000000;
-  --c-btn-glass: rgba(255,255,255,0.16); --c-btn-glass-text: #ffffff;
-}
 
 /* ── Main places: gradient behind the page, full width, scrolls with it ── */
 html.noir:has(body[data-tab]) { background: #000 !important; }
