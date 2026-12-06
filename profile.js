@@ -119,12 +119,12 @@
 
         ${window.EBDayMode && EBDayMode.MODES ? `
         <p class="eb-group-label">Nutrition plan</p>
+        <p class="eb-group-note pf-track-note">Applies from today. Best kept the same for a while, so your weeks compare fairly.</p>
         <div class="pf-track" role="radiogroup" aria-label="How you track food">${EBDayMode.MODES.map(m => {
           const on = EBDayMode.currentMode() === m.v;
           return `<button type="button" class="pf-track-opt${on ? ' on' : ''}" data-track-mode="${m.v}" role="radio" aria-checked="${on}">
             <i aria-hidden="true"></i><span><b>${m.t}</b><small>${m.line}</small></span></button>`;
-        }).join('')}</div>
-        <p class="eb-group-note">Applies from today. Best kept the same for a while, so your weeks compare fairly.</p>` : ''}
+        }).join('')}</div>` : ''}
 
         <p class="eb-group-label">About you</p>
         <div class="eb-list">

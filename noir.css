@@ -1652,3 +1652,5 @@ html.noir body .app-coach .coach-bubble .coach-day { display: block; margin: 0 0
 /* Month row: month and arrows on the left, "Go to today" in the right corner of the same row */
 html.noir body #cycleSection .cycle-month-row { justify-content: space-between !important; }
 html.noir body #cycleSection .cycle-month-row .cycle-today-btn { position: relative; right: auto; top: auto; transform: none; margin: 0; }
+/* Profile → Nutrition plan: the note sits under its header, above the options */
+html.noir body:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e) .pf-track-note { margin: var(--s-1) var(--s-4) var(--s-3) !important; }
