@@ -1,0 +1,54 @@
+/* Cascade order: every rule sits in a layer named l{important}_{ids}_{classes}_{types}, weakest first.
+   Generated from each rule's old specificity and importance; new rules pick the layer that matches their strength. */
+@layer l0_0_0_0, l0_0_0_1, l0_0_1_0, l0_0_1_1, l0_0_1_2, l0_0_1_3, l0_0_2_0, l0_0_2_1, l0_0_2_2, l0_0_2_3, l0_0_3_0, l0_0_3_1, l0_0_3_2, l0_0_3_3, l0_0_3_4, l0_0_4_0, l0_0_4_1, l0_0_4_2, l0_0_4_3, l0_0_4_4, l0_0_5_0, l0_0_7_2, l0_0_8_2, l0_1_0_0, l0_1_0_2, l0_1_1_0, l0_1_1_1, l0_1_1_2, l0_1_1_3, l0_1_1_5, l0_1_2_0, l0_1_2_1, l0_1_2_2, l0_1_2_3, l0_1_2_4, l0_1_2_5, l0_1_3_0, l0_1_3_1, l0_1_3_2, l0_1_3_3, l0_1_4_0, l0_1_4_1, l0_1_4_2, l0_1_4_3, l0_1_5_2, l0_1_6_2, l0_2_0_0, l0_2_0_2, l0_2_1_0, l0_2_1_2, l0_2_1_3, l0_2_2_0, l0_2_2_2, l0_2_2_3, l0_2_3_2, l0_2_3_3, l0_3_1_2, l0_3_2_2, l0_3_2_3, l0_3_2_4, l0_3_3_2, l0_3_3_3, l0_3_3_4, l0_3_4_2, l0_3_4_3, l0_3_4_4, l0_3_5_2, l0_4_1_2, l0_4_2_2, l0_4_2_3, l0_4_3_2, l0_4_3_3, l0_4_4_2, l0_4_4_3, l0_4_5_2, l0_5_2_2, l0_5_2_3, l0_5_2_4, l0_5_3_4, l0_5_4_4, l0_6_3_2, l0_6_4_2, l1_0_0_0, l1_0_0_1, l1_0_1_0, l1_0_1_1, l1_0_1_2, l1_0_1_3, l1_0_2_0, l1_0_2_1, l1_0_2_2, l1_0_2_3, l1_0_2_4, l1_0_3_0, l1_0_3_1, l1_0_3_2, l1_0_3_3, l1_0_4_0, l1_0_4_1, l1_0_4_2, l1_0_4_3, l1_0_5_0, l1_0_5_1, l1_0_6_0, l1_0_7_2, l1_0_8_2, l1_1_0_2, l1_1_1_0, l1_1_1_1, l1_1_1_2, l1_1_1_3, l1_1_1_5, l1_1_2_0, l1_1_2_1, l1_1_2_2, l1_1_2_3, l1_1_3_0, l1_1_3_1, l1_1_3_2, l1_1_3_3, l1_1_4_0, l1_1_4_1, l1_1_4_2, l1_1_5_1, l1_1_5_2, l1_2_0_0, l1_2_0_2, l1_2_1_0, l1_2_1_2, l1_2_2_0, l1_2_2_2, l1_2_3_2, l1_3_0_2, l1_3_1_2, l1_3_1_3, l1_3_2_2, l1_3_2_3, l1_3_2_4, l1_3_3_2, l1_3_3_3, l1_3_3_4, l1_3_4_2, l1_3_4_3, l1_3_4_4, l1_3_5_2, l1_3_5_3, l1_4_1_2, l1_4_1_3, l1_4_2_2, l1_4_2_3, l1_4_3_2, l1_4_3_3, l1_4_4_2, l1_4_5_2, l1_5_1_3, l1_5_2_2, l1_5_2_3, l1_5_2_4, l1_5_2_5, l1_5_3_2, l1_5_3_3, l1_5_3_4, l1_5_4_2, l1_5_4_3, l1_5_4_4, l1_5_5_2, l1_5_5_3, l1_6_1_3, l1_6_1_4, l1_6_1_5, l1_6_2_2, l1_6_2_3, l1_6_2_4, l1_6_3_2, l1_6_3_3, l1_6_4_2, l1_6_9_3, l1_7_3_2, l1_7_4_2, l1_7_5_3;
+/* Menufi design tokens: the ONLY place a raw colour, font size or font weight may appear.
+   Rules for using them: design/DESIGN_SYSTEM.md. Cycle colours: design/cycle-theme.js. */
+@layer l0_0_1_0 { :where(:root) { /* Neutrals */
+  --c-page:     #000000; /* page background */
+  --c-card:     #161618; /* cards on task screens */
+  --c-raised:   #232326; /* chips, pills, unselected buttons on task screens */
+  --c-divider:  rgba(255,255,255,0.08); /* lines between rows */
+  --c-edge:     rgba(255,255,255,0.14); /* thin bright edge on glass cards */
+  --c-track:    rgba(255,255,255,0.08); /* empty part of bars and progress tracks */
+  --c-tabbar:   rgba(0,0,0,0.35); /* tab bar background (with blur) */
+  --c-ink:      #ffffff; /* important text */
+  --c-ink-off:  #8e8e93; /* disabled text and placeholders only */
+  --c-glass:    rgba(255,255,255,0.07); /* neutral glass: chips and icon buttons that must not follow the cycle */
+
+  /* Charts: the standard for every chart in the app (the selected line is always --cy-accent) */
+  --c-chart-line-dim: rgba(255,255,255,0.18); /* non-selected lines */
+  --c-chart-band:     rgba(255,255,255,0.04); /* highlighted ranges, e.g. period and ovulation */
+  --c-chart-scrub:    rgba(255,255,255,0.30); /* dashed day scrubber line */
+  /* Hormone colours: one matched family (same lightness and chroma, only the hue changes). Data only. */
+  --c-hormone-estradiol:    oklch(0.78 0.12 0); --c-hormone-progesterone: oklch(0.78 0.12 300); --c-hormone-lh:           oklch(0.78 0.12 230); --c-hormone-fsh:          oklch(0.78 0.12 80); --c-hormone-testosterone: oklch(0.78 0.12 160); --chart-dim-opacity: 0.35; /* series that aren't selected */
+
+  /* Buttons */
+  --c-btn-primary:      #ffffff; --c-btn-primary-text: #000000; /* Cycle colours: set daily by cycle-theme.js. Defaults (light purple) apply until it runs. */
+  --cy-top:          oklch(0.627 0.165 287); --cy-mid:          oklch(0.470 0.181 282); --cy-deep:         oklch(0.387 0.180 276); --cy-abyss:        oklch(0.170 0.075 273); --cy-tint:         oklch(0.880 0.090 287); --cy-accent:       oklch(0.820 0.120 287); --cy-glass:        oklch(0.627 0.165 287 / 0.16); --cy-glass-strong: oklch(0.627 0.165 287 / 0.22); /* Roles that follow the cycle */
+  --c-tap:   var(--cy-accent); /* tappable text and active states */
+  --c-ink-2: var(--cy-tint); /* secondary text: always tinted, never grey */
+
+  /* Type */
+  --t-hero: 40px; --t-header: 20px; --t-body: 16px; --t-small: 14px; --t-tiny: 11px; --w-regular: 400; --w-semibold: 600; --w-bold: 700; --lh-tight: 1.25; --lh-body: 1.4; --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --font-display: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; /* hero numbers and screen headers */
+
+  /* Spacing scale: the only spacing values allowed */
+  --s-1: 4px; /* icon to its label */
+  --s-2: 8px; /* between chips, between tiles */
+  --s-3: 12px; /* between cards; title to content inside a card */
+  --s-4: 16px; /* page margin; card padding; between groups inside a card */
+  --s-5: 24px; /* between sections; above a section label */
+  --s-6: 32px; /* top of screen to the header */
+  --s-7: 48px; /* large breaks, e.g. before a footer note */
+
+  /* Layout */
+  --page-margin: var(--s-4); --card-padding: var(--s-4); --card-gap: var(--s-3); --tap-min: 44px; /* minimum tap target height and width */
+  --tabbar-clearance: 104px; /* bottom space so content clears the tab bar; adjust to tab bar height + 24px */
+
+  /* Corner rounding */
+  --r-card: 20px; /* cards and sheets */
+  --r-inner: 12px; /* tiles, inputs and thumbnails inside a card */
+  --r-small: 8px; /* tiny elements: bars, badges, small images */
+  --r-pill: 999px; /* buttons, chips, tab pill, search bars */
+
+  /* Not defined yet (DESIGN_SYSTEM.md §9): current values, kept as they are */
+  --eb-ease: cubic-bezier(.2,.8,.2,1); --phone-w: 430px; --tabbar-h: 58px; --tabbar-gap: 0px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); } }

@@ -1,15 +1,12 @@
 // Hormones card on the Cycle tab: the same five hormones over the same days,
-// hers (a monthly cycle) above, a man's (steady, with a daily testosterone
-// rhythm) below. Typical shapes, not her measurements. Lines draw in once,
-// then she can drag across her panel to read any day.
+// hers (a monthly cycle) above, a man's (flat all month) below, on one x- and
+// y-scale. Only one line is lit at a time (--cy-accent); chips pick which.
+// Typical shapes, not her measurements. Design rules: DESIGN_SYSTEM.md §14.
 (function () {
-  const H = [
-    ['e2', 'Estradiol', '#ff6fae'],
-    ['p4', 'Progesterone', '#b28dff'],
-    ['lh', 'LH', '#4fc3f7'],
-    ['fsh', 'FSH', '#ffd166'],
-    ['t', 'Testosterone', '#7bd88f']
-  ];
+  const H = [['e2', 'Estradiol'], ['p4', 'Progesterone'], ['lh', 'LH'], ['fsh', 'FSH'], ['t', 'Testosterone']];
+  // Each hormone's colour token (design/tokens.css), carried as --hc on its line, dot and chip.
+  const HC = { e2: 'estradiol', p4: 'progesterone', lh: 'lh', fsh: 'fsh', t: 'testosterone' };
+  const hc = k => `--hc:var(--c-hormone-${HC[k]})`;
   // Typical 28-day shapes (0–1, each hormone on its own scale), after the
   // classic charts of a cycle with ovulation on day 14.
   const KEY = {
@@ -31,14 +28,19 @@
   // the first half stretches or shrinks with her cycle length.
   const ovuDay = len => Math.max(8, len - 14);
   const toCanon = (d, len) => { const o = ovuDay(len); return d <= o ? 1 + (d - 1) * 13 / (o - 1) : 14 + (d - o) * 14 / (len - o); };
+  const fromCanon = (c, len) => { const o = ovuDay(len); return c <= 14 ? 1 + (c - 1) * (o - 1) / 13 : o + (c - 14) * (len - o) / 14; };
   const female = (k, d, len) => lerp(KEY[k], toCanon(d, len));
-  const MALE = { e2: .12, p4: .05, lh: .3, fsh: .24 };
-  const male = (k, d) => k === 't' ? .58 + .2 * Math.cos(2 * Math.PI * (d - 1)) : MALE[k];
+  // Men: no monthly peak (sperm is made every day). Four lines are flat; testosterone keeps a small
+  // daily rhythm (highest each morning, lowest at night), the same every day.
+  const MALE = { e2: .12, p4: .05, lh: .3, fsh: .24, t: .58 };
+  const male = (k, d = 1) => k === 't' ? MALE.t + .08 * Math.cos(2 * Math.PI * (d - 1)) : MALE[k];
 
-  const W = 320, PH = 96, PAD = 6;
+  // One x-scale (her days) and one y-scale (0–1) for both charts; only the height differs.
+  const W = 320, PH_F = 96, PH_M = 60, PAD = 6;
   const xOf = (d, len) => PAD + (d - 1) / (len - 1) * (W - 2 * PAD);
-  const yOf = v => PAD + (1 - v) * (PH - 2 * PAD);
-  // Catmull-Rom through the points, as cubic Béziers (smooth like Swift Charts' .catmullRom).
+  const yOf = (v, ph) => PAD + (1 - v) * (ph - 2 * PAD);
+  const pct = (v, of) => (v / of * 100).toFixed(2) + '%';
+  // Catmull-Rom through the points, as cubic Béziers.
   function path(pts) {
     let s = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
     for (let i = 0; i < pts.length - 1; i++) {
@@ -49,143 +51,181 @@
     }
     return s;
   }
-  function lines(fn, len, step) {
-    return H.map(([k, , c]) => {
-      const pts = []; for (let d = 1; d <= len + 1e-9; d += step) pts.push([xOf(d, len), yOf(fn(k, d, len))]);
-      return `<path class="hz-line" d="${path(pts)}" stroke="${c}"/>`;
-    }).join('');
-  }
+  const herLines = (len, sel) => H.map(([k]) => {
+    const pts = []; for (let d = 1; d <= len + 1e-9; d += .25) pts.push([xOf(d, len), yOf(female(k, d, len), PH_F)]);
+    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="${path(pts)}"/>`;
+  }).join('');
+  const hisLines = (len, sel) => H.map(([k]) => {
+    let d;
+    if (k === 't') { const pts = []; for (let x = 1; x <= len + 1e-9; x += 1 / 12) pts.push([xOf(x, len), yOf(male(k, x), PH_M)]); d = path(pts); }
+    else { const y = yOf(male(k), PH_M).toFixed(1); d = `M${xOf(1, len).toFixed(1)},${y}L${xOf(len, len).toFixed(1)},${y}`; }
+    return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="${d}"/>`;
+  }).join('');
 
-  // What's happening on a given day of her cycle, for the caption under her panel.
-  // ctx: { day, len, ovu, periodLen, phase: 'menstrual'|'follicular'|'ovulation'|'luteal', top: [key, name] of the highest hormone that day }
-  function hormoneNote(ctx) {
-    const { day, len, ovu, phase } = ctx, d = `<b>Day ${day}</b> · `;
-    if (phase === 'menstrual') return d + 'Estrogen and progesterone are at their lowest. <b>Low energy is normal</b>, so rest, keep warm and eat iron.';
-    if (phase === 'ovulation') return d + 'LH surges to release an egg. Your <b>most fertile days</b>, and energy, confidence and libido peak.';
-    if (phase === 'follicular') return day >= ovu - 4
-      ? d + 'Estrogen is near its peak. You may feel your <b>most social and sharp</b>. Great days for hard workouts.'
-      : d + 'Estrogen is rising, and <b>energy, focus and mood</b> climb with it. A good week to start something new.';
-    if (len - day < 5) return d + 'Both hormones are falling fast. <b>PMS days</b>: mood dips, bloating and cravings are common. Be gentle with yourself.';
-    return day <= ovu + 6
-      ? d + 'Progesterone takes over. You feel <b>calmer and steadier</b>, and a little hungrier than usual.'
-      : d + 'Progesterone peaks. <b>Appetite rises</b>, so protein and slow carbs keep you full and steady.';
-  }
-
-  // The same day for men, for the caption under his panel: his month stays flat, so each line contrasts with hers.
-  function maleNote(ctx) {
-    const { day, phase, len } = ctx, d = `<b>Day ${day}</b> · `;
-    if (phase === 'menstrual') return d + 'In men, nothing changes. Testosterone <b>peaks every morning</b> and dips by night, the same as any other day.';
-    if (phase === 'ovulation') return d + 'Men have no surge and no fertile window. Sperm is made <b>every single day</b>, so there is no monthly peak.';
-    if (phase === 'follicular') return d + 'Male hormones follow a <b>24-hour loop</b>, not a monthly one. Each day looks much like the last.';
-    if (len - day < 5) return d + 'Men have no pre-period drop. Mood and appetite stay <b>steady all month</b> because hormone levels barely move.';
-    return d + 'Men have no progesterone rise. Appetite and calm stay <b>the same as week one</b>. Sleep, stress and training shift levels more than the calendar.';
-  }
-
-  function phaseFor(d, len, periodLen) {
+  // Phases and what's lit.
+  function phaseFor(d, len, per) {
     const o = ovuDay(len);
-    if (d <= periodLen) return 'menstrual';
+    if (d <= per) return 'menstrual';
     if (d >= o - 1 && d <= o + 1) return 'ovulation';
     return d < o ? 'follicular' : 'luteal';
   }
-  function ctxFor(d, len, periodLen) {
-    const top = H.map(([k, n]) => [k, n, female(k, d, len)]).sort((a, b) => b[2] - a[2])[0];
-    return { day: d, len, ovu: ovuDay(len), periodLen, phase: phaseFor(d, len, periodLen), top: [top[0], top[1]] };
+  // Still: the hormone that matters most that day.
+  const MAIN = { menstrual: 'e2', follicular: 'e2', ovulation: 'lh', luteal: 'p4' };
+  // Playing: hands off along the cycle (on the 28-day scale).
+  const handoff = (d, len) => { const c = Math.round(toCanon(d, len)); return c <= 6 ? 'fsh' : c <= 12 ? 'e2' : c <= 16 ? 'lh' : 'p4'; };
+
+  // The text under her chart: a short name for the stretch she's in, and one sentence.
+  // Only the key phrase is lit (--c-ink); the rest stays --c-ink-2.
+  const key = t => `<span class="hc-key">${t}</span>`;
+  function noteFor(d, len, per) {
+    const ph = phaseFor(d, len, per), o = ovuDay(len);
+    if (ph === 'menstrual') return { id: 'per', name: 'Period', text: `Estrogen and progesterone are at their lowest. ${key('Low energy is normal')}, so rest, keep warm and eat iron.` };
+    if (ph === 'ovulation') return { id: 'ovu', name: 'LH surge', text: `LH surges to release an egg. Your ${key('most fertile days')}, and energy, confidence and libido peak.` };
+    if (ph === 'follicular') return d >= o - 4
+      ? { id: 'e2peak', name: 'Estrogen peak', text: `You may feel your ${key('most social and sharp')}. Great days for hard workouts.` }
+      : { id: 'e2rise', name: 'Estrogen rising', text: `${key('Energy, focus and mood')} climb with it. A good week to start something new.` };
+    if (len - d < 5) return { id: 'pms', name: 'PMS days', text: `Both hormones are falling fast. Mood dips, bloating and cravings are common. ${key('Be gentle with yourself')}.` };
+    return d <= o + 6
+      ? { id: 'p4rise', name: 'Progesterone rising', text: `You feel ${key('calmer and steadier')}, and a little hungrier than usual.` }
+      : { id: 'p4peak', name: 'Progesterone peak', text: `${key('Appetite rises')}, so protein and slow carbs keep you full and steady.` };
   }
 
-  const dots = (d, len, fn = female) => `<div class="hz-dots" data-sex="${fn === male ? 'm' : 'f'}" style="left:${(xOf(d, len) / W * 100).toFixed(2)}%">${H.map(([k, , c]) =>
-    `<i data-k="${k}" style="background:${c};top:${(yOf(fn(k, d, len)) / PH * 100).toFixed(2)}%"></i>`).join('')}</div>`;
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  const INFO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
 
-  let played = false, uid = 0;   // the sweep plays by itself once per app session
+  let played = false, uid = 0;   // plays by itself once per app session
   function html(today, len, periodLen) {
     len = Math.max(20, Math.min(45, Math.round(len || 28)));
     periodLen = Math.max(2, Math.min(10, Math.round(periodLen || 5)));
     today = Math.max(1, Math.min(len, today || 1));
-    const o = ovuDay(len), id = 'hz' + (++uid);
-    if (!played && !reduce()) setTimeout(() => { const c = document.querySelector(`[data-hz="${id}"]`); if (c) play(c); }, 60);
+    const o = ovuDay(len), id = 'hz' + (++uid), sel = MAIN[phaseFor(today, len, periodLen)], n = noteFor(today, len, periodLen);
+    if (!played) setTimeout(() => { const c = document.querySelector(`[data-hz="${id}"]`); if (c) play(c); }, 60);
     played = true;
-    const marks = [...new Set([1, 7, 14, 21, 28, len].filter(d => d <= len))];
-    const bands = `<rect class="hz-band per" x="${xOf(1, len) - 3}" y="0" width="${xOf(periodLen, len) - xOf(1, len) + 6}" height="${PH}"/>
-      <rect class="hz-band ovu" x="${xOf(o - 1, len)}" y="0" width="${xOf(o + 1, len) - xOf(o - 1, len)}" height="${PH}"/>`;
-    const clip = n => `<clipPath id="${id}${n}"><rect class="hz-clip" x="-4" y="-8" width="${W + 8}" height="${PH + 16}"/></clipPath>`;
-    return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}">
-      <div class="hz-head"><p class="hz-title">Women require special attention. Be kind to yourself.</p>
-        <button type="button" class="hz-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button></div>
-      <div class="hz-panel">
-        <div class="hz-tag her">Women</div>
-        <div class="hz-plot" data-hz-scrub>
-          <svg viewBox="0 0 ${W} ${PH}" preserveAspectRatio="none" aria-hidden="true">${clip('a')}${bands}<g clip-path="url(#${id}a)">${lines(female, len, .25)}</g>
-            <g class="hz-cursor" style="transform:translateX(${xOf(today, len).toFixed(1)}px)"><line x1="0" x2="0" y1="0" y2="${PH}"/></g></svg>
-          ${dots(today, len)}
-          <span class="hz-flag per" style="left:${(xOf(1, len) / W * 100).toFixed(1)}%">Period</span>
-          <span class="hz-flag ovu" style="left:${(xOf(o, len) / W * 100).toFixed(1)}%">Ovulation</span>
+    const marks = [...new Set([1, 7, 14, 21, len].filter(d => d <= len))];
+    const perX = xOf(1, len), perW = xOf(periodLen, len) - perX, ovX = xOf(o - 1, len), ovW = xOf(o + 1, len) - ovX;
+    const scrub = ph => `<g class="hc-cursor" style="transform:translateX(${xOf(today, len).toFixed(1)}px)"><line class="hc-scrub" x1="0" x2="0" y1="0" y2="${ph}"/></g>`;
+    const dot = (fn, ph) => H.map(([k]) => `<i class="hc-dot${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)};left:${pct(xOf(today, len), W)};top:${pct(yOf(fn(k, today, len), ph), ph)}"></i>`).join('');
+    return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}" data-day="${today}" data-pin="" data-sel="${sel}" data-note="${n.id}">
+      <div class="hc-head">
+        <div><h2 class="hc-title">Your body changes every week</h2><p class="hc-sub">Be kind to yourself.</p></div>
+        <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button>
+      </div>
+      <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
+        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i>${name}</button>`).join('')}</div>
+      <div class="hc-block">
+        <p class="hc-label">Women · ${len}-day cycle</p>
+        <div class="hc-plot" data-hz-scrub style="aspect-ratio:${W} / ${PH_F}">
+          <svg viewBox="0 0 ${W} ${PH_F}" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="hc-band" x="${perX - 3}" y="0" width="${perW + 6}" height="${PH_F}"/><rect class="hc-band" x="${ovX}" y="0" width="${ovW}" height="${PH_F}"/>
+            ${herLines(len, sel)}${scrub(PH_F)}</svg>
+          <span class="hc-flag" style="left:${pct(perX - 3, W)}">Period</span><span class="hc-flag" style="left:${pct(ovX, W)}">Ovulation</span>
+          ${dot(female, PH_F)}
         </div>
-        <div class="hz-days">${marks.map(d => `<span data-d="${d}"${Math.abs(d - today) <= 1 ? ' class="hide"' : ''} style="left:${(xOf(d, len) / W * 100).toFixed(1)}%">${d}</span>`).join('')}
-          <b class="hz-badge" style="left:${(xOf(today, len) / W * 100).toFixed(2)}%">${today}</b></div>
-        <p class="hz-note hz-note-f" aria-live="polite">${hormoneNote(ctxFor(today, len, periodLen))}</p>
+        <div class="hc-days" aria-hidden="true">${marks.map(d => `<span data-d="${d}"${Math.abs(d - today) < 1.6 ? ' hidden' : ''} style="left:${pct(xOf(d, len), W)}">${d}</span>`).join('')}<b class="hc-today" style="left:${pct(xOf(today, len), W)}">${today}</b></div>
+        <input type="range" class="hc-slider" min="1" max="${len}" step="1" value="${today}" aria-label="Day of the cycle" data-hz-slider>
+        <p class="hc-dayline"><span class="hc-dnum">Day ${today}</span> · <span class="hc-swap hc-dname">${n.name}</span></p>
+        <p class="hc-desc hc-swap" aria-live="polite">${n.text}</p>
       </div>
-      <div class="hz-legend-row"><ul class="hz-legend">${H.map(([, n, c]) => `<li><i style="background:${c}"></i>${n}</li>`).join('')}</ul>
-        <button type="button" class="hz-info-btn" data-hz-info aria-label="What these hormones do"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
-      <div class="hz-panel">
-        <div class="hz-tag him">Men</div>
-        <div class="hz-plot"><svg viewBox="0 0 ${W} ${PH}" preserveAspectRatio="none" aria-hidden="true">${clip('b')}<g clip-path="url(#${id}b)">${lines(male, len, 1 / 12)}</g>
-          <g class="hz-cursor" style="transform:translateX(${xOf(today, len).toFixed(1)}px)"><line x1="0" x2="0" y1="0" y2="${PH}"/></g></svg>
-          ${dots(today, len, male)}</div>
-        <p class="hz-note hz-note-m" aria-live="polite">${maleNote(ctxFor(today, len, periodLen))}</p>
+      <div class="hc-block">
+        <p class="hc-label">Men · same ${len} days</p>
+        <div class="hc-plot hc-men" style="aspect-ratio:${W} / ${PH_M}">
+          <svg viewBox="0 0 ${W} ${PH_M}" preserveAspectRatio="none" aria-hidden="true">${hisLines(len, sel)}${scrub(PH_M)}</svg>
+          ${dot((k, d) => male(k, d), PH_M)}
+        </div>
+        <p class="hc-dayline">No monthly peak</p>
+        <p class="hc-desc">Men make sperm every day, so their levels stay flat all month. Only testosterone moves: it rises each morning and dips at night.</p>
       </div>
-      <p class="app-muted small">For information only: typical patterns, not your own levels. Not about one body being better, just different. Yours changes every week and deserves care that keeps up.</p>
+      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels. Different bodies, not better or worse.</span></button>
     </div>`;
   }
 
-  // Put the marker on a (possibly fractional) day: cursor, dots, badge, caption.
-  function setDay(card, d) {
-    const len = +card.dataset.len, per = +card.dataset.per, x = xOf(d, len), pct = (x / W * 100).toFixed(2) + '%', day = Math.round(d);
-    card.querySelectorAll('.hz-cursor').forEach(c => { c.style.transform = `translateX(${x.toFixed(1)}px)`; });
-    card.querySelectorAll('.hz-dots').forEach(dw => { const fn = dw.dataset.sex === 'm' ? male : female; dw.style.left = pct;
-      dw.querySelectorAll('i').forEach(i => { i.style.top = (yOf(fn(i.dataset.k, d, len)) / PH * 100).toFixed(2) + '%'; }); });
-    const badge = card.querySelector('.hz-badge'); badge.style.left = pct;
-    if (badge.textContent !== String(day)) {
-      badge.textContent = day;
-      card.querySelectorAll('.hz-days span').forEach(s => s.classList.toggle('hide', Math.abs(+s.dataset.d - d) < 1.6));
-      const ctx = ctxFor(day, len, per);
-      card.querySelector('.hz-note-f').innerHTML = hormoneNote(ctx);
-      card.querySelector('.hz-note-m').innerHTML = maleNote(ctx);
-      return true;
-    }
-    return false;
+  // Which hormones are lit: the chips she picked (one or more) win; otherwise one automatic
+  // hormone, handing off while playing, or the day's main hormone when still.
+  const pins = card => (card.dataset.pin || '').split(',').filter(Boolean);
+  const selFor = (card, d) => { const p = pins(card); if (p.length) return p;
+    return [card.classList.contains('hc-playing') ? handoff(d, +card.dataset.len) : MAIN[phaseFor(Math.round(d), +card.dataset.len, +card.dataset.per)]]; };
+  function light(card, ks) {
+    const key = ks.join(','); if (card.dataset.sel === key) return;
+    card.dataset.sel = key;
+    const p = pins(card);
+    card.querySelectorAll('.hc-line, .hc-dot').forEach(l => l.classList.toggle('on', ks.includes(l.dataset.k)));
+    // Lit lines draw on top of the dimmed ones (just under the scrubber).
+    card.querySelectorAll('.hc-plot svg').forEach(svg => { const cur = svg.querySelector('.hc-cursor'); svg.querySelectorAll('.hc-line.on').forEach(l => svg.insertBefore(l, cur)); });
+    card.querySelectorAll('.hc-chip').forEach(c => { c.classList.toggle('on', ks.includes(c.dataset.hzChip)); c.setAttribute('aria-pressed', String(p.includes(c.dataset.hzChip))); });
   }
-  // Reveal both graphs up to day d (the reel's "drawing as the days go by").
-  function reveal(card, d) {
-    const len = +card.dataset.len, w = xOf(d, len) + 4;
-    card.querySelectorAll('.hz-clip').forEach(r => r.setAttribute('width', Math.max(0, w)));
+  // Swap the phase name and sentence: fade out 200ms, swap, fade in (no fade with Reduce Motion).
+  function swapNote(card, n) {
+    if (card.dataset.note === n.id) return;
+    card.dataset.note = n.id;
+    const els = [card.querySelector('.hc-dname'), card.querySelector('.hc-desc')];
+    const put = () => { els[0].textContent = n.name; els[1].innerHTML = n.text; };
+    if (reduce()) return put();
+    els.forEach(e => e.classList.add('out'));
+    clearTimeout(card._swap);
+    card._swap = setTimeout(() => { put(); els.forEach(e => e.classList.remove('out')); }, 200);
+  }
+  // Put the day (possibly fractional while playing): scrubber, dot on the lit line, axis, text.
+  function setDay(card, d) {
+    const len = +card.dataset.len, per = +card.dataset.per, x = xOf(d, len), day = Math.round(d);
+    light(card, selFor(card, d));
+    card.querySelectorAll('.hc-cursor').forEach(c => { c.style.transform = `translateX(${x.toFixed(1)}px)`; });
+    card.querySelectorAll('.hc-plot').forEach(pl => {
+      const men = pl.classList.contains('hc-men'), ph = men ? PH_M : PH_F;
+      pl.querySelectorAll('.hc-dot.on').forEach(dot => { const k = dot.dataset.k, v = men ? male(k, d) : female(k, d, len);
+        dot.style.left = pct(x, W); dot.style.top = pct(yOf(v, ph), ph); });
+    });
+    const t = card.querySelector('.hc-today'); t.style.left = pct(x, W);
+    const changed = String(day) !== card.dataset.day;
+    if (changed) {
+      card.dataset.day = day; t.textContent = day;
+      card.querySelector('.hc-dnum').textContent = `Day ${day}`;
+      card.querySelector('.hc-slider').value = day;
+      card.querySelectorAll('.hc-days span').forEach(s => { s.hidden = Math.abs(+s.dataset.d - d) < 1.6; });
+      swapNote(card, noteFor(day, len, per));
+    }
+    return changed;
   }
 
-  // Play: sweep day 1 → last day, pause, then settle back on today.
+  // Play: day 1 → the last day at 250ms a day, then stop there.
+  // Reduce Motion: four steps (one per hand-off stretch), 1.5s each.
   let run = 0;
+  function stop(card) { run++; card.classList.remove('hc-playing'); }
   function play(card) {
-    const me = ++run, len = +card.dataset.len, today = +card.dataset.today;
-    card.classList.add('hz-playing');
-    if (reduce()) { reveal(card, len + 1); setDay(card, today); card.classList.remove('hz-playing'); return; }
-    const T = (len - 1) * 412, t0 = performance.now(), ease = k => k;   // steady, 0.8× the reel's pace: about 0.4 s per day
-    card.classList.add('hz-sweep');
+    const me = ++run, len = +card.dataset.len, alive = () => me === run && card.isConnected;
+    card.classList.add('hc-playing');
+    if (reduce()) {
+      const stops = [3, 10, 14, 22].map(c => Math.round(fromCanon(c, len)));
+      let i = 0;
+      const next = () => { if (!alive()) return; setDay(card, stops[i]); if (++i < stops.length) setTimeout(next, 1500); else setTimeout(() => alive() && card.classList.remove('hc-playing'), 1500); };
+      return next();
+    }
+    const T = (len - 1) * 250, t0 = performance.now();
     const step = () => {
-      if (me !== run || !card.isConnected) return;
-      const k = Math.min(1, (performance.now() - t0) / T), d = 1 + ease(k) * (len - 1);
-      reveal(card, d); setDay(card, d);
+      if (!alive()) return;
+      const k = Math.min(1, (performance.now() - t0) / T);
+      setDay(card, 1 + k * (len - 1));
       if (k < 1) return setTimeout(step, 16);   // timers, not rAF, so it also runs while the page isn't painted
-      card.classList.remove('hz-sweep');
-      setTimeout(() => { if (me !== run || !card.isConnected) return; setDay(card, today); reveal(card, len + 1); card.classList.remove('hz-playing'); }, 700);
+      card.classList.remove('hc-playing');
     };
-    reveal(card, 1); step();
+    step();
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-hz-play]'); if (!b) return;
-    if (window.EBNative && EBNative.haptic) EBNative.haptic('light');
-    play(b.closest('[data-hz]'));
+    if (!e.target.closest) return;
+    const b = e.target.closest('[data-hz-play]');
+    if (b) { if (window.EBNative && EBNative.haptic) EBNative.haptic('light'); return play(b.closest('[data-hz]')); }
+    // Chips toggle: pick one or more hormones (no hand-off while any are picked); none picked = automatic.
+    const c = e.target.closest('[data-hz-chip]'); if (!c) return;
+    const card = c.closest('[data-hz]'), k = c.dataset.hzChip, p = pins(card);
+    card.dataset.pin = (p.includes(k) ? p.filter(x => x !== k) : [...p, k]).join(',');
+    card.dataset.sel = '';
+    setDay(card, +card.dataset.day);
   });
-
-  // Drag across her panel to read a day; a light tick on each new day. Stops a running sweep.
+  // Slider and dragging across her chart read any day; both stop a running play.
+  document.addEventListener('input', e => {
+    const s = e.target.closest && e.target.closest('[data-hz-slider]'); if (!s) return;
+    const card = s.closest('[data-hz]'); stop(card); setDay(card, +s.value);
+  });
   let drag = null;
   function pick(card, plot, clientX) {
     const len = +card.dataset.len, r = plot.getBoundingClientRect();
@@ -195,7 +235,7 @@
   }
   document.addEventListener('pointerdown', e => {
     const plot = e.target.closest && e.target.closest('[data-hz-scrub]'); if (!plot) return;
-    const card = plot.closest('[data-hz]'); run++; card.classList.remove('hz-playing', 'hz-sweep'); reveal(card, +card.dataset.len + 1);
+    const card = plot.closest('[data-hz]'); stop(card);
     drag = { plot, card }; plot.setPointerCapture && plot.setPointerCapture(e.pointerId);
     pick(card, plot, e.clientX);
   });
@@ -226,10 +266,10 @@
       feel: 'In women, the small rise near ovulation is one reason libido often peaks then.' }
   };
   // Illustration: a 28-day sparkline of the hormone, hers over his.
-  function spark(k, fn, c, step) {
+  function spark(k, fn, step) {
     const w = 140, h = 44, pts = [];
     for (let d = 1; d <= 28 + 1e-9; d += step) pts.push([4 + (d - 1) / 27 * (w - 8), 4 + (1 - fn(k, d, 28)) * (h - 8)]);
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${path(pts)}" fill="none" style="stroke:var(--cy-accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   }
   const GLAND = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>';
   function infoHTML() {
@@ -237,11 +277,11 @@
       <header class="hzi-head"><button type="button" class="hzi-back" data-hz-info-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>Hormones explained</b><span></span></header>
       <div class="hzi-body">
         <p class="hzi-lead">Women and men make the <b>same five hormones</b>. In men they stay fairly steady. In women they rise and fall in a pattern that repeats every month, and that pattern shapes energy, mood, hunger and sleep.</p>
-        ${H.map(([k, n, c]) => { const a = ABOUT[k]; return `<section class="hzi-sec" style="--c:${c}">
+        ${H.map(([k, n]) => { const a = ABOUT[k]; return `<section class="hzi-sec" style="--c:var(--cy-accent)">
           <div class="hzi-title"><i></i><div><h3>${n}</h3><p>${a.what}</p></div></div>
           <div class="hzi-art">
-            <div><span class="hzi-who her">Women</span>${spark(k, female, c, .25)}</div>
-            <div><span class="hzi-who him">Men</span>${spark(k, male, c, 1 / 12)}</div>
+            <div><span class="hzi-who her">Women</span>${spark(k, female, .25)}</div>
+            <div><span class="hzi-who him">Men</span>${spark(k, (kk, dd) => male(kk, dd), 1 / 12)}</div>
             <small>One month · day 1 to 28</small>
           </div>
           <dl class="hzi-dl">

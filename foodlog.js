@@ -296,7 +296,7 @@
     const disputed = f.src === 'shared' && f.flags && !st.fix ? 'Some people said these numbers don’t match their pack. ' : '';
     // One line: calories on the left, macros on the right. Where the numbers come from sits at the bottom.
     return `<p class="fl-total"><b>${t.cal} cal <small>(approx)</small></b></p>
-      <div class="fl-macrow"><span class="fl-macros">${t.p} g P · ${t.c} g C · ${t.f} g F</span>${st.fix || st.edit ? '' : `<button type="button" class="eb-link fl-fixlink" data-fl-fix>Numbers look off?</button>`}</div>
+      <div class="fl-macrow"><span class="fl-macros">${t.p} g P · ${t.c} g C · ${t.f} g F</span>${st.fix || st.edit ? '' : `<button type="button" class="eb-link fl-fixlink" data-fl-fix>Numbers look off? Correct them</button>`}</div>
       ${phaseNote(t)}`;
   }
   function srcHTML(f) {

@@ -53,13 +53,13 @@
     if (!EBSync.signedIn()) return `
         <p class="eb-group-label">Account</p>
         <div class="eb-list">
-          <button type="button" class="eb-list-row" data-pf="signIn"><span class="eb-row-text"><span class="eb-list-label">Sign In or Create Account</span>
+          <button type="button" class="eb-list-row" data-pf="signIn"><span class="eb-row-text"><span class="eb-list-label">Sign in or create account</span>
             <span class="eb-list-value">Saves everything to your email</span></span>${ICONS.chevron}</button>
         </div>`;
     return `
         <p class="eb-group-label">Account</p>
         <div class="eb-list">
-          <button type="button" class="eb-list-row" data-pf="signOut"><span class="eb-list-label">Sign Out</span></button>
+          <button type="button" class="eb-list-row" data-pf="signOut"><span class="eb-list-label">Sign out</span></button>
         </div>
         <p class="eb-group-note">Everything saves to your account by itself.</p>`;
   }
@@ -119,12 +119,12 @@
 
         ${window.EBDayMode && EBDayMode.MODES ? `
         <p class="eb-group-label">Nutrition plan</p>
+        <p class="eb-group-note pf-track-note">Applies from today. Best kept the same for a while, so your weeks compare fairly.</p>
         <div class="pf-track" role="radiogroup" aria-label="How you track food">${EBDayMode.MODES.map(m => {
           const on = EBDayMode.currentMode() === m.v;
           return `<button type="button" class="pf-track-opt${on ? ' on' : ''}" data-track-mode="${m.v}" role="radio" aria-checked="${on}">
             <i aria-hidden="true"></i><span><b>${m.t}</b><small>${m.line}</small></span></button>`;
-        }).join('')}</div>
-        <p class="eb-group-note">Applies from today. Best kept the same for a while, so your weeks compare fairly.</p>` : ''}
+        }).join('')}</div>` : ''}
 
         <p class="eb-group-label">About you</p>
         <div class="eb-list">
@@ -140,9 +140,9 @@
         <p class="eb-group-label">Apple Health</p>
         <div class="eb-list">
           ${EBHealth.isConnected()
-            ? `<button type="button" class="eb-list-row" data-pf="healthSync"><span class="eb-row-text"><span class="eb-list-label">Sync Now</span>
+            ? `<button type="button" class="eb-list-row" data-pf="healthSync"><span class="eb-row-text"><span class="eb-list-label">Sync now</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span></button>
-               <button type="button" class="eb-list-row" data-pf="healthOff"><span class="eb-list-label">Stop Syncing</span></button>`
+               <button type="button" class="eb-list-row" data-pf="healthOff"><span class="eb-list-label">Stop syncing</span></button>`
             : `<button type="button" class="eb-list-row" data-pf="healthOn"><span class="eb-row-text"><span class="eb-list-label">Connect Apple Health</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span>${ICONS.chevron}</button>`}
         </div>` : ''}
