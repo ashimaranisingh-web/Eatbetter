@@ -180,3 +180,10 @@ The standard for every chart in the app.
 
 **Hormone colours are data only:** lines, dots and chip dots. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
 Text in a chart uses only `--c-ink` and `--c-ink-2`.
+
+## 15. Cascade (how rules win)
+- No `:not(#_x)` specificity hacks and no `!important`, anywhere.
+- Every rule lives in a cascade layer. The layer order is declared once, at the top of `design/tokens.css`: `l{important}_{ids}_{classes}_{types}`, weakest first. Selectors inside a layer are wrapped in `:where()`, so within a layer the later rule wins.
+- To change something, edit the rule that sets it. To add a rule that must win over an existing one, put it in the same layer after it, or in a stronger layer.
+- A rule outside any layer beats every layered rule. Only write unlayered CSS on purpose.
+- Inline `style=""` in templates beats every rule, so templates carry their final values (no rule should need to fight them).
