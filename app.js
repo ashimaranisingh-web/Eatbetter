@@ -19,7 +19,7 @@
   };
   TAB_ICONS.cycle = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.8 6-11z"/></svg>';
   // Plain labels: the Me·Nu·Fi letter play lives on the splash screen only.
-  const TABS = [['home', 'Home'], ['cycle', 'Menstruation'], ['food', 'Nutrition'], ['fitness', 'Fitness'], ['profile', 'Account']];
+  const TABS = [['home', 'Home'], ['cycle', 'Menstruation'], ['food', 'Nutrition'], ['fitness', 'Fitness']];   // Profile opens from the avatar on Home
   const PAGES = ['home', 'cycle', 'food', 'fitness'];
   const pageEl = t => $('page' + t[0].toUpperCase() + t.slice(1));
   // Luna (chat) sits apart from the tabs as a round button, like an assistant key.
@@ -397,7 +397,14 @@
     const st = info && PHASE_STYLE[info.phase];
     // Same header as the other tabs; the calendar below says which day this is.
     const homeHead = page.querySelector('.app-home-head');
-    if (!homeHead.querySelector('h1')) { homeHead.innerHTML = '<div class="app-head-row"><h1>Home</h1></div>'; try { hoistCycleControls(); } catch {} }
+    // "Hey Ash" on the left; month, today and her avatar (opens Profile) on the right.
+    if (!homeHead.querySelector('h1')) {
+      homeHead.innerHTML = '<div class="app-head-row"><h1></h1><span class="app-head-tools"></span></div>';
+      try { hoistCycleControls(); } catch {}
+    }
+    const av = $('ebAvatarBtn'), tools = homeHead.querySelector('.app-head-tools');
+    if (av && tools && av.parentElement !== tools) tools.appendChild(av);
+    homeHead.querySelector('h1').textContent = first ? `Hey ${first}` : 'Hey there';
     // Read-only context, so no card. Today the coach says it; other days, two lines at the top.
     const heroHTML = st ? `<p class="app-cycle-line"><b>Day ${info.dayNum} of your cycle · ${esc(st.word)}.</b> ${PHASE_LINE[info.phase] || ''}</p>`
       : `<button type="button" class="app-card app-today-setup" data-go="cycle">Add your last period date to see your phase</button>`;
@@ -1096,62 +1103,6 @@
     ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-sheet-close]')) close(); });
   }
 
-  // ── "+" quick actions: blurred page, labelled actions (Fuse) ──
-  const QUICK = [
-    ['luna', 'Ask Luna', 'spark', 'pink'],
-    ['food', 'Log food', 'eat', 'green'],
-    ['workout', 'Log workout', 'run', 'black'],
-    ['period', 'Log period', 'drop', 'pink']
-  ];
-  function toggleQuick(force) {
-    let el = $('appQuick');
-    const btn = document.querySelector('[data-quick]');
-    const show = force !== undefined ? force : !el;
-    if (!show) { if (el) el.remove(); if (btn) { btn.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); } return; }
-    if (el) return;
-    el = document.createElement('div'); el.id = 'appQuick'; el.className = 'app-quick';
-    el.innerHTML = `<div class="app-quick-list">${QUICK.map(([k, t, g, c]) =>
-      `<button type="button" data-q="${k}"><span>${t}</span>${icon(g, c)}</button>`).join('')}</div>`;
-    document.body.appendChild(el);
-    if (btn) { btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); }
-    el.addEventListener('click', e => {
-      const q = e.target.closest('[data-q]'); toggleQuick(false); if (!q) return;
-      const k = q.dataset.q;
-      if (k === 'luna') go('chat');
-      if (k === 'food') { go('food'); if (window.EBFoodLog) EBFoodLog.focusSearch(); }
-      if (k === 'workout') workoutSheet();
-      if (k === 'period') periodSheet();
-    });
-  }
-  // Centred bottom sheet: icon, title, subtitle, rows with chevrons.
-  function listSheet({ ico, title, sub, rows }) {
-    const ov = document.createElement('div');
-    ov.className = 'eb-cal-overlay app-sheet-overlay';
-    ov.innerHTML = `<div class="eb-cal app-lsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
-      <button type="button" class="eb-icon-btn app-lsheet-x" data-x aria-label="Close">${ICONS.close}</button>
-      <div class="app-lsheet-head">${ico}<b>${esc(title)}</b><p>${esc(sub)}</p></div>
-      <div class="app-lsheet-rows">${rows.map((r, i) => `<button type="button" class="app-lsheet-row" data-r="${i}">
-        ${r.ico}<span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span>${ICONS.chevron}</button>`).join('')}</div>
-    </div>`;
-    document.body.appendChild(ov);
-    ov.addEventListener('click', e => {
-      if (e.target === ov || e.target.closest('[data-x]')) return ov.remove();
-      const r = e.target.closest('[data-r]'); if (!r) return;
-      ov.remove(); rows[+r.dataset.r].run();
-    });
-  }
-  function workoutSheet() {
-    const ds = dateToStr(new Date());
-    if (currentDay !== todayKey()) { currentDay = todayKey(); try { renderTabs(); } catch {} }
-    const s = suggest(ds);
-    const opts = s ? s.options : [{ kind: 'walking', name: 'Walk', mins: 30, kcal: 120 }, { kind: 'strength', name: 'Strength training', mins: 40, kcal: 240 }, { kind: 'yoga', name: 'Yoga', mins: 30, kcal: 90 }];
-    listSheet({
-      ico: icon('run', 'black'), title: 'Log a workout',
-      sub: s ? 'Picked for your energy and cycle today' : 'Pick one, or add your own on Fitness',
-      rows: [...opts.map(o => ({ ico: icon('burn', 'green'), title: `${o.name} · ${o.mins} min`, sub: `About ${o.kcal} cal`, run: () => logWorkout(ds, o) })),
-        { ico: icon('search', 'gray'), title: 'Something else', sub: 'Add any activity on the Fitness page', run: () => go('fitness') }]
-    });
-  }
   // Frequent workout: pick how long it was; the minutes set the calories.
   // Same layout as editing a food (live number, − / + stepper, one main button).
   window.openPresetSheet = p => {
@@ -1242,18 +1193,6 @@
   function pickPeriodDate() {
     if (!window.EBOnboarding || !EBOnboarding.openCalendar) return logPeriodStart(dateToStr(new Date()));
     EBOnboarding.openCalendar(dateToStr(new Date()), iso => { logPeriodStart(iso); renderCyclePage(); });
-  }
-
-  function periodSheet() {
-    listSheet({
-      ico: icon('drop', 'pink'), title: 'Your period', sub: 'Log today or how you’re feeling',
-      rows: [
-        { ico: icon('drop', 'pink'), title: 'Period started today', sub: 'Updates your cycle and PMS dates', run: () => {
-          logPeriodStart(dateToStr(new Date())); repaint(); } },
-        { ico: icon('drop', 'pink'), title: 'Add a past period', sub: 'Pick the day it started', run: () => pickPeriodDate() },
-        { ico: icon('spark', 'green'), title: 'Log symptoms', sub: 'Cramps, bloating, mood and more', run: () => go('cycle') }
-      ]
-    });
   }
 
   // ── Building the pages from the existing single page ──
@@ -1398,7 +1337,6 @@
     bar.innerHTML = `<div class="eb-tabbar-pill">${TABS.map(([id, t]) => `<button type="button" data-tab="${id}">${TAB_ICONS[id]}<span>${t}</span></button>`).join('')}</div>`;
     document.body.appendChild(bar);
     bar.addEventListener('click', e => {
-      if (e.target.closest('[data-quick]')) return toggleQuick();
       const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab);
     });
 
@@ -2144,7 +2082,7 @@
   function go(tab, initial) {
     if (tab === 'chat') { if (window.EBProfile && EBProfile.isOpen()) EBProfile.close(); if (window.EBAssistant && !EBAssistant.isOpen()) EBAssistant.open(); return markActive(); }
     if (tab === 'profile') { if (window.EBAssistant && EBAssistant.isOpen()) EBAssistant.close(true); if (window.EBProfile && !EBProfile.isOpen()) EBProfile.open(); return markActive(); }
-    closeOverlays(); toggleQuick(false);
+    closeOverlays();
     if (!PAGES.includes(tab)) tab = 'home';
     if (!initial && tab !== active) window.EBAnalytics && EBAnalytics.track('tab_viewed', { tab });
     // Home and Menstruation always show this week; Nutrition / Fitness keep the week she picked.
