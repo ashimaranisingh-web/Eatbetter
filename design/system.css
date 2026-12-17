@@ -1,0 +1,119 @@
+/* Menufi Phase 2 visual system: dark and serene, small pops of neon.
+   Every value is a token from design/tokens.css. This file sits in the last layer
+   (l9_system), so these component rules win over the older ones in shell.css / noir.css.
+   Rules: design/DESIGN_SYSTEM.md. */
+@layer l9_system {
+
+/* ── Type: one font, no bold, nothing above 20px unless it's a number ── */
+:where(html, body) { font-family: var(--font-text); }
+:where(b, strong, h1, h2, h3, h4, th, summary) { font-weight: var(--w-medium); }
+:where(.app-head h1, .ob-title, .pf-title, .app-lsheet-title, .as-head h2, .hzi-head b) { font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); letter-spacing: 0; }
+:where(.app-card-label, .app-list-title, .ml-head, .ch-head .app-card-label) { font-size: var(--t-title); font-weight: var(--w-medium); color: var(--c-ink); text-transform: none; letter-spacing: 0; }
+
+/* ── Page: black, with the phase glow at the top of the four main tabs ── */
+:where(html, body, body.has-tabs, body[data-tab], .container, .app-page) { background: var(--c-page); }
+:where(.app-band, .app-shared, #cycleSection, .app-home-head, .app-head) { background: transparent; box-shadow: none; }
+:where(.app-page) { position: relative; isolation: isolate; }
+:where(.app-page)::before { content: ''; position: absolute; z-index: -1; left: 50%; top: var(--glow-top); width: var(--phone-w); max-width: 100vw; height: var(--glow-height); transform: translateX(-50%); background: var(--glow); pointer-events: none; transition: opacity var(--fade) ease; }
+:where(body.fl-page-open .app-page)::before { opacity: 0; }
+
+/* ── Cards: black on black, hairline border, no shadow ── */
+:where(.app-card, .app-goals, .ml-group, .ch-card, .app-tile, .app-grocery, .drawer-group, .prep-card, .eb-card, .eb-list, .app-modecard, .tracker, .slot-card, .insight-card) {
+  background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); box-shadow: none; }
+:where(.app-modecard .tracker) { border: 0; background: transparent; }
+
+/* ── Text colours: white values, plain grey support ── */
+:where(.app-muted, .app-meta, .app-quick-sub, small) { color: var(--c-ink-2); }
+
+/* ── Buttons: one white primary; everything else quiet ── */
+:where(.eb-btn, .app-opt-btn, .app-pill-btn, .ch-manage, .app-week-more) { background: var(--c-inset); color: var(--c-ink); border: var(--line) solid var(--c-line-strong); box-shadow: none; font-weight: var(--w-medium); }
+:where(.eb-btn.primary, .app-opt-btn.primary) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border-color: var(--c-btn-primary); }
+:where(.app-pill-btn) { min-height: var(--tap-min); padding: 0 var(--s-4); border-radius: var(--r-pill); font-size: var(--t-small); cursor: pointer; }
+
+/* ── Header ── */
+:where(.app-head-tools) { gap: var(--s-2); }
+:where(.eb-avatar-btn) { width: var(--avatar); height: var(--avatar); background: var(--c-inset); border: var(--line) solid var(--c-line); color: var(--c-ink); font-size: var(--t-small); font-weight: var(--w-medium); }
+:where(.cycle-month-nav .cycle-month) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.cycle-month-btn, .cycle-today-icon) { color: var(--c-ink-3); }
+:where(#pageHome .app-home-headline) { font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); margin: var(--s-4) 0 var(--s-2); }
+
+/* ── Week strip: letters, 6px phase dots; the picked day is glass ── */
+:where(.cycle-day-cell) { background: transparent; box-shadow: none; border-radius: var(--r-inner); }
+:where(.cycle-day-name) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-3); }
+:where(.cycle-day-num) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(#cycleSection .cycle-dot) { width: var(--dot-strip); height: var(--dot-strip); background: var(--dot, var(--c-ink-3)); }
+:where(#cycleSection .cycle-day-cell.today:not(.picked)) { background: transparent; box-shadow: none; }
+:where(#cycleSection .cycle-day-cell.picked) { background: var(--c-glass); box-shadow: inset 0 0 0 var(--line) var(--c-glass-edge); backdrop-filter: blur(var(--s-3)); -webkit-backdrop-filter: blur(var(--s-3)); }
+:where(#cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num)) { color: var(--c-ink); }
+
+/* ── Phase signals: dot, status pill, glowing bottom edge ── */
+:where([style*="--ph-card"] .cycle-dot) { width: var(--dot); height: var(--dot); flex: none; background: var(--ph-card); }
+:where(.app-phase-name) { font-size: var(--t-title); font-weight: var(--w-medium); }
+:where(.app-status) { padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); font-size: var(--t-small); color: var(--c-ink);
+  border: var(--line) solid rgba(var(--ph-card-rgb), var(--pill-line-alpha)); background: rgba(var(--ph-card-rgb), var(--pill-fill-alpha)); }
+:where(.app-phase-advice) { font-size: var(--t-body); color: var(--c-advice); }
+:where(.app-glow-edge) { position: relative; }
+:where(.app-glow-edge)::after { content: ''; position: absolute; left: var(--edge-from); right: var(--edge-to); bottom: calc(-1 * var(--line)); height: var(--line);
+  background: linear-gradient(90deg, transparent, rgba(var(--ph-card-rgb), var(--edge-alpha)), transparent); box-shadow: 0 0 var(--s-3) var(--line) rgba(var(--ph-card-rgb), var(--edge-glow-alpha)); pointer-events: none; }
+:where(.app-headsup-title) { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-1); font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.app-headsup-body) { font-size: var(--t-small); color: var(--c-ink-2); }
+
+/* ── Facts: grey label above a white value, no column lines ── */
+:where(.app-stats3 > div + div) { border-left: 0; }
+:where(.app-stats3 > div) { padding: 0; }
+:where(.app-stats3 span) { font-size: var(--t-tiny); color: var(--c-ink-3); }
+:where(.app-stats3 b) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-phasecard .app-stats3, .app-weekcard .app-stats3) { padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+
+/* ── List card: title outside, inset list inside ── */
+:where(.app-listcard) { display: grid; gap: var(--s-2); margin: 0 0 var(--s-4); }
+:where(.app-list-head) { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--s-1); }
+:where(.app-list-title) { margin: 0; }
+:where(.app-list-head span) { font-size: var(--t-small); color: var(--c-ink-3); }
+:where(.app-list-outer) { padding: var(--s-2); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); }
+:where(.app-list-inner) { background: var(--c-inset); border: var(--line) solid var(--c-line); border-radius: var(--r-inset); overflow: hidden; }
+:where(.app-plan-row) { display: flex; align-items: center; gap: var(--s-3); min-height: var(--s-7); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); cursor: pointer; }
+:where(.app-plan-row + .app-plan-row) { border-top: var(--line) solid var(--c-line); }
+:where(.app-plan-ico) { flex: none; display: grid; color: var(--c-ink); }
+:where(.app-plan-ico .eb-ico) { width: var(--icon-row); height: var(--icon-row); }
+:where(.app-plan-text) { flex: 1; min-width: 0; display: grid; gap: 0; }
+:where(.app-plan-text b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.app-plan-text small) { font-size: var(--t-small); color: var(--c-ink-3); }
+:where(.app-plan-foot) { display: flex; align-items: center; justify-content: space-between; padding: var(--s-2) var(--s-2) 0 var(--s-3); }
+:where(.app-plan-foot span) { font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-listcard > .app-card) { margin: 0; }
+
+/* ── Checkboxes: 22px soft squares; done = white with a black tick ── */
+:where(.app-tick, .ml-tick) { width: var(--tap-min); height: var(--tap-min); flex: none; background: none; border: 0; box-shadow: none; display: grid; place-items: center; padding: 0; }
+:where(.app-tick, .ml-tick)::before { width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: transparent; transition: background var(--tick) ease, border-color var(--tick) ease; }
+:where(.app-tick.on, .app-tick[aria-checked="true"], .ml-tick.on, .ml-tick[aria-checked="true"])::before { background: var(--c-btn-primary); border-color: var(--c-btn-primary); }
+:where(.app-tick.on, .app-tick[aria-checked="true"], .ml-tick.on, .ml-tick[aria-checked="true"]) { color: var(--c-btn-primary-text); background: none; }
+
+/* ── Number card ── */
+:where(.app-num-label) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-num) { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-3); }
+:where(.app-num b) { font-size: var(--t-number); font-weight: var(--w-light); line-height: var(--lh-tight); color: var(--c-ink); }
+:where(.app-unit) { padding: var(--s-1) var(--s-2); border-radius: var(--r-pill); background: var(--c-raised); font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-sum-big b, .app-big) { font-weight: var(--w-light); }
+:where(.wkm-ok) { background: var(--c-ink); }
+:where(.wkm-bar) { background: var(--c-raised); }
+
+/* ── Tab bar: floating, white pill for the active tab ── */
+:where(html body .eb-tabbar) { left: var(--s-4); right: var(--s-4); bottom: calc(var(--safe-bottom) + var(--s-5)); height: var(--tabbar-h); max-width: calc(var(--phone-w) - 2 * var(--s-4)); margin: 0 auto; padding: 0;
+  border: var(--line) solid var(--c-line); border-radius: var(--r-tabbar); background: var(--c-tabbar-bg); backdrop-filter: blur(var(--s-5)); -webkit-backdrop-filter: blur(var(--s-5)); box-shadow: none; }
+:where(html body .eb-tabbar-pill) { display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 var(--s-2); background: none; }
+:where(html body .eb-tabbar-pill button) { color: var(--c-ink-3); background: transparent; }
+:where(html body .eb-tabbar-pill button.on) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); }
+:where(html body .eb-tabbar-pill button span) { font-weight: var(--w-medium); }
+:where(html body .eb-tabbar-pill button.on span) { color: var(--c-btn-primary-text); }
+:where(html body .eb-tabbar-pill button svg :is(path, circle, rect)) { fill: none; }
+:where(html body.has-tabs) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5)); }
+
+/* The old fade above the full-width tab bar: the floating bar doesn't need it */
+:where(html body.has-tabs)::after, :where(html body[data-tab])::after { display: none; }
+
+/* ── Motion: small, and none with Reduce Motion ── */
+:where(.app-home-body, .app-cycle-body) { animation: ebSysFade var(--fade) ease; }
+}
+@keyframes ebSysFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

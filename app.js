@@ -18,6 +18,8 @@
     search: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
   };
   TAB_ICONS.cycle = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.8 6-11z"/></svg>';
+  // Tab bar icons come from the shared set (design/icons.js), outline only.
+  if (window.EBIcons) Object.assign(TAB_ICONS, { home: EBIcons.tab.home, cycle: EBIcons.tab.cycle, food: EBIcons.tab.bowl, fitness: EBIcons.tab.move });
   // Plain labels: the Me·Nu·Fi letter play lives on the splash screen only.
   const TABS = [['home', 'Home'], ['cycle', 'Menstruation'], ['food', 'Nutrition'], ['fitness', 'Fitness']];   // Profile opens from the avatar on Home
   const PAGES = ['home', 'cycle', 'food', 'fitness'];
@@ -242,7 +244,7 @@
     // so the day's colours must be set at that same level for the roles to follow them.
     const root = document.documentElement;
     if (c && typeof applyCycleTheme === 'function') applyCycleTheme(root, c.day, c.len, c.ovu);
-    else ['--cy-top', '--cy-mid', '--cy-deep', '--cy-tint', '--cy-accent', '--cy-glass', '--cy-glass-strong'].forEach(k => root.style.removeProperty(k));
+    else ['--ph-now', '--ph-now-rgb', '--ph-now-core'].forEach(k => root.style.removeProperty(k));
   }
   // Dev only (served from localhost over http, never in the app): ?cycleday=N previews day N
   function devCycleDay() {
@@ -373,6 +375,9 @@
     ovulation: 'Your strongest days this month. Lift heavy or go for that run.',
     luteal: 'Energy dips and cravings creep up. Steady meals and gentler workouts help.',
   };
+  // A card's phase signal: its dot, status pill and glowing edge read these (design/system.css).
+  const PH_TOKEN = { menstrual: 'period', follicular: 'follicular', ovulation: 'ovulation', luteal: 'pms' };
+  const phVars = ph => { const t = PH_TOKEN[ph] || 'pms'; return `--ph-card:var(--ph-${t});--ph-card-rgb:var(--ph-${t}-rgb)`; };
   const daysBetween = (a, b) => Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 86400000);
   function phaseCardHTML(ds, info) {
     const runs = phaseRuns(ds), cur = runs[0], next = runs[1];
@@ -381,8 +386,8 @@
     const status = cur.end === ds ? 'Ends today' : `Day ${k} of ${n}`;
     const inN = next ? daysBetween(ds, next.start) : 0;
     const nextTxt = next ? `${PHASE_STYLE[next.phase].word} ${inN === 1 ? 'tomorrow' : `in ${inN} days`}` : '–';
-    return `<div class="app-card app-phasecard">
-        <div class="app-row"><p class="app-phase-name"><span class="cycle-dot" style="--dot:${PHASE_META[info.phase].color}" aria-hidden="true"></span>${PHASE_STYLE[info.phase].word}</p><span class="app-muted small">${status}</span></div>
+    return `<div class="app-card app-phasecard app-glow-edge" style="${phVars(info.phase)}">
+        <div class="app-row"><p class="app-phase-name"><span class="cycle-dot" aria-hidden="true"></span>${PHASE_STYLE[info.phase].word}</p><span class="app-status">${status}</span></div>
         <p class="app-phase-advice">${PHASE_ADVICE[info.phase]}</p>
         <div class="app-stats3">
           <div><span>Cycle day</span><b>${info.dayNum}</b></div>
@@ -393,7 +398,6 @@
   }
   // Heads-up: what's coming and how to prepare. Shows 1–3 days before a phase change, never on the day.
   // Phase 2: a character delivers this card (the .app-headsup slot).
-  // TODO(human): HEADS_UP copy
   const HEADS_UP = {
     menstrual: { title: 'Your period', body: 'Energy drops and cramps may start. Plan lighter workouts and keep warm, iron-rich food ready.' },
     follicular: { title: 'Follicular phase', body: 'Energy starts climbing again. Line up a workout you’ve been putting off.' },
@@ -405,37 +409,55 @@
     const inN = daysBetween(ds, next.start); if (inN < 1 || inN > 3) return '';
     const h = HEADS_UP[next.phase]; if (!h) return '';
     const when = inN === 1 ? 'tomorrow' : `in ${inN} days`;
-    return `<div class="app-card app-headsup" role="note">
-        <p class="app-card-label">Heads-up</p>
-        <p class="app-headsup-title">${esc(h.title)} starts ${when}</p>
+    return `<div class="app-card app-headsup app-glow-edge" role="note" style="${phVars(next.phase)}">
+        <p class="app-headsup-title"><span class="cycle-dot" aria-hidden="true"></span>${esc(h.title)} starts ${when}</p>
         <p class="app-headsup-body">${esc(h.body)}</p>
       </div>`;
   }
   // Today's plan: the workout for her phase and the next meals, each with a tick.
+  // Today's plan: the workout for her phase and the next meals, each with a tick (list card, design/system.css).
+  const planRow = ({ ico, title, sub, tick, go: to }) => `<div class="app-plan-row" data-go="${to}" role="button" tabindex="0">
+      <span class="app-plan-ico" aria-hidden="true">${ico}</span>
+      <span class="app-plan-text"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${tick}</div>`;
+  const tickBtn = (attr, label, on) => `<button type="button" class="app-tick${on ? ' on' : ''}" ${attr} role="checkbox" aria-checked="${!!on}" aria-label="${label}"></button>`;
   function todayPlanHTML(ds, isToday, target) {
-    const label = isToday ? 'Today’s plan' : `${new Date(ds + 'T00:00').toLocaleDateString(undefined, { weekday: 'long' })}’s plan`;
-    let rows = workoutRowHTML(ds), done = getActivities(ds).length ? 1 : 0, total = 1;
+    const d = new Date(ds + 'T00:00');
+    const label = isToday ? 'Today' : d.toLocaleDateString(undefined, { weekday: 'long' });
+    const acts = getActivities(ds), past = ds < dateToStr(new Date());
+    let rows = '', done = acts.length ? 1 : 0, total = 1;
+    // Move
+    if (acts.length) {
+      const cal = acts.reduce((a, x) => a + (parseInt(x.cal) || 0), 0);
+      rows += planRow({ ico: EBIcons.move, title: esc(acts.map(a => String(a.name || '').replace(/<[^>]*>/g, '')).join(', ')), sub: `Move · ${cal.toLocaleString()} cal burned`, tick: tickBtn('data-go="fitness"', 'Workout done', true), go: 'fitness' });
+    } else if (past) {
+      rows += planRow({ ico: EBIcons.move, title: 'No workout logged', sub: 'Move', tick: '', go: 'fitness' });
+    } else {
+      const sg = suggest(ds, 2), o = sg && sg.options[0];
+      if (o) rows += planRow({ ico: EBIcons.move, title: `${o.mins} min ${esc(o.name.toLowerCase())}`, sub: `Move · about ${o.kcal} cal`, tick: tickBtn(`data-log-opt="${o.kind}"`, `Log ${o.mins} min ${esc(o.name.toLowerCase())}`), go: 'fitness' });
+    }
+    // Meals: the next two still to eat (today), or the day's food (other days)
     if (isToday) {
       const log = getSlotLog(ds), slots = mealSlots();
       const isDone = sl => !!(log[sl.id] || getSlotEaten(ds, sl.id));
       done += slots.filter(isDone).length; total += slots.length;
       const nm = nextMeal(), open = slots.filter(sl => !isDone(sl));
       const i = nm ? open.findIndex(sl => sl.id === nm.slotId) : -1;
-      const show = i < 0 ? [] : open.slice(i, i + 2);
-      rows += show.map(sl => {
+      rows += (i < 0 ? [] : open.slice(i, i + 2)).map(sl => {
         const m = getEffectiveDefaultMeal(sl, currentDay, isPMSMode()); if (!m) return '';
-        return `<div class="app-today-next" data-go="food" role="button" tabindex="0">
-            <div class="app-next-text"><span class="app-meta">${esc(sl.name)} · ${esc(sl.time)}</span><b class="app-next-name">${esc(m.name)}</b></div>
-            <button type="button" class="app-tick" data-log-next="${sl.id}" role="checkbox" aria-checked="false" aria-label="Mark ${esc(sl.name)} eaten"></button>
-          </div>`;
+        return planRow({ ico: EBIcons.bowl, title: esc(m.name), sub: `${esc(sl.name)} · ${esc(sl.time)}`, tick: tickBtn(`data-log-next="${sl.id}"`, `Mark ${esc(sl.name)} eaten`), go: 'food' });
       }).join('');
-      // Phase 2: a moment for when everything is done (done === total).
-    } else rows += dayFoodHTML(ds, target);
-    return `<div class="app-card app-shortcuts app-todaylist">
-        <p class="app-card-label">${label}</p>
-        ${rows}
-        <div class="app-row app-plan-foot">${isToday ? `<span class="app-muted small">${done} of ${total} done</span>` : '<span></span>'}<button type="button" class="eb-link" data-go="food">Full day</button></div>
-      </div>`;
+      // Phase 2 (play): a moment for when everything is done (done === total).
+    } else {
+      const cal = dayCal(ds);
+      rows += planRow({ ico: EBIcons.bowl, title: past ? (cal ? `${cal.toLocaleString()} of ${target.toLocaleString()} cal` : 'Nothing logged') : 'Your meal plan', sub: 'Food', tick: '', go: 'food' });
+    }
+    return `<section class="app-listcard">
+        <div class="app-list-head"><p class="app-list-title">${label}</p><span>${d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</span></div>
+        <div class="app-list-outer">
+          <div class="app-list-inner">${rows}</div>
+          <div class="app-plan-foot">${isToday ? `<span>${done} of ${total} done</span>` : '<span></span>'}<button type="button" class="app-pill-btn" data-go="food">Full day</button></div>
+        </div>
+      </section>`;
   }
   function renderHome() {
     const page = $('pageHome'); if (!page) return;
@@ -2011,9 +2033,9 @@
     const diffWk = expected - ate, leftWk = alloc - ate;
     // Pace: ahead of or behind where she'd be by now (the old progress bar's marker, as words).
     const pace = !ate ? '–' : diffWk >= 0 ? 'On track' : `${(-diffWk).toLocaleString()} over`;
-    return `<div class="app-card app-weekcard">
-      <div class="app-row app-week-row"><p class="app-card-label">This week</p><span class="app-muted small">${range}</span></div>
-      <div class="app-sum${leftWk < 0 ? ' over' : ''}"><p class="app-sum-big"><b>${Math.abs(leftWk).toLocaleString()}</b><span>cal ${leftWk >= 0 ? 'left' : 'over'} this week</span></p></div>
+    return `<section class="app-listcard"><div class="app-list-head"><p class="app-list-title">This week</p><span>${range}</span></div><div class="app-card app-weekcard">
+      <p class="app-num-label">${leftWk >= 0 ? 'Left this week' : 'Over this week'}</p>
+      <p class="app-num"><b>${Math.abs(leftWk).toLocaleString()}</b><span class="app-unit">cal</span></p>
       <ul class="app-wkmini" aria-label="Calories each day this week, against your ${T.toLocaleString()} target">${minis}</ul>
       <div class="app-stats3">
         <div><span>Eaten</span><b>${ate.toLocaleString()}</b></div>
@@ -2025,7 +2047,7 @@
       </div>
       <ul class="app-weekdays" aria-label="Calories by day, target ${T.toLocaleString()}">${days}</ul>${note}` : ''}
       <button type="button" class="app-week-more" data-home-week aria-expanded="${homeWeekOpen}">${homeWeekOpen ? 'Show less' : 'Show more'} <i aria-hidden="true">▾</i></button>
-    </div>`;
+    </div></section>`;
   }
   // Week bars: one tap shows that day's number, a second tap (or another day) hides it.
   document.addEventListener('click', e => {
@@ -2037,7 +2059,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-home-week]'); if (!b) return;
     homeWeekOpen = !homeWeekOpen;
-    const card = document.querySelector('#pageHome .app-weekcard');
+    const card = document.querySelector('#pageHome .app-weekcard')?.closest('.app-listcard');
     if (card) { const tmp = document.createElement('div'); tmp.innerHTML = weekCardHTML(Math.round(computeConsumed(currentDay).cal), isPMSMode() ? PMS_TARGETS.cal : TARGETS.cal); card.replaceWith(tmp.firstElementChild); }
   });
   function paintHomeWeek() {
