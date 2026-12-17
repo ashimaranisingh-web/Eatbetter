@@ -354,6 +354,9 @@
       <button type="button" class="eb-avatar-btn" id="ebAvatarBtn" aria-label="Profile"></button>`;
     header.appendChild(actions);
     renderHeaderAvatar();
+    // The avatar lives at the top right of Home (the old header stays hidden).
+    const tools = document.querySelector('#pageHome .app-head-tools');
+    if (tools) tools.appendChild(document.getElementById('ebAvatarBtn'));
     document.getElementById('ebAvatarBtn').addEventListener('click', open);
     document.getElementById('ebAssistantBtn').addEventListener('click', () => window.EBAssistant && EBAssistant.open());
   }

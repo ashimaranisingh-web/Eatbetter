@@ -516,30 +516,11 @@
 /* 2×2 tiles (Fuse wallet) */
 
 /* "+" button and blurred quick actions */
-@layer l0_0_1_0 { :where(.app-quick) { position: fixed; inset: 0; z-index: 230; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 var(--s-5) calc(env(safe-area-inset-bottom) + var(--tabbar-clearance)); background: color-mix(in srgb, var(--c-page) 55%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); animation: ebIn .2s ease; } }
-@layer l0_0_1_0 { :where(.app-quick-list) { display: grid; gap: var(--s-4); justify-items: end; } }
-@layer l0_0_1_1 { :where(.app-quick-list button) { display: flex; align-items: center; gap: var(--s-4); background: none; border: 0; cursor: pointer; font: var(--w-semibold) var(--t-header) var(--font-text); color: var(--c-ink); animation: ebUp .25s var(--eb-ease) both; } }
-@layer l0_0_2_1 { :where(.app-quick-list button:nth-child(2)) { animation-delay: .03s; } }
-@layer l0_0_2_1 { :where(.app-quick-list button:nth-child(3)) { animation-delay: .06s; } }
-@layer l0_0_2_1 { :where(.app-quick-list button:nth-child(4)) { animation-delay: .09s; } }
-@layer l0_0_2_0 { :where(.app-quick-list .app-ico) { width: 48px; height: 48px; border-radius: var(--r-inner); } }
-@media (min-width: 480px) { @layer l0_0_1_0 { :where(.app-quick) { left: calc(50% - var(--phone-w) / 2); right: calc(50% - var(--phone-w) / 2); } } }
 
 /* List sheet (Fuse "Receive") */
 @layer l0_0_1_0 { :where(.app-lsheet) { position: relative; margin: 0 var(--s-3) calc(env(safe-area-inset-bottom) + var(--s-3)); } }
 @layer l1_0_1_0 { :where(.app-lsheet) { border-radius: var(--r-pill); width: calc(100% - 20px); padding: var(--s-6) var(--s-5) var(--s-4); } }
-@layer l0_0_1_0 { :where(.app-lsheet-head) { display: grid; justify-items: center; text-align: center; gap: var(--s-2); margin-bottom: var(--s-4); } }
-@layer l0_0_2_0 { :where(.app-lsheet-head .app-ico) { width: 52px; height: 52px; border-radius: var(--r-card); margin-bottom: var(--s-2); } }
-@layer l0_0_1_1 { :where(.app-lsheet-head b) { font-size: var(--t-header); font-weight: var(--w-bold); } }
-@layer l0_0_1_1 { :where(.app-lsheet-head p) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); } }
-@layer l0_0_1_0 { :where(.app-lsheet-rows) { display: grid; } }
-@layer l0_0_1_0 { :where(.app-lsheet-row) { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-1); background: none; border: 0; cursor: pointer; text-align: left; color: var(--c-ink); font-family: inherit; } }
-@layer l0_0_2_1 { :where(.app-lsheet-row > span:not(.app-ico)) { flex: 1; display: grid; gap: 0; } }
-@layer l0_0_1_1 { :where(.app-lsheet-row b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l0_0_1_1 { :where(.app-lsheet-row small) { font-size: var(--t-small); color: var(--c-ink-2); } }
-@layer l0_0_1_1 { :where(.app-lsheet-row > svg) { color: var(--c-ink-2); } }
 @layer l0_0_2_1 { :where(body:has(.app-lsheet) .eb-tabbar), :where(body:has(.app-quick) .app-food-search) { display: none; } }
-@layer l0_0_2_1 { :where(body:has(.app-quick) .eb-tabbar) { z-index: 240; } }
 @layer l0_0_1_0 { :where(.eb-tabbar) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 240; display: grid; grid-template-columns: repeat(5, 1fr); height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--c-page) 92%, transparent); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-top: 0.5px solid var(--c-divider); left: var(--s-3); right: var(--s-3); bottom: calc(env(safe-area-inset-bottom) + 10px); height: auto; padding: 0; display: flex; align-items: center; gap: var(--s-3); background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; gap: var(--s-2); } }
 
 /* ══ v6: one palette (Fuse) — white, black, green accent; pink in PMS mode ══ */
@@ -712,7 +693,7 @@
 /* 8 — buttons, chips, inputs, tiles inside cards, icon squares */
 @layer l1_0_1_0 { :where(.eb-btn), :where(.app-opt-btn), :where(.eb-chip), :where(.eb-seg), :where(.mode-toggle-bar), :where(.eb-input), :where(.craving-input), :where(.craving-btn), :where(.modal-input), :where(.activity-input), :where(.quick-pick-search), :where(.eb-stepper), :where(.eb-file), :where(.eb-drop), :where(.app-food-search), :where(.app-next), :where(.app-rail-tile), :where(.app-tip), :where(.app-phase-row), :where(.day-tab), :where(.cycle-day-cell), :where(.app-ico), :where(.ob-mark), :where(.as-msg), :where(.mf-item), :where(.activity-preset), :where(.activity-add-btn), :where(.activity-item), :where(.fitness-row), :where(.skip-panel), :where(.skip-item), :where(.skip-done-btn), :where(.modal-cancel), :where(.modal-save), :where(.quick-pick-acc), :where(.quick-pick-list), :where(.talk-btn), :where(.talk-quick-btn), :where(.talk-open-claude), :where(.talk-cancel), :where(.supp-row), :where(.supp-drawer-item), :where(.slot-select), :where(.qty-select), :where(.qty-input), :where(.slot-chip), :where(.builder-row), :where(.sub-block), :where(.pms-mode-banner), :where(.week-caret), :where(.ai-estimate-btn), :where(.reset-original-btn), :where(.meal-action-btn), :where(.groc-content), :where(.day-totals), :where(.alt-line), :where(.recipe-line), :where(.note-box), :where(.phase-popup-close), :where(.weight-unit-toggle), :where(.cycle-toggle-track), :where(.cycle-calendar-wrap) { border-radius: var(--r-small); } }
 @layer l1_0_1_1 { :where(.as-input textarea), :where(.app-cycle-stats > div), :where(.eb-tabbar-pill button) { border-radius: var(--r-small); } }
-@layer l1_0_2_0 { :where(.app-quick-list .app-ico), :where(.app-lsheet-head .app-ico), :where(.app-tile2 .app-ico), :where(.app-today-row .app-ico) { border-radius: var(--r-small); } }
+@layer l1_0_2_0 { :where(.app-tile2 .app-ico), :where(.app-today-row .app-ico) { border-radius: var(--r-small); } }
 @layer l1_1_1_0 { :where(#pageFitness .activity-preset) { border-radius: var(--r-small); } }
 @layer l1_0_2_1 { :where(body.has-tabs .week-caret) { border-radius: var(--r-small); } }
 @layer l1_0_1_2 { :where(details.groc summary), :where(details.grocery-section summary) { border-radius: var(--r-small); } }
@@ -1314,8 +1295,6 @@
 
 
 /* Jump to today: hidden while today is on screen, fades in when scrolled away */
-@layer l0_0_1_0 { :where(.cycle-today-btn) { border: 0; background: none; padding: var(--s-1); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s ease; } }
-@layer l0_0_2_0 { :where(.cycle-today-btn.is-away) { opacity: 1; pointer-events: auto; } }
 
 /* ── v12: Home is two quiet cards ── */
 @layer l0_0_1_0 { :where(.app-tolog) { display: inline-block; margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-small); font-size: var(--t-small); font-weight: var(--w-semibold); background: var(--cy-glass-strong); color: var(--c-tap); vertical-align: 1px; } }
@@ -1790,7 +1769,7 @@
 
 /* Tab bar: stuck to the bottom edge of the phone screen (never wider than the
    app column), translucent white, hairline on top, home-indicator space below. */
-@layer l1_0_1_2 { :where(html body .eb-tabbar-pill) { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 0 var(--s-1); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@layer l1_0_1_2 { :where(html body .eb-tabbar-pill) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 var(--s-1); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @layer l1_0_2_2 { :where(html.safe-fallback body.has-tabs) { padding-bottom: calc(var(--tabbar-h) + var(--s-6) + var(--s-5)); } }
 /* Account opens above the content but keeps the tab bar */
 @layer l1_0_4_2 { :where(html.safe-fallback body.has-tabs .ob.pf) { bottom: calc(var(--tabbar-h) + 34px); } }
@@ -2136,16 +2115,11 @@
 @layer l1_0_1_2 { :where(html body :is(.app-sheet-head, .ch-sheet-head)) { display: flex; justify-content: center; padding: 0 var(--s-7); margin: 0 0 var(--s-2); } }
 @layer l0_0_1_3 { :where(html body :is(.app-sheet-head, .ch-sheet-head) b) { text-align: center; } }
 @layer l1_0_1_3 { :where(html body :is(.app-sheet-head, .ch-sheet-head) b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l0_0_2_2 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x], .app-lsheet-x)) { right: 0; top: 50%; transform: translateY(-50%); place-items: center; } }
-@layer l1_0_2_2 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x], .app-lsheet-x)) { position: absolute; width: 30px; height: 30px; min-height: 0; border-radius: 50%; background: var(--c-tabbar); color: var(--c-ink-2); display: grid; padding: 0; border: 0; box-shadow: none; } }
-@layer l0_0_1_2 { :where(html body .app-lsheet-x) { top: 22px; transform: none; right: var(--s-4); } }
-@layer l0_0_2_3 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x], .app-lsheet-x) svg) { stroke-width: 2.6; } }
-@layer l1_0_2_3 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x], .app-lsheet-x) svg) { width: 14px; height: 14px; } }
+@layer l0_0_2_2 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x])) { right: 0; top: 50%; transform: translateY(-50%); place-items: center; } }
+@layer l1_0_2_2 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x])) { position: absolute; width: 30px; height: 30px; min-height: 0; border-radius: 50%; background: var(--c-tabbar); color: var(--c-ink-2); display: grid; padding: 0; border: 0; box-shadow: none; } }
+@layer l0_0_2_3 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x]) svg) { stroke-width: 2.6; } }
+@layer l1_0_2_3 { :where(html body :is(.app-sheet-head [data-sheet-close], .ch-sheet-head [data-ch-x]) svg) { width: 14px; height: 14px; } }
 /* White rounded groups */
-@layer l0_0_1_2 { :where(html body .app-lsheet-rows) { background: var(--c-card); border-radius: var(--r-inner); overflow: hidden; } }
-@layer l0_0_1_2 { :where(html body .app-lsheet-row) { min-height: 52px; } }
-@layer l1_0_1_2 { :where(html body .app-lsheet-row) { padding: var(--s-3) var(--s-4); } }
-@layer l0_0_2_2 { :where(html body .app-lsheet-row + .app-lsheet-row) { box-shadow: inset 0 0.5px 0 var(--c-divider); } }
 @layer l0_0_1_2 { :where(html body .ch-sheet-body) { display: grid; gap: var(--s-3); } }
 @layer l0_0_2_2 { :where(html body .ch-sheet-body .ch-field) { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); background: var(--c-card); } }
 @layer l0_0_2_3 { :where(html body .ch-sheet-body .ch-field > span) { font-size: var(--t-small); color: var(--c-ink-2); } }
@@ -2348,3 +2322,17 @@
 /* Tiles inside a card (Workouts, Foods for energy…): hairline only, no drop shadow */
 @layer l1_1_2_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .app-rail-tile) { box-shadow: none; } }
 @layer l1_0_3_2 { :where(html body .app-page .app-card .app-rail-tile) { box-shadow: none; } }
+
+/* Header right-hand group: month, today icon, avatar (Home). */
+@layer l0_0_1_0 { :where(.app-head-tools) { display: flex; align-items: center; gap: var(--s-2); } }
+@layer l0_0_2_0 { :where(.cycle-today-icon:not(.is-away)) { visibility: hidden; } }
+
+/* ── Home (Phase 1): headline, heads-up, phase card, today's plan ── */
+@layer l0_1_1_0 { :where(#pageHome .app-home-headline) { margin: var(--s-3) 0 0; font-size: var(--t-body); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.app-phase-name) { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.app-phase-advice) { margin: var(--s-2) 0 var(--s-3); font-size: var(--t-body); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink); } }
+@layer l0_0_2_0 { :where(.app-phasecard .app-stats3) { padding-top: var(--s-3); border-top: 1px solid var(--c-divider); } }
+@layer l0_0_1_0 { :where(.app-headsup-title) { margin: var(--s-2) 0 var(--s-1); font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.app-headsup-body) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); } }
+@layer l0_0_1_0 { :where(.app-plan-foot) { padding-top: var(--s-3); } }
+@layer l0_0_2_0 { :where(.app-weekcard .app-stats3) { padding-top: var(--s-3); } }

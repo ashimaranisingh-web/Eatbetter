@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23639922'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='-apple-system,sans-serif' font-weight='500'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="design/tokens.css">
 <script src="design/cycle-theme.js"></script>
+<script src="design/icons.js"></script>
 <style>
   
   /* PMS mode → accent flips to pink */
@@ -344,10 +345,15 @@
   @layer l0_0_1_0 { :where(.cycle-setup-row) { display: flex; gap: var(--s-2); align-items: center; justify-content: center; } }
   @layer l0_0_2_1 { :where(.cycle-setup input[type="date"]) { font-size: var(--t-small); padding: var(--s-2) var(--s-3); border: 1px solid var(--c-edge); border-radius: var(--r-small); background: var(--c-card); color: var(--c-ink); font-family: inherit; } }
   @layer l0_0_1_0 { :where(.cycle-setup-btn) { font-size: var(--t-small); font-weight: var(--w-regular); padding: var(--s-2) var(--s-4); border: none; border-radius: var(--r-small); background: var(--c-tap); color: var(--c-ink); cursor: pointer; font-family: inherit; } }
-  @layer l0_0_1_0 { :where(.cycle-calendar-wrap) { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: var(--r-inner); } }
+  @layer l0_0_1_0 { :where(.cycle-calendar-wrap) { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: var(--r-inner); container-type: inline-size; scroll-snap-type: x mandatory; } }
   @layer l0_0_1_1 { :where(.cycle-calendar-wrap)::-webkit-scrollbar { display: none; } }
-  @layer l0_0_1_0 { :where(.cycle-calendar) { display: flex; gap: var(--s-2); padding: var(--s-3) var(--s-1); min-width: max-content; } }
-  @layer l0_0_1_0 { :where(.cycle-day-cell) { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); min-width: 40px; cursor: pointer; padding: var(--s-2) var(--s-1); border-radius: var(--r-inner); transition: background 0.15s; } }
+  @layer l0_0_1_0 { :where(.cycle-calendar) { display: flex; gap: 0; padding: var(--s-3) 0; min-width: max-content; } }
+  /* Seven days fill the strip; a swipe moves exactly one week (Mon–Sun). */
+  @layer l0_0_1_0 { :where(.cycle-day-cell) { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); flex: 0 0 calc(100cqw / 7); min-width: 0; box-sizing: border-box; cursor: pointer; padding: var(--s-2) var(--s-1); border-radius: var(--r-inner); transition: background 0.15s; } }
+  @layer l0_0_2_0 { :where(.cycle-day-cell:nth-child(7n+1)) { scroll-snap-align: start; scroll-snap-stop: always; } }
+  /* The date only shows on the picked day; the space stays so the row never jumps. */
+  @layer l0_0_1_0 { :where(.cycle-day-num) { visibility: hidden; } }
+  @layer l0_0_2_0 { :where(.cycle-day-cell.picked .cycle-day-num) { visibility: visible; } }
   @layer l0_0_1_0 { :where(.cycle-dot) { width: 8px; height: 8px; border-radius: 50%; background: var(--c-edge); } }
 /* pink: green is "on track", red is the period, blue follicular */
 
@@ -659,6 +665,7 @@
 </style>
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="noir.css">
+<link rel="stylesheet" href="design/system.css">
 <script src="explore.js"></script>
 <script src="store.js"></script>
 <script src="mood.js"></script>
@@ -2755,9 +2762,11 @@ function phaseDayOf(phase) {
   const day = { menstrual: 1, follicular: Math.round((period + ovu) / 2), ovulation: ovu, luteal: Math.round((ovu + len) / 2) }[phase] || 1;
   return { day, len, ovu };
 }
+// A phase's signal colour (design/tokens.css --ph-*). Phase 2: one colour per phase.
+const PHASE_TOKEN = { menstrual: 'period', follicular: 'follicular', ovulation: 'ovulation', luteal: 'pms' };
 function phaseAccent(phase, key = '--cy-accent') {
-  if (typeof cycleTheme !== 'function') return 'var(--c-tap)';
-  const p = phaseDayOf(phase); return cycleTheme(p.day, p.len, p.ovu)[key];
+  const tok = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();   // real values: the widget and poster need them
+  return key === '--cy-deep' ? tok('--c-page') : tok(`--ph-${PHASE_TOKEN[phase] || 'pms'}`);
 }
 
 const PHASE_INSIGHTS = {
@@ -2830,10 +2839,12 @@ function renderCycleCalendar() {
   // Scrolls back 6 months (to the same date) and 5 weeks ahead.
   const windowStart = new Date(today);
   windowStart.setMonth(today.getMonth() - 6);
+  windowStart.setDate(windowStart.getDate() - (windowStart.getDay() + 6) % 7);   // start on a Monday: one swipe = one week
   const todayIdx = Math.round((today - windowStart) / 86400000);
 
   const days = [];
-  for (let i = 0; i < todayIdx + 35; i++) {
+  const total = Math.ceil((todayIdx + 35) / 7) * 7;   // whole weeks only
+  for (let i = 0; i < total; i++) {
     const d = new Date(windowStart);
     d.setDate(windowStart.getDate() + i);
     days.push(d);
@@ -2846,10 +2857,11 @@ function renderCycleCalendar() {
     const meta = info ? PHASE_META[info.phase] : null;
     const dotClass = meta ? meta.dot : '';
     // Tapping a date opens that day on the current page (handled in app.js), never a popup.
-    return `<div class="cycle-day-cell${isToday ? ' today' : ''}" data-date="${ds}" style="cursor:pointer">
-      <span class="cycle-day-name">${WEEK_DAYS[d.getDay()]}</span>
-      <span class="cycle-day-num">${d.getDate()}</span>
+    // Where she is in her body, not in the month: a letter and a phase dot. The date shows on the picked day only.
+    return `<div class="cycle-day-cell${isToday ? ' today' : ''}" data-date="${ds}" role="button" aria-label="${d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}">
+      <span class="cycle-day-name" aria-hidden="true">${d.toLocaleDateString(undefined, { weekday: 'narrow' })}</span>
       ${window.EBMood ? EBMood.cellMark(ds, dotClass) : `<span class="cycle-dot ${dotClass}"${cycleAccentFor(ds) ? ` style="--dot:${cycleAccentFor(ds)}"` : ''}></span>`}
+      <span class="cycle-day-num" aria-hidden="true">${d.getDate()}</span>
     </div>`;
   }).join('');
 
@@ -2860,12 +2872,11 @@ function renderCycleCalendar() {
         <div class="cycle-month" id="cycleMonth" aria-live="polite"></div>
         <button type="button" class="cycle-month-btn" onclick="jumpCycleMonth(1)" aria-label="Next month">›</button>
       </div>
-      <button type="button" class="cycle-today-btn" onclick="jumpCycleToToday()">Go to today</button>
+      <button type="button" class="eb-icon-btn sm cycle-today-icon" onclick="jumpCycleToToday()" aria-label="Go to today"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg></button>
     </div>
     <div class="cycle-calendar-wrap" id="cycleCalWrap">
       <div class="cycle-calendar">${cells}</div>
     </div>
-    <p class="cycle-mood-hint">Double tap on a date to share your mood</p>
     ${currentWeightHTML()}`;
   // The one shared date (all four tabs) stays picked whenever the strip redraws, e.g. after saving a mood.
   const sharedDay = typeof window.sharedViewDate === 'function' ? window.sharedViewDate() : null;
@@ -2881,18 +2892,19 @@ function renderCycleCalendar() {
     // Centre on the picked day if this tab has one, else on today.
     const picked = wrap.querySelector('.cycle-day-cell.picked');
     const idx = picked ? [...cellsEl].indexOf(picked) : todayIdx;
-    const offset = idx * cellW - (wrap.clientWidth / 2) + cellW / 2;
-    wrap.scrollLeft = Math.max(0, offset);
+    wrap.scrollLeft = Math.floor(idx / 7) * 7 * cellW;   // the week that holds it
     updateCycleMonth();
     wrap.addEventListener('scroll', updateCycleMonth, { passive: true });
   });
   updateCycleMonth();
 }
 
+// Scroll to the week that holds this day (the strip shows Mon–Sun, one week at a time).
 function scrollCycleTo(cell) {
   const wrap = document.getElementById('cycleCalWrap');
-  const left = wrap.scrollLeft + cell.getBoundingClientRect().left - wrap.getBoundingClientRect().left - (wrap.clientWidth - cell.offsetWidth) / 2;
-  wrap.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  const cells = [...wrap.querySelectorAll('.cycle-day-cell')], i = cells.indexOf(cell);
+  const monday = cells[i - i % 7] || cell;
+  wrap.scrollTo({ left: Math.max(0, monday.offsetLeft - cells[0].offsetLeft), behavior: 'smooth' });
 }
 function jumpCycleToToday() {
   const wrap = document.getElementById('cycleCalWrap');
@@ -2919,14 +2931,14 @@ function jumpCycleMonth(dir) {
 function hoistCycleControls() {
   const sec = document.getElementById('cycleSection'); if (!sec) return;
   const row = sec.querySelector('.cycle-month-row');
-  const nav = sec.querySelector('.cycle-month-nav'), btn = sec.querySelector('.cycle-today-btn');
+  const nav = sec.querySelector('.cycle-month-nav'), btn = sec.querySelector('.cycle-today-icon');
   const head = sec.closest('.app-page')?.querySelector('.app-head-row');
-  if (nav && head) { document.querySelectorAll('.app-head-row .cycle-month-nav').forEach(n => n.remove()); head.appendChild(nav); }
-  if (btn) {
-    document.querySelectorAll('.cycle-today-snack').forEach(b => b.remove());
-    btn.className = 'cycle-today-snack'; btn.textContent = 'Jump to today';
-    document.body.appendChild(btn);
-  }
+  if (!head) return;
+  let tools = head.querySelector('.app-head-tools');
+  if (!tools) { tools = document.createElement('span'); tools.className = 'app-head-tools'; head.appendChild(tools); }
+  const avatar = tools.querySelector('.eb-avatar-btn');
+  if (btn) { document.querySelectorAll('.app-head-tools .cycle-today-icon').forEach(b => b.remove()); tools.insertBefore(btn, avatar); }
+  if (nav) { document.querySelectorAll('.app-head-tools .cycle-month-nav').forEach(n => n.remove()); tools.insertBefore(nav, avatar); }
   if (row && !row.children.length) row.remove();
 }
 function updateCycleMonth() {
@@ -2944,8 +2956,8 @@ function updateCycleMonth() {
   const text = d.toLocaleDateString(undefined,
     y === new Date().getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
   if (label.textContent !== text) label.textContent = text;
-  // "Go to today" only shows once today has scrolled out of view.
-  const btn = document.querySelector('.cycle-today-snack');
+  // The today icon only shows once today has scrolled out of view or another day is picked.
+  const btn = document.querySelector('.app-head-tools .cycle-today-icon');
   const t = wrap.querySelector('.cycle-day-cell.today');
   if (btn && t) {
     const w = wrap.getBoundingClientRect(), r = t.getBoundingClientRect();

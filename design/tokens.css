@@ -1,54 +1,70 @@
 /* Cascade order: every rule sits in a layer named l{important}_{ids}_{classes}_{types}, weakest first.
    Generated from each rule's old specificity and importance; new rules pick the layer that matches their strength. */
-@layer l0_0_0_0, l0_0_0_1, l0_0_1_0, l0_0_1_1, l0_0_1_2, l0_0_1_3, l0_0_2_0, l0_0_2_1, l0_0_2_2, l0_0_2_3, l0_0_3_0, l0_0_3_1, l0_0_3_2, l0_0_3_3, l0_0_3_4, l0_0_4_0, l0_0_4_1, l0_0_4_2, l0_0_4_3, l0_0_4_4, l0_0_5_0, l0_0_7_2, l0_0_8_2, l0_1_0_0, l0_1_0_2, l0_1_1_0, l0_1_1_1, l0_1_1_2, l0_1_1_3, l0_1_1_5, l0_1_2_0, l0_1_2_1, l0_1_2_2, l0_1_2_3, l0_1_2_4, l0_1_2_5, l0_1_3_0, l0_1_3_1, l0_1_3_2, l0_1_3_3, l0_1_4_0, l0_1_4_1, l0_1_4_2, l0_1_4_3, l0_1_5_2, l0_1_6_2, l0_2_0_0, l0_2_0_2, l0_2_1_0, l0_2_1_2, l0_2_1_3, l0_2_2_0, l0_2_2_2, l0_2_2_3, l0_2_3_2, l0_2_3_3, l0_3_1_2, l0_3_2_2, l0_3_2_3, l0_3_2_4, l0_3_3_2, l0_3_3_3, l0_3_3_4, l0_3_4_2, l0_3_4_3, l0_3_4_4, l0_3_5_2, l0_4_1_2, l0_4_2_2, l0_4_2_3, l0_4_3_2, l0_4_3_3, l0_4_4_2, l0_4_4_3, l0_4_5_2, l0_5_2_2, l0_5_2_3, l0_5_2_4, l0_5_3_4, l0_5_4_4, l0_6_3_2, l0_6_4_2, l1_0_0_0, l1_0_0_1, l1_0_1_0, l1_0_1_1, l1_0_1_2, l1_0_1_3, l1_0_2_0, l1_0_2_1, l1_0_2_2, l1_0_2_3, l1_0_2_4, l1_0_3_0, l1_0_3_1, l1_0_3_2, l1_0_3_3, l1_0_4_0, l1_0_4_1, l1_0_4_2, l1_0_4_3, l1_0_5_0, l1_0_5_1, l1_0_6_0, l1_0_7_2, l1_0_8_2, l1_1_0_2, l1_1_1_0, l1_1_1_1, l1_1_1_2, l1_1_1_3, l1_1_1_5, l1_1_2_0, l1_1_2_1, l1_1_2_2, l1_1_2_3, l1_1_3_0, l1_1_3_1, l1_1_3_2, l1_1_3_3, l1_1_4_0, l1_1_4_1, l1_1_4_2, l1_1_5_1, l1_1_5_2, l1_2_0_0, l1_2_0_2, l1_2_1_0, l1_2_1_2, l1_2_2_0, l1_2_2_2, l1_2_3_2, l1_3_0_2, l1_3_1_2, l1_3_1_3, l1_3_2_2, l1_3_2_3, l1_3_2_4, l1_3_3_2, l1_3_3_3, l1_3_3_4, l1_3_4_2, l1_3_4_3, l1_3_4_4, l1_3_5_2, l1_3_5_3, l1_4_1_2, l1_4_1_3, l1_4_2_2, l1_4_2_3, l1_4_3_2, l1_4_3_3, l1_4_4_2, l1_4_5_2, l1_5_1_3, l1_5_2_2, l1_5_2_3, l1_5_2_4, l1_5_2_5, l1_5_3_2, l1_5_3_3, l1_5_3_4, l1_5_4_2, l1_5_4_3, l1_5_4_4, l1_5_5_2, l1_5_5_3, l1_6_1_3, l1_6_1_4, l1_6_1_5, l1_6_2_2, l1_6_2_3, l1_6_2_4, l1_6_3_2, l1_6_3_3, l1_6_4_2, l1_6_9_3, l1_7_3_2, l1_7_4_2, l1_7_5_3;
-/* Menufi design tokens: the ONLY place a raw colour, font size or font weight may appear.
-   Rules for using them: design/DESIGN_SYSTEM.md. Cycle colours: design/cycle-theme.js. */
-@layer l0_0_1_0 { :where(:root) { /* Neutrals */
-  --c-page:     #000000; /* page background */
-  --c-card:     #161618; /* cards on task screens */
-  --c-raised:   #232326; /* chips, pills, unselected buttons on task screens */
-  --c-divider:  rgba(255,255,255,0.08); /* lines between rows */
-  --c-edge:     rgba(255,255,255,0.14); /* thin bright edge on glass cards */
-  --c-track:    rgba(255,255,255,0.08); /* empty part of bars and progress tracks */
-  --c-tabbar:   rgba(0,0,0,0.35); /* tab bar background (with blur) */
-  --c-ink:      #ffffff; /* important text */
-  --c-ink-off:  #8e8e93; /* disabled text and placeholders only */
-  --c-glass:    rgba(255,255,255,0.07); /* neutral glass: chips and icon buttons that must not follow the cycle */
+@layer l0_0_0_0, l0_0_0_1, l0_0_1_0, l0_0_1_1, l0_0_1_2, l0_0_1_3, l0_0_2_0, l0_0_2_1, l0_0_2_2, l0_0_2_3, l0_0_3_0, l0_0_3_1, l0_0_3_2, l0_0_3_3, l0_0_3_4, l0_0_4_0, l0_0_4_1, l0_0_4_2, l0_0_4_3, l0_0_4_4, l0_0_5_0, l0_0_7_2, l0_0_8_2, l0_1_0_0, l0_1_0_2, l0_1_1_0, l0_1_1_1, l0_1_1_2, l0_1_1_3, l0_1_1_5, l0_1_2_0, l0_1_2_1, l0_1_2_2, l0_1_2_3, l0_1_2_4, l0_1_2_5, l0_1_3_0, l0_1_3_1, l0_1_3_2, l0_1_3_3, l0_1_4_0, l0_1_4_1, l0_1_4_2, l0_1_4_3, l0_1_5_2, l0_1_6_2, l0_2_0_0, l0_2_0_2, l0_2_1_0, l0_2_1_2, l0_2_1_3, l0_2_2_0, l0_2_2_2, l0_2_2_3, l0_2_3_2, l0_2_3_3, l0_3_1_2, l0_3_2_2, l0_3_2_3, l0_3_2_4, l0_3_3_2, l0_3_3_3, l0_3_3_4, l0_3_4_2, l0_3_4_3, l0_3_4_4, l0_3_5_2, l0_4_1_2, l0_4_2_2, l0_4_2_3, l0_4_3_2, l0_4_3_3, l0_4_4_2, l0_4_4_3, l0_4_5_2, l0_5_2_2, l0_5_2_3, l0_5_2_4, l0_5_3_4, l0_5_4_4, l0_6_3_2, l0_6_4_2, l1_0_0_0, l1_0_0_1, l1_0_1_0, l1_0_1_1, l1_0_1_2, l1_0_1_3, l1_0_2_0, l1_0_2_1, l1_0_2_2, l1_0_2_3, l1_0_2_4, l1_0_3_0, l1_0_3_1, l1_0_3_2, l1_0_3_3, l1_0_4_0, l1_0_4_1, l1_0_4_2, l1_0_4_3, l1_0_5_0, l1_0_5_1, l1_0_6_0, l1_0_7_2, l1_0_8_2, l1_1_0_2, l1_1_1_0, l1_1_1_1, l1_1_1_2, l1_1_1_3, l1_1_1_5, l1_1_2_0, l1_1_2_1, l1_1_2_2, l1_1_2_3, l1_1_3_0, l1_1_3_1, l1_1_3_2, l1_1_3_3, l1_1_4_0, l1_1_4_1, l1_1_4_2, l1_1_5_1, l1_1_5_2, l1_2_0_0, l1_2_0_2, l1_2_1_0, l1_2_1_2, l1_2_2_0, l1_2_2_2, l1_2_3_2, l1_3_0_2, l1_3_1_2, l1_3_1_3, l1_3_2_2, l1_3_2_3, l1_3_2_4, l1_3_3_2, l1_3_3_3, l1_3_3_4, l1_3_4_2, l1_3_4_3, l1_3_4_4, l1_3_5_2, l1_3_5_3, l1_4_1_2, l1_4_1_3, l1_4_2_2, l1_4_2_3, l1_4_3_2, l1_4_3_3, l1_4_4_2, l1_4_5_2, l1_5_1_3, l1_5_2_2, l1_5_2_3, l1_5_2_4, l1_5_2_5, l1_5_3_2, l1_5_3_3, l1_5_3_4, l1_5_4_2, l1_5_4_3, l1_5_4_4, l1_5_5_2, l1_5_5_3, l1_6_1_3, l1_6_1_4, l1_6_1_5, l1_6_2_2, l1_6_2_3, l1_6_2_4, l1_6_3_2, l1_6_3_3, l1_6_4_2, l1_6_9_3, l1_7_3_2, l1_7_4_2, l1_7_5_3, l9_system;
+/* Menufi design tokens (Phase 2: dark and serene, small pops of neon).
+   The ONLY place a raw colour, font size or font weight may appear. Rules: design/DESIGN_SYSTEM.md.
+   Layer l9_system (declared last above) holds the Phase 2 component rules in design/system.css. */
+@layer l0_0_1_0 { :where(:root) {
+  /* Neutrals: about 90% of every screen */
+  --c-page:        #000000; /* page background */
+  --c-card:        #0E0E10; /* cards */
+  --c-inset:       #141416; /* a card inside a card */
+  --c-raised:      #1F1F23; /* chips, small pills, progress tracks */
+  --c-line:        rgba(255,255,255,0.08); /* dividers and card borders */
+  --c-line-strong: rgba(255,255,255,0.14); /* outlines on buttons and checkboxes */
+  --c-ink:         #FFFFFF; /* important text and values */
+  --c-ink-2:       #A1A1AA; /* secondary text: always plain grey */
+  --c-ink-3:       #8E8E93; /* small labels, inactive tab icons */
+  --c-advice:      #D4D4D8; /* advice sentences on cards */
+  --c-check:       rgba(255,255,255,0.28); /* empty checkbox outline */
+  --c-glass:       rgba(255,255,255,0.10); /* glass: selected day */
+  --c-glass-edge:  rgba(255,255,255,0.16); /* glass inside border */
+  --c-tabbar-bg:   rgba(14,14,16,0.85); /* floating tab bar */
+  --c-icon-fill:   rgba(255,255,255,0.14); /* soft fill inside icons */
 
-  /* Charts: the standard for every chart in the app (the selected line is always --cy-accent) */
-  --c-chart-line-dim: rgba(255,255,255,0.18); /* non-selected lines */
-  --c-chart-band:     rgba(255,255,255,0.04); /* highlighted ranges, e.g. period and ovulation */
-  --c-chart-scrub:    rgba(255,255,255,0.30); /* dashed day scrubber line */
-  /* Hormone colours: one matched family (same lightness and chroma, only the hue changes). Data only. */
-  --c-hormone-estradiol:    oklch(0.78 0.12 0); --c-hormone-progesterone: oklch(0.78 0.12 300); --c-hormone-lh:           oklch(0.78 0.12 230); --c-hormone-fsh:          oklch(0.78 0.12 80); --c-hormone-testosterone: oklch(0.78 0.12 160); --chart-dim-opacity: 0.35; /* series that aren't selected */
+  /* Phase colours: signals only (dots, status pill outline, glowing edge, top glow). Never text or fills. */
+  --ph-period:     #FF453A; --ph-period-rgb: 255,69,58;      --ph-period-core: 255,150,140;
+  --ph-follicular: #40C8FF; --ph-follicular-rgb: 64,200,255; --ph-follicular-core: 150,225,255;
+  --ph-ovulation:  #B8FF3C; --ph-ovulation-rgb: 184,255,60;  --ph-ovulation-core: 214,255,120;
+  --ph-pms:        #A77BFF; --ph-pms-rgb: 167,123,255;       --ph-pms-core: 200,175,255;
+  /* Today's phase (set by design/cycle-theme.js); purple until it runs */
+  --ph-now: var(--ph-pms); --ph-now-rgb: var(--ph-pms-rgb); --ph-now-core: var(--ph-pms-core);
+  --glow: radial-gradient(circle at 50% 34%, rgba(var(--ph-now-core),0.62) 0%, rgba(var(--ph-now-rgb),0.32) 14%, rgba(var(--ph-now-rgb),0.08) 30%, transparent 46%);
+  --pill-fill-alpha: 0.08; --pill-line-alpha: 0.45; /* status pill */
+  --edge-alpha: 0.9; --edge-glow-alpha: 0.35; --edge-from: 22%; --edge-to: 6%; /* glowing bottom edge: 22% → 94% of the card */
 
-  /* Buttons */
-  --c-btn-primary:      #ffffff; --c-btn-primary-text: #000000; /* Cycle colours: set daily by cycle-theme.js. Defaults (light purple) apply until it runs. */
-  --cy-top:          oklch(0.627 0.165 287); --cy-mid:          oklch(0.470 0.181 282); --cy-deep:         oklch(0.387 0.180 276); --cy-abyss:        oklch(0.170 0.075 273); --cy-tint:         oklch(0.880 0.090 287); --cy-accent:       oklch(0.820 0.120 287); --cy-glass:        oklch(0.627 0.165 287 / 0.16); --cy-glass-strong: oklch(0.627 0.165 287 / 0.22); /* Roles that follow the cycle */
-  --c-tap:   var(--cy-accent); /* tappable text and active states */
-  --c-ink-2: var(--cy-tint); /* secondary text: always tinted, never grey */
+  /* Charts */
+  --c-chart-line-dim: rgba(255,255,255,0.18); --c-chart-band: rgba(255,255,255,0.04); --c-chart-scrub: rgba(255,255,255,0.30);
+  --c-hormone-estradiol: oklch(0.78 0.12 0); --c-hormone-progesterone: oklch(0.78 0.12 300); --c-hormone-lh: oklch(0.78 0.12 230); --c-hormone-fsh: oklch(0.78 0.12 80); --c-hormone-testosterone: oklch(0.78 0.12 160); --chart-dim-opacity: 0.35;
 
-  /* Type */
-  --t-hero: 40px; --t-header: 20px; --t-body: 16px; --t-small: 14px; --t-tiny: 11px; --w-regular: 400; --w-semibold: 600; --w-bold: 700; --lh-tight: 1.25; --lh-body: 1.4; --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --font-display: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; /* hero numbers and screen headers */
+  /* Buttons: one white primary per screen; everything else quiet */
+  --c-btn-primary: #FFFFFF; --c-btn-primary-text: #000000;
 
-  /* Spacing scale: the only spacing values allowed */
-  --s-1: 4px; /* icon to its label */
-  --s-2: 8px; /* between chips, between tiles */
-  --s-3: 12px; /* between cards; title to content inside a card */
-  --s-4: 16px; /* page margin; card padding; between groups inside a card */
-  --s-5: 24px; /* between sections; above a section label */
-  --s-6: 32px; /* top of screen to the header */
-  --s-7: 48px; /* large breaks, e.g. before a footer note */
+  /* Type: one font, three weights, no bold */
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; --font-display: var(--font-text);
+  --w-light: 300; /* big numbers only */ --w-regular: 400; --w-medium: 500; /* small titles, button labels */
+  --t-number: 40px; --t-headline: 20px; --t-title: 16px; --t-body: 16px; --t-small: 14px; --t-tiny: 12px;
+  --lh-tight: 1.2; --lh-body: 1.4;
 
-  /* Layout */
-  --page-margin: var(--s-4); --card-padding: var(--s-4); --card-gap: var(--s-3); --tap-min: 44px; /* minimum tap target height and width */
-  --tabbar-clearance: 104px; /* bottom space so content clears the tab bar; adjust to tab bar height + 24px */
+  /* Spacing */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --page-margin: var(--s-4); --card-padding: var(--s-4); --card-gap: var(--s-4); --tap-min: 44px;
+  --tabbar-h: 64px; --tabbar-clearance: 112px; --tabbar-gap: 0px;
 
-  /* Corner rounding */
-  --r-card: 20px; /* cards and sheets */
-  --r-inner: 12px; /* tiles, inputs and thumbnails inside a card */
-  --r-small: 8px; /* tiny elements: bars, badges, small images */
-  --r-pill: 999px; /* buttons, chips, tab pill, search bars */
+  /* Shape: soft rectangles; circles only for avatar, pills and dots */
+  --r-card: 24px; --r-inset: 18px; --r-inner: 12px; --r-small: 8px; --r-check: 6px; --r-tabbar: 32px; --r-pill: 999px;
+  --dot: 8px; --icon-row: 22px; --dot-strip: 6px; --check: 22px; --avatar: 44px; --icon: 24px;
+  --line: 1px; --check-line: 1.5px;
+  --glow-top: -180px; --glow-height: 520px;
 
-  /* Not defined yet (DESIGN_SYSTEM.md §9): current values, kept as they are */
-  --eb-ease: cubic-bezier(.2,.8,.2,1); --phone-w: 430px; --tabbar-h: 58px; --tabbar-gap: 0px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); } }
+  /* Motion */
+  --eb-ease: cubic-bezier(.2,.8,.2,1); --fade: 200ms; --tick: 150ms;
+  --phone-w: 430px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Old names, kept as aliases while older rules still use them. New work uses the names above. */
+  --c-divider: var(--c-line); --c-edge: var(--c-line-strong); --c-track: var(--c-raised); --c-tabbar: var(--c-raised);
+  --c-ink-off: var(--c-ink-3); --c-tap: var(--c-ink);
+  --t-hero: var(--t-number); --t-header: var(--t-headline); --w-semibold: var(--w-medium); --w-bold: var(--w-medium);
+  --cy-top: var(--c-page); --cy-mid: var(--c-page); --cy-deep: var(--c-page); --cy-abyss: var(--c-page);
+  --cy-tint: var(--c-ink-2); --cy-accent: var(--ph-now); --cy-glass: var(--c-glass); --cy-glass-strong: var(--c-glass);
+} }

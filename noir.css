@@ -237,7 +237,6 @@
 /* ── Mood faces on the cycle strip ── */
 @layer l0_1_1_0 { :where(#cycleSection .cycle-day-cell) { touch-action: manipulation; -webkit-user-select: none; user-select: none; } }
 @layer l0_0_1_0 { :where(.cycle-face) { width: 32px; height: 32px; margin: 0 0 0; display: block; } }
-@layer l0_0_1_0 { :where(.cycle-mood-hint) { margin: var(--s-1) 0 0; text-align: center; font-size: var(--t-small); color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.mood-sheet) { gap: 0; } }
 @layer l0_0_1_0 { :where(.mood-head) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-3) var(--s-1); } }
 @layer l0_0_1_1 { :where(.mood-head > div) { display: grid; gap: var(--s-1); text-align: left; } }
@@ -938,7 +937,7 @@
 @layer l1_4_3_2 { :where(html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head + .app-shared) { margin-top: 0; } }
 
 /* ══ Type scale: 11 · 14 · 16 · 20 · 24 · 32 (11 = small text; WCAG: small grey text keeps ≥4.5:1 contrast) ══ */
-@layer l1_3_3_3 { :where(html.noir body .app-page :is(.activity-item-src, .app-muted, .app-cycle-bar-ends span, .app-hist-top em, .app-macros-toggle span, .app-meta, .app-quick-sub, .app-tolog-line, .app-tile > span, .ch-note, .ch-day, .ch-tag, .cycle-mood-hint, .fitness-name, .fitness-tally, .fitness-tally span, .ml-sub, .wkm-d, dt, dd small, small)) { font-size: var(--t-tiny); } }
+@layer l1_3_3_3 { :where(html.noir body .app-page :is(.activity-item-src, .app-muted, .app-cycle-bar-ends span, .app-hist-top em, .app-macros-toggle span, .app-meta, .app-quick-sub, .app-tolog-line, .app-tile > span, .ch-note, .ch-day, .ch-tag, .fitness-name, .fitness-tally, .fitness-tally span, .ml-sub, .wkm-d, dt, dd small, small)) { font-size: var(--t-tiny); } }
 @layer l1_3_3_4 { :where(html.noir body .app-page :is(.activity-add-btn, .eb-seg-btn, .cycle-today-btn, .cycle-month, .app-card-label, .preset-dur, .app-grocery-t > span, .app-sum-line, .cal-term-label, .cyc-sub, .cyc-history summary > span, .ml-slot-edit, .ml-head > em)) { font-size: var(--t-small); } }
 @layer l0_0_3_3 { :where(html.noir body .app-page :is(.app-grocery-t > b, .app-sum-big > span, .cyc-history > summary)) { font-size: var(--t-body); } }
 @layer l1_3_3_3 { :where(html.noir body .app-page :is(.cal-op, .ch-target > b, .cycle-month-btn, .app-card > i)) { font-size: var(--t-header); } }
@@ -1252,7 +1251,6 @@
 @layer l1_4_2_2 { :where(html.noir body .cycle-month) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
 @layer l0_0_2_2 { :where(html.noir body .cycle-day-name) { font-size: var(--t-tiny); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 @layer l0_0_2_2 { :where(html.noir body .cycle-day-num) { font-size: var(--t-body); font-weight: var(--w-regular); } }
-@layer l1_4_2_2 { :where(html.noir body .cycle-mood-hint) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 
 /* ── Menstruation tab ── */
 @layer l1_3_3_3 { :where(html.noir body :is(.app-head .app-hero-line, .app-head .app-hero-line b)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
@@ -1427,7 +1425,6 @@
    another day is picked (it keeps its bold number so you can still find it). */
 @layer l0_1_6_2 { :where(html.noir body #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked)) { background: transparent; box-shadow: none; } }
 @layer l1_5_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.today .cycle-day-num) { font-weight: var(--w-semibold); } }
-/* "Go to today" is a text action */
 
 /* ── Fixes found by the cleanup (Dec 6) ── */
 /* Phase popup: grey sentence-case date line, header-size title, body text, white primary */
@@ -1584,6 +1581,3 @@
 @layer l0_0_2_0 { :where(.app-head-row .cycle-month-nav) { display: flex; align-items: center; gap: var(--s-1); } }
 @layer l0_0_2_0 { :where(.app-head-row .cycle-month) { min-width: 0; font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
 /* "Jump to today": a snack bar above the tab bar, only while away from today */
-@layer l0_0_1_0 { :where(.cycle-today-snack) { position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + var(--tabbar-clearance)); z-index: 300; translate: -50% var(--s-3); opacity: 0; pointer-events: none; min-height: var(--tap-min); padding: 0 var(--s-5); border: 0; border-radius: var(--r-pill); background: var(--c-raised); color: var(--c-ink); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; transition: opacity .2s ease, translate .2s ease; } }
-@layer l0_0_2_0 { :where(.cycle-today-snack.is-away) { opacity: 1; translate: -50% 0; pointer-events: auto; } }
-@media (prefers-reduced-motion: reduce) { @layer l0_0_1_0 { :where(.cycle-today-snack) { transition: none; } } }
