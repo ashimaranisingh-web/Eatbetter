@@ -105,7 +105,7 @@
 @layer l1_3_2_2 { :where(html.noir body :is(.ob-how-ico, .ob-why-ico)) { background: var(--c-glass); color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body .ob-never) { background: var(--c-glass); color: var(--c-ink-2); } }
 @layer l1_3_2_3 { :where(html.noir body .ob-never b) { color: var(--c-ink); } }
-@layer l1_3_2_2 { :where(html.noir body :is(.eb-step-btn, .eb-mic)) { background: var(--c-raised); color: var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.eb-step-btn)) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_1_2_3 { :where(html.noir body .ob-foot)::before { background: linear-gradient(transparent, var(--c-page)); } }
 
 /* "Why Menufi" list: no card behind it */

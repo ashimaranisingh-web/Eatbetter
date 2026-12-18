@@ -56,7 +56,7 @@
 
   /* Shape: soft rectangles; circles only for avatar, pills and dots */
   /* Buttons: rounded rectangles, never pills or circles */
-  --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 18px; --r-btn: 12px; --r-btn-2: 10px;
+  --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 16px; --r-btn: 12px; --r-btn-2: 10px;
   /* Shape rule: rounded rectangles for cards, buttons, checkboxes, segmented controls and the avatar, with modest corners.
      Fully round only for chips and status pills (--r-pill), the tab bar and its active tab (--r-tabbar), and the tiny phase dots (--r-dot). */
   --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 6px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%;

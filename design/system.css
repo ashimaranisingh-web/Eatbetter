@@ -480,6 +480,11 @@
 /* A text field can't carry an invisible layer, so it is simply 44 tall; its send button matches. */
 :where(.craving-input, .craving-btn) { min-height: var(--tap-min); }
 
+/* Mic: a plain icon button, no box. Grey at rest; full ink while listening. */
+:where(.eb-mic) { display: grid; place-items: center; flex: none; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-ink-2); cursor: pointer; }
+:where(.eb-mic.is-listening) { color: var(--c-ink); }
+:where(.eb-textarea-wrap .eb-mic) { position: absolute; right: 0; bottom: 0; }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

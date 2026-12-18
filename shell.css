@@ -98,10 +98,6 @@
 
 @layer l0_0_1_0 { :where(.eb-textarea-wrap) { position: relative; } }
 @layer l0_0_1_0 { :where(.eb-textarea) { resize: none; padding-right: var(--s-7); min-height: 96px; line-height: 1.45; } }
-@layer l0_0_2_0 { :where(.eb-textarea-wrap .eb-mic) { position: absolute; right: 6px; bottom: 6px; } }
-@layer l0_0_1_0 { :where(.eb-mic) { width: 40px; height: 40px; border-radius: var(--r-small); border: 0; background: var(--c-raised); color: var(--c-ink-2); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; } }
-@layer l0_0_2_0 { :where(.eb-mic.is-listening) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); animation: ebPulse 1.2s infinite; } }
-@keyframes ebPulse { 0%,100% { box-shadow: none; } 50% { box-shadow: none; } }
 
 @layer l0_0_1_0 { :where(.eb-files) { display: grid; gap: var(--s-2); } }
 @layer l0_0_1_0 { :where(.eb-file) { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3); border-radius: var(--r-inner); background: var(--c-card); border: 1px solid var(--c-line-strong); } }
@@ -178,7 +174,6 @@
 @layer l0_0_1_0 { :where(.as-input) { display: flex; align-items: flex-end; gap: var(--s-2); padding: var(--s-3) var(--s-3) var(--s-3); border-top: 0.5px solid var(--c-line); } }
 @layer l0_0_1_1 { :where(.as-input textarea) { flex: 1; resize: none; min-height: 44px; max-height: 120px; padding: var(--s-3) var(--s-4); border-radius: var(--r-pill); background: var(--c-card); color: var(--c-ink); border: 1px solid var(--c-line-strong); font: var(--w-regular) var(--t-body)/1.35 var(--font-text); font-family: inherit; } }
 @layer l0_0_2_1 { :where(.as-input textarea:focus) { outline: none; border-color: var(--c-ink); } }
-@layer l0_0_2_0 { :where(.as-input .eb-mic) { width: 44px; height: 44px; } }
 @layer l0_0_1_0 { :where(.as-send) { width: 44px; height: 44px; } }
 @layer l0_0_1_0 { :where(.as-send) { border-radius: var(--r-small); border: 0; background: var(--c-btn-primary); color: var(--c-btn-primary-text); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; } }
 
@@ -188,7 +183,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   @layer l1_0_1_0 { :where(.ob), :where(.ob-edit), :where(.as-sheet), :where(.ob-orb) { animation: none; transition: none; } }
-@layer l1_0_2_0 { :where(.eb-mic.is-listening) { animation: none; transition: none; } }
 }
 @media (max-width: 380px) {
   @layer l0_0_1_0 { :where(.eb-pair) { gap: var(--s-2); } }
