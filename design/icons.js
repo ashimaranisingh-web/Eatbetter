@@ -19,6 +19,7 @@
     // Barcode in a frame
     scan: '<path d="M3.5 8V6a2.5 2.5 0 0 1 2.5-2.5h2M16 3.5h2A2.5 2.5 0 0 1 20.5 6v2M20.5 16v2a2.5 2.5 0 0 1-2.5 2.5h-2M8 20.5H6A2.5 2.5 0 0 1 3.5 18v-2"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    more: '<path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.5"/>',
     info: '<circle data-f cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.6v.1"/>',
     chevron: '<path d="M9.5 6l6 6-6 6"/>',
     chevronDown: '<path d="M6 9.5l6 6 6-6"/>',
@@ -36,5 +37,8 @@
   const out = {}, tab = {};
   for (const k in D) { out[k] = svg(D[k], true); tab[k] = svg(D[k], false); }
   out.tab = tab;
+  // The checkbox tick: one thin stroke, about 11px wide, centred in the 20px box.
+  // pathLength=1 lets CSS draw it in with stroke-dashoffset 1 → 0 (design/system.css).
+  out.tick = '<svg class="eb-tickmark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 10.4l3.6 3.5 7.2-7.6"/></svg>';
   window.EBIcons = out;
 })();

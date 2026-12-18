@@ -174,7 +174,7 @@
       `<button type="button" class="eb-row${sel.includes(o.v) ? ' on' : ''}" data-path="${path}" data-value="${esc(o.v)}" data-multi
         role="checkbox" aria-checked="${sel.includes(o.v)}">
         <span class="eb-row-text"><span class="eb-row-title">${esc(o.t)}</span>${o.d ? `<span class="eb-row-desc">${esc(o.d)}</span>` : ''}</span>
-        <span class="eb-check" aria-hidden="true">${ICONS.check}</span></button>`).join('')}</div>`;
+        <span class="eb-check" aria-hidden="true">${EBIcons.tick}</span></button>`).join('')}</div>`;
   }
   function cards(path, list, value) {
     return `<div class="eb-cards" role="radiogroup">${list.map(o =>

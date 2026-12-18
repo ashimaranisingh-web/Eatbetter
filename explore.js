@@ -33,6 +33,7 @@
   function prompt() {
     if (Date.now() - lastTap > 1500 || Date.now() - promptAt < 1500) return;
     promptAt = Date.now();
+    try { sessionStorage.removeItem(BAR_OFF); } catch {}   // she tried to save: the Home reminder comes back
     setTimeout(show, 0);
   }
 
@@ -75,40 +76,17 @@
     window.EBOnboarding && EBOnboarding.open();
   }
 
-  // A reminder above the tab bar on every tab while she's looking around.
-  function banner() {
-    if (!exploring() || document.querySelector('.eb-explore-bar')) return;
-    try { if (sessionStorage.getItem('eb_explore_bar_off')) return; } catch {}
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'eb-explore-bar';
-    b.innerHTML = '<span><b>You’re looking around.</b> Finish setup to save your progress.</span><span aria-hidden="true">›</span>';
-    // Swipe it away (sideways or down). It comes back next time the app opens.
-    let sx = 0, sy = 0, dx = 0, dy = 0, moved = false;
-    b.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = dy = 0; moved = false; b.style.transition = 'none'; }, { passive: true });
-    b.addEventListener('touchmove', e => {
-      dx = e.touches[0].clientX - sx; dy = Math.max(0, e.touches[0].clientY - sy);
-      if (Math.abs(dx) > 8 || dy > 8) moved = true;
-      b.style.transform = `translate(calc(-50% + ${dx}px), ${dy}px)`;   // it's centred with -50% b.style.opacity = String(Math.max(0.2, 1 - Math.max(Math.abs(dx), dy) / 200));
-    }, { passive: true });
-    b.addEventListener('touchend', () => {
-      b.style.transition = 'transform .2s ease, opacity .2s ease';
-      if (Math.abs(dx) > 80 || dy > 50) {
-        b.style.transform = Math.abs(dx) > 80 ? `translateX(${dx > 0 ? 70 : -170}%)` : 'translate(-50%, 140%)'; b.style.opacity = '0';
-        try { sessionStorage.setItem('eb_explore_bar_off', '1'); } catch {}
-        setTimeout(() => b.remove(), 200);
-      } else { b.style.transform = ''; b.style.opacity = ''; }
-    });
-    b.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } startSetup(); });
-    b.setAttribute('aria-describedby', 'exploreBarHint');
-    b.insertAdjacentHTML('beforeend', '<span id="exploreBarHint" hidden>Swipe to hide</span>');
-    document.body.appendChild(b);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(banner, 300)); else setTimeout(banner, 300);
+  // A reminder card at the top of Home while she's looking around (app.js draws it).
+  // Closed: it stays away until she next tries to save something (prompt() brings it back).
+  const BAR_OFF = 'eb_explore_bar_off';
+  const bannerOn = () => { try { return exploring() && !sessionStorage.getItem(BAR_OFF); } catch { return exploring(); } };
+  function hideBanner() { try { sessionStorage.setItem(BAR_OFF, '1'); } catch {} }
 
   window.EBExplore = {
     isOn: exploring,
     start() { rawSet.call(ls, FLAG, '1'); try { window.EBAnalytics && EBAnalytics.track('onboarding_skipped'); } catch {} },
-    end() { rawRemove.call(ls, FLAG); document.querySelector('.eb-explore-bar')?.remove(); },
+    end() { rawRemove.call(ls, FLAG); document.querySelector('.app-explore')?.remove(); },
+    bannerOn, hideBanner,
     startSetup,
   };
 })();

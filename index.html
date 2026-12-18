@@ -683,7 +683,6 @@
 
 <div id="weeklyTrackerSection"></div>
 <div class="tracker" id="tracker">
-  <button class="reset-btn" id="resetBtn" data-danger>Clear day</button><!-- app.js moves it to the bottom of Nutrition -->
 
   <div class="cal-equation" id="calEquation"></div>
   <p class="tracker-stat tracker-goal-row" id="planGapLabel"></p>   <!-- "Eat in a 250 cal deficit…": under the numbers -->
@@ -2295,14 +2294,17 @@ function renderTracker() {
   const eq = document.getElementById('calEquation');
   eq.dataset.left = fmt(Math.abs(C.left)); eq.dataset.over = C.over ? '1' : '';
   const chev = window.EBIcons ? EBIcons.chevron : '';
+  // Number card: what's left today, then a hairline and three facts. Burned opens Fitness; ⋯ holds "Clear day".
   eq.innerHTML = `
-    <div class="cal-term"><b>${fmt(C.target)}</b><span>Target</span></div>
-    <i class="cal-op" aria-hidden="true">−</i>
-    <div class="cal-term"><b>${fmt(C.eaten)}</b><span>Eaten</span></div>
-    <i class="cal-op" aria-hidden="true">+</i>
-    <button type="button" class="cal-term cal-burned" aria-label="Burned ${fmt(C.burned)} cal, open Fitness"><b class="burned">${fmt(C.burned)}</b><span>Burned${chev}</span></button>
-    <i class="cal-op" aria-hidden="true">=</i>
-    <div class="cal-term cal-left"><b>${fmt(Math.abs(C.left))}</b><span>${C.over ? 'Over' : 'Left'}</span></div>
+    <div class="cal-top">
+      <div class="app-numblock"><p class="app-num-label">${C.over ? 'Over' : 'Left'}${selectedDateStr() === dateToStr(new Date()) ? ' today' : ''}</p><p class="app-num"><b>${fmt(Math.abs(C.left))}</b><span class="app-unit">cal</span></p></div>
+      <button type="button" class="eb-icon-btn cal-more" data-day-more aria-haspopup="dialog" aria-label="More for this day">${window.EBIcons ? EBIcons.more : '⋯'}</button>
+    </div>
+    <div class="app-stats3 cal-facts">
+      <div class="cal-term"><span>Target</span><b>${fmt(C.target)}</b></div>
+      <div class="cal-term"><span>Eaten</span><b>${fmt(C.eaten)}</b></div>
+      <button type="button" class="cal-term cal-burned" aria-label="Burned ${fmt(C.burned)} cal, open Fitness"><span>Burned${chev}</span><b class="burned">${fmt(C.burned)}</b></button>
+    </div>
   `;
 
 
@@ -2526,7 +2528,7 @@ function renderFitness() {
       const inRange = (min < g.max) && (i >= min - 1);
       const targetCount = (filled && count === i + 1) ? i : i + 1;
       const cls = `stub${filled ? ' filled' : ''}${inRange ? ' in-range-marker' : ''}`;
-      return `<button type="button" class="${cls}" data-fitness-set="${g.key}" data-count="${targetCount}" aria-label="${escapeHtml(g.name)} session ${i+1}"></button>`;
+      return `<button type="button" class="${cls}" data-fitness-set="${g.key}" data-count="${targetCount}" aria-label="${escapeHtml(g.name)} session ${i+1}" aria-pressed="${filled}">${window.EBIcons ? EBIcons.tick : ''}</button>`;
     }).join('');
 
     const tallyHtml = `<span class="${isMet ? 'met-mark' : ''}">${count}</span> of ${targetText.replace('×/wk', '')}`;
@@ -2624,12 +2626,14 @@ function switchDay(day) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.getElementById('resetBtn').addEventListener('click', () => {
+// "Clear day": from the ⋯ menu on Nutrition's day card (app.js), always behind a confirmation sheet.
+window.clearDay = async () => {
   const customCount = getCustomMeals(selectedDateStr()).length;
   const customNote = customCount > 0
-    ? `\n\nThis will also delete ${customCount} added meal${customCount > 1 ? 's' : ''}.`
+    ? ` This also deletes ${customCount} added meal${customCount > 1 ? 's' : ''}.`
     : '';
-  if (!confirm('Clear all check-offs and activity for ' + DAY_NAMES[currentDay] + '?' + customNote)) return;
+  const ok = await EB.ask({ title: `Clear ${DAY_NAMES[currentDay]}?`, body: `Every meal, tick and workout logged for this day is removed.${customNote} You can’t undo this.`, ok: 'Clear day', cancel: 'Keep it', danger: true });
+  if (!ok) return;
   setCheckedIds(currentDay, []);
   setSkippedItems(currentDay, {});
   setActivities(currentDay, []);
@@ -2648,7 +2652,9 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   renderTabs();
   renderActivity();
   renderSlotSection();
-});
+  try { window.EBDayMode && EBDayMode.paint(); } catch {}
+  EB.toast('Day cleared');
+};
 
 (function initDay() {
   const todayIdx = new Date().getDay();
@@ -2848,15 +2854,8 @@ function renderCycleCalendar() {
   const cycleStart = getCycleStart();
 
   if (!cycleStart) {
-    section.innerHTML = `
-      <div class="cycle-setup">
-        <p>Track your cycle for phase-aware meal switching + smart insights</p>
-        <div class="cycle-setup-row">
-          <input type="date" id="cycleStartInput" placeholder="First day of last period">
-          <button class="cycle-setup-btn" onclick="saveCycleStart()">Start tracking</button>
-        </div>
-        <p class="cycle-setup-hint">Add your last period date to start</p>
-      </div>`;
+    // No period date yet: no card here. Home shows the one set-up card; other tabs have "Add date" in the headline.
+    section.innerHTML = '';
     const isEl = document.getElementById('insightSection');
     if (isEl) isEl.innerHTML = '';
     return;
@@ -3028,7 +3027,8 @@ function updateModeNote() {
     : pmsDay ? WHY.luteal : (WHY[ph] || 'Your usual plan.');
   const pms = isPMSMode();
   const link = previewing ? 'Back to today’s plan' : '';   // "Show PMS plan" (Nutrition day card) replaced the preview link
-  el.innerHTML = `<span>${line}</span>${link ? ` <button type="button" class="eb-link mode-preview" onclick="choosePMS(${!pms})">${link}</button>` : ''}`;
+  const addDate = !getCycleStart() ? ' <button type="button" class="app-link-btn app-add-date" data-add-period aria-haspopup="dialog">Add date</button>' : '';
+  el.innerHTML = `<span>${line}${addDate}</span>${link ? ` <button type="button" class="eb-link mode-preview" onclick="choosePMS(${!pms})">${link}</button>` : ''}`;
 }
 
 function saveCycleStart() {
@@ -3178,7 +3178,7 @@ const MEAL_PREP_RECIPES = [
     serves: '1 jar',
     shelfLife: '✅ Lasts 3 days in fridge',
     prepTime: '5 min to prep · no cooking',
-    macros: ['~280 cal', '18g protein', '32g carbs', '8g fat'],
+    macros: ['about 280 cal', '18g protein', '32g carbs', '8g fat'],
     ingredients: [
       'Hung curd — 150g (thick, strain overnight from dahi)',
       'Banana — 1 small, sliced (or mango, papaya, any soft fruit)',
@@ -3201,7 +3201,7 @@ const MEAL_PREP_RECIPES = [
     serves: '1 large jar',
     shelfLife: '✅ Lasts 3 days in fridge (keep dressing separate)',
     prepTime: '15 min · auntie can make this',
-    macros: ['~420 cal', '22g protein', '55g carbs', '10g fat'],
+    macros: ['about 420 cal', '22g protein', '55g carbs', '10g fat'],
     ingredients: [
       'Rice — 80g cooked (jeera rice or plain) · MUST be fully cooled before jarring',
       'Kala chana or rajma — 80g cooked (auntie can boil batch)',
@@ -3227,7 +3227,7 @@ const MEAL_PREP_RECIPES = [
     serves: '1 jar',
     shelfLife: '✅ Lasts 2 days in fridge',
     prepTime: '3 min · no cooking at all',
-    macros: ['~380 cal', '30g protein', '42g carbs', '10g fat'],
+    macros: ['about 380 cal', '30g protein', '42g carbs', '10g fat'],
     ingredients: [
       'Rolled oats — 40g (NOT instant, use rolled/old-fashioned)',
       'Milk — 150ml (slim milk works great)',
@@ -4228,10 +4228,10 @@ function renderSlotSection() {
       <div class="slot-macros-row">
         <span class="slot-macro highlight">${slotTotal.cal} cal</span>
         <span class="slot-macro highlight">${slotTotal.p}g P</span>
-        <span class="slot-macro type-secondary">target ~${slot.targetCal}</span>
+        <span class="slot-macro type-secondary">target about ${slot.targetCal} cal</span>
       </div>` : `
       <div class="slot-macros-row">
-        <span class="slot-macro">Target: ~${slot.targetCal} cal · ~${slot.targetP}g P</span>
+        <span class="slot-macro">Target: about ${slot.targetCal} cal · about ${slot.targetP}g P</span>
       </div>`;
 
     return `
