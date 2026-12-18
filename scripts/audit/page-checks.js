@@ -213,7 +213,17 @@
     // Overlapping text (two pieces of text drawn on top of each other)
     // Not an overlap when one is scrolled behind something solid (a sticky footer): at the overlap point,
     // the top element sits under an opaque fill that isn't shared by both.
+    // Also not an overlap when, at that point, one of them is cut off by a scrolling box it sits in
+    // (text scrolled up out of a page body, under that page's header).
+    const clippedAt = (el, x, y) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const st = getComputedStyle(p); if (st.overflowY === 'visible' && st.overflowX === 'visible') continue;
+        const r = p.getBoundingClientRect(); if (x < r.left || x > r.right || y < r.top || y > r.bottom) return true;
+      }
+      return false;
+    };
     const hiddenBehind = (a, b, x, y) => {
+      if (clippedAt(a, x, y) || clippedAt(b, x, y)) return true;
       const top = document.elementFromPoint(x, y); if (!top) return false;
       const upper = a.contains(top) || top.contains(a) ? a : b.contains(top) || top.contains(b) ? b : null;
       if (!upper) return false;

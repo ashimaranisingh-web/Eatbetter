@@ -1,6 +1,6 @@
 # Menufi audit: findings (18 Dec 2026)
 
-**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) and #25 fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
+**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) and #25 and batch 9 (#13, #22) fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
 
 Part 2 of the audit brief: nothing has been fixed yet. Each row is **one root cause**, with every place it shows up.
 Screens: `audit/screens/` (run `npm run audit` to regenerate). Full machine list: `audit/report.md`.
@@ -21,7 +21,7 @@ How serious: **Blocks** = broken, misleading or unreadable · **Wrong** = breaks
 | 10 ✅ | Profile | Section labels ("Nutrition plan", "Privacy", "Account") are small grey text, while every tab uses white section titles ("Today", "This week"). | Profile kept the old group-label style. | Type: one style per role; no tinted secondary text for titles | `.eb-group-label` (`shell.css:2143`, `design/system.css:389`) | Wrong |
 | 11 ✅ | Every primary and secondary button | Button side padding is 18px, which isn't on the spacing scale. | The token itself holds an off-scale value. | Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 40 | `design/tokens.css:59` (`--btn-pad: 18px`) | Wrong |
 | 12 ✅ | Menstruation (hormone chart) | The day slider's bar is filled with the phase colour (red, blue, purple…). | Built before the "phase colours are signals only" rule. | Colour: phase colours only as dots, pill outline, edge and glow | hormone slider in `hormones.js` / its CSS | Wrong (question for you: allow it as a signal?) |
-| 13 | Hormones explained | Each hormone section is indented 16px from the page's left edge, and the intro paragraph sits ~8px under the chart card. | The page has its own section padding instead of the page body's spacing. | Edges: everything starts 16px from the screen · Spacing | `.hzi-sec`, `.hzi-lead` (`noir.css:1134`) | Wrong |
+| 13 ✅ | Hormones explained | Each hormone section is indented 16px from the page's left edge, and the intro paragraph sits ~8px under the chart card. | The page has its own section padding instead of the page body's spacing. | Edges: everything starts 16px from the screen · Spacing | `.hzi-sec`, `.hzi-lead` (`noir.css:1134`) | Wrong |
 | 14 | Craving something? | Until you type, the page is empty: no hint, no suggestions. | No empty state was written for this page. | Content: empty states say something useful | craving page (`daymode.js`, `[data-crave-open]`) | Wrong |
 | 15 ✅ | Setup step 4 | The dictate (mic) icon sits in a filled 40 × 40 box. | Old icon-button style. | Shape: no icon inside a circle or box | `.eb-mic` | Wrong |
 | 16 ✅ | Weekly goals, Profile | Switches are fully round (now allowed: decided round; track and knob made fully round in batch 1). | Fully round is allowed for chips, status pills, tab bar, dots and radios, but switches aren't on that list. | Shape list (CLAUDE.md) | `.pf-switch` (`shell.css:2244`) | Question for you: add switches to the round list (iOS standard)? |
@@ -30,7 +30,7 @@ How serious: **Blocks** = broken, misleading or unreadable · **Wrong** = breaks
 | 19 | Setup (selected options, steppers, number cards), hormone chart dots, input focus | Thin outlines drawn with the shadow property (they look like borders, but technically they're shadows): 7 on screen, 19 lines in code. One real offset shadow in `noir.css:501`. | Old way of drawing hairlines. | No shadows | `noir.css` (17 lines, e.g. 17, 21, 77, 101), `noir.css:501`, `shell.css:72` | Polish |
 | 20 | Nutrition (Kitchen) | "Snack drawer" wraps to two lines, so its subtitle sits lower than the other two tiles'. | Tile width at 393px; titles aren't kept to one line. | Polish: alignment | `.app-tile` | Polish |
 | 21 | Profile, Home | Subtitles cut off with "…" (Profile settings rows; long meal names on Home). | Single-line rows. | Content: no cut-off text | `.eb-list-value`, Home "Today" rows | Polish |
-| 22 | Menstruation | "How your hormones work" is indented under the info line instead of starting at the card's edge. | It's aligned with the text after the ⓘ icon. | Edges | hormone card foot (`hormones.js`) | Polish |
+| 22 ✅ | Menstruation | "How your hormones work" is indented under the info line instead of starting at the card's edge. | It's aligned with the text after the ⓘ icon. | Edges | hormone card foot (`hormones.js`) | Polish |
 
 | 23 ✅ | Hormones explained | The small "Women / Men" chart boxes are tinted with the hormone's colour (purple before batch 1). | The box background mixes in the section colour. | Charts: hormone colours are never for backgrounds | `.hzi-art` (`noir.css:1141`) | Wrong (fixed: box is now `--c-card`) |
 | 24 | Code only | `.talk-quick-btn` and its styles aren't used anywhere any more. | Left over from an older screen. | Clean-up | `index.html:467` | Polish (new) |

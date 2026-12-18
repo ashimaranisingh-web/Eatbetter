@@ -190,7 +190,7 @@
 :where(.cyc-phase details[open] .cyc-chev) { rotate: 180deg; }
 /* Hormone card: the note under the chart ends in a link */
 :where(.hc-disclaimer) { flex-wrap: wrap; }
-:where(.hc-disclaimer b) { flex-basis: 100%; padding-left: var(--s-5); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.hc-disclaimer b) { flex-basis: 100%; font-weight: var(--w-medium); color: var(--c-ink); }   /* starts at the card's edge, under the ⓘ */
 /* Hormones explained: both charts first */
 :where(.hzi-charts) { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
 :where(.hzi-charts .hc-line) { opacity: 1; stroke: var(--hc); }
@@ -497,6 +497,12 @@
 
 /* Section labels in Profile and sub-pages: the same as the tabs' section titles ("Today", "This week"). */
 :where(.eb-group-label) { font-size: var(--t-title); font-weight: var(--w-medium); color: var(--c-ink); text-transform: none; letter-spacing: 0; }
+
+/* Hormones explained: sections have no box, so no inner padding; they start at
+   the page edge like everything else. Each section stands a step further apart
+   (16 gap + 16 top padding) than the chart and intro (16). */
+:where(.hzi-sec) { padding: 0; }
+:where(.hzi-body > .hzi-sec) { padding-top: var(--s-4); }
 
 /* ── end of l9_system: add new rules above this line ── */
 }
