@@ -221,14 +221,15 @@
           <ul><li>Reading the foods you usually eat</li><li>Fitting them to your daily calories</li><li>Balancing protein, carbs and fibre</li><li>Adding comforting meals for PMS days</li></ul></div></div>`;
         setTimeout(() => {
           const plan = window.EBPlanner && EBPlanner.current(), t = plan && plan.targets;
+          // Title, then three label-over-value facts (like the phase card), then one button.
+          const fact = (k, v, sub) => `<div><span>${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
           body.innerHTML = `<div class="app-mp-done">
-            <p class="app-mp-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></p>
-            <h2>Your meal plan is ready</h2>
-            <ul class="app-mp-sum">
-              ${t ? `<li><b>${t.normal.cal.toLocaleString()} cal</b> and <b>${t.normal.p} g protein</b> a day</li>` : ''}
-              ${t ? `<li>PMS days: <b>${t.pms.cal.toLocaleString()} cal</b>, warmer and more comforting</li>` : ''}
-              <li>7 days, 4 meals a day, built around what you eat</li>
-            </ul>
+            <h2><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your meal plan is ready</h2>
+            <div class="app-mp-facts">
+              ${t ? fact('Every day', `${t.normal.cal.toLocaleString()} cal`, `${t.normal.p} g protein`) : ''}
+              ${t ? fact('PMS days', `${t.pms.cal.toLocaleString()} cal`, 'Warmer, more comforting meals') : ''}
+              ${fact('Your week', '7 days', '4 meals a day, from food you eat')}
+            </div>
             <button type="button" class="eb-btn primary" data-sub-close>See my plan</button></div>`;
           refresh();
         }, 1800);
@@ -320,14 +321,14 @@
     // Everything below goes after the switch + numbers block (app.js), or the numbers alone.
     const tracker = $('tracker') && ($('tracker').closest('.app-modecard') || $('tracker')), search = $('dayModeSearch'), body = $('dayModeBody'), crave = $('cravingWrap');
     const plan = mode === 'plan';
+    // Under the meals, every mode: two quiet rows. Craving swaps for the phase, then search and scan.
     let tools = $('dayModeTools');
-    if (plan && !tools) {
-      tools = document.createElement('div'); tools.id = 'dayModeTools'; tools.className = 'app-tools';
-      tools.innerHTML = `<button type="button" class="app-tools-crave" data-crave-open>Craving some junk? <b>Find alternatives</b></button>
-        <span class="app-tools-icons">
-          <button type="button" class="app-tools-btn" data-tools-search aria-label="Search food"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-          <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button>
-        </span>`;
+    if (!tools) {
+      tools = document.createElement('div'); tools.id = 'dayModeTools'; tools.className = 'app-tools app-food-rows';
+      const chev = '<svg class="cyc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+      tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Craving something?</b><small>Swaps that suit this phase</small></span>${chev}</button>
+        <div class="app-food-row"><button type="button" class="app-food-row-main" data-tools-search><span><b>Ate something else?</b><small>Search any food</small></span></button>
+          <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></div>`;
     }
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.
@@ -335,23 +336,8 @@
     const open = searchOpen || (window.EBFoodLog && EBFoodLog.isActive && EBFoodLog.isActive());
     page.classList.toggle('tools-open', !!open);
     document.body.classList.toggle('fl-page-open', !!open);
-    if (plan) {
-      if (tracker && tracker.nextElementSibling !== tools) tracker.after(tools);
-      if (tools.nextElementSibling !== search) tools.after(search);
-      if (search.nextElementSibling !== body) search.after(body);
-    } else {
-      if (tools) tools.remove();
-      if (tracker && tracker.nextElementSibling !== search) tracker.after(search);
-    }
-    let link = $('craveLink');
-    if (!link) { link = document.createElement('button'); link.type = 'button'; link.id = 'craveLink'; link.className = 'eb-link app-crave-link'; link.setAttribute('data-crave-open', ''); link.textContent = 'Craving something?'; }
-    // Plan days: the craving link lives in the row above. Otherwise it sits just above the search bar,
-    // so the bar leads straight into the meal cards.
-    if (plan) { if (link.parentElement) link.remove(); }
-    else {
-      if (link.nextElementSibling !== search) search.before(link);
-      if (search.nextElementSibling !== body) search.after(body);
-    }
+    // Order: numbers → Guide list / plan setup → meals (Eat next first) → the two rows → search page (when open)
+    if (tracker && tracker.nextElementSibling !== body) tracker.after(body);
     // The finder itself waits, hidden, until the link opens it on its own page.
     if (crave && !crave.classList.contains('in-page') && crave.parentElement !== page) page.appendChild(crave);
     const ci = $('cravingInput');
@@ -361,6 +347,8 @@
     if (!foot) { foot = document.createElement('div'); foot.id = 'mealPlanFoot'; }
     const slots = $('slotSection');
     if (slots && slots.nextElementSibling !== foot) slots.after(foot);
+    if (foot.nextElementSibling !== tools) foot.after(tools);
+    if (tools.nextElementSibling !== search) tools.after(search);
     const p = profile();
     foot.innerHTML = mode === 'plan' && p && String(p.food && p.food.usual || '').trim()
       ? `<button type="button" class="app-tools-crave app-mp-text" data-foods-open>Want different meals? <b>Change your plan’s foods</b></button>` : '';
@@ -368,10 +356,9 @@
     search.classList.toggle('fl-page', !!open);
     if (open) search.setAttribute('role', 'dialog'); else search.removeAttribute('role');
     search.setAttribute('aria-label', 'Search food');
-    const bar = `<button type="button" class="fl-fakebar" data-tools-search><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search food, e.g. 2 roti</span></button>`;
     search.innerHTML = !window.EBFoodLog ? ''
       : open ? `<div class="flp-head"><button type="button" class="flp-back" data-tools-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><b>Add food</b><span></span></div>${EBFoodLog.html(d, { compact: true })}`
-      : plan ? '' : bar;
+      : '';
     body.innerHTML = mode === 'guide' ? guideHTML(d) : mode === 'log' ? '' : foodsHTML();
     if (window.EBFoodLog) EBFoodLog.mounted();
   }

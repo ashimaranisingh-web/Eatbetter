@@ -30,10 +30,10 @@
     { v: 'mindful', t: 'Mindful guide', d: '“How did that meal make you feel?”', syn: ['mindful', 'calm', 'guide', 'aware'] }
   ];
   const REMINDERS = [
-    { v: 'morning', t: 'Morning meals', d: '8:00 am · see what’s on your plate', syn: ['morning', 'meals', 'menu', 'breakfast'] },
+    { v: 'morning', t: 'Morning', d: '8:00 am · what today’s phase means for food and movement', syn: ['morning', 'meals', 'menu', 'breakfast'] },
     { v: 'meals', t: 'Before meals', d: '12:45 pm and 7:30 pm', syn: ['before meals', 'meal', 'lunch', 'dinner'] },
-    { v: 'evening', t: 'Evening log', d: '9:00 pm · log anything you ate', syn: ['evening', 'night', 'log'] },
-    { v: 'pms', t: 'PMS heads-up', d: 'The day before PMS usually starts', syn: ['pms', 'period', 'heads up'] }
+    { v: 'evening', t: 'Evening', d: '9:00 pm · only on days nothing’s ticked', syn: ['evening', 'night', 'log'] },
+    { v: 'pms', t: 'PMS heads-up', d: 'Two days before PMS usually starts', syn: ['pms', 'period', 'heads up'] }
   ];
   const SYMPTOMS = [
     { v: 'cramps', t: 'Cramps', syn: ['cramp'] },
@@ -520,7 +520,8 @@
     },
     {
       // Everyone (test and public): what's recorded, why, and what never is.
-      id: 'tester', info: true, profile: false, cta: 'Got it',
+      // Now a card on Home after she has seen her plan (app.js consentCardHTML); kept here for reference.
+      id: 'tester', info: true, profile: false, ob: false, cta: 'Got it',
       footLink: { label: 'Not now', action: 'declineStats' },
       eyebrow: 'Before you start',
       title: p => firstName(p) ? `Thanks for trying Menufi, ${esc(firstName(p))}` : 'Thanks for trying Menufi',

@@ -4,9 +4,8 @@
 // Typical shapes, not her measurements. Design rules: DESIGN_SYSTEM.md §14.
 (function () {
   const H = [['e2', 'Estradiol'], ['p4', 'Progesterone'], ['lh', 'LH'], ['fsh', 'FSH'], ['t', 'Testosterone']];
-  // Chips show short names; the eye button swaps in the full ones.
+  // Chips show short names; the full names are on the explainer page (ⓘ).
   const SHORT = { e2: 'E2', p4: 'P4', lh: 'LH', fsh: 'FSH', t: 'T' };
-  const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   // Each hormone's colour token (design/tokens.css), carried as --hc on its line, dot and chip.
   const HC = { e2: 'estradiol', p4: 'progesterone', lh: 'lh', fsh: 'fsh', t: 'testosterone' };
   const hc = k => `--hc:var(--c-hormone-${HC[k]})`;
@@ -112,11 +111,11 @@
     return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}" data-day="${today}" data-pin="" data-sel="${sel}" data-note="${n.id}">
       <div class="hc-head">
         <div><h2 class="hc-title">Your hormones</h2></div>
-        <span class="hc-tools"><button type="button" class="hc-play hc-eye" data-hz-names aria-pressed="false" aria-label="Show full hormone names">${EYE}</button>
+        <span class="hc-tools"><button type="button" class="hc-play" data-hz-info aria-label="How your hormones work">${INFO}</button>
         <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button></span>
       </div>
       <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
-        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i><span class="hc-short">${SHORT[k]}</span><span class="hc-full">${name}</span></button>`).join('')}</div>
+        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i><span aria-hidden="true">${SHORT[k]}</span><span class="eb-sr">${name}</span></button>`).join('')}</div>
       <div class="hc-block">
         <p class="hc-label">Women · ${len}-day cycle</p>
         <div class="hc-plot" data-hz-scrub style="aspect-ratio:${W} / ${PH_F}">
@@ -126,12 +125,12 @@
           <span class="hc-flag" style="left:${pct(perX - 3, W)}">Period</span><span class="hc-flag" style="left:${pct(ovX, W)}">Ovulation</span>
           ${dot(female, PH_F)}
         </div>
-        <div class="hc-days" aria-hidden="true">${marks.map(d => `<span data-d="${d}"${Math.abs(d - today) < 1.6 ? ' hidden' : ''} style="left:${pct(xOf(d, len), W)}">${d}</span>`).join('')}<b class="hc-today" style="left:${pct(xOf(today, len), W)}">${today}</b></div>
+        <div class="hc-days" aria-hidden="true">${marks.map(d => `<span data-d="${d}"${Math.abs(d - today) < 3.2 ? ' hidden' : ''} style="left:${pct(xOf(d, len), W)}">${d}</span>`).join('')}<b class="hc-today" style="left:${pct(xOf(today, len), W)}">Today</b></div>
         <input type="range" class="hc-slider" min="1" max="${len}" step="1" value="${today}" aria-label="Day of the cycle" data-hz-slider>
         <p class="hc-dayline"><span class="hc-dnum">Day ${today}</span> · <span class="hc-swap hc-dname">${n.name}</span></p>
         <p class="hc-desc hc-swap" aria-live="polite">${n.text}</p>
       </div>
-      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels. Learn how your hormones work</span></button>
+      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels.</span><b>How your hormones work</b></button>
     </div>`;
   }
 
@@ -173,10 +172,11 @@
     const t = card.querySelector('.hc-today'); t.style.left = pct(x, W);
     const changed = String(day) !== card.dataset.day;
     if (changed) {
-      card.dataset.day = day; t.textContent = day;
+      card.dataset.day = day; t.textContent = day === +card.dataset.today ? 'Today' : day;
       card.querySelector('.hc-dnum').textContent = `Day ${day}`;
       card.querySelector('.hc-slider').value = day;
-      card.querySelectorAll('.hc-days span').forEach(s => { s.hidden = Math.abs(+s.dataset.d - d) < 1.6; });
+      const gap = day === +card.dataset.today ? 3.2 : 1.6;   // "Today" is wider than a number
+      card.querySelectorAll('.hc-days span').forEach(s => { s.hidden = Math.abs(+s.dataset.d - d) < gap; });
       swapNote(card, noteFor(day, len, per));
     }
     return changed;
@@ -192,7 +192,7 @@
     if (reduce()) {
       const stops = [3, 10, 14, 22].map(c => Math.round(fromCanon(c, len)));
       let i = 0;
-      const next = () => { if (!alive()) return; setDay(card, stops[i]); if (++i < stops.length) setTimeout(next, 1500); else setTimeout(() => alive() && card.classList.remove('hc-playing'), 1500); };
+      const next = () => { if (!alive()) return; setDay(card, stops[i]); if (++i < stops.length) setTimeout(next, 1500); else setTimeout(() => { if (!alive()) return; card.classList.remove('hc-playing'); setDay(card, +card.dataset.today); }, 1500); };
       return next();
     }
     const T = (len - 1) * 250, t0 = performance.now();
@@ -202,13 +202,12 @@
       setDay(card, 1 + k * (len - 1));
       if (k < 1) return setTimeout(step, 16);   // timers, not rAF, so it also runs while the page isn't painted
       card.classList.remove('hc-playing');
+      setTimeout(() => { if (alive()) setDay(card, +card.dataset.today); }, 700);   // back to "Today, you're here"
     };
     step();
   }
   document.addEventListener('click', e => {
     if (!e.target.closest) return;
-    const nm = e.target.closest('[data-hz-names]');
-    if (nm) { const card = nm.closest('[data-hz]'), on = !card.classList.contains('hc-names'); card.classList.toggle('hc-names', on); nm.setAttribute('aria-pressed', String(on)); nm.setAttribute('aria-label', on ? 'Show short hormone names' : 'Show full hormone names'); return; }
     const b = e.target.closest('[data-hz-play]');
     if (b) { if (window.EBNative && EBNative.haptic) EBNative.haptic('light'); return play(b.closest('[data-hz]')); }
     // Chips toggle: pick one or more hormones (no hand-off while any are picked); none picked = automatic.
@@ -269,10 +268,23 @@
     return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${path(pts)}" fill="none" style="stroke:var(--cy-accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   }
   const GLAND = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>';
+  // The whole month at a glance: women's chart, then men's, every line lit.
+  function chartsHTML() {
+    const len = 28;
+    const plot = (lines, ph, label) => `<p class="hc-label">${label}</p>
+      <div class="hc-plot" style="aspect-ratio:${W} / ${ph}"><svg viewBox="0 0 ${W} ${ph}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg></div>`;
+    return `<div class="app-card hzi-charts">
+      <div class="hzi-legend">${H.map(([k, n]) => `<span style="${hc(k)}"><i class="hc-chip-dot" aria-hidden="true"></i>${n}</span>`).join('')}</div>
+      ${plot(herLines(len, null), PH_F, 'Women · 28-day cycle')}
+      ${plot(hisLines(len, null), PH_M, 'Men · the same 28 days')}
+      <div class="hzi-axis" aria-hidden="true"><span>Day 1</span><span>14</span><span>28</span></div>
+    </div>`;
+  }
   function infoHTML() {
     return `<div class="hzi-page" role="dialog" aria-modal="true" aria-label="Hormones explained">
       <header class="hzi-head"><button type="button" class="hzi-back" data-hz-info-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>Hormones explained</b><span></span></header>
       <div class="hzi-body">
+        ${chartsHTML()}
         <p class="hzi-lead">Women and men make the <b>same five hormones</b>. In men they stay fairly steady. In women they rise and fall in a pattern that repeats every month, and that pattern shapes energy, mood, hunger and sleep.</p>
         ${H.map(([k, n]) => { const a = ABOUT[k]; return `<section class="hzi-sec" style="--c:var(--cy-accent)">
           <div class="hzi-title"><i></i><div><h3>${n}</h3><p>${a.what}</p></div></div>

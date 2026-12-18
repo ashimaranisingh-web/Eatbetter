@@ -26,9 +26,15 @@
 :where(.app-muted, .app-meta, .app-quick-sub, small) { color: var(--c-ink-2); }
 
 /* ── Buttons: one white primary; everything else quiet ── */
-:where(.eb-btn, .app-opt-btn, .app-pill-btn, .ch-manage, .app-week-more) { background: var(--c-inset); color: var(--c-ink); border: var(--line) solid var(--c-line-strong); box-shadow: none; font-weight: var(--w-medium); }
+:where(.eb-btn, .app-opt-btn, .app-pill-btn, .ch-manage) { background: var(--c-inset); color: var(--c-ink); border: var(--line) solid var(--c-line-strong); box-shadow: none; font-weight: var(--w-medium); }
 :where(.eb-btn.primary, .app-opt-btn.primary) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border-color: var(--c-btn-primary); }
 :where(.app-pill-btn) { min-height: var(--tap-min); padding: 0 var(--s-4); border-radius: var(--r-pill); font-size: var(--t-small); cursor: pointer; }
+
+/* Show more / Show less: a quiet text link, not a box */
+:where(#pageHome .app-weekcard .app-week-more) { display: flex; align-items: center; justify-content: center; gap: var(--s-1); width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: none; color: var(--c-ink-2); font-size: var(--t-small); }
+/* Builder confirm (coffee, shake, add ingredient): a secondary button */
+:where(.talk-open-claude:not([data-danger])) { background: var(--c-inset); color: var(--c-ink); border: var(--line) solid var(--c-line-strong); border-radius: var(--r-pill); font-weight: var(--w-medium); }
+:where(.talk-cancel) { border-radius: var(--r-pill); }
 
 /* ── Header ── */
 :where(.app-head-tools) { gap: var(--s-2); }
@@ -69,6 +75,14 @@
 :where(.app-listcard) { display: grid; gap: var(--s-2); margin: 0 0 var(--s-4); }
 :where(.app-list-head) { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--s-1); }
 :where(.app-list-title) { margin: 0; }
+:where(.app-list-head) { align-items: center; min-height: var(--tap-min); }
+:where(.app-list-head .app-list-title span) { margin-left: var(--s-1); }
+/* A text action with a leading icon: "+ Log today" */
+:where(.app-link-btn) { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); cursor: pointer; }
+/* Screen-reader-only text */
+:where(.eb-sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Headers: half the old top and bottom padding */
+:where(.app-page .app-head) { padding-block: var(--s-2); }
 :where(.app-list-head span) { font-size: var(--t-small); color: var(--c-ink-3); }
 :where(.app-list-outer) { padding: var(--s-2); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); }
 :where(.app-list-inner) { background: var(--c-inset); border: var(--line) solid var(--c-line); border-radius: var(--r-inset); overflow: hidden; }
@@ -123,13 +137,8 @@
 :where(.cyc-phase summary small) { font-size: var(--t-small); color: var(--c-ink-2); }
 :where(.cyc-phase .app-status) { padding: 0 var(--s-2); font-size: var(--t-tiny); }
 :where(.cyc-phase .cyc-next-body) { padding: 0 0 var(--s-3); }
-:where(.cyc-logrow) { display: flex; justify-content: flex-end; }
 :where(.cyc-note) { text-align: center; color: var(--c-ink-3); }
 :where(.hc-tools) { display: flex; gap: var(--s-2); }
-:where(.hc-full) { display: none; }
-:where(.hc-names .hc-full) { display: inline; }
-:where(.hc-names .hc-short) { display: none; }
-:where(.hc-eye[aria-pressed="true"]) { color: var(--c-btn-primary-text); background: var(--c-btn-primary); }
 
 /* ── Nutrition: phase line + preview link, Plan/Log/Guide switch, Kitchen row ── */
 :where(#pageFood #modeNote) { display: block; margin: 0 var(--s-1) var(--s-3); font-size: var(--t-body); color: var(--c-advice); }
@@ -153,6 +162,96 @@
 :where(.eb-seg .eb-seg-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border-radius: var(--r-pill); color: var(--c-ink-2); }
 :where(.eb-seg :is(.on, [aria-checked="true"], [aria-pressed="true"])) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); box-shadow: none; }
 :where(.ob-fields > .eb-seg:first-child) { width: fit-content; min-width: var(--menu-w); }
+
+/* Menstruation: Now card (feel facts, eat/move links), Coming up, Log row */
+:where(.cyc-feel.four) { grid-template-columns: repeat(4, 1fr); }
+:where(.cyc-go) { display: grid; margin-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+:where(.cyc-go button) { display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap-min); padding: var(--s-2) 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2); text-align: left; cursor: pointer; }
+:where(.cyc-go button + button) { border-top: var(--line) solid var(--c-line); }
+:where(.cyc-go span) { flex: none; width: var(--s-7); font-size: var(--t-tiny); color: var(--c-ink-3); }
+:where(.cyc-coming) { padding-block: 0; }
+:where(.cyc-coming .cyc-phase:first-child) { border-top: 0; }
+:where(.cyc-logrow) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--s-4); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.cyc-logrow span) { display: grid; gap: var(--s-1); }
+:where(.cyc-logrow b) { font-size: var(--t-body); font-weight: var(--w-regular); }
+:where(.cyc-logrow small) { font-size: var(--t-small); color: var(--c-ink-3); }
+:where(.cyc-logrow .cyc-chev) { margin-left: auto; }
+
+/* Phase rows open and close: a chevron says so */
+:where(.cyc-chev) { flex: none; margin-left: auto; color: var(--c-ink-3); transition: rotate var(--tick); }
+:where(.cyc-phase details[open] .cyc-chev) { rotate: 180deg; }
+/* Hormone card: the note under the chart ends in a link */
+:where(.hc-disclaimer) { flex-wrap: wrap; }
+:where(.hc-disclaimer b) { flex-basis: 100%; padding-left: var(--s-5); font-weight: var(--w-medium); color: var(--c-ink); }
+/* Hormones explained: both charts first */
+:where(.hzi-charts) { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+:where(.hzi-charts .hc-line) { opacity: 1; stroke: var(--hc); }
+:where(.hzi-legend) { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); font-size: var(--t-tiny); color: var(--c-ink-2); }
+:where(.hzi-legend span) { display: inline-flex; align-items: center; gap: var(--s-1); }
+:where(.hzi-axis) { display: flex; justify-content: space-between; font-size: var(--t-tiny); color: var(--c-ink-3); }
+
+/* "Your meal plan is ready": title, three facts, one button */
+:where(.app-subpage .app-mp-done) { justify-items: stretch; gap: var(--s-4); padding: var(--s-5) var(--s-4); text-align: left; border: var(--line) solid var(--c-line); border-radius: var(--r-card); }
+:where(.app-mp-done h2) { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--t-headline); font-weight: var(--w-regular); }
+:where(.app-mp-facts) { display: grid; gap: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+:where(.app-mp-facts > div) { display: grid; gap: var(--s-1); }
+:where(.app-mp-facts span) { font-size: var(--t-tiny); color: var(--c-ink-3); }
+:where(.app-mp-facts b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-mp-facts small) { font-size: var(--t-small); color: var(--c-ink-2); }
+
+:where(.app-consent) { display: grid; gap: var(--s-2); }
+:where(.app-consent-btns) { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-2); }
+
+/* ── Fitness: one workout card, quiet alternatives, "Did something else?" ── */
+:where(.fit-main) { display: flex; align-items: center; gap: var(--s-3); }
+:where(.fit-main .app-plan-text) { flex: 1; display: grid; gap: var(--s-1); }
+:where(.fit-main .app-plan-text b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.fit-main .app-plan-text small) { font-size: var(--t-small); color: var(--c-ink-3); }
+:where(.fit-card .app-phase-advice) { margin: var(--s-3) 0 0; }
+:where(.fit-card .app-stats3) { margin-top: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+:where(.fit-alt) { display: flex; gap: var(--s-5); margin-top: var(--s-2); }
+:where(.fit-today + .app-headsup) { margin-top: var(--s-4); }
+:where(.fit-other) { margin-block: var(--s-4); }
+:where(.fit-other.open .cyc-chev) { rotate: 180deg; }
+
+/* ── Nutrition: Today in numbers ── */
+:where(#calEquation) { display: block; }
+:where(#calEquation .cal-facts) { margin-top: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+:where(#calEquation .cal-facts .cal-term) { display: grid; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+:where(.tracker-mini-left) { display: block; text-align: center; font-size: var(--t-small); color: var(--c-ink); }
+
+:where(.app-head-link) { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2); cursor: pointer; }
+
+/* ── Nutrition: Eat next, the rest of the day, the two quiet rows ── */
+:where(.ml-next .ml-name) { font-size: var(--t-body); }
+:where(.ml-sec.done .ml-name, .ml-sec.done .ml-cal) { color: var(--c-ink-2); }
+:where(.ml-target) { padding: var(--s-3) var(--s-4); font-size: var(--t-body); }
+:where(.ml-target b) { font-weight: var(--w-regular); color: var(--c-ink); }
+:where(#pageFood[data-dayview="log"] #slotSection) { display: block; }
+:where(.app-food-rows) { display: grid; grid-template-columns: 1fr; justify-content: stretch; align-items: stretch; gap: 0; min-height: 0; margin-top: var(--s-4); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
+:where(.app-food-row) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--s-4); border: 0; background: none; font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.app-food-row + .app-food-row) { border-top: var(--line) solid var(--c-line); }
+:where(.app-food-row span) { display: grid; gap: var(--s-1); }
+:where(.app-food-row b) { font-size: var(--t-body); font-weight: var(--w-regular); }
+:where(.app-food-row small) { font-size: var(--t-small); color: var(--c-ink-3); }
+:where(.app-food-row .cyc-chev) { margin-left: auto; color: var(--c-ink-3); }
+:where(.app-food-row-main) { flex: 1; min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+:where(.app-food-row .app-tools-btn) { display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; background: none; color: var(--c-ink-2); cursor: pointer; }
+
+/* ── Home, This week: progress bar with a "by now" marker, one projection, week review ── */
+:where(.app-wkbar) { position: relative; height: var(--bar-h); margin: var(--s-3) 0 var(--s-4); border-radius: var(--r-pill); background: var(--c-raised); }
+:where(.app-wkbar i) { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-pill); background: var(--c-ink); }
+:where(.app-wkbar b) { position: absolute; top: 50%; width: var(--line); height: var(--marker-h); translate: -50% -50%; background: var(--c-ink-3); }
+:where(#pageHome .app-week-lines) { display: grid; grid-template-columns: 1fr; gap: var(--s-1); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+:where(#pageHome .app-week-lines > div) { display: flex; justify-content: space-between; align-items: baseline; }
+:where(#pageHome .app-week-lines b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-how) { justify-self: start; min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:where(#pageHome .app-week-insight) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-review) { display: grid; margin: var(--s-3) 0 0; padding: 0; list-style: none; border-top: var(--line) solid var(--c-line); }
+:where(.app-review li) { padding: var(--s-3) 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-review li + li) { border-top: var(--line) solid var(--c-line); }
+:where(.app-review-next) { display: grid; gap: var(--s-1); color: var(--c-ink); }
+:where(.app-review-next span) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 
 /* Goal circles: the tick and the bigger tap area both used ::after and merged
    into one huge V. Tap area moves to ::before; the tick is black on white. */

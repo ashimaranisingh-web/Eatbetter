@@ -126,16 +126,6 @@
             <i aria-hidden="true"></i><span><b>${m.t}</b><small>${m.line}</small></span></button>`;
         }).join('')}</div>` : ''}
 
-        <p class="eb-group-label">About you</p>
-        <div class="eb-list">
-          <button type="button" class="eb-list-row" data-pf="details"><span class="eb-row-text"><span class="eb-list-label">My Details</span>
-            <span class="eb-list-value">Goal, body, cycle, food and more · ${setCount} of ${steps.length} set</span></span>${ICONS.chevron}</button>
-          <button type="button" class="eb-list-row" data-pf="showWeight" role="switch" aria-checked="${!!p.showWeight}"><span class="eb-row-text"><span class="eb-list-label">Show Current Weight</span>
-            <span class="eb-list-value">A small line under the dates on every page</span></span><span class="pf-switch${p.showWeight ? ' on' : ''}" aria-hidden="true"></span></button>
-          <button type="button" class="eb-list-row" data-pf="redo"><span class="eb-row-text"><span class="eb-list-label">See the Intro Again</span>
-            <span class="eb-list-value">The welcome and setup questions, with your answers filled in</span></span>${ICONS.chevron}</button>
-        </div>
-
         ${window.EBHealth && EBHealth.native ? `
         <p class="eb-group-label">Apple Health</p>
         <div class="eb-list">
@@ -146,6 +136,19 @@
             : `<button type="button" class="eb-list-row" data-pf="healthOn"><span class="eb-row-text"><span class="eb-list-label">Connect Apple Health</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span>${ICONS.chevron}</button>`}
         </div>` : ''}
+
+        <p class="eb-group-label">About you</p>
+        <div class="eb-list">
+          <button type="button" class="eb-list-row" data-pf="details"><span class="eb-row-text"><span class="eb-list-label">My Details</span>
+            <span class="eb-list-value">Goal, body, cycle, food and more · ${setCount} of ${steps.length} set</span></span>${ICONS.chevron}</button>
+          <button type="button" class="eb-list-row" data-pf="showWeight" role="switch" aria-checked="${!!p.showWeight}"><span class="eb-row-text"><span class="eb-list-label">Show Current Weight</span>
+            <span class="eb-list-value">A small line under the dates on every page</span></span><span class="pf-switch${p.showWeight ? ' on' : ''}" aria-hidden="true"></span></button>
+          <button type="button" class="eb-list-row" data-pf="showLibido" role="switch" aria-checked="${p.showLibido !== false}"><span class="eb-row-text"><span class="eb-list-label">Show Libido</span>
+            <span class="eb-list-value">One word on the Menstruation page, with energy and mood</span></span><span class="pf-switch${p.showLibido !== false ? ' on' : ''}" aria-hidden="true"></span></button>
+          <button type="button" class="eb-list-row" data-pf="redo"><span class="eb-row-text"><span class="eb-list-label">See the Intro Again</span>
+            <span class="eb-list-value">The welcome and setup questions, with your answers filled in</span></span>${ICONS.chevron}</button>
+        </div>
+
 
         ${isOwner ? `
         <p class="eb-group-label">Meal Assistant · only you see this</p>
@@ -210,6 +213,11 @@
     if (t.closest('[data-pf="showWeight"]')) {
       patch(p => { p.showWeight = !p.showWeight; });
       try { renderCycleCalendar(); } catch {}
+      return render();
+    }
+    // Libido on the Menstruation page: on unless she turns it off.
+    if (t.closest('[data-pf="showLibido"]')) {
+      patch(p => { p.showLibido = p.showLibido === false; });
       return render();
     }
     if (t.closest('.pf-test-card')) { try { window.EBAnalytics && EBAnalytics.track('feedback_opened'); } catch {} }

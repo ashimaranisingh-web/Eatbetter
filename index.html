@@ -2289,28 +2289,19 @@ function renderTracker() {
 
   document.getElementById('trackerDayLabel').textContent = DAY_NAMES[currentDay] + "'s progress";
 
-  // Same words and order as Home: Target − Eaten + Burned = Left.
-  document.getElementById('calEquation').innerHTML = `
-    <div class="cal-term">
-      <div class="cal-term-val">${fmt(C.target)}</div>
-      <div class="cal-term-label">Target</div>
-    </div>
-    <div class="cal-op">−</div>
-    <div class="cal-term">
-      <div class="cal-term-val">${fmt(C.eaten)}</div>
-      <div class="cal-term-label">Eaten</div>
-    </div>
-    <div class="cal-op">+</div>
-    <div class="cal-term">
-      <div class="cal-term-val burned">${fmt(C.burned)}</div>
-      <div class="cal-term-label">Burned</div>
-    </div>
-    <div class="cal-op">=</div>
-    <div class="cal-term">
-      <div class="cal-term-val net${C.over ? ' over-warn' : ''}">${fmt(Math.abs(C.left))}</div>
-      <div class="cal-term-label">${C.over ? 'Over' : 'Left'}</div>
+  // Today in numbers: what's left is the main number, then Eaten, Burned (tap → Fitness) and Target.
+  const eq = document.getElementById('calEquation');
+  eq.dataset.left = fmt(Math.abs(C.left)); eq.dataset.over = C.over ? '1' : '';
+  eq.innerHTML = `
+    <p class="app-num-label">${C.over ? 'Over today' : 'Left today'}</p>
+    <p class="app-num"><b>${fmt(Math.abs(C.left))}</b><span class="app-unit">cal</span></p>
+    <div class="app-stats3 cal-facts">
+      <div><span>Eaten</span><b>${fmt(C.eaten)}</b></div>
+      <button type="button" class="cal-term"><span>Burned</span><b class="burned">${fmt(C.burned)}</b></button>
+      <div><span>Target</span><b>${fmt(C.target)}</b></div>
     </div>
   `;
+
 
   // PMS days have their own macro targets (more carbs and fat, a little less protein).
   const T = isPMSMode() ? PMS_TARGETS : TARGETS;
@@ -2485,20 +2476,24 @@ function renderFitness() {
   if (!listEl) return;
   const sumEl = document.getElementById('fitnessSummaryText');
 
+  // PMS and period weeks lower strength and cardio by one, on purpose (display only; saved counts don't change).
+  const minOf = g => window.EBGoalMin ? EBGoalMin(g) : g.min;
+  const ph = window.EBApp && EBApp.phaseOf ? (EBApp.phaseOf(dateToStr(new Date())) || {}).phase : null;
+  const easy = ph === 'luteal' || ph === 'menstrual';
   listEl.innerHTML = FITNESS_GOALS.filter(g => !g.hidden).map(g => {
-    const count = counts[g.key] || 0;
-    const isMet = count >= g.min;
-    const targetText = g.min === g.max ? `${g.min}×/wk` : `${g.min}–${g.max}×/wk`;
+    const count = counts[g.key] || 0, min = minOf(g);
+    const isMet = count >= min;
+    const targetText = min === g.max ? `${min}×/wk` : `${min}–${g.max}×/wk`;
 
     const stubsHtml = Array.from({ length: g.max }, (_, i) => {
       const filled = count > i;
-      const inRange = (g.min < g.max) && (i >= g.min - 1);
+      const inRange = (min < g.max) && (i >= min - 1);
       const targetCount = (filled && count === i + 1) ? i : i + 1;
       const cls = `stub${filled ? ' filled' : ''}${inRange ? ' in-range-marker' : ''}`;
       return `<button type="button" class="${cls}" data-fitness-set="${g.key}" data-count="${targetCount}" aria-label="${escapeHtml(g.name)} session ${i+1}"></button>`;
     }).join('');
 
-    const tallyHtml = `<span class="${isMet ? 'met-mark' : ''}">${count}</span> / ${targetText}${isMet ? ' ✓' : ''}`;
+    const tallyHtml = `<span class="${isMet ? 'met-mark' : ''}">${count}</span> of ${targetText.replace('×/wk', '')}`;
 
     return `<div class="fitness-row${isMet ? ' met' : ''}">
       <div class="fitness-row-top">
@@ -2507,7 +2502,7 @@ function renderFitness() {
       </div>
       <div class="fitness-stubs">${stubsHtml}</div>
     </div>`;
-  }).join('') + `<p class="fitness-week-note">Week of ${currentWeekKey()} — resets Monday</p>`;
+  }).join('') + `<p class="fitness-week-note">${easy ? `${ph === 'luteal' ? 'PMS' : 'Period'} week: strength and cardio targets are one lower, on purpose. ` : ''}Resets Monday.</p>`;
 
   listEl.querySelectorAll('[data-fitness-set]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2516,7 +2511,7 @@ function renderFitness() {
   });
 
   const shown = FITNESS_GOALS.filter(g => !g.hidden);
-  const metCount = shown.filter(g => (counts[g.key] || 0) >= g.min).length;
+  const metCount = shown.filter(g => (counts[g.key] || 0) >= minOf(g)).length;
   if (metCount === 0 && Object.keys(counts).length === 0) {
     sumEl.textContent = 'Tap to track this week';
     sumEl.classList.remove('has-burn');
