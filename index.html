@@ -772,6 +772,18 @@
     <input type="text" class="craving-input" id="cravingInput" placeholder="Craving something? e.g. sweet, spicy, crunchy..." autocomplete="off" autocorrect="off">
     <button class="craving-btn" onclick="handleCraving()">→</button>
   </div>
+  <!-- Empty state: shown until there's a result -->
+  <div class="craving-empty">
+    <p class="craving-hint">Cravings are normal, especially before your period. Say what you want and get a swap that satisfies it.</p>
+    <div class="craving-chips">
+      <button type="button" class="eb-chip" data-crave-chip="sweet">Sweet</button>
+      <button type="button" class="eb-chip" data-crave-chip="salty">Salty</button>
+      <button type="button" class="eb-chip" data-crave-chip="chocolate">Chocolate</button>
+      <button type="button" class="eb-chip" data-crave-chip="spicy">Spicy</button>
+      <button type="button" class="eb-chip" data-crave-chip="fried">Fried</button>
+      <button type="button" class="eb-chip" data-crave-chip="comfort">Comfort</button>
+    </div>
+  </div>
   <div id="cravingResult"></div>
 </div>
 
@@ -3443,6 +3455,11 @@ function handleCraving() {
 document.addEventListener('DOMContentLoaded', () => {
   const inp = document.getElementById('cravingInput');
   if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') handleCraving(); });
+  // A quick chip fills the box and shows the swaps, same as typing it.
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-crave-chip]'); if (!c || !inp) return;
+    inp.value = c.textContent.trim(); handleCraving();
+  });
 });
 
 function renderCravingResult(query) {

@@ -1,6 +1,6 @@
 # Menufi audit: findings (18 Dec 2026)
 
-**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) and #25 and batch 9 (#13, #22) fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
+**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) and #25 and batch 9 (#13, #22) and #14 fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
 
 Part 2 of the audit brief: nothing has been fixed yet. Each row is **one root cause**, with every place it shows up.
 Screens: `audit/screens/` (run `npm run audit` to regenerate). Full machine list: `audit/report.md`.
@@ -22,7 +22,7 @@ How serious: **Blocks** = broken, misleading or unreadable · **Wrong** = breaks
 | 11 ✅ | Every primary and secondary button | Button side padding is 18px, which isn't on the spacing scale. | The token itself holds an off-scale value. | Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 40 | `design/tokens.css:59` (`--btn-pad: 18px`) | Wrong |
 | 12 ✅ | Menstruation (hormone chart) | The day slider's bar is filled with the phase colour (red, blue, purple…). | Built before the "phase colours are signals only" rule. | Colour: phase colours only as dots, pill outline, edge and glow | hormone slider in `hormones.js` / its CSS | Wrong (question for you: allow it as a signal?) |
 | 13 ✅ | Hormones explained | Each hormone section is indented 16px from the page's left edge, and the intro paragraph sits ~8px under the chart card. | The page has its own section padding instead of the page body's spacing. | Edges: everything starts 16px from the screen · Spacing | `.hzi-sec`, `.hzi-lead` (`noir.css:1134`) | Wrong |
-| 14 | Craving something? | Until you type, the page is empty: no hint, no suggestions. | No empty state was written for this page. | Content: empty states say something useful | craving page (`daymode.js`, `[data-crave-open]`) | Wrong |
+| 14 ✅ | Craving something? | Until you type, the page is empty: no hint, no suggestions. | No empty state was written for this page. | Content: empty states say something useful | craving page (`daymode.js`, `[data-crave-open]`) | Wrong |
 | 15 ✅ | Setup step 4 | The dictate (mic) icon sits in a filled 40 × 40 box. | Old icon-button style. | Shape: no icon inside a circle or box | `.eb-mic` | Wrong |
 | 16 ✅ | Weekly goals, Profile | Switches are fully round (now allowed: decided round; track and knob made fully round in batch 1). | Fully round is allowed for chips, status pills, tab bar, dots and radios, but switches aren't on that list. | Shape list (CLAUDE.md) | `.pf-switch` (`shell.css:2244`) | Question for you: add switches to the round list (iOS standard)? |
 | 17 ✅ | Fitness | The workout card says "4 of 3 strength", but "This week" says "4 of 3–4" for the same goal. | The card shows only the lower end of the goal range. | Content: one number, one meaning | Fitness workout card stats (`app.js`) | Wrong |

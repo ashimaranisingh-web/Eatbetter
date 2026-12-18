@@ -504,6 +504,12 @@
 :where(.hzi-sec) { padding: 0; }
 :where(.hzi-body > .hzi-sec) { padding-top: var(--s-4); }
 
+/* Craving page, empty: one grey line and quick chips under the box; gone once there's a result. */
+:where(.craving-empty) { display: grid; gap: var(--s-3); padding-top: var(--s-4); }
+:where(.craving-hint) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
+:where(.craving-chips) { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+:where(#cravingWrap:has(#cravingResult:not(:empty)) .craving-empty) { display: none; }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
