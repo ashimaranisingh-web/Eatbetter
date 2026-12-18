@@ -112,6 +112,53 @@
 /* The old fade above the full-width tab bar: the floating bar doesn't need it */
 :where(html body.has-tabs)::after, :where(html body[data-tab])::after { display: none; }
 
+/* ── Menstruation: where you are → log → your cycles → hormones ── */
+:where(.cyc-where-line) { margin: 0 0 var(--s-3); font-size: var(--t-body); color: var(--c-advice); }
+:where(.cyc-phases) { list-style: none; margin: 0; padding: 0; }
+:where(.cyc-phase) { border-top: var(--line) solid var(--c-line); }
+:where(.cyc-phase > details > summary) { display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap-min); padding: var(--s-2) 0; cursor: pointer; list-style: none; }
+:where(.cyc-phase > details > summary)::-webkit-details-marker { display: none; }
+:where(.cyc-phase summary > span) { display: flex; flex-direction: column; gap: var(--s-1); }
+:where(.cyc-phase summary b) { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.cyc-phase summary small) { font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.cyc-phase .app-status) { padding: 0 var(--s-2); font-size: var(--t-tiny); }
+:where(.cyc-phase .cyc-next-body) { padding: 0 0 var(--s-3); }
+:where(.cyc-logrow) { display: flex; justify-content: flex-end; }
+:where(.cyc-note) { text-align: center; color: var(--c-ink-3); }
+:where(.hc-tools) { display: flex; gap: var(--s-2); }
+:where(.hc-full) { display: none; }
+:where(.hc-names .hc-full) { display: inline; }
+:where(.hc-names .hc-short) { display: none; }
+:where(.hc-eye[aria-pressed="true"]) { color: var(--c-btn-primary-text); background: var(--c-btn-primary); }
+
+/* ── Nutrition: phase line + preview link, Plan/Log/Guide switch, Kitchen row ── */
+:where(#pageFood #modeNote) { display: block; margin: 0 var(--s-1) var(--s-3); font-size: var(--t-body); color: var(--c-advice); }
+:where(#pageFood .mode-preview) { padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:where(#dayModeBox .app-dm) { position: relative; overflow: visible; background: none; }
+:where(#dayModeBox .app-dm-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border: var(--line) solid var(--c-line-strong); border-radius: var(--r-pill); background: var(--c-inset); }
+:where(#dayModeBox .app-dm-btn b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(#dayModeBox .app-dm-btn svg) { color: var(--c-ink-2); }
+:where(#dayModeBox .app-dm-menu) { position: absolute; right: 0; top: calc(100% + var(--s-2)); z-index: 30; min-width: var(--menu-w); margin: 0; padding: var(--s-2); list-style: none; border: var(--line) solid var(--c-line); border-radius: var(--r-inset); background: var(--c-raised); }
+:where(.app-kitchen-row) { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+:where(.app-kitchen-row .app-tile) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); padding: var(--s-3); margin: 0; text-align: left; }
+:where(.app-kitchen-row .app-tile b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.app-kitchen-row .app-tile span:not(.app-tile-ico)) { font-size: var(--t-tiny); color: var(--c-ink-3); }
+
+/* ── Fitness: today for your phase ── */
+:where(.fit-why) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0 var(--s-1); font-size: var(--t-body); color: var(--c-advice); }
+:where(.fit-why .cycle-dot) { flex: none; translate: 0 -2px; }
+
+/* ── Segmented switches (kg/lb, Normal/PMS, energy…) everywhere, onboarding included ── */
+:where(.eb-seg) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--s-1); gap: 0; border: 0; border-radius: var(--r-pill); background: var(--c-raised); }
+:where(.eb-seg .eb-seg-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border-radius: var(--r-pill); color: var(--c-ink-2); }
+:where(.eb-seg :is(.on, [aria-checked="true"], [aria-pressed="true"])) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); box-shadow: none; }
+:where(.ob-fields > .eb-seg:first-child) { width: fit-content; min-width: var(--menu-w); }
+
+/* Goal circles: the tick and the bigger tap area both used ::after and merged
+   into one huge V. Tap area moves to ::before; the tick is black on white. */
+:where(html body .stub)::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tap-min); height: var(--tap-min); translate: -50% -50%; }
+:where(html body .stub.filled)::after { left: 50%; top: 45%; width: var(--tick-w); height: var(--tick-h); translate: -50% -50%; rotate: 45deg; transform: none; border-color: var(--c-btn-primary-text); }
+
 /* ── Motion: small, and none with Reduce Motion ── */
 :where(.app-home-body, .app-cycle-body) { animation: ebSysFade var(--fade) ease; }
 }

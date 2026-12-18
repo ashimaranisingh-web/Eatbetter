@@ -296,7 +296,6 @@
 @layer l0_2_2_3 { :where(html.noir body #pageFood .mode-toggle-bar #btnPMS)::before { background: var(--c-tap); } }
 @layer l0_1_4_3 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn.active)::before { background: var(--c-btn-primary); } }
 /* No explanation line under the switch: the switch speaks for itself */
-@layer l0_2_1_2 { :where(html.noir body #pageFood #modeNote) { display: none; } }
 
 /* Day numbers: no box, straight on the black page */
 @layer l0_2_2_2 { :where(html.noir body #pageFood #tracker:not(.is-stuck)) { background: transparent; box-shadow: none; border: 0; border-left: 0; padding: var(--s-1) 0 var(--s-3); margin-bottom: var(--s-2); } }

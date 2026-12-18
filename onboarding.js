@@ -253,22 +253,8 @@
       <button type="button" class="eb-mic" data-dictate aria-label="Dictate" aria-pressed="false">${ICONS.mic}</button>
     </div>`;
   }
-  // Headers are Title Case: every word capitalised except short joining
-  // words mid-sentence. Tags inside a label (the grey "optional" notes) are left alone.
-  const MINOR = new Set(['a', 'an', 'the', 'and', 'or', 'but', 'of', 'to', 'in', 'on', 'at', 'for', 'by', 'with', 'as', 'per', 'via']);
-  function titleCase(str) {
-    let first = true;
-    return String(str).split(/(<[^>]+>[^<]*<\/[^>]+>)/).map(part => part.startsWith('<') ? part :
-      part.replace(/[A-Za-z][\w’'-]*/g, (w, i, all) => {
-        const after = all.slice(0, i).trim();
-        const start = first || /[.?!:]$/.test(after);
-        first = false;
-        if (/[A-Z].*[A-Z]/.test(w)) return w;            // PMS, PCOS, kg stays as typed
-        const last = !/[A-Za-z]/.test(all.slice(i + w.length));
-        if (!start && !last && MINOR.has(w.toLowerCase())) return w.toLowerCase();
-        return w.charAt(0).toUpperCase() + w.slice(1);
-      })).join('');
-  }
+  // Sentence case everywhere (design system): titles stay exactly as written.
+  function titleCase(str) { return String(str); }
   let fieldSeq = 0;
   const field = (lbl, html, extra = '') => {
     const id = 'ebf' + (++fieldSeq);
@@ -467,24 +453,6 @@
       summary: p => p.name
     },
     {
-      // Everyone (test and public): what's recorded, why, and what never is.
-      id: 'tester', info: true, profile: false, cta: 'Got it',
-      footLink: { label: 'Not now', action: 'declineStats' },
-      eyebrow: 'Before you start',
-      title: p => firstName(p) ? `Thanks for trying Menufi, ${esc(firstName(p))}` : 'Thanks for trying Menufi',
-      render: () => `
-        <p class="ob-lead">Menufi is new, so it records <b>which features you use</b> (like logging a meal or scanning a barcode), linked to your sign-in email, and <b>screen replays with every word hidden</b>: where you tap and scroll, not what’s on screen.</p>
-        <p class="ob-tester-sub">How it helps</p>
-        <ul class="ob-how">
-          <li><span class="ob-how-ico">1</span><span><b>See what really gets used</b>Feedback says what you think. This shows what you did.</span></li>
-          <li><span class="ob-how-ico">2</span><span><b>Follow up with you</b>Never opened Guide, or stopped logging on day two? I can ask why.</span></li>
-          <li><span class="ob-how-ico">3</span><span><b>Fix the right things first</b>I build Menufi myself, so this decides what I fix next.</span></li>
-        </ul>
-        <div class="ob-never"><b>Never recorded</b><span>Period dates, symptoms, weight, food, Apple Health data, or anything you type. Replays hide all text, numbers and photos.</span></div>
-        <p class="eb-privacy">Your choice. Switch it off any time in Account, or ask me to delete it.</p>`,
-      onNext: () => { try { window.EBAnalytics && EBAnalytics.acceptTesterNotice && EBAnalytics.acceptTesterNotice(); } catch {} }
-    },
-    {
       // Pick a goal → the other options fold away and the weights appear here.
       id: 'goal', short: 'Main Goal', title: p => firstName(p) ? `What’s your main goal, ${esc(firstName(p))}?` : 'What’s your main goal?',
       render: p => {
@@ -525,10 +493,6 @@
       summary: p => [label(TRACK_MODES, p.trackMode), p.food.diet && label(DIETS, p.food.diet)].filter(Boolean).join(' · ')
     },
     {
-      id: 'why', info: true, eyebrow: 'Why Menufi', title: 'Made for a body that changes every month',
-      render: () => whyCarousel()
-    },
-    {
       id: 'cycle', short: 'Cycle', title: 'Tell us a little about your cycle',
       render: p => cycleView(p),
       onChange: p => { p.cycle.tracks = true; p.cycle.regular = p.cycle.condition === 'regular' ? 'yes' : p.cycle.condition ? 'no' : ''; syncCycle(p); },
@@ -536,13 +500,41 @@
       summary: p => p.cycle.lastStart ? [label(CYCLE_TYPES, p.cycle.condition), `${p.cycle.cycleLength}-day cycle`, `${p.cycle.periodLength}-day period`].filter(Boolean).join(' · ') : ''
     },
     {
-      id: 'symptoms', short: 'Symptoms', title: 'What do you usually feel around your period?', optional: true,
-      render: p => `
-        ${chips('cycle.symptoms', SYMPTOMS, p.cycle.symptoms, { multi: true })}
-        ${field('When does PMS usually start?', chips('cycle.pmsStart', PMS_START, p.cycle.pmsStart), 'eb-field-gap')}`,
+      id: 'appleHealth', short: 'Apple Health', profile: false, optional: true, skipLabel: 'Not now',
+      when: () => !!(window.EBHealth && EBHealth.native),
+      title: 'Connect Apple Health',
+      render: p => `<p class="ob-lead">Your weight, periods, workouts and daily steps come in by themselves, so there’s less to type. Meals you log go back to Health.</p>
+        ${EBHealth.isConnected() ? `<p class="eb-hint">${ICONS.check} Connected</p>`
+          : `<button type="button" class="eb-btn secondary" data-action="connectHealth">Connect Apple Health</button>`}`,
       valid: () => true,
-      touched: p => !!(p.cycle.pmsStart || p.cycle.symptoms.length),
-      summary: p => [labels(SYMPTOMS, p.cycle.symptoms), p.cycle.pmsStart && `PMS ${label(PMS_START, p.cycle.pmsStart).toLowerCase()}`].filter(Boolean).join(' · ')
+      touched: () => !!(window.EBHealth && EBHealth.isConnected()),
+      summary: () => window.EBHealth && EBHealth.isConnected() ? 'Connected' : ''
+    },
+    {
+      id: 'numbers', short: 'Calories', title: 'Your plan is ready',
+      render: p => numbersView(p),
+      onShow: () => { if (!numbersSeen) setTimeout(() => { numbersSeen = true; }, 2600); },
+      valid: () => true,
+      summary: p => { const n = window.EBPlanner && EBPlanner.numbers(p);
+        return n ? `${fmt(n.target)} cal a day${n.deficit > 0 ? ` · ${fmt(n.deficit)} deficit` : n.deficit < 0 ? ` · ${fmt(-n.deficit)} surplus` : ''}` : ''; }
+    },
+    {
+      // Everyone (test and public): what's recorded, why, and what never is.
+      id: 'tester', info: true, profile: false, cta: 'Got it',
+      footLink: { label: 'Not now', action: 'declineStats' },
+      eyebrow: 'Before you start',
+      title: p => firstName(p) ? `Thanks for trying Menufi, ${esc(firstName(p))}` : 'Thanks for trying Menufi',
+      render: () => `
+        <p class="ob-lead">Menufi is new, so it records <b>which features you use</b> (like logging a meal or scanning a barcode), linked to your sign-in email, and <b>screen replays with every word hidden</b>: where you tap and scroll, not what’s on screen.</p>
+        <p class="ob-tester-sub">How it helps</p>
+        <ul class="ob-how">
+          <li><span class="ob-how-ico">1</span><span><b>See what really gets used</b>Feedback says what you think. This shows what you did.</span></li>
+          <li><span class="ob-how-ico">2</span><span><b>Follow up with you</b>Never opened Guide, or stopped logging on day two? I can ask why.</span></li>
+          <li><span class="ob-how-ico">3</span><span><b>Fix the right things first</b>I build Menufi myself, so this decides what I fix next.</span></li>
+        </ul>
+        <div class="ob-never"><b>Never recorded</b><span>Period dates, symptoms, weight, food, Apple Health data, or anything you type. Replays hide all text, numbers and photos.</span></div>
+        <p class="eb-privacy">Your choice. Switch it off any time in Account, or ask me to delete it.</p>`,
+      onNext: () => { try { window.EBAnalytics && EBAnalytics.acceptTesterNotice && EBAnalytics.acceptTesterNotice(); } catch {} }
     },
     {
       // Required: tracking lives in the account, not on the phone.
@@ -557,7 +549,20 @@
       summary: () => window.EBSync && EBSync.signedIn() ? EBSync.email() : ''
     },
     {
-      id: 'activity', short: 'Activity', eyebrow: 'Fitness', title: 'How active are you?',
+      id: 'why', info: true, ob: false, eyebrow: 'Why Menufi', title: 'Made for a body that changes every month',
+      render: () => whyCarousel()
+    },
+    {
+      id: 'symptoms', later: true, short: 'Symptoms', title: 'What do you usually feel around your period?', optional: true,
+      render: p => `
+        ${chips('cycle.symptoms', SYMPTOMS, p.cycle.symptoms, { multi: true })}
+        ${field('When does PMS usually start?', chips('cycle.pmsStart', PMS_START, p.cycle.pmsStart), 'eb-field-gap')}`,
+      valid: () => true,
+      touched: p => !!(p.cycle.pmsStart || p.cycle.symptoms.length),
+      summary: p => [labels(SYMPTOMS, p.cycle.symptoms), p.cycle.pmsStart && `PMS ${label(PMS_START, p.cycle.pmsStart).toLowerCase()}`].filter(Boolean).join(' · ')
+    },
+    {
+      id: 'activity', later: true, short: 'Activity', eyebrow: 'Fitness', title: 'How active are you?',
       render: p => `
         ${rows('activity.level', LEVELS, p.activity.level)}
         ${field('What do you do?', chips('activity.types', ACT_TYPES, p.activity.types, { multi: true }), 'eb-field-gap')}
@@ -565,25 +570,6 @@
         ${field('Would you like to be more active?', segmented('activity.wantMore', MORE_ACTIVE, p.activity.wantMore), 'eb-field-gap')}`,
       valid: p => !!p.activity.level,
       summary: p => [label(LEVELS, p.activity.level), labels(ACT_TYPES.filter(a => a.v !== 'other'), p.activity.types), p.activity.other].filter(Boolean).join(' · ')
-    },
-    {
-      id: 'appleHealth', short: 'Apple Health', profile: false, optional: true, skipLabel: 'Not now',
-      when: () => !!(window.EBHealth && EBHealth.native),
-      title: 'Connect Apple Health',
-      render: p => `<p class="ob-lead">Your weight, periods, workouts and daily steps come in by themselves, so there’s less to type. Meals you log go back to Health.</p>
-        ${EBHealth.isConnected() ? `<p class="eb-hint">${ICONS.check} Connected</p>`
-          : `<button type="button" class="eb-btn secondary" data-action="connectHealth">Connect Apple Health</button>`}`,
-      valid: () => true,
-      touched: () => !!(window.EBHealth && EBHealth.isConnected()),
-      summary: () => window.EBHealth && EBHealth.isConnected() ? 'Connected' : ''
-    },
-    {
-      id: 'numbers', short: 'Calories', title: 'Your numbers, explained',
-      render: p => numbersView(p),
-      onShow: () => { if (!numbersSeen) setTimeout(() => { numbersSeen = true; }, 2600); },
-      valid: () => true,
-      summary: p => { const n = window.EBPlanner && EBPlanner.numbers(p);
-        return n ? `${fmt(n.target)} cal a day${n.deficit > 0 ? ` · ${fmt(n.deficit)} deficit` : n.deficit < 0 ? ` · ${fmt(-n.deficit)} surplus` : ''}` : ''; }
     },
     {
       id: 'food', short: 'Food', title: 'How do you eat?', ob: false,
@@ -651,6 +637,7 @@
       touched: p => p.reminders.length > 0,
       summary: p => labels(REMINDERS, p.reminders)
     }
+
   ];
   const titleOf = (step, p) => titleCase(typeof step.title === 'function' ? step.title(p) : step.title);
 

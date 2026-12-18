@@ -683,8 +683,8 @@
     const isToday = ds === dateToStr(new Date());
     const when = isToday ? 'Today' : fmtDay(new Date(ds + 'T00:00'));
     // A full-width button like "+ New challenge"; the drawer shows what's logged and likely.
-    const label = isToday ? 'Log how you feel' : `Log ${when}`;
-    return `<button type="button" class="eb-btn primary app-logbtn" data-cyclog-open aria-haspopup="dialog">${label}</button>`;
+    const label = isToday ? 'Log today' : `Log ${when}`;
+    return `<button type="button" class="app-pill-btn app-logbtn" data-cyclog-open aria-haspopup="dialog">${label}</button>`;
   }
   // The log itself, in a bottom drawer: predicted items dotted, past logs underneath.
   function logSheetHTML() {
@@ -871,8 +871,8 @@
     // Cycle and period length from the logs.
     const hist = periodHistory(), gaps = periodGaps(hist).filter(g => g >= 15 && g <= 60);
     const stats = [
-      ['Cycle', gaps.length ? `${Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length)} days` : `${s.len} days`, gaps.length ? `${gaps.length} logged` : 'estimate'],
-      ['Period', `${s.period} days`, hist.some(st => flowDays(st) >= 2) ? 'logged' : 'estimate'],
+      ['Average cycle', gaps.length ? `${Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length)} days` : `${s.len} days`, gaps.length ? `${gaps.length} logged` : 'estimate'],
+      ['Average period', `${s.period} days`, hist.some(st => flowDays(st) >= 2) ? 'logged' : 'estimate'],
       ['Varies by', gaps.length >= 2 ? `${Math.max(...gaps) - Math.min(...gaps)} days` : '—', gaps.length >= 2 ? (Math.max(...gaps) - Math.min(...gaps) <= 7 ? 'regular' : 'irregular') : 'after 3 logs']
     ];
     return `<div class="app-stats3">${stats.map(([k, v, n]) => `<div><span>${k}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>
@@ -928,14 +928,12 @@
       </li>`;
     }).join('');
     // Part of the one "Your cycle" card: averages, then past periods folded away.
-    return `<details class="cyc-history"${historyOpen ? ' open' : ''} data-cyc-history>
-        <summary>Previous cycles${hist.length ? ` <span>${hist.length} period${hist.length === 1 ? '' : 's'}</span>` : ''}</summary>
-        <div class="cyc-history-body">
-          ${patterns || ''}
-          <p class="app-muted">${verdict}${spread}</p>
-          ${rows ? `<ul class="app-period-list">${rows}</ul>` : ''}
-        </div>
-      </details>`;
+    return `${patterns || ''}
+      <p class="app-muted">${verdict}${spread}</p>
+      ${rows ? `<details class="cyc-history"${historyOpen ? ' open' : ''} data-cyc-history>
+        <summary>History <span>${hist.length} period${hist.length === 1 ? '' : 's'}</span></summary>
+        <div class="cyc-history-body"><ul class="app-period-list">${rows}</ul></div>
+      </details>` : ''}`;
   }
 
   // What to expect in each phase: mood, energy, libido, body.
@@ -999,23 +997,29 @@
     const nextPeriod = runs.find((r, i) => i > 0 && r.phase === 'menstrual');
     const pmsFrom = r => r.phase === 'luteal' && nextPeriod ? ` · PMS likely from ${short(addDays(nextPeriod.start, -lead))}` : '';
     const hz = info && window.EBHormones ? EBHormones.html(info.dayNum, info.cycleLength, +p.cycle.periodLength || 5) : '';
+    // Order: where you are and what's next → a small log button → your cycles → hormones.
+    const phaseRow = (r, now) => `<li class="cyc-phase${now ? ' now' : ''}" style="${phVars(r.phase)}"><details${now && nowOpen ? ' open' : ''}${now ? ' data-cyc-now' : ''}>
+        <summary><i class="cycle-dot"></i><span><b>${PHASE_NAME[r.phase]}${now ? ' <em class="app-status">Now</em>' : ''}</b><small>${span(r)}${now ? '' : fertile(r) + pmsFrom(r)}</small></span></summary>
+        <div class="cyc-next-body">${phaseDetail(r.phase, diet, now)}</div></details></li>`;
     body.innerHTML = `
-      ${logCardHTML(ds, info && info.phase)}
+      ${cur ? `<section class="app-listcard cyc-where">
+          <div class="app-list-head"><h2>Where you are</h2>${isToday ? '' : `<span>${short(ds)}</span>`}</div>
+          <div class="app-card app-glow-edge cyc-where-card" style="${phVars(cur.phase)}">
+            <p class="cyc-where-line">${PHASE_ADVICE[cur.phase] || ''}</p>
+            <ul class="cyc-phases">${runs.map((r, i) => phaseRow(r, i === 0)).join('')}</ul>
+          </div>
+        </section>`
+        : '<div class="app-card"><p class="app-muted">Add the first day of your last period and I’ll map your cycle.</p></div>'}
+      <div class="cyc-logrow">${logCardHTML(ds, info && info.phase)}</div>
+      <section class="app-listcard cyc-yours">
+        <div class="app-list-head"><h2>Your cycles</h2></div>
+        <div class="app-card app-cycle-card">
+          ${info ? cycleBar(info) : ''}
+          ${periodLogHTML(p, patternsHTML(p))}
+        </div>
+      </section>
       ${hz}
-      <div class="app-card app-cycle-card">
-        ${periodLogHTML(p, patternsHTML(p))}
-        <p class="app-card-label cyc-now-label">Your cycle</p>
-        ${info ? cycleBar(info) : ''}
-        ${cur ? `<details class="cyc-now"${nowOpen ? ' open' : ''} data-cyc-now>
-            <summary class="cyc-now-head"><i></i><span><b>${PHASE_NAME[cur.phase]} <em class="cyc-now-tag">Now</em></b><small>${span(cur)}</small></span></summary>
-            <div class="cyc-next-body">${phaseDetail(cur.phase, diet, true)}</div>
-          </details>
-          <ul class="cyc-next">${runs.slice(1).map(r => `<li><details>
-              <summary><i style="background:${PHASE_META[r.phase].color}"></i><span><b>${PHASE_NAME[r.phase]}</b><small>${span(r)}</small></span></summary>
-              <div class="cyc-next-body">${phaseDetail(r.phase, diet, false)}</div></details></li>`).join('')}</ul>`
-          : '<p class="app-muted">Add the first day of your last period and I’ll map your cycle.</p>'}
-        <p class="app-muted small">General guidance, not medical advice.</p>
-      </div>`;
+      <p class="app-muted small cyc-note">General guidance, not medical advice.</p>`;
     syncLogSheet();
     // The strip shows which day this page is about.
     document.querySelectorAll('#cycleSection .cycle-day-cell').forEach(c => c.classList.toggle('picked', active === 'cycle' && c.dataset.date === ds));
@@ -1043,8 +1047,26 @@
     }
     return '';   // Apple Health only exists in the iPhone app: no card without its button
   }
+  // Fitness opens with guidance: the phase's line, then today's suggested workouts to log.
+  function fitTodayHTML() {
+    let ds = ''; try { ds = selectedDateStr(); } catch { return ''; }
+    const info = phaseOf(ds), sg = suggest(ds, 2); if (!sg) return '';
+    const logged = getActivities(ds);
+    const rows = sg.options.slice(0, 3).map(o => {
+      const done = logged.find(a => a.name === o.name);
+      return `<div class="app-plan-row"><span class="app-plan-ico" aria-hidden="true">${EBIcons.move}</span>
+        <span class="app-plan-text"><b>${o.mins} min ${esc(o.name.toLowerCase())}</b><small>About ${done ? done.cal : o.kcal} cal</small></span>
+        <button type="button" class="app-opt-btn${done ? ' done' : ''}" data-log-opt="${o.kind}" ${done ? 'disabled' : ''}>${done ? 'Logged' : 'Log'}</button></div>`; }).join('');
+    const isToday = ds === dateToStr(new Date());
+    return `<section class="app-listcard fit-today"${info ? ` style="${phVars(info.phase)}"` : ''}>
+      <div class="app-list-head"><h2>${isToday ? 'Today' : fmtDay(new Date(ds + 'T00:00'))}</h2></div>
+      <p class="fit-why">${info ? '<i class="cycle-dot"></i>' : ''}${esc(sg.why)}</p>
+      <div class="app-list-outer"><div class="app-list-inner">${rows}</div></div>
+    </section>`;
+  }
   function renderFitnessPage() {
     const page = $('pageFitness'); if (!page) return;
+    const td = page.querySelector('.app-fit-today'); if (td) td.innerHTML = fitTodayHTML();
     const chs = page.querySelector('.app-fit-challenges');
     if (chs && window.EBChallenges) chs.innerHTML = EBChallenges.cardHTML();
     const h = page.querySelector('.app-fit-health'); if (h) h.innerHTML = healthHTML();
@@ -1275,10 +1297,10 @@
     // Menstruation
     const cyc = mk('pageCycle');
     cyc.innerHTML = `<header class="app-head"><div class="app-head-row"><h1>Menstruation</h1></div></header>
-      <div class="app-shared"></div><div class="app-cycle-insight"></div><div class="app-cycle-body"></div>`;
-    // "PMS week done" lives with the cycle, at the top of the Menstruation sheet.
-    cyc.querySelector('.app-cycle-body').before($('survivalBadgeSection'));
-    cyc.querySelector('.app-cycle-insight').appendChild($('insightSection'));
+      <div class="app-shared"></div><div class="app-cycle-body"></div>`;
+    // "PMS week done" badge and the weekly insight are off for now (user's decision, Phase 1).
+    // Parked, not deleted, so they can come back.
+    park.appendChild($('survivalBadgeSection')); park.appendChild($('insightSection'));
 
     // Nutrition (food)
     const food = mk('pageFood');
@@ -1293,10 +1315,13 @@
     // with the line explaining why it's on. Everything below follows it.
     // The switch and the day's numbers share one grey block: the mode, and what it does to the day.
     const modeCard = document.createElement('div'); modeCard.className = 'app-modecard';
-    modeCard.appendChild($('modeToggleBar'));
+    park.appendChild($('modeToggleBar'));   // the phase picks the plan; "Preview PMS plan" replaces the switch
     modeCard.appendChild($('tracker'));
+    if ($('modeNote')) food.appendChild($('modeNote'));   // one line: why today's plan is what it is
     food.appendChild(modeCard);
-    if ($('modeNote')) food.appendChild($('modeNote'));
+    const dmBox = document.createElement('div'); dmBox.id = 'dayModeBox'; dmBox.className = 'app-dm-box';
+    const fTools = document.createElement('div'); fTools.className = 'app-head-tools'; fTools.appendChild(dmBox);
+    foodHead.firstChild.appendChild(fTools);
     home.appendChild($('weeklyTrackerSection'));   // the week card lives on Home only
     food.appendChild($('cravingWrap'));
     // The craving finder reads as its own thing, not a second search bar.
@@ -1315,21 +1340,24 @@
       park.appendChild(extras);
       const tiles = document.createElement('div'); tiles.className = 'app-tiles';
       tiles.innerHTML = `
-        <button type="button" class="app-tile" data-sheet="bedside"><span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M10 8h4M10 16h4"/></svg></span><b>Bedside Snack Drawer</b><span>What’s stocked</span></button>
-        <button type="button" class="app-tile" data-sheet="prep"><span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v3H8zM7 6h10a1 1 0 011 1v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7a1 1 0 011-1zM6 11h12"/></svg></span><b>Meal Prep Jars</b><span>3 recipes · every 3–4 days</span></button>`;
+        <button type="button" class="app-tile" data-sheet="bedside"><span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M10 8h4M10 16h4"/></svg></span><b>Snack drawer</b><span>What’s stocked</span></button>
+        <button type="button" class="app-tile" data-sheet="prep"><span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v3H8zM7 6h10a1 1 0 011 1v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7a1 1 0 011-1zM6 11h12"/></svg></span><b>Meal prep</b><span>3 jars</span></button>`;
       food.appendChild(tiles);
     }
     // Groceries: To buy + Stocked. Shown on every kind of day, so it sits apart from the tiles.
     const groc = document.createElement('button');
-    groc.type = 'button'; groc.className = 'app-card app-grocery'; groc.dataset.grocery = '';
+    groc.type = 'button'; groc.className = 'app-tile app-grocery'; groc.dataset.grocery = '';
     const paintGroc = () => {
       const c = window.EBGrocery ? EBGrocery.counts() : { buy: 0, stock: 0 };
       groc.innerHTML = `<span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 002 1.6h7.6a2 2 0 002-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span>
-        <span class="app-grocery-t"><b>Groceries</b><span>${c.buy ? `${c.buy} to buy` : 'Nothing to buy'} · ${c.stock} stocked</span></span><i aria-hidden="true">›</i>`;
+        <b>Groceries</b><span>${c.buy ? `${c.buy} to buy` : `${c.stock} stocked`}</span>`;
     };
     paintGroc(); setTimeout(paintGroc, 0); window.addEventListener('eb:grocery', paintGroc); window.addEventListener('eb:synced', paintGroc);
     groc.addEventListener('click', () => window.EBGrocery && EBGrocery.open());
-    food.insertBefore(groc, food.querySelector('.app-tiles') || null);
+    const kitchen = document.createElement('section'); kitchen.className = 'app-listcard app-kitchen';
+    kitchen.innerHTML = '<div class="app-list-head"><h2>Kitchen</h2></div>';
+    const kRow = food.querySelector('.app-tiles') || document.createElement('div'); kRow.className = 'app-kitchen-row';
+    kRow.prepend(groc); kitchen.appendChild(kRow); food.appendChild(kitchen);
     const searchBar = document.createElement('button');
     searchBar.type = 'button'; searchBar.className = 'app-food-search'; searchBar.dataset.foodSearch = '';
     searchBar.innerHTML = `${TAB_ICONS.search}<span>Search food to log</span>`;
@@ -1375,7 +1403,9 @@
         const ch = document.createElement('div'); ch.className = 'app-fit-challenges';
         const hl = document.createElement('div'); hl.className = 'app-fit-health';
         const bn = document.createElement('div'); bn.className = 'app-fit-burned';
-        activityGroup.before(ch); ch.after(bn); activityGroup.after(hl);   // Apple Health right under Log a workout
+        const td = document.createElement('div'); td.className = 'app-fit-today';
+        // Today for your phase → burned (from Apple Health) → connect Health → log → goals → challenges last.
+        activityGroup.before(td); td.after(bn); bn.after(hl); goals.after(ch);
       }
     }
 
@@ -1484,6 +1514,7 @@
   const HIDE_KEY = 'eb_hidden_slots', HIDEABLE = ['wakeup', 'coffee', 'protein'];
   const hiddenSlots = () => { try { return JSON.parse(localStorage.getItem(HIDE_KEY)) || []; } catch { return []; } };
   const setHidden = a => { try { localStorage.setItem(HIDE_KEY, JSON.stringify(a)); } catch {} };
+  const openPersonal = {};   // { date: [slot ids] } personal slots she opened for that day (not stored)
   // Pre-brekkie: its own page to delete items, add her own, or hide the card.
   function preBrekkiePage() {
     const pg = document.createElement('div'); pg.className = 'fl-page pb-page'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Pre-brekkie');
@@ -1573,7 +1604,10 @@
     const view = window.EBDayMode ? EBDayMode.modeFor(ds) : 'plan', onlyLogged = view !== 'plan';
     const logged = id => Array.isArray(log[id]) ? log[id] : log[id] ? [log[id]] : [];
     const hasItems = s => s.fixed ? getWakeupItems(ds).length > 0 || logged(s.id).length > 0 : logged(s.id).length > 0;
-    const slots = all.filter(s => !hidden.includes(s.id) && (!onlyLogged || hasItems(s)));
+    // Personal slots (Pre-brekkie, Coffee, Protein shake) only show on a day they hold something,
+    // or after she taps "+ Coffee" etc. for that day. Breakfast, Lunch, Snack and Dinner always show.
+    const personalOn = s => !HIDEABLE.includes(s.id) || hasItems(s) || (openPersonal[ds] || []).includes(s.id);
+    const slots = all.filter(s => !hidden.includes(s.id) && (!onlyLogged || hasItems(s)) && personalOn(s));
     const html = slots.map(slot => {
       const edit = HIDEABLE.includes(slot.id) ? `<button type="button" class="ml-slot-edit" data-ml-slotedit="${slot.id}" aria-label="Edit ${esc(slot.name)}">Edit</button>` : '';
       // Chip shows the meal name only (no time). The regulars show Edit instead of a calorie number.
@@ -1635,8 +1669,8 @@
     // "Craving something?" lives under Coffee on plan days: lift it out before
     // the list is redrawn so it isn't thrown away, then put it back.
     const crave = $('craveLink'); if (crave && el.contains(crave)) el.after(crave);
-    const back = all.filter(s => hidden.includes(s.id));
-    const hiddenRow = back.length ? `<p class="ml-hidden">Hidden ${back.map(s => `<button type="button" data-ml-unhide="${s.id}">+ ${esc(s.name)}</button>`).join('')}</p>` : '';
+    const back = all.filter(s => hidden.includes(s.id) || !personalOn(s));
+    const hiddenRow = back.length ? `<p class="ml-hidden">Add ${back.map(s => `<button type="button" data-ml-unhide="${s.id}">+ ${esc(s.name)}</button>`).join('')}</p>` : '';
     const empty = view === 'log' && !html ? `<p class="app-log-empty">Nothing logged yet. Search above and your meals show up here.</p>` : '';
     // Log days: where the numbers come from, under the meals.
     const note = view === 'log' ? `<p class="app-muted small fl-note">All numbers are estimates from USDA FoodData Central, IFCT 2017 (National Institute of Nutrition), Open Food Facts or typical home recipes. General guidance, not medical advice.</p>` : '';
@@ -1795,9 +1829,7 @@
     const evening = ds !== dateToStr(new Date()) || new Date().getHours() >= 18;
     if (!tagged.length) {
       if (inWrap) return '';
-      if (!evening || today.length < 2) return '';
-      return `<div class="ml-review ml-review-empty"><p class="ml-head"><span>Today’s review</span></p>
-        <p>Tap a food above and mark it <b>Worth it</b> or <b>Skip</b>. Your review shows up here.</p></div>`;
+      return '';   // shows once at least one food is marked Worth it or Skip
     }
     const skip = tagged.filter(x => x.m.tag === 'skip');
     const skipCal = Math.round(skip.reduce((a, x) => a + (+x.m.cal || 0), 0));
@@ -1844,7 +1876,12 @@
     if (d.mlInfo) return mealInfo(d.mlInfo);
     if (d.mlEdit) { const [sid, i] = d.mlEdit.split(':'); return editSheet(sid, +i); }
     if (d.mlSlotedit) return slotEdit(d.mlSlotedit);
-    if (d.mlUnhide) { setHidden(hiddenSlots().filter(x => x !== d.mlUnhide)); return mealList(); }
+    if (d.mlUnhide) {
+      setHidden(hiddenSlots().filter(x => x !== d.mlUnhide));
+      let ds2; try { ds2 = selectedDateStr(); } catch {}
+      if (ds2) openPersonal[ds2] = [...new Set([...(openPersonal[ds2] || []), d.mlUnhide])];   // this day only, not saved
+      return mealList();
+    }
     if (d.mlMore) { mlOpen.has(d.mlMore) ? mlOpen.delete(d.mlMore) : mlOpen.add(d.mlMore); return mealList(); }
     if (d.mlRestore) return restoreDefault(d.mlRestore, ds);
     if (d.mlAdd) return window.EBFoodLog ? EBFoodLog.focusSearch(d.mlAdd) : null;
@@ -2711,7 +2748,7 @@
       ...(d.cravings || []).map(v => 'Craving ' + nm(CRAVINGS, v).toLowerCase()),
     ];
   }
-  window.EBApp = { go, suggest, energyFor, seedDummy, loggedChips };
+  window.EBApp = { go, suggest, energyFor, seedDummy, loggedChips, phaseOf };
   // Fresh data from the cloud (sync.js): redraw everything in place, no reload.
   document.addEventListener('eb:synced', () => {
     ['renderCycleCalendar', 'renderSlotSection', 'renderTracker', 'renderWeeklyTracker', 'renderActivity', 'renderTabs']

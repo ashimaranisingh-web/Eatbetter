@@ -305,6 +305,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && searchOpen && !$('flSheet')) { closeSearch(); paint(); } });
   function paint() {
     const page = $('pageFood'); if (!page) return;
+    paintPicker();   // Plan / Log / Guide for this day, in the Nutrition header
     if (!$('dayModeSearch')) {
       const body = document.createElement('div'); body.id = 'dayModeBody';
       const search = document.createElement('div'); search.id = 'dayModeSearch';
