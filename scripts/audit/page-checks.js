@@ -162,7 +162,7 @@
 
       // Round or pill buttons (chips, the tab bar, radio buttons and dots may be round)
       const isBtn = tag === 'button' || e.getAttribute('role') === 'button' || /\b(eb-btn|app-opt-btn)\b/.test(e.className || '');
-      const roundOk = /chip|status|tabbar|radio|dot|eb-seg|hc-play|unit|ml-hidden/.test((e.className || '') + ' ' + (par && par.className || '')) || inTabbar(e) || e.getAttribute('role') === 'radio';
+      const roundOk = /chip|status|tabbar|radio|dot|eb-seg|hc-play|unit|ml-hidden|switch/.test((e.className || '') + ' ' + (par && par.className || '')) || inTabbar(e) || e.getAttribute('role') === 'radio';
       if (isBtn && !roundOk && r.height > 16 && px(s.borderTopLeftRadius) >= r.height / 2 - 1 && (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || px(s.borderTopWidth)))
         add('Round or pill button', 'Wrong', e, `corner ${s.borderTopLeftRadius} on a ${Math.round(r.height)}px button`);
 

@@ -132,7 +132,9 @@ async function settle(page) {
     let last = snap(), still = 0;
     for (let t = 0; t < 8000 && still < 600; t += 200) {
       await new Promise(r => setTimeout(r, 200));
-      const now = snap(); still = now === last ? still + 200 : 0; last = now;
+      // Fades and moves that have an end (a cross-fade, a sheet sliding up). Endless ones, like a spinner, don't count.
+      const moving = document.getAnimations().some(an => an.playState === 'running' && isFinite(an.effect?.getComputedTiming().endTime));
+      const now = snap(); still = now === last && !moving ? still + 200 : 0; last = now;
     }
   });
 }
@@ -150,7 +152,7 @@ async function checkScreen(page, ctx, screenId, screenName, phase, results, { sc
   // Scroll to the very end and look again: what's hidden behind the tab bar, what only appears lower down.
   // Every area that scrolls (the page, a sheet, a page opened on top), not a fixed list of names.
   await page.evaluate(() => { scrollTo(0, 1e6); document.querySelectorAll('*').forEach(e => { if (e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop = 1e6; }); });
-  await sleep(300);
+  await settle(page);
   await page.screenshot({ path: join(SHOTS, `${tag}-end.png`) });
   add(await page.evaluate(() => window.__menufiAudit()), 'end');
   add(await page.evaluate(() => window.__menufiBehindTabbar()), 'end');

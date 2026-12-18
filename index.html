@@ -99,7 +99,7 @@
   @layer l0_0_1_0 { :where(.activity-input) { padding: var(--s-2) var(--s-3); font-size: var(--t-small); background: var(--c-raised); border: 0.5px solid var(--c-line); border-radius: var(--r-small); color: var(--c-ink); font-family: inherit; outline: none; transition: border-color 0.15s; } }
   @layer l0_0_2_0 { :where(.activity-input:focus) { border-color: var(--c-line-strong); } }
   @layer l0_0_1_1 { :where(.activity-input)::placeholder { color: var(--c-ink-2); } }
-  @layer l0_0_1_0 { :where(.activity-add-btn) { padding: var(--s-2) var(--s-4); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-ink); color: var(--c-ink); border: none; border-radius: var(--r-small); cursor: pointer; font-family: inherit; transition: opacity 0.15s; } }
+  @layer l0_0_1_0 { :where(.activity-add-btn) { padding: var(--s-2) var(--s-4); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: none; border-radius: var(--r-small); cursor: pointer; font-family: inherit; transition: opacity 0.15s; } }
   @layer l0_0_2_0 { :where(.activity-add-btn:hover) { opacity: 0.9; } }
   
 
@@ -206,9 +206,9 @@
   @layer l0_0_1_0 { :where(.skip-items) { display: flex; flex-wrap: wrap; gap: var(--s-2); } }
   @layer l0_0_1_0 { :where(.skip-item) { font-size: var(--t-small); padding: var(--s-1) var(--s-3); border-radius: var(--r-card); border: 1px solid var(--c-line-strong); background: var(--c-card); color: var(--c-ink-2); cursor: pointer; transition: all 0.15s; user-select: none; display: inline-flex; align-items: center; gap: var(--s-1); } }
   @layer l0_0_2_0 { :where(.skip-item .item-cal) { font-size: var(--t-tiny); color: var(--c-ink-2); font-weight: var(--w-regular); } }
-  @layer l0_0_2_0 { :where(.skip-item.skipped) { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-ink); text-decoration: line-through; opacity: 0.85; } }
+  @layer l0_0_2_0 { :where(.skip-item.skipped) { background: var(--c-btn-primary); border-color: var(--c-ink); color: var(--c-btn-primary-text); text-decoration: line-through; opacity: 0.85; } }
   @layer l0_0_3_0 { :where(.skip-item.skipped .item-cal) { color: var(--c-ink-2); } }
-  @layer l0_0_1_0 { :where(.skip-done-btn) { margin-top: var(--s-2); width: 100%; padding: var(--s-2); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-ink); color: var(--c-ink); border: none; border-radius: var(--r-small); cursor: pointer; font-family: inherit; } }
+  @layer l0_0_1_0 { :where(.skip-done-btn) { margin-top: var(--s-2); width: 100%; padding: var(--s-2); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: none; border-radius: var(--r-small); cursor: pointer; font-family: inherit; } }
   @layer l0_0_1_0 { :where(.partial-badge) { font-size: var(--t-tiny); color: var(--c-ink); font-weight: var(--w-regular); margin-top: var(--s-1); } }
   
 
@@ -319,7 +319,7 @@
 
   @layer l0_0_1_0 { :where(.modal-actions) { display: flex; gap: var(--s-2); margin-top: var(--s-1); } }
   @layer l0_0_1_0 { :where(.modal-cancel) { flex: 1; padding: var(--s-3); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-raised); color: var(--c-ink-2); border: none; border-radius: var(--r-inner); cursor: pointer; font-family: inherit; } }
-  @layer l0_0_1_0 { :where(.modal-save) { flex: 2; padding: var(--s-3); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-ink); color: var(--c-ink); border: none; border-radius: var(--r-inner); cursor: pointer; font-family: inherit; transition: opacity 0.15s; } }
+  @layer l0_0_1_0 { :where(.modal-save) { flex: 2; padding: var(--s-3); font-size: var(--t-small); font-weight: var(--w-regular); background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: none; border-radius: var(--r-inner); cursor: pointer; font-family: inherit; transition: opacity 0.15s; } }
   @layer l0_0_2_0 { :where(.modal-save:disabled) { opacity: 0.5; cursor: not-allowed; } }
   
 
@@ -344,7 +344,7 @@
   @layer l0_0_1_1 { :where(.cycle-setup p) { font-size: var(--t-small); color: var(--c-ink-2); margin-bottom: var(--s-3); } }
   @layer l0_0_1_0 { :where(.cycle-setup-row) { display: flex; gap: var(--s-2); align-items: center; justify-content: center; } }
   @layer l0_0_2_1 { :where(.cycle-setup input[type="date"]) { font-size: var(--t-small); padding: var(--s-2) var(--s-3); border: 1px solid var(--c-line-strong); border-radius: var(--r-small); background: var(--c-card); color: var(--c-ink); font-family: inherit; } }
-  @layer l0_0_1_0 { :where(.cycle-setup-btn) { font-size: var(--t-small); font-weight: var(--w-regular); padding: var(--s-2) var(--s-4); border: none; border-radius: var(--r-small); background: var(--c-ink); color: var(--c-ink); cursor: pointer; font-family: inherit; } }
+  @layer l0_0_1_0 { :where(.cycle-setup-btn) { font-size: var(--t-small); font-weight: var(--w-regular); padding: var(--s-2) var(--s-4); border: none; border-radius: var(--r-small); background: var(--c-btn-primary); color: var(--c-btn-primary-text); cursor: pointer; font-family: inherit; } }
   @layer l0_0_1_0 { :where(.cycle-calendar-wrap) { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: var(--r-inner); container-type: inline-size; scroll-snap-type: x mandatory; } }
   @layer l0_0_1_1 { :where(.cycle-calendar-wrap)::-webkit-scrollbar { display: none; } }
   @layer l0_0_1_0 { :where(.cycle-calendar) { display: flex; gap: 0; padding: var(--s-3) 0; min-width: max-content; } }
@@ -464,8 +464,8 @@
   @layer l0_0_1_0 { :where(.talk-quick-label) { font-size: var(--t-tiny); font-weight: var(--w-medium); text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-ink-2); margin-bottom: var(--s-3); } }
   @layer l0_0_1_0 { :where(.talk-quick-btns) { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); } }
   @layer l0_0_1_0 { :where(.talk-quick-btn) { padding: var(--s-2) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--c-line-strong); background: var(--c-raised); font-size: var(--t-small); font-family: inherit; cursor: pointer; color: var(--c-ink); } }
-  @layer l0_0_2_0 { :where(.talk-quick-btn.selected) { background: var(--c-ink); color: var(--c-ink); border-color: var(--c-ink); } }
-  @layer l0_0_1_0 { :where(.talk-open-claude) { width: 100%; padding: var(--s-4); border-radius: var(--r-inner); border: none; background: var(--c-ink); color: var(--c-ink); font-size: var(--t-small); font-weight: var(--w-medium); font-family: inherit; cursor: pointer; margin-top: var(--s-1); } }
+  @layer l0_0_2_0 { :where(.talk-quick-btn.selected) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border-color: var(--c-ink); } }
+  @layer l0_0_1_0 { :where(.talk-open-claude) { width: 100%; padding: var(--s-4); border-radius: var(--r-inner); border: none; background: var(--c-btn-primary); color: var(--c-btn-primary-text); font-size: var(--t-small); font-weight: var(--w-medium); font-family: inherit; cursor: pointer; margin-top: var(--s-1); } }
   @layer l0_0_1_0 { :where(.talk-cancel) { width: 100%; padding: var(--s-3); border-radius: var(--r-inner); border: none; background: var(--c-raised); color: var(--c-ink-2); font-size: var(--t-small); font-family: inherit; cursor: pointer; margin-top: var(--s-2); } }
 
   /* ── PMS Survival Badge ── */
@@ -489,7 +489,7 @@
   @layer l0_0_1_0 { :where(.craving-input) { flex: 1; padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); border: 1.5px solid var(--c-line-strong); background: var(--c-raised); color: var(--c-ink); font-size: var(--t-small); font-family: inherit; outline: none; } }
   @layer l0_0_2_0 { :where(.craving-input:focus) { border-color: var(--c-ink); background: var(--c-card); } }
   @layer l0_0_1_1 { :where(.craving-input)::placeholder { color: var(--c-ink-2); } }
-  @layer l0_0_1_0 { :where(.craving-btn) { padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); border: none; background: var(--c-ink); color: var(--c-ink); font-size: var(--t-body); font-weight: var(--w-medium); cursor: pointer; font-family: inherit; flex-shrink: 0; } }
+  @layer l0_0_1_0 { :where(.craving-btn) { padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); border: none; background: var(--c-btn-primary); color: var(--c-btn-primary-text); font-size: var(--t-body); font-weight: var(--w-medium); cursor: pointer; font-family: inherit; flex-shrink: 0; } }
   @layer l0_0_1_0 { :where(.craving-result) { margin-top: var(--s-3); background: var(--c-card); border-radius: var(--r-inner); overflow: hidden; } }
   @layer l0_0_1_0 { :where(.craving-result-label) { font-size: var(--t-tiny); font-weight: var(--w-medium); text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-ink-2); padding: var(--s-3) var(--s-4) var(--s-2); } }
   @layer l0_0_1_0 { :where(.craving-option-top) { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-2); margin-bottom: var(--s-1); } }
@@ -586,7 +586,7 @@
   /* ── Custom-meal slot picker ── */
   @layer l0_0_1_0 { :where(.slot-picker) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-bottom: var(--s-4); } }
   @layer l0_0_1_0 { :where(.slot-chip) { padding: var(--s-3) var(--s-3); border-radius: var(--r-inner); border: 1px solid var(--c-line-strong); background: var(--c-raised); color: var(--c-ink); font-family: inherit; font-size: var(--t-small); font-weight: var(--w-regular); cursor: pointer; transition: all 0.15s; } }
-  @layer l0_0_2_0 { :where(.slot-chip.selected) { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-ink); } }
+  @layer l0_0_2_0 { :where(.slot-chip.selected) { background: var(--c-btn-primary); border-color: var(--c-ink); color: var(--c-btn-primary-text); } }
 
   /* ── Wake-up multi-select ── */
   @layer l0_0_1_0 { :where(.wake-list) { display: flex; flex-direction: column; padding: 0 var(--s-4) var(--s-3); } }

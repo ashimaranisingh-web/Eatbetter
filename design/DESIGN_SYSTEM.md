@@ -10,6 +10,8 @@ Black cards on black with hairline borders. Grey labels sit above white values. 
 
 Secondary text is always plain grey. Never tint it with a phase colour.
 
+**Filled white controls:** a control filled white always uses the pair `--c-btn-primary` (fill) and `--c-btn-primary-text` (text, icon or knob). Never `--c-ink` for both: `--c-ink` is white, so text drawn with it disappears. A switch that's on: white track `--c-btn-primary`, dark knob `--c-btn-primary-text`; off: `--c-raised` track, white knob.
+
 **Phase colours (signals only):** `--ph-period`, `--ph-follicular`, `--ph-ovulation`, `--ph-pms` (each with `-rgb` and a lighter `-core`). `design/cycle-theme.js` points `--ph-now` at today's phase (or the picked day's).
 Use them only for: the week-strip dots and the dot next to a phase name; the phase status pill outline (`--pill-line-alpha`) and fill (`--pill-fill-alpha`); the glowing bottom edge of a card; the glow at the top of the four main tabs (`--glow`). Never for body text, card fills, buttons, large areas or icons. A phase colour always sits next to the phase's name. One message, one colour.
 
@@ -37,7 +39,7 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
 ## 4. Shape and spacing
-**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines. Borders, not shadows. Spacing rules are in §12.
+**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), switches (track `--r-pill`, knob `--r-dot`, the iOS standard), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines. Borders, not shadows. Spacing rules are in §12.
 
 ## 5. Components (design/system.css)
 - **Phase card:** dot + phase name, status pill on the right; advice sentence; one hairline; three facts (label `--t-tiny` `--c-ink-3` above value `--t-small` white, no column lines); glowing bottom edge (`.app-glow-edge`, `--edge-*`).
@@ -80,7 +82,7 @@ The standard for every chart in the app.
 | Axis labels | `--t-tiny` `--c-ink-2`; the current value `--t-tiny` `--w-medium` `--c-ink` |
 | Series picker | Chips above the chart, each with a 6px dot in its series colour. Unselected: `--c-glass` / `--c-ink-2`. Selected: its colour at 18% / its colour. Several can be selected |
 
-**Hormone colours are data only:** lines, dots and chip dots. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
+**Hormone colours are data only:** lines, dots and chip dots. Anything about one hormone (a legend entry, its section on Hormones explained, its small charts) uses that hormone's own `--c-hormone-*`, never `--ph-now`. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
 Text in a chart uses only `--c-ink` and `--c-ink-2`.
 
 ## 12. Spacing
@@ -96,7 +98,7 @@ Space comes from the parent, never the child. Components have no outer margins: 
 | `--s-6` | 32 | rarely |
 | `--s-7` | 40 | bottom of onboarding and the splash |
 
-- **Page:** one stack, 16 between blocks. An empty holder is hidden so it can't double a gap.
+- **Page:** one stack, 16 between blocks. A section (title + card) is a block, so sections are 16 apart too, not 24. An empty holder is hidden so it can't double a gap.
 - **Header band:** title row, headline and week strip, 8 apart; nothing extra under the days.
 - **Cards:** 16 padding, 12 between parts. A hairline divider adds no space of its own.
 - **Lists:** rows 12 top and bottom (16 at the sides when the list has no padding of its own), at least `--tap-min` tall, a hairline between rows, never after the last. Title to its grey line 4.

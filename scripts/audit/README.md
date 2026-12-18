@@ -14,7 +14,7 @@ Nothing leaves this computer: the app is served locally and every request to ano
 | Check | Where | What counts as a problem |
 |---|---|---|
 | Raw values | code (`static.mjs`) | a colour, size, weight, spacing, corner or shadow written outside `design/tokens.css`; a spacing token off the scale |
-| Rules | code + screen | weight above 500, text above 20px (numbers allowed), margins on components, shadows for depth, round buttons (chips, status pills, tab bar, dots and radios may be round), icons in a circle or box, spacing off 4/8/12/16/24/32/40 |
+| Rules | code + screen | weight above 500, text above 20px (numbers allowed), margins on components, shadows for depth, round buttons (chips, status pills, tab bar, dots, radios and switches may be round), icons in a circle or box, spacing off 4/8/12/16/24/32/40 |
 | Layout | screen (`page-checks.js`) | text cut off, text overlapping, wider than the screen, tap targets under 44 × 44, text still under the tab bar when scrolled to the end |
 | Double spacing | screen | a margin added on top of the parent's padding or gap |
 | Accessibility | screen (axe-core) | contrast below 4.5:1, icon buttons without a label, images without a name |
