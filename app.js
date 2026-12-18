@@ -1128,7 +1128,7 @@
         <div class="app-stats3">
           <div><span>Burned</span><b>${burned.toLocaleString()}</b></div>
           <div><span>Steps</span><b>${steps}</b></div>
-          <div><span>Goal this week</span><b>${goal ? `${count} of ${goalMin(goal, ds)} ${GOAL_WORD[key]}` : '–'}</b></div>
+          <div><span>Goal this week</span><b>${goal ? (lo => `${count} of ${lo === goal.max ? lo : `${lo}–${goal.max}`} ${GOAL_WORD[key]}`)(goalMin(goal, ds)) : '–'}</b></div>
         </div>
         ${done ? '' : `<div class="fit-alt">${lighter ? '<button type="button" class="app-link-btn" data-fit-alt="lighter">Lighter option</button>' : ''}${opts.length > 1 ? '<button type="button" class="app-link-btn" data-fit-alt="different">Different workout</button>' : ''}</div>`}
       </div>

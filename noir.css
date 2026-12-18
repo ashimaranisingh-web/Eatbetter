@@ -1109,7 +1109,7 @@
 @layer l0_0_1_1 { :where(.hc-days span) { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; } }
 @layer l0_0_1_0 { :where(.hc-today) { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; } }
 @layer l0_0_1_0 { :where(.hc-today) { font-weight: var(--w-medium); color: var(--c-ink); } }
-@layer l0_0_1_0 { :where(.hc-slider) { display: block; width: 100%; height: var(--tap-min); margin: 0; accent-color: var(--ph-now); } }
+@layer l0_0_1_0 { :where(.hc-slider) { display: block; width: 100%; height: var(--tap-min); margin: 0; accent-color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.hc-dayline) { margin: var(--s-4) 0 0; font-size: var(--t-body); font-weight: var(--w-medium); line-height: var(--lh-body); color: var(--c-ink); } }
 @layer l0_0_2_0 { :where(.hc-slider + .hc-dayline) { margin-top: var(--s-2); } }
 @layer l0_0_1_0 { :where(.hc-desc) { margin: var(--s-1) 0 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); } }
