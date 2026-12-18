@@ -187,6 +187,29 @@
       if (/\b(app-card|app-list-outer|eb-card)\b/.test(e.className || '') && !e.innerText.trim() && !e.querySelector('svg, img, canvas, input')) add('Empty box', 'Wrong', e, 'a card with nothing in it');
     }
 
+    // Box inside a box: a container with its own fill or outline, inside another one, at least half its width.
+    // Small controls (checkbox, radio, switch, chip, button, dot, bar) aren't boxes; the page, a sheet and setup are surfaces.
+    const SURFACE = '.app-page, .app-sheet, .eb-cal, .ob, .app-subpage, .hzi-page, .app-sheet-overlay, .eb-cal-overlay, body, html';
+    const CONTROL = 'button, [role="button"], [role="checkbox"], [role="radio"], [role="switch"], input[type="checkbox"], input[type="radio"], input[type="range"], .eb-chip, [class*="chip"], [class*="pill"], [class*="dot"], [class*="tick"], [class*="check"], [class*="bar"], [class*="track"], svg, i';
+    const isBox = el => {
+      if (el.matches(SURFACE) || el.matches('input[type="range"]') || el.closest(CONTROL) && !el.matches('input, textarea, select')) return false;
+      const st = getComputedStyle(el), r = el.getBoundingClientRect(); if (r.width < 48 || r.height < 28) return false;
+      const lines = ['Top', 'Right', 'Bottom', 'Left'].filter(sd => px(st[`border${sd}Width`]) > 0 && st[`border${sd}Style`] !== 'none' && rgb(st[`border${sd}Color`])[3] > 0.05).length;
+      const ring = /\b0px 0px 0px [\d.]+px/.test(st.boxShadow) && !/inset/.test(st.boxShadow);   // an outline drawn as a shadow
+      const fill = rgb(st.backgroundColor); if (lines === 4 || ring) return true;
+      if (fill[3] < 0.03) return false;
+      const under = el.parentElement ? behind(el.parentElement) : [0, 0, 0], mine = over(fill, under);
+      return Math.abs(mine[0] - under[0]) + Math.abs(mine[1] - under[1]) + Math.abs(mine[2] - under[2]) > 6;   // visibly different from what's behind
+    };
+    for (const e of all) {
+      if (!isBox(e)) continue;
+      for (let p = e.parentElement; p && !p.matches(SURFACE); p = p.parentElement) {
+        if (!vis(p) || !isBox(p)) continue;
+        if (e.getBoundingClientRect().width >= p.getBoundingClientRect().width * 0.5) add('Box inside a box', 'Wrong', e, `inside ${label(p).replace(/ “.*”$/, '')}`);
+        break;
+      }
+    }
+
     // Overlapping text (two pieces of text drawn on top of each other)
     const leaves = all.filter(e => ownText(e) && !inTabbar(e) && getComputedStyle(e).position !== 'fixed');
     for (let i = 0; i < leaves.length; i++) for (let j = i + 1; j < leaves.length; j++) {

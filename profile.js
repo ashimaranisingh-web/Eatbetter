@@ -123,7 +123,7 @@
         <div class="pf-track" role="radiogroup" aria-label="How you track food">${EBDayMode.MODES.map(m => {
           const on = EBDayMode.currentMode() === m.v;
           return `<button type="button" class="pf-track-opt${on ? ' on' : ''}" data-track-mode="${m.v}" role="radio" aria-checked="${on}">
-            <i aria-hidden="true"></i><span><b>${m.t}</b><small>${m.line}</small></span></button>`;
+            <span><b>${m.t}</b><small>${m.line}</small></span><i class="eb-radio" aria-hidden="true"></i></button>`;
         }).join('')}</div>` : ''}
 
         ${window.EBHealth && EBHealth.native ? `

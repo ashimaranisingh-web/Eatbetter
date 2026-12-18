@@ -406,6 +406,24 @@
 /* Shapes: the tab bar and its active tab are fully round (the one exception for navigation) */
 :where(html body .eb-tabbar, html body .eb-tabbar-pill, html body .eb-tabbar-pill button) { border-radius: var(--r-tabbar); }
 
+/* ── Radio: the one "pick one" control (Plan/Log/Guide in Profile, Nutrition and setup; every setup pick-one).
+   Round, the checkbox's size and line; selected = white fill with a dark dot, the filled-white pair. */
+:where(.eb-radio) { width: var(--check); height: var(--check); flex: none; display: grid; place-items: center; box-sizing: border-box; border-radius: var(--r-dot); border: var(--check-line) solid var(--c-line-strong); background: none; }
+:where(.eb-radio)::after { content: ''; width: var(--dot); height: var(--dot); border-radius: var(--r-dot); }
+:where(.on > .eb-radio, [aria-checked="true"] > .eb-radio, [aria-selected="true"] > .eb-radio) { background: var(--c-btn-primary); border-color: var(--c-btn-primary); }
+:where(.on > .eb-radio, [aria-checked="true"] > .eb-radio, [aria-selected="true"] > .eb-radio)::after { background: var(--c-btn-primary-text); }
+:where(#dayModeBox .app-dm-opt.on) { background: none; }
+:where(.pf-track-opt) { align-items: center; }
+:where(.pf-track-opt > span, #dayModeBox .app-dm-opt > span) { flex: 1; }   /* the radio shows the choice; no filled row */
+
+/* ── One box, never a box inside a box (audit #4) ── */
+:where(.ob.pf .pf-inline) { background: none; border: 0; box-shadow: none; padding: 0; min-height: var(--tap-min); }   /* a settings value: plain text in its row */
+:where(.goals-list) { display: grid; gap: 0; margin: 0; padding: 0; background: var(--c-card); border-radius: var(--r-card); overflow: hidden; }
+:where(.goal-edit) { background: none; border-radius: 0; padding: var(--s-3) var(--s-4); border-top: var(--line) solid var(--c-line); }
+:where(.goal-edit:first-child) { border-top: 0; }
+:where(.ch-sheet-body .ch-field) { padding: 0; background: none; border-radius: 0; }   /* label above its field, straight on the sheet */
+:where(.ob-num .eb-stepper) { background: none; border: 0; box-shadow: none; }   /* the number card is the box; − and + are the controls */
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

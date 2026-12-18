@@ -85,8 +85,6 @@
 @layer l0_0_1_0 { :where(.eb-row-text) { flex: 1; display: grid; gap: var(--s-1); min-width: 0; } }
 @layer l0_0_1_0 { :where(.eb-row-title) { font-size: var(--t-body); font-weight: var(--w-regular); } }
 @layer l0_0_1_0 { :where(.eb-row-desc) { font-size: var(--t-small); color: var(--c-ink-2); } }
-@layer l0_0_1_0 { :where(.eb-radio) { width: 22px; height: 22px; border-radius: var(--r-small); border: 1.5px solid var(--c-line-strong); flex-shrink: 0; } }
-@layer l0_0_3_0 { :where(.eb-row.on .eb-radio) { border: 7px solid var(--c-ink); } }
 
 @layer l0_0_1_0 { :where(.eb-pair) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); } }
 @layer l0_0_1_0 { :where(.eb-num) { position: relative; } }
@@ -531,7 +529,6 @@
 @layer l0_0_2_0 { :where(.as-msg.me) { background: var(--c-ink); } }
 @layer l0_0_1_2 { :where(.eb-tabbar-pill button b) { color: var(--c-ink); font-weight: var(--w-medium); } }
 @layer l0_0_2_0 { :where(.app-ico.black) { background: linear-gradient(145deg, var(--c-raised), var(--c-card)); } }
-@layer l0_0_3_0 { :where(.eb-row.on .eb-radio) { border-color: var(--c-ink); } }
 @layer l0_0_3_0 { :where(.eb-row.on .eb-check) { background: var(--c-ink); border-color: var(--c-ink); } }
 @layer l1_0_2_0 { :where(.eb-chip.on), :where(.eb-row.on), :where(.eb-card.on) { background: var(--c-glass); box-shadow: inset 0 0 0 1.5px var(--c-ink); } }
 @layer l0_0_1_1 { :where(.ob-progress span) { background: var(--c-ink); } }
@@ -1476,8 +1473,6 @@
 @layer l0_1_1_1 { :where(#dayModeBox .app-dm-opt span) { flex: 1; display: grid; gap: var(--s-1); } }
 @layer l0_1_1_1 { :where(#dayModeBox .app-dm-opt b) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l0_1_1_1 { :where(#dayModeBox .app-dm-opt small) { font-size: var(--t-small); line-height: 1.35; color: var(--c-ink-2); } }
-@layer l0_1_2_0 { :where(#dayModeBox .app-dm-opt.on) { background: var(--c-glass, var(--c-btn-primary)); } }
-@layer l0_1_2_1 { :where(#dayModeBox .app-dm-opt.on svg) { color: var(--c-ink); flex: none; } }
 @layer l0_1_2_0 { :where(#dayModeBox .app-dm-opt:disabled) { opacity: .4; cursor: default; } }
 @layer l0_1_2_0 { :where(#dayModeBox .app-dm-opt:focus-visible), :where(#dayModeBox .app-dm-btn:focus-visible) { outline: 2px solid var(--c-ink, var(--c-line)); outline-offset: -2px; } }
 /* Search + scan bar under "How you eat today" on every day */
@@ -1573,9 +1568,7 @@
 /* Profile → How you track food */
 @layer l0_0_1_0 { :where(.pf-track) { display: grid; gap: var(--s-2); margin: 0 0 var(--s-2); } }
 @layer l0_0_1_0 { :where(.pf-track-opt) { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-3) var(--s-4); border: 1px solid var(--c-line); border-radius: var(--r-inner); background: var(--c-btn-primary); text-align: left; font: inherit; color: var(--c-btn-primary-text); cursor: pointer; min-height: 56px; } }
-@layer l0_0_1_1 { :where(.pf-track-opt i) { flex: none; width: 20px; height: 20px; margin-top: var(--s-1); border-radius: var(--r-small); border: 2px solid var(--c-line-strong); } }
 @layer l0_0_1_1 { :where(.pf-track-opt span) { display: grid; gap: var(--s-1); } }
-@layer l0_0_2_1 { :where(.pf-track-opt.on i) { border-color: var(--c-ink); background: radial-gradient(circle, var(--c-ink) 0 5px, transparent 5.5px); } }
 
 /* iPhone safe areas when iOS doesn't report them (html.safe-fallback, set by native.js) */
 @layer l0_0_2_1 { :where(html.safe-fallback .tracker-mini) { padding-top: 55px; } }

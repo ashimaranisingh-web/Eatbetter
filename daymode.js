@@ -79,7 +79,6 @@
   // opens inside the same card (no overlay), so nothing can cover it.
   let menuOpen = false;
   const CHEVRON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
-  const CHECK = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
   // Plan / Log / Guide for this day: a quiet line at the bottom of Nutrition (the default lives in Profile).
   function pickerHTML(d, mode, locked) {
     const m = MODES.find(x => x.v === mode);
@@ -88,7 +87,7 @@
           <button type="button" class="app-link-btn" data-dm-toggle aria-expanded="${menuOpen}" aria-label="Change how you eat today">${menuOpen ? 'Close' : 'Change'}</button></div>
         ${menuOpen ? `<ul class="app-dm-menu" role="listbox" aria-label="How you eat today">${MODES.map(x => `<li>
             <button type="button" class="app-dm-opt${x.v === mode ? ' on' : ''}" role="option" aria-selected="${x.v === mode}" data-dm-pick="${x.v}">
-              <span><b>${x.t}</b><small>${x.line}</small></span>${x.v === mode ? CHECK : ''}
+              <span><b>${x.t}</b><small>${x.line}</small></span><i class="eb-radio" aria-hidden="true"></i>
             </button></li>`).join('')}</ul>` : ''}
       </div>`;
   }
@@ -388,7 +387,7 @@
 
   document.addEventListener('click', e => {
     const t = e.target;
-    if (t.closest('[data-dm-toggle]')) { menuOpen = !menuOpen; return paintPicker(menuOpen ? 'menu' : null); }
+    if (t.closest('[data-dm-toggle]')) { menuOpen = !menuOpen; return paintPicker(menuOpen && e.detail === 0 ? 'menu' : null); }   // keyboard opens (detail 0) move focus into the menu; taps don't, so no focus ring appears
     const pick = t.closest('[data-dm-pick]');
     if (pick) { if (pick.disabled) return; menuOpen = false; const same = pick.dataset.dmPick === modeFor(ds()); if (same) return paintPicker('btn'); const v = pick.dataset.dmPick; return confirmSwitch(v).then(yes => { if (!yes) return paintPicker(); guideToLog(ds()); setMode(v); }); }
     if (menuOpen && !t.closest('.app-dm')) { menuOpen = false; paintPicker(); }

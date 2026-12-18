@@ -90,7 +90,8 @@ function diffShape(a, b, path = '') {
 
 // ── Screens ──
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const click = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (!e) return false; e.click(); return true; }, sel);
+// A tap, not a keyboard press: detail 1 is how the browser marks a pointer click (element.click() counts as keyboard).
+const click = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (!e) return false; e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, view: window })); return true; }, sel);
 const TABS = ['home', 'cycle', 'food', 'fitness'];
 const TAB_NAME = { home: 'Home', cycle: 'Menstruation', food: 'Nutrition', fitness: 'Fitness' };
 // Sheets and pages opened from a button. Each returns false if it could not be opened.
@@ -125,12 +126,12 @@ async function fullShot(page, path) {
   await page.evaluate(() => { (window.__keepRows || []).forEach(([e, x]) => { e.scrollLeft = x; }); document.querySelectorAll('.eb-tabbar').forEach(b => b.style.visibility = ''); });
 }
 
-// Wait until the screen stops changing (intro animations like the hormone sweep), up to 8 seconds.
+// Wait until the screen has been still for 1.5 s (the hormone chart plays through the cycle on open, pausing on each phase), up to 10 s.
 async function settle(page) {
   await page.evaluate(async () => {
-    const snap = () => document.body.innerText.length + '|' + [...document.querySelectorAll('svg circle, svg line, input[type=range]')].map(e => (e.getAttribute('cx') || '') + (e.getAttribute('x1') || '') + (e.value || '')).join(',');
+    const snap = () => document.body.innerText + '|' + [...document.querySelectorAll('svg circle, svg line, input[type=range]')].map(e => (e.getAttribute('cx') || '') + (e.getAttribute('x1') || '') + (e.value || '')).join(',');
     let last = snap(), still = 0;
-    for (let t = 0; t < 8000 && still < 600; t += 200) {
+    for (let t = 0; t < 10000 && still < 1500; t += 200) {
       await new Promise(r => setTimeout(r, 200));
       // Fades and moves that have an end (a cross-fade, a sheet sliding up). Endless ones, like a spinner, don't count.
       const moving = document.getAnimations().some(an => an.playState === 'running' && isFinite(an.effect?.getComputedTiming().endTime));
