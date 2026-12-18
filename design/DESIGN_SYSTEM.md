@@ -10,10 +10,19 @@ Black cards on black with hairline borders. Grey labels sit above white values. 
 
 Secondary text is always plain grey. Never tint it with a phase colour.
 
+**Filled white controls:** a control filled white always uses the pair `--c-btn-primary` (fill) and `--c-btn-primary-text` (text, icon or knob). Never `--c-ink` for both: `--c-ink` is white, so text drawn with it disappears. A switch that's on: white track `--c-btn-primary`, dark knob `--c-btn-primary-text`; off: `--c-raised` track, white knob.
+
 **Phase colours (signals only):** `--ph-period`, `--ph-follicular`, `--ph-ovulation`, `--ph-pms` (each with `-rgb` and a lighter `-core`). `design/cycle-theme.js` points `--ph-now` at today's phase (or the picked day's).
 Use them only for: the week-strip dots and the dot next to a phase name; the phase status pill outline (`--pill-line-alpha`) and fill (`--pill-fill-alpha`); the glowing bottom edge of a card; the glow at the top of the four main tabs (`--glow`). Never for body text, card fills, buttons, large areas or icons. A phase colour always sits next to the phase's name. One message, one colour.
 
-**Buttons:** one primary per screen, white with black text (`--c-btn-primary`, `--c-btn-primary-text`). Everything else is quiet: `--c-inset`, a `--c-line-strong` outline, white text.
+**Buttons:** exactly three styles, all rounded rectangles (never pills or circles):
+| Type | Look | Size |
+|---|---|---|
+| Primary (one per screen) | `--c-btn-primary` fill, `--c-btn-primary-text`, `--t-body` `--w-medium` | full width, `--btn-h` tall, `--r-btn` corners |
+| Secondary | `--c-inset` fill, `--line` `--c-line-strong` border, white `--t-small` `--w-medium` | `--btn-h-2` tall, `--r-btn-2` corners, `--btn-pad` sides |
+| Text link | no fill or border, `--c-ink-2` `--t-small` | `--tap-min` tap area |
+Icon buttons sit bare (no box or circle). Chips and status labels aren't buttons; they're fully round (`--r-pill`).
+**Selection:** in a segmented control (3 / 4 / 5 meals, any either/or picker) the picked option is the **secondary selection**: a `--c-select-2` grey block with white text. White fill stays for the one primary action on a screen.
 
 ## 3. Type
 One font: the system font (`--font-text`). Weights: `--w-light` (big numbers only), `--w-regular` (almost everything), `--w-medium` (small titles, button labels). No 600 or 700, no bold.
@@ -29,17 +38,31 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
+**Outlines are borders, never shadows:** a box that needs an outline gets `border: var(--line) solid var(--c-line)`. A selected state changes the border colour (to `--c-ink`), never its width, so nothing inside shifts. Round things (the chart dot) use a border too, so they stay round on every iOS version.
+
+**Titles, one style per role:**
+- **Page title:** back arrow (44 tap area, its centre 38 from the edge), then the title on the left, `--t-headline` regular. No "Back" word, no centred title, no line under it. Pages: Profile, PMS plan, Craving, Add food, Hormones explained.
+- **Sheet title:** `--t-headline` regular, left, close × on the right (Today's log, Weekly goals, New challenge).
+- **Section title:** `--t-title` medium, `--c-ink` ("Today", "This week", and Profile's "Nutrition plan", "Privacy"…). Never grey.
+- Exception: the food detail sheet (star · food name · ×) centres the food's name, because it's the item, not a screen.
+
 ## 4. Shape and spacing
-Soft rectangles: cards `--r-card`, a card inside a card `--r-inset`, the selected day `--r-inner`, checkboxes `--check` squares with `--r-check` corners. Circles only for the avatar (`--avatar`), pills and phase dots (`--dot`, `--dot-strip`). No box or circle behind a small icon or dot. Borders, not shadows: cards get a `--line` border in `--c-line`. Separate two kinds of information with one hairline; no lines between items of the same kind. Side margin and gap between cards `--s-4`; inside cards `--s-4`. Tap targets at least `--tap-min`.
+**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), switches (track `--r-pill`, knob `--r-dot`, the iOS standard), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines (Weekly goals: one panel, goals split by hairlines). Inside a card, a value is plain text in its row (Profile Name), a stepper is just its − and + buttons, and on a sheet a field's label sits above it with no panel around the pair. **Pick one** is always `.eb-radio` on the right of the row: round, `--check` size, selected = `--c-btn-primary` fill with a `--c-btn-primary-text` dot; the row itself doesn't fill. Borders, not shadows. Spacing rules are in §12.
 
 ## 5. Components (design/system.css)
 - **Phase card:** dot + phase name, status pill on the right; advice sentence; one hairline; three facts (label `--t-tiny` `--c-ink-3` above value `--t-small` white, no column lines); glowing bottom edge (`.app-glow-edge`, `--edge-*`).
-- **List card:** title outside the card with a grey detail on the right; outer card (`--c-card`, `--s-2` padding) around an inset list (`--c-inset`, `--r-inset`); rows = bare icon, title with a grey line under it, checkbox; footer with progress text and a quiet pill button.
-- **Number card:** grey label, big number (`--t-number`, light) with a unit chip; the daily bar chart (kept by decision instead of a progress bar); one hairline; three facts.
+- **List card:** title outside the card with a grey detail on the right; outer card (`--c-card`, `--s-2` padding) around an inset list (`--c-inset`, `--r-inset`); rows = bare icon, title with a grey line under it, checkbox; a "Full day ›" text link in the title row; progress text in the footer.
+- **Number card:** grey label 4 above the big number (`.app-numblock`), the big number (`--t-number`, light) with a unit chip; the daily bar chart (kept by decision); one hairline; three facts.
+- **Day sum (Nutrition):** Target − Eaten + Burned = Left, values `--t-headline` regular, labels `--t-tiny` `--c-ink-3`, operators `--c-ink-3`. Burned has a small chevron and opens Fitness. Under it, one hairline and a row: Macros on the left, "Show PMS plan ›" on the right (opens the PMS plan page: what changes, why, when it's on).
 - **Heads-up card:** dot in the next phase's colour + short title, grey text, glowing edge in that colour. No fill or coloured border.
 - **Week strip:** letters `--t-small` `--c-ink-3`, `--dot-strip` phase dot. Selected day is glass: `--c-glass` fill, `--c-glass-edge` inside border, slight blur, `--r-inner`.
-- **Tab bar:** floating, `--tabbar-h` tall, `--r-tabbar` corners, `--c-tabbar-bg` with blur and a `--c-line` border. Active tab: white pill, black icon and label. Inactive: icon only, `--c-ink-3`.
-- **Checkbox:** empty = `--check-line` outline in `--c-check`; done = white fill, black tick.
+- **Tab bar:** floating, `--tabbar-h` tall, `--r-tabbar` corners, `--c-tabbar-bg` with blur and a `--c-line` border. Active tab: white, fully round, black icon and label. Inactive: icon only, `--c-ink-3`.
+- **Checkbox:** one look everywhere (meal ticks, plan ticks, Guide ticks, weekly goals, challenge ticks, setup rows): empty = `--check` square, `--check-line` outline in `--c-check`, `--r-check` corners; done = white fill with a black tick (`--tick-w`, `--tick-h`, `--tick-line`). A done box always shows its tick.
+- **Mood faces** on the week strip are drawn in that day's phase colour, never black.
+- **Plan / Log / Guide:** the default lives in Profile; Nutrition has one quiet line at the bottom ("Today you're using Guide. … Change").
+- **Section:** a title (`--t-title` medium, white) above its card, 8 apart, sharing the card's left edge; an optional grey detail or text link on the right. Every titled block on the four tabs follows this, including Your hormones, This week and Burned today.
+- **No sticky headers** for now.
+- **Splash:** plain black, the clover (`--splash-logo`) at `--splash-mark-top` inside a ring of 28 phase dots (`--ring-r`, `--ring-dot`, one per cycle day, day 1 at the top, clockwise, fading in `--dot-step` apart). Left-aligned "Eat and move with your cycle." (`--t-headline`) over "Menstruation · Nutrition · Fitness" (`--t-small`, `--c-ink-3`, only Me/Nu/Fi white). Primary "Get started", text link "I already have an account". The word "Menufi" isn't written; the clover is the logo.
 
 ## 6. The glow
 The four main tabs get `--glow` at the top, in today's phase colour (or the picked day's). It fades to black before the first card's middle. Sheets, forms, onboarding and Profile have no glow.
@@ -51,23 +74,49 @@ The four main tabs get `--glow` at the top, in today's phase colour (or the pick
 Selecting a day fades the content in over `--fade`; ticking fills over `--tick`. With Reduce Motion, changes are instant.
 
 ## 9. Not defined yet
-Ask before inventing a value. Known gaps: some older screens (sheets, onboarding, Profile, Luna) still use older component rules that read the token aliases at the bottom of tokens.css. Move them onto the new names and delete the aliases.
+Ask before inventing a value. The old token aliases are gone; every rule uses the names above. The only literal colours outside tokens.css are the two `theme-color` values (index.html, store.js), because browsers need a literal there; they match `--c-page`.
+**Brand pink** (the clover's heart leaf) is about `#EE5B81`. It lives only in the clover image, not as a UI colour.
 
 ## 10. Charts
 The standard for every chart in the app.
 | Part | Value |
 |---|---|
-| Series colours | Hormone charts: `--c-hormone-*` (one matched family). Other charts: the selected line is `--cy-accent` |
+| Series colours | Hormone charts: `--c-hormone-*` (one matched family). Other charts: the selected line is `--ph-now` |
 | Selected lines (one or more) | full colour, 2.5px |
 | Other lines | the same colour at `--chart-dim-opacity` (0.35), 1.5px |
 | Highlighted ranges (period, ovulation) | `--c-chart-band`, labelled above in `--t-tiny` `--c-ink-2`; no pills |
 | Day scrubber | 1px dashed `--c-chart-scrub` |
 | Dot | one per selected line: 9px in that line's colour, 2px `--c-page` ring |
-| Axis labels | `--t-tiny` `--c-ink-2`; the current value `--t-tiny` `--w-semibold` `--c-ink` |
+| Axis labels | `--t-tiny` `--c-ink-2`; the current value `--t-tiny` `--w-medium` `--c-ink` |
 | Series picker | Chips above the chart, each with a 6px dot in its series colour. Unselected: `--c-glass` / `--c-ink-2`. Selected: its colour at 18% / its colour. Several can be selected |
 
-**Hormone colours are data only:** lines, dots and chip dots. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
+**Hormone colours are data only:** lines, dots and chip dots. Anything about one hormone (a legend entry, its section on Hormones explained, its small charts) uses that hormone's own `--c-hormone-*`, never `--ph-now`. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
 Text in a chart uses only `--c-ink` and `--c-ink-2`.
+
+## 12. Spacing
+
+**No outer margins, in practice.** A column of things is a grid or flex with a gap; the children have `margin-block: 0`. A section label, its optional note and its list are one `.eb-group` (gap `--s-2`); groups sit in the page's column 16 apart. When one item must stand further apart (Profile's last group), it gets its own `padding-top`, not a margin. A grid inside a fixed-height scroller needs `grid-auto-rows: max-content`, or rows with clipped content collapse to 0.
+Space comes from the parent, never the child. Components have no outer margins: the space between things is the parent's `gap`, the space inside a box is that box's own `padding`. Every gap on screen has one source.
+
+| Token | Value | Use |
+|---|---|---|
+| `--s-1` | 4 | label to its value, a title to its grey line, chips in the hormone row |
+| `--s-2` | 8 | section title to its card, header band parts, chips and buttons in a row |
+| `--s-3` | 12 | parts inside a card, list rows top and bottom, icon to text |
+| `--s-4` | 16 | page sides, card padding, between page blocks, list rows left and right |
+| `--s-5` | 24 | between text links in a row |
+| `--s-6` | 32 | rarely |
+| `--s-7` | 40 | bottom of onboarding and the splash |
+
+- **Page:** one stack, 16 between blocks. A section (title + card) is a block, so sections are 16 apart too, not 24. An empty holder is hidden so it can't double a gap.
+- **Header band:** title row, headline and week strip, 8 apart; nothing extra under the days.
+- **Cards:** 16 padding, 12 between parts. A hairline divider adds no space of its own.
+- **Lists:** rows 12 top and bottom (16 at the sides when the list has no padding of its own), at least `--tap-min` tall, a hairline between rows, never after the last. Title to its grey line 4.
+- **Lists in a card:** the card has no padding; the rows carry the spacing (12 top and bottom, 16 at the sides). No inner panel.
+- **Pages opened inside the app** fill the screen and end with the tab bar's height + the safe area + 48 of space, so the last line can always scroll clear of the tab bar.
+- **Tap targets** stay 44 even when the visible thing is smaller: the extra comes from an invisible tap area, not padding. In practice: add the control's class to the shared tap-area rule in `system.css` (a centred `::after`, at least `--tap-min` each way; switches use `::before` because `::after` is the knob). Text fields can't carry one, so they are `min-height: var(--tap-min)`.
+- **No exceptions.** If a layout seems to need a value off this scale, ask.
+- **Check it:** open the app with `?spacing=1` to outline every box (blue) and every stack (pink). Off for everyone else.
 
 ## 11. Cascade (how rules win)
 - No `:not(#_x)` specificity hacks and no `!important`, anywhere.

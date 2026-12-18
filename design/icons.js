@@ -14,6 +14,22 @@
     move: '<rect data-f x="2.5" y="8.5" width="3" height="7" rx="1"/><rect data-f x="5.5" y="6.5" width="3" height="11" rx="1"/><rect data-f x="15.5" y="6.5" width="3" height="11" rx="1"/><rect data-f x="18.5" y="8.5" width="3" height="7" rx="1"/><path d="M8.5 12h7"/>',
     // Cookie with dots (snacks)
     cookie: '<path data-f d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2 2z"/><circle cx="9" cy="10" r=".6"/><circle cx="8.5" cy="15" r=".6"/><circle cx="13.5" cy="16" r=".6"/>',
+    // Magnifier with a soft lens
+    search: '<circle data-f cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/><path d="M8.6 9a2.8 2.8 0 0 1 2.2-1.6"/>',
+    // Barcode in a frame
+    scan: '<path d="M3.5 8V6a2.5 2.5 0 0 1 2.5-2.5h2M16 3.5h2A2.5 2.5 0 0 1 20.5 6v2M20.5 16v2a2.5 2.5 0 0 1-2.5 2.5h-2M8 20.5H6A2.5 2.5 0 0 1 3.5 18v-2"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    info: '<circle data-f cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.6v.1"/>',
+    chevron: '<path d="M9.5 6l6 6-6 6"/>',
+    chevronDown: '<path d="M6 9.5l6 6 6-6"/>',
+    // Pencil with an eraser band
+    pencil: '<path data-f d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    // Basket on wheels (groceries)
+    cart: '<path data-f d="M6.2 8h14.3l-1.7 6.8a2 2 0 0 1-1.9 1.5H9.3a2 2 0 0 1-2-1.6z"/><path d="M3 4h2.2l2.1 10.7"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
+    // Bedside drawer with handles
+    drawer: '<rect data-f x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 12h16M10 8h4M10 16h4"/>',
+    // Jar with a lid (meal prep)
+    jar: '<rect x="8" y="3" width="8" height="3" rx="1"/><path data-f d="M7 6h10a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M6 11h12"/>',
     // Profile
     person: '<circle data-f cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5"/>',
   };

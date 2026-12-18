@@ -5,7 +5,7 @@
 // the rest of the cycle log by sync.js).
 (function () {
   const KEY = 'eb_moodfaces';
-  const GREY = 'var(--c-ink-off)';
+  const GREY = 'var(--c-ink-3)';
   const DOUBLE_MS = 300;          // second tap within this long = double tap
 
   // ── Storage: { 'YYYY-MM-DD': [stroke, …] }, a stroke is {c:[cx,cy,r]} or {p:[[x,y],…]}, 0–100 units ──
@@ -42,7 +42,7 @@
   const OUTLINE = '<circle cx="50" cy="50" r="42"/>';
   const features = strokes => (strokes || []).filter(s => s.p);       // older saves had their own circle
   function faceSVG(strokes, color, cls, width) {
-    return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" fill="none" color="${color}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${OUTLINE}${features(strokes).map(strokeSVG).join('')}</svg>`;
+    return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" fill="none" style="color:${color};stroke:${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${OUTLINE}${features(strokes).map(strokeSVG).join('')}</svg>`;
   }
 
   // What the strip shows under a date: the face if there is one, else the phase dot.
@@ -101,7 +101,7 @@
     ov.innerHTML = `<div class="eb-cal app-sheet mood-sheet" role="dialog" aria-modal="true" aria-label="Your mood on ${when}">
       <div class="mood-head"><div><b>How are you feeling?</b><span>${when}</span></div><button type="button" class="eb-icon-btn" data-mood-x aria-label="Close">${X}</button></div>
       ${logged.length ? `<div class="mood-logged" aria-label="Logged this day">${logged.map(t => `<span class="eb-chip on">${t}</span>`).join('')}</div>` : ''}
-      <div class="mood-pad"><svg viewBox="0 0 100 100" fill="none" color="${color}" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${OUTLINE}<g class="mood-done"></g><path class="mood-live"/></svg><span class="mood-empty">Draw your face<small>Double tap inside a shape to fill it</small></span></div>
+      <div class="mood-pad"><svg viewBox="0 0 100 100" fill="none" style="color:${color};stroke:${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${OUTLINE}<g class="mood-done"></g><path class="mood-live"/></svg><span class="mood-empty">Draw your face<small>Double tap inside a shape to fill it</small></span></div>
       <div class="mood-tools"><button type="button" class="eb-link" data-mood-undo>Undo</button><button type="button" class="eb-link" data-mood-clear>Clear face</button></div>
       <div class="eb-cta-row">
         <button type="button" class="eb-btn secondary" data-mood-x>Cancel</button>

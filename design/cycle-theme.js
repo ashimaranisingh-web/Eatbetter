@@ -13,7 +13,6 @@ function cyclePhaseName(day, cycleLen, ovuDay) {
 function cycleTheme(day, cycleLen, ovuDay) {
   const ph = cyclePhaseName(day, cycleLen, ovuDay);
   return {
-    '--cy-accent': `var(--ph-${ph})`,   // dots and mood faces for that day
     '--ph-now': `var(--ph-${ph})`,
     '--ph-now-rgb': `var(--ph-${ph}-rgb)`,
     '--ph-now-core': `var(--ph-${ph}-core)`,

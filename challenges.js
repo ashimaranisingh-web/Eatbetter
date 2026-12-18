@@ -205,7 +205,7 @@
     const finished = s.list.filter(ch => ch.archived);
     if (!live.length) return `<div class="app-card ch-card ch-empty">
         <p class="app-card-label">Daily challenges</p>
-        <button type="button" class="eb-btn primary sm" data-ch-new>Start a challenge</button>
+        <button type="button" class="eb-btn secondary sm" data-ch-new>Start a challenge</button>
         ${finished.length ? `<p class="app-muted small">${finished.length} finished. Nicely done.</p>` : ''}
       </div>`;
     const rows = live.map(ch => {
@@ -232,7 +232,7 @@
         <div class="ch-head"><p class="app-card-label">Today’s challenges</p><button type="button" class="ch-manage" data-ch-manage>Manage</button></div>
         <ul class="ch-list">${rows}</ul>
       </div>
-      <button type="button" class="ch-new-out eb-btn primary" data-ch-new>+ New challenge</button>`;
+      <button type="button" class="ch-new-out eb-btn secondary" data-ch-new>+ New challenge</button>`;
   }
   // One line for Home: "Today: 20 push-ups, 15 crunches".
   function homeLine() {
