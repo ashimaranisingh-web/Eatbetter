@@ -2,11 +2,12 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
-// Menufi widget: what to eat next and today's workout, with the cycle day
-// as a small line on top. Shown on the home and
-// lock screen. The app writes the data (MenufiPlugin.updateWidget) into the
-// shared App Group as JSON: two weeks of days, so the widget stays right
-// even on days the app isn't opened, plus today's meal times.
+// Menufi widgets, in the app's dark style (design/DESIGN_SYSTEM.md).
+// The app writes the data (MenufiPlugin.updateWidget) into the shared App
+// Group as JSON: two weeks of days, so the widgets stay right even on days
+// the app isn't opened, plus today's meals, workout and calories.
+// This file reads that JSON exactly as before; anything new (phase colours,
+// what matters now) is worked out here, so the app's data doesn't change.
 
 private let appGroup = "group.com.ashimaranisingh.menufi"
 
@@ -98,39 +99,69 @@ private func entry(at date: Date, data: WidgetData?) -> MenufiEntry {
     return MenufiEntry(date: date, day: day, next: next, allLogged: allLogged, workout: workout, challenge: challenge, cal: cal)
 }
 
-struct Provider: TimelineProvider {
-    func placeholder(in context: Context) -> MenufiEntry {
-        MenufiEntry(date: .now,
-                    day: WidgetDay(d: "", day: 13, label: "Ovulation", color: "#f48fb1", deep: "#ad1457", periodIn: 15),
-                    next: WidgetMeal(slot: "Lunch", time: "1–2pm", start: 13, end: 14, name: "Dal, rice and greens", detail: "About 450 cal", logged: false),
-                    allLogged: false,
-                    workout: WidgetWorkout(name: "45 min strength", detail: "About 270 cal", done: false, guess: false),
-                    cal: WidgetCal(eaten: 860, burned: 0, target: 2100, left: 1240))
+extension MenufiEntry {
+    /// The entry's time as an hour of the day, 13.5 = 1:30pm.
+    var hour: Double {
+        let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return Double(c.hour ?? 0) + Double(c.minute ?? 0) / 60
     }
-    func getSnapshot(in context: Context, completion: @escaping (MenufiEntry) -> Void) {
-        let data = loadData()
-        completion(data == nil ? placeholder(in: context) : entry(at: .now, data: data))
-    }
-    func getTimeline(in context: Context, completion: @escaping (Timeline<MenufiEntry>) -> Void) {
-        let data = loadData()
-        let cal = Calendar.current
-        let now = Date()
-        var dates: [Date] = [now]
-        // Refresh when each of today's meal windows ends…
-        for m in data?.meals ?? [] {
-            if let t = cal.date(bySettingHour: Int(m.end), minute: Int((m.end.truncatingRemainder(dividingBy: 1)) * 60), second: 0, of: now), t > now {
-                dates.append(t)
-            }
+}
+
+// ── Design tokens ──
+// Widgets are Swift and can't read design/tokens.css, so these mirror it.
+// Change a value there, change it here.
+
+enum Tok {
+    static let card = Color(hex: "#0E0E10")             // --c-card
+    static let line = Color.white.opacity(0.08)         // --c-line
+    static let lineStrong = Color.white.opacity(0.14)   // --c-line-strong
+    static let ink = Color.white                        // --c-ink
+    static let ink2 = Color(hex: "#A1A1AA")             // --c-ink-2
+    static let ink3 = Color(hex: "#8E8E93")             // --c-ink-3
+    static let number: CGFloat = 40                     // --t-number (weight light)
+    static let headline: CGFloat = 20                   // --t-headline
+    static let title: CGFloat = 16                      // --t-title (weight medium)
+    static let small: CGFloat = 14                      // --t-small
+    static let tiny: CGFloat = 12                       // --t-tiny
+    static let s1: CGFloat = 4, s2: CGFloat = 8, s3: CGFloat = 12, s4: CGFloat = 16   // --s-1 … --s-4
+    static let dot: CGFloat = 8                         // phase dot
+}
+
+/// The four phases and their --ph-* colours. Signals only: the dot and the corner glow.
+enum Phase {
+    case period, follicular, ovulation, pms
+    init?(label: String) {
+        switch label.lowercased() {
+        case "period", "menstrual": self = .period
+        case "follicular": self = .follicular
+        case "ovulation": self = .ovulation
+        case "pms", "luteal": self = .pms
+        default: return nil
         }
-        // …and at each midnight for the days the app sent.
-        var midnight = cal.startOfDay(for: now)
-        for _ in 0..<14 {
-            midnight = cal.date(byAdding: .day, value: 1, to: midnight)!
-            dates.append(midnight)
-        }
-        let entries = dates.sorted().map { entry(at: $0, data: data) }
-        completion(Timeline(entries: entries, policy: .atEnd))
     }
+    var color: Color {                                  // --ph-*
+        switch self {
+        case .period: return Color(hex: "#FF453A")
+        case .follicular: return Color(hex: "#40C8FF")
+        case .ovulation: return Color(hex: "#B8FF3C")
+        case .pms: return Color(hex: "#A77BFF")
+        }
+    }
+    var core: Color {                                   // --ph-*-core, the bright centre of the glow
+        switch self {
+        case .period: return Color(hex: "#FF968C")
+        case .follicular: return Color(hex: "#96E1FF")
+        case .ovulation: return Color(hex: "#D6FF78")
+        case .pms: return Color(hex: "#C8AFFF")
+        }
+    }
+}
+
+extension WidgetDay {
+    var phase: Phase? { Phase(label: label) }
+    /// From the phase name, so older saved data with the old colours still gets the new ones.
+    var phaseColor: Color { phase?.color ?? Color(hex: color) }
+    var glowCore: Color { phase?.core ?? Color(hex: color) }
 }
 
 extension Color {
@@ -141,257 +172,386 @@ extension Color {
     }
 }
 
-// ── Views ──
-// Food and workout lead; the cycle day is a small line at the top.
+private extension Font {
+    static func ui(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { .system(size: size, weight: weight) }
+    static let bigNumber = Font.system(size: Tok.number, weight: .light).monospacedDigit()
+}
 
+private func num(_ v: Int) -> String { NumberFormatter.localizedString(from: NSNumber(value: v), number: .decimal) }
+
+// ── What matters now ──
+// One score per card, 0–100. iOS uses it to rotate the Smart Stack, and the
+// Smart option shows the highest, so the two always agree.
+
+enum SmallShow: String, AppEnum {
+    case smart, calories, meal, workout, cycle
+    static var typeDisplayRepresentation: TypeDisplayRepresentation { "Show" }
+    static var caseDisplayRepresentations: [SmallShow: DisplayRepresentation] {
+        [.smart: "Smart: what matters now", .calories: "Calories left", .meal: "Next meal", .workout: "Workout", .cycle: "Cycle day"]
+    }
+}
+
+func score(_ kind: SmallShow, _ e: MenufiEntry) -> Float {
+    let h = e.hour
+    switch kind {
+    case .meal:
+        guard let m = e.next else { return 0 }
+        return h >= m.start - 0.75 && h < m.end ? 80 : 25           // from 45 min before the meal until it ends
+    case .workout:
+        let done = e.challenge?.done ?? e.workout?.done
+        guard let done else { return 0 }
+        if done { return 5 }
+        return (6..<9).contains(h) || (16..<20).contains(h) ? 60 : 25 // usual workout hours
+    case .calories:
+        guard let c = e.cal, c.target > 0 else { return 0 }
+        if c.left < 0 { return 60 }
+        return h >= 19 ? 50 : 30                                     // the evening check-in
+    case .cycle:
+        guard let d = e.day else { return 0 }
+        if d.day == 1 || (d.periodIn ?? 99) <= 2 { return 70 }       // period starting or due
+        return d.phase == .ovulation ? 40 : 15
+    case .smart:
+        return 0
+    }
+}
+
+/// The card Smart shows. On a tie the earlier one in this list wins.
+func smartPick(_ e: MenufiEntry) -> SmallShow {
+    [SmallShow.meal, .workout, .calories, .cycle].max { score($0, e) < score($1, e) } ?? .calories
+}
+
+// ── Timeline ──
+
+struct KindEntry: TimelineEntry {
+    let date: Date
+    let base: MenufiEntry
+    let show: SmallShow                     // never .smart: Smart is worked out per entry
+    let relevance: TimelineEntryRelevance?
+}
+
+private func kindEntry(_ e: MenufiEntry, _ show: SmallShow) -> KindEntry {
+    let shown = show == .smart ? smartPick(e) : show
+    return KindEntry(date: e.date, base: e, show: shown, relevance: TimelineEntryRelevance(score: score(shown, e)))
+}
+
+/// An entry whenever something on a widget can change: 45 minutes before each
+/// meal, when it starts and ends, at the usual workout and evening hours, and
+/// at each midnight for the days the app sent.
+private func timelineEntries() -> [MenufiEntry] {
+    let data = loadData()
+    let cal = Calendar.current, now = Date()
+    var hours: [Double] = [6, 9, 16, 19, 20]
+    for m in data?.meals ?? [] { hours += [m.start - 0.75, m.start, m.end] }
+    var dates: Set<Date> = [now]
+    for h in hours where h >= 0 && h < 24 {
+        let minute = Int((h.truncatingRemainder(dividingBy: 1) * 60).rounded())
+        if let t = cal.date(bySettingHour: Int(h), minute: minute, second: 0, of: now), t > now { dates.insert(t) }
+    }
+    var midnight = cal.startOfDay(for: now)
+    for _ in 0..<14 {
+        midnight = cal.date(byAdding: .day, value: 1, to: midnight)!
+        dates.insert(midnight)
+    }
+    return dates.sorted().map { entry(at: $0, data: data) }
+}
+
+let sampleEntry = MenufiEntry(date: .now,
+    day: WidgetDay(d: "", day: 14, label: "Ovulation", color: "#B8FF3C", deep: "#000000", periodIn: 15),
+    next: WidgetMeal(slot: "Lunch", time: "1–2pm", start: 13, end: 14, name: "Dal, rice and greens", detail: "About 450 cal", logged: false),
+    allLogged: false,
+    workout: WidgetWorkout(name: "45 min strength", detail: "About 270 cal", done: false, guess: false),
+    cal: WidgetCal(eaten: 860, burned: 0, target: 2100, left: 1240))
+
+struct KindProvider: TimelineProvider {
+    let show: SmallShow
+    func placeholder(in context: Context) -> KindEntry { kindEntry(sampleEntry, show) }
+    func getSnapshot(in context: Context, completion: @escaping (KindEntry) -> Void) {
+        let data = loadData()
+        completion(kindEntry(data == nil ? sampleEntry : entry(at: .now, data: data), show))
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<KindEntry>) -> Void) {
+        completion(Timeline(entries: timelineEntries().map { kindEntry($0, show) }, policy: .atEnd))
+    }
+}
+
+struct SmallConfig: WidgetConfigurationIntent {
+    static var title: LocalizedStringResource { "Choose what to show" }
+    static var description: IntentDescription { IntentDescription("Smart shows what matters now, or pick one thing.") }
+    @Parameter(title: "Show", default: .smart) var show: SmallShow
+}
+
+struct SmallProvider: AppIntentTimelineProvider {
+    func placeholder(in context: Context) -> KindEntry { kindEntry(sampleEntry, .smart) }
+    func snapshot(for configuration: SmallConfig, in context: Context) async -> KindEntry {
+        let data = loadData()
+        return kindEntry(data == nil ? sampleEntry : entry(at: .now, data: data), configuration.show)
+    }
+    func timeline(for configuration: SmallConfig, in context: Context) async -> Timeline<KindEntry> {
+        Timeline(entries: timelineEntries().map { kindEntry($0, configuration.show) }, policy: .atEnd)
+    }
+}
+
+// ── Pieces ──
+
+struct PhaseDot: View {
+    let color: Color
+    var body: some View { Circle().fill(color).frame(width: Tok.dot, height: Tok.dot) }
+}
+
+/// The small line on top: phase dot, cycle day and phase.
 struct DayLine: View {
     let day: WidgetDay?
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: Tok.s2) {
             if let d = day {
-                Circle().fill(Color(hex: d.color)).frame(width: 7, height: 7)
-                    .overlay(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1))
+                PhaseDot(color: d.phaseColor)
                 Text("Day \(d.day) · \(d.label)")
             } else {
                 Text("Menufi")
             }
         }
-        .font(.system(size: 11, weight: .semibold))
-        .opacity(0.85)
-        .lineLimit(1)
+        .font(.ui(Tok.tiny)).foregroundStyle(Tok.ink2).lineLimit(1)
     }
 }
 
-struct Kicker: View {
+/// A small label above a value, in sentence case.
+struct Caption: View {
     let text: String
+    var body: some View { Text(text).font(.ui(Tok.tiny)).foregroundStyle(Tok.ink3).lineLimit(1) }
+}
+
+struct Bar: View {
+    let fraction: Double
     var body: some View {
-        Text(text.uppercased()).font(.system(size: 10, weight: .semibold)).tracking(0.6).opacity(0.7).lineLimit(1)
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: 2).fill(Tok.lineStrong)
+                RoundedRectangle(cornerRadius: 2).fill(Tok.ink)
+                    .frame(width: g.size.width * min(1, max(0, fraction)))
+            }
+        }
+        .frame(height: Tok.s1)
+    }
+}
+
+/// Calories: what's left as the one big number, then a bar and eaten · target.
+struct CalBlock: View {
+    let cal: WidgetCal?
+    var body: some View {
+        VStack(alignment: .leading, spacing: Tok.s1) {
+            if let c = cal, c.target > 0 {
+                Text(num(abs(c.left))).font(.bigNumber).foregroundStyle(Tok.ink).lineLimit(1).minimumScaleFactor(0.7)
+                Text(c.left < 0 ? "cal over" : "cal left").font(.ui(Tok.small)).foregroundStyle(Tok.ink2)
+                Bar(fraction: Double(c.eaten) / Double(max(1, c.target + c.burned)))
+                Text("\(num(c.eaten)) eaten · \(num(c.target)) target")
+                    .font(.ui(Tok.tiny)).foregroundStyle(Tok.ink3).lineLimit(1).minimumScaleFactor(0.8)
+            } else {
+                Caption(text: "Calories")
+                Text("Open Menufi to set your target").font(.ui(Tok.small)).foregroundStyle(Tok.ink2)
+            }
+        }
     }
 }
 
 struct MealBlock: View {
     let entry: MenufiEntry
-    var nameSize: CGFloat = 15
+    var lines = 3
+    var detail = true
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Tok.s1) {
             if let m = entry.next {
-                Kicker(text: m.time.isEmpty ? "Next · \(m.slot)" : "\(m.slot) · \(m.time)")
-                Text(m.name).font(.system(size: nameSize, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.85)
-                if let d = m.detail { Text(d).font(.system(size: 11, weight: .medium)).opacity(0.8).lineLimit(1) }
+                Caption(text: m.time.isEmpty ? "Next · \(m.slot)" : "\(m.slot) · \(m.time)")
+                Text(m.name).font(.ui(Tok.title, .medium)).foregroundStyle(Tok.ink).lineLimit(lines).minimumScaleFactor(0.85)
+                if detail, let d = m.detail { Text(d).font(.ui(Tok.tiny)).foregroundStyle(Tok.ink2).lineLimit(1) }
             } else if entry.allLogged {
-                Kicker(text: "Food")
-                Text("All meals logged").font(.system(size: nameSize, weight: .semibold))
+                Caption(text: "Food")
+                Text("All meals logged").font(.ui(Tok.title, .medium)).foregroundStyle(Tok.ink)
             } else {
-                Kicker(text: "Food")
-                Text("Open Menufi for today’s meals").font(.system(size: 13, weight: .medium)).opacity(0.85)
+                Caption(text: "Food")
+                Text("Open Menufi for today’s meals").font(.ui(Tok.small)).foregroundStyle(Tok.ink2)
             }
         }
     }
 }
 
-struct WorkoutBlock: View {
-    let workout: WidgetWorkout?
-    var compact = false
-    var body: some View {
-        if let w = workout {
-            if compact {
-                HStack(spacing: 5) {
-                    Image(systemName: w.done ? "checkmark.circle.fill" : "figure.run")
-                        .font(.system(size: 11, weight: .semibold))
-                    Text(w.done ? "Done · \(w.name)" : w.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
-                }
-            } else {
-                VStack(alignment: .leading, spacing: 2) {
-                    Kicker(text: w.done ? "Workout · done" : (w.guess == true ? "Workout · suggested" : "Workout today"))
-                    HStack(spacing: 5) {
-                        Image(systemName: w.done ? "checkmark.circle.fill" : "figure.run").font(.system(size: 13, weight: .semibold))
-                        Text(w.name).font(.system(size: 15, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.85)
-                    }
-                    if let d = w.detail { Text(d).font(.system(size: 11, weight: .medium)).opacity(0.8).lineLimit(1) }
-                }
-            }
-        } else {
-            Text("Open Menufi for a workout").font(.system(size: 12, weight: .medium)).opacity(0.85)
-        }
-    }
-}
-
-// Today's challenge if she has one, otherwise today's workout.
+/// Today's challenge if she has one, otherwise today's workout.
 struct MoveBlock: View {
     let entry: MenufiEntry
-    var compact = false
+    var lines = 3
+    var detail = true
     var body: some View {
-        if let c = entry.challenge {
-            if compact {
-                HStack(spacing: 5) {
-                    Image(systemName: c.done ? "checkmark.circle.fill" : "flame").font(.system(size: 11, weight: .semibold))
-                    Text(c.done ? "Done · \(c.name)" : c.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
-                }
+        VStack(alignment: .leading, spacing: Tok.s1) {
+            if let c = entry.challenge {
+                Caption(text: c.done ? "Challenge · done" : "Today’s challenge")
+                Text(c.name).font(.ui(Tok.title, .medium)).foregroundStyle(c.done ? Tok.ink2 : Tok.ink).lineLimit(lines).minimumScaleFactor(0.85)
+            } else if let w = entry.workout {
+                Caption(text: w.done ? "Workout · done" : (w.guess == true ? "Suggested workout" : "Workout today"))
+                Text(w.name).font(.ui(Tok.title, .medium)).foregroundStyle(w.done ? Tok.ink2 : Tok.ink).lineLimit(lines).minimumScaleFactor(0.85)
+                if detail, let d = w.detail { Text(d).font(.ui(Tok.tiny)).foregroundStyle(Tok.ink2).lineLimit(1) }
             } else {
-                VStack(alignment: .leading, spacing: 2) {
-                    Kicker(text: c.done ? "Challenge · done" : "Today’s challenge")
-                    HStack(spacing: 5) {
-                        Image(systemName: c.done ? "checkmark.circle.fill" : "flame").font(.system(size: 13, weight: .semibold))
-                        Text(c.name).font(.system(size: 15, weight: .semibold)).lineLimit(2).minimumScaleFactor(0.85)
-                    }
-                }
-            }
-        } else {
-            WorkoutBlock(workout: entry.workout, compact: compact)
-        }
-    }
-}
-
-private func num(_ v: Int) -> String { NumberFormatter.localizedString(from: NSNumber(value: v), number: .decimal) }
-
-// Calories: what's left (one big number), then eaten and target, and a thin bar.
-struct CalBlock: View {
-    let cal: WidgetCal?
-    var big: CGFloat = 24
-    var body: some View {
-        if let c = cal, c.target > 0 {
-            let over = c.left < 0, budget = max(1, c.target + c.burned)
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(num(abs(c.left))).font(.system(size: big, weight: .bold)).monospacedDigit()
-                    Text(over ? "cal over" : "cal left").font(.system(size: 12, weight: .semibold)).opacity(0.85)
-                }
-                GeometryReader { g in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color.white.opacity(0.25))
-                        Capsule().fill(over ? Color(hex: "#ffb74d") : Color.white)
-                            .frame(width: g.size.width * min(1, CGFloat(c.eaten) / CGFloat(budget)))
-                    }
-                }.frame(height: 4)
-                Text("\(num(c.eaten)) eaten · \(num(c.target)) target").font(.system(size: 11, weight: .medium)).opacity(0.8).lineLimit(1)
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 2) {
-                Kicker(text: "Calories")
-                Text("Open Menufi to set your target").font(.system(size: 12, weight: .medium)).opacity(0.85)
+                Caption(text: "Workout")
+                Text("Open Menufi for a workout").font(.ui(Tok.small)).foregroundStyle(Tok.ink2)
             }
         }
     }
 }
 
-// One line for the next meal (lock screen and the big widget).
-struct NextMealLine: View {
-    let entry: MenufiEntry
-    var body: some View {
-        HStack(spacing: 5) {
-            Image(systemName: entry.allLogged ? "checkmark.circle.fill" : "fork.knife").font(.system(size: 11, weight: .semibold))
-            if let m = entry.next { Text("\(m.slot) · \(m.name)").font(.system(size: 12, weight: .medium)).lineLimit(1) }
-            else if entry.allLogged { Text("All meals logged").font(.system(size: 12, weight: .medium)) }
-            else { Text("Open Menufi for meals").font(.system(size: 12, weight: .medium)).lineLimit(1) }
-        }
-    }
-}
-
-struct PeriodLine: View {
+struct CycleBlock: View {
     let day: WidgetDay?
     var body: some View {
-        if let p = day?.periodIn, p > 0 {
-            Text(p == 1 ? "Period due tomorrow" : "Period in \(p) days")
-                .font(.system(size: 11, weight: .medium)).opacity(0.8).lineLimit(1)
+        VStack(alignment: .leading, spacing: Tok.s1) {
+            if let d = day {
+                HStack(spacing: Tok.s2) {
+                    PhaseDot(color: d.phaseColor)
+                    Text(d.label).font(.ui(Tok.small)).foregroundStyle(Tok.ink)
+                }
+                Spacer(minLength: 0)
+                Caption(text: "Day of your cycle")
+                Text("\(d.day)").font(.bigNumber).foregroundStyle(Tok.ink)
+                if let p = d.periodIn, p > 0 {
+                    Text(d.phase == .period ? "Next period in \(p) days" : p == 1 ? "Period due tomorrow" : "Period in \(p) days")
+                        .font(.ui(Tok.tiny)).foregroundStyle(Tok.ink2).lineLimit(1).minimumScaleFactor(0.85)
+                }
+            } else {
+                Caption(text: "Cycle")
+                Spacer(minLength: 0)
+                Text("Add your last period in Menufi").font(.ui(Tok.small)).foregroundStyle(Tok.ink2)
+            }
         }
     }
 }
 
-struct WidgetBackground: ViewModifier {
-    @Environment(\.widgetFamily) var family
-    let entry: MenufiEntry
-    var showFace = true
-    var bg: Color { entry.day.map { Color(hex: $0.deep) } ?? Color(hex: "#2e6b31") }
-    func body(content: Content) -> some View {
-        content
-            .foregroundStyle(family.isAccessory ? Color.primary : Color.white)
-            .containerBackground(for: .widget) {
-                if family.isAccessory { Color.clear } else {
-                    // The background layer is the only one allowed to reach the
-                    // widget's edges, so the coach lives here, flush to the bottom.
-                    ZStack(alignment: family == .systemMedium ? .bottomTrailing : .topTrailing) {
-                        LinearGradient(colors: [bg, bg.opacity(0.82)], startPoint: .top, endPoint: .bottom)
-                        if family == .systemMedium {
-                            Image("Coach").resizable().scaledToFit()
-                                .frame(height: 150).offset(x: 6, y: 0)
-                                .accessibilityHidden(true)
-                        } else if showFace {
-                            Image("CoachFace").resizable().scaledToFit()
-                                .frame(height: 56).padding(.top, 6).padding(.trailing, 6)
-                                .accessibilityHidden(true)
-                        }
-                    }
-                }
-            }
-    }
-}
-
-struct MenufiWidgetView: View {
-    @Environment(\.widgetFamily) var family
-    let entry: MenufiEntry
-
+/// Card background: --c-card, a hairline border and the phase glow in the top corner.
+struct Backdrop: View {
+    let day: WidgetDay?
     var body: some View {
-        content.modifier(WidgetBackground(entry: entry))
-    }
-
-    @ViewBuilder var content: some View {
-        switch family {
-        case .accessoryInline:
-            if let c = entry.cal, c.target > 0, let m = entry.next { Text("\(num(abs(c.left))) cal \(c.left < 0 ? "over" : "left") · \(m.slot)") }
-            else if let c = entry.cal, c.target > 0 { Text("\(num(abs(c.left))) cal \(c.left < 0 ? "over" : "left")") }
-            else if let m = entry.next { Text("\(m.slot): \(m.name)") }
-            else { Text("Menufi") }
-        case .accessoryCircular:
-            if let c = entry.cal, c.target > 0 {
-                Gauge(value: Double(min(c.eaten, c.target + c.burned)), in: 0...Double(max(1, c.target + c.burned))) {
-                    Text("cal")
-                } currentValueLabel: {
-                    VStack(spacing: -2) {
-                        Text(num(abs(c.left))).font(.system(size: 13, weight: .bold)).monospacedDigit().minimumScaleFactor(0.6)
-                        Text(c.left < 0 ? "OVER" : "LEFT").font(.system(size: 7, weight: .semibold))
-                    }
+        GeometryReader { g in
+            ZStack {
+                Tok.card
+                if let d = day {
+                    RadialGradient(stops: [
+                        .init(color: d.glowCore.opacity(0.42), location: 0),
+                        .init(color: d.phaseColor.opacity(0.20), location: 0.18),
+                        .init(color: d.phaseColor.opacity(0.05), location: 0.42),
+                        .init(color: .clear, location: 0.65),
+                    ], center: .topTrailing, startRadius: 0, endRadius: max(g.size.width, g.size.height))
                 }
-                .gaugeStyle(.accessoryCircularCapacity)
-            } else { Image(systemName: "fork.knife") }
-        case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 1) {
-                if let c = entry.cal, c.target > 0 {
-                    Text("\(num(abs(c.left))) cal \(c.left < 0 ? "over" : "left") · \(num(c.eaten)) eaten")
-                        .font(.system(size: 13, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
-                } else {
-                    Text("Menufi").font(.system(size: 13, weight: .bold))
-                }
-                NextMealLine(entry: entry)
-                MoveBlock(entry: entry, compact: true)
+                ContainerRelativeShape().strokeBorder(Tok.line, lineWidth: 1)
             }
-        case .systemMedium:
-            VStack(alignment: .leading, spacing: 6) {
-                DayLine(day: entry.day)
-                CalBlock(cal: entry.cal, big: 24)
-                Spacer(minLength: 0)
-                Rectangle().fill(Color.white.opacity(0.25)).frame(height: 1)
-                NextMealLine(entry: entry)
-                MoveBlock(entry: entry, compact: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, 112)   // the coach stands on the right
-        default:
-            VStack(alignment: .leading, spacing: 6) {
-                VStack(alignment: .leading, spacing: 1) {
-                    DayLine(day: entry.day)
-                    PeriodLine(day: entry.day)
-                }
-                .padding(.trailing, 44)   // her face sits top right
-                .minimumScaleFactor(0.8)
-                Spacer(minLength: 0)
-                MoveBlock(entry: entry, compact: true)
-                Rectangle().fill(Color.white.opacity(0.25)).frame(height: 1)
-                MealBlock(entry: entry, nameSize: 14)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
+
+// ── Sizes ──
+
+struct SmallView: View {
+    let show: SmallShow
+    let entry: MenufiEntry
+    var body: some View {
+        Group {
+            switch show {
+            case .cycle:
+                CycleBlock(day: entry.day)
+            case .calories:
+                VStack(alignment: .leading, spacing: 0) { DayLine(day: entry.day); Spacer(minLength: Tok.s2); CalBlock(cal: entry.cal) }
+            case .meal:
+                VStack(alignment: .leading, spacing: 0) { DayLine(day: entry.day); Spacer(minLength: Tok.s2); MealBlock(entry: entry) }
+            case .workout, .smart:
+                VStack(alignment: .leading, spacing: 0) { DayLine(day: entry.day); Spacer(minLength: Tok.s2); MoveBlock(entry: entry) }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+/// "Your day": calories on the left; next meal and workout on the right.
+struct MediumView: View {
+    let entry: MenufiEntry
+    var body: some View {
+        HStack(alignment: .top, spacing: Tok.s4) {
+            VStack(alignment: .leading, spacing: 0) {
+                DayLine(day: entry.day)
+                Spacer(minLength: Tok.s2)
+                CalBlock(cal: entry.cal)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            Rectangle().fill(Tok.line).frame(width: 1)
+            VStack(alignment: .leading, spacing: 0) {
+                MealBlock(entry: entry, lines: 2, detail: false)
+                Spacer(minLength: Tok.s3)
+                MoveBlock(entry: entry, lines: 2, detail: false)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+    }
+}
+
+// Lock Screen: iOS tints these itself, so they use the system's colour.
+
+struct InlineView: View {
+    let entry: MenufiEntry
+    var body: some View {
+        if let c = entry.cal, c.target > 0, let m = entry.next {
+            Text("\(num(abs(c.left))) cal \(c.left < 0 ? "over" : "left") · \(m.slot) next")
+        } else if let c = entry.cal, c.target > 0 {
+            Text("\(num(abs(c.left))) cal \(c.left < 0 ? "over" : "left")")
+        } else if let d = entry.day {
+            Text("Day \(d.day) · \(d.label)")
+        } else {
+            Text("Menufi")
+        }
+    }
+}
+
+struct CircularView: View {
+    let entry: MenufiEntry
+    var body: some View {
+        if let c = entry.cal, c.target > 0 {
+            Gauge(value: Double(min(c.eaten, c.target + c.burned)), in: 0...Double(max(1, c.target + c.burned))) {
+                Text("cal")
+            } currentValueLabel: {
+                VStack(spacing: 0) {
+                    Text(num(abs(c.left))).font(.ui(Tok.small, .medium)).monospacedDigit().minimumScaleFactor(0.6)
+                    Text(c.left < 0 ? "over" : "left").font(.ui(Tok.tiny)).minimumScaleFactor(0.8)
+                }
+            }
+            .gaugeStyle(.accessoryCircularCapacity)
+        } else if let d = entry.day {
+            VStack(spacing: 0) {
+                Text("\(d.day)").font(.ui(Tok.headline, .medium)).monospacedDigit()
+                Text("day").font(.ui(Tok.tiny))
+            }
+        } else {
+            Text("Menufi").font(.ui(Tok.tiny))
+        }
+    }
+}
+
+struct RectView: View {
+    let entry: MenufiEntry
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Group {
+                if let c = entry.cal, c.target > 0 { Text("\(num(abs(c.left))) cal \(c.left < 0 ? "over" : "left")").monospacedDigit() }
+                else if let d = entry.day { Text("Day \(d.day) · \(d.label)") }
+                else { Text("Menufi") }
+            }
+            .font(.ui(Tok.title, .medium))
+            Group {
+                if let m = entry.next { Text("\(m.slot) · \(m.name)") }
+                else if entry.allLogged { Text("All meals logged") }
+                else { Text("Open Menufi for meals") }
+                if let c = entry.challenge { Text(c.done ? "Done · \(c.name)" : c.name) }
+                else if let w = entry.workout { Text(w.done ? "Done · \(w.name)" : w.name) }
+            }
+            .font(.ui(Tok.small))
+        }
+        .lineLimit(1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// ── Widgets ──
 
 extension WidgetFamily {
     var isAccessory: Bool {
@@ -399,109 +559,71 @@ extension WidgetFamily {
     }
 }
 
-// ── Small widget: she picks what it shows ──
-
-enum SmallShow: String, AppEnum {
-    case calories, meal, workout, cycle
-    static var typeDisplayRepresentation: TypeDisplayRepresentation { "Show" }
-    static var caseDisplayRepresentations: [SmallShow: DisplayRepresentation] {
-        [.calories: "Calories left", .meal: "Next meal", .workout: "Workout", .cycle: "Cycle day"]
-    }
-}
-
-struct SmallConfig: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource { "Choose what to show" }
-    static var description: IntentDescription { IntentDescription("Pick one thing for this widget.") }
-    @Parameter(title: "Show", default: .calories) var show: SmallShow
-}
-
-struct SmallEntry: TimelineEntry {
-    let date: Date
-    let base: MenufiEntry
-    let show: SmallShow
-}
-
-struct SmallProvider: AppIntentTimelineProvider {
-    private let base = Provider()
-    func placeholder(in context: Context) -> SmallEntry {
-        SmallEntry(date: .now, base: base.placeholder(in: context), show: .calories)
-    }
-    func snapshot(for configuration: SmallConfig, in context: Context) async -> SmallEntry {
-        let data = loadData()
-        let e = data == nil ? base.placeholder(in: context) : entry(at: .now, data: data)
-        return SmallEntry(date: .now, base: e, show: configuration.show)
-    }
-    func timeline(for configuration: SmallConfig, in context: Context) async -> Timeline<SmallEntry> {
-        let t: Timeline<MenufiEntry> = await withCheckedContinuation { k in base.getTimeline(in: context) { k.resume(returning: $0) } }
-        return Timeline(entries: t.entries.map { SmallEntry(date: $0.date, base: $0, show: configuration.show) }, policy: .atEnd)
+struct YourDayView: View {
+    @Environment(\.widgetFamily) var family
+    let entry: KindEntry
+    var body: some View {
+        Group {
+            switch family {
+            case .accessoryInline: InlineView(entry: entry.base)
+            case .accessoryCircular: CircularView(entry: entry.base)
+            case .accessoryRectangular: RectView(entry: entry.base)
+            default: MediumView(entry: entry.base)
+            }
+        }
+        .containerBackground(for: .widget) {
+            if family.isAccessory { Color.clear } else { Backdrop(day: entry.base.day) }
+        }
     }
 }
 
 struct SmallWidgetView: View {
-    let entry: SmallEntry
+    let entry: KindEntry
     var body: some View {
-        let e = entry.base
-        Group {
-            switch entry.show {
-            case .calories:
-                VStack(alignment: .leading, spacing: 4) {
-                    Kicker(text: "Today")
-                    Spacer(minLength: 0)
-                    CalBlock(cal: e.cal, big: 30)
-                }
-            case .meal:
-                VStack(alignment: .leading, spacing: 4) {
-                    DayLine(day: e.day).padding(.trailing, 44)
-                    Spacer(minLength: 0)
-                    MealBlock(entry: e, nameSize: 15)
-                }
-            case .workout:
-                VStack(alignment: .leading, spacing: 4) {
-                    DayLine(day: e.day).padding(.trailing, 44)
-                    Spacer(minLength: 0)
-                    MoveBlock(entry: e)
-                }
-            case .cycle:
-                VStack(alignment: .leading, spacing: 2) {
-                    if let d = e.day {
-                        Kicker(text: "Day of your cycle")
-                        Spacer(minLength: 0)
-                        Text("\(d.day)").font(.system(size: 40, weight: .bold)).monospacedDigit()
-                        Text(d.label).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-                        PeriodLine(day: d)
-                    } else {
-                        Kicker(text: "Cycle")
-                        Spacer(minLength: 0)
-                        Text("Add your last period in Menufi").font(.system(size: 13, weight: .medium)).opacity(0.85)
-                    }
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .modifier(WidgetBackground(entry: e, showFace: entry.show == .meal || entry.show == .workout))
+        SmallView(show: entry.show, entry: entry.base)
+            .containerBackground(for: .widget) { Backdrop(day: entry.base.day) }
+    }
+}
+
+// Kinds "MenufiWidget" and "MenufiSmall" keep their names so widgets already
+// on people's screens keep working.
+
+struct MenufiWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "MenufiWidget", provider: KindProvider(show: .smart)) { YourDayView(entry: $0) }
+            .configurationDisplayName("Your day")
+            .description("Calories left, your next meal and today’s workout.")
+            .supportedFamilies([.systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
 
 struct MenufiSmallWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "MenufiSmall", intent: SmallConfig.self, provider: SmallProvider()) { entry in
-            SmallWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Pick one")
-        .description("Calories left, your next meal, your workout or your cycle day. Touch and hold the widget, then Edit Widget to change it.")
-        .supportedFamilies([.systemSmall])
+        AppIntentConfiguration(kind: "MenufiSmall", intent: SmallConfig.self, provider: SmallProvider()) { SmallWidgetView(entry: $0) }
+            .configurationDisplayName("Smart")
+            .description("Shows what matters now: your next meal, workout, calories or cycle day. Touch and hold, then Edit Widget to pick one.")
+            .supportedFamilies([.systemSmall])
     }
 }
 
-struct MenufiWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "MenufiWidget", provider: Provider()) { entry in
-            MenufiWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Your day")
-        .description("Calories eaten and left, your next meal and today’s workout.")
-        .supportedFamilies([.systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
-    }
+private func oneThing(_ kind: String, _ show: SmallShow, _ name: String, _ about: String) -> some WidgetConfiguration {
+    StaticConfiguration(kind: kind, provider: KindProvider(show: show)) { SmallWidgetView(entry: $0) }
+        .configurationDisplayName(name)
+        .description(about)
+        .supportedFamilies([.systemSmall])
+}
+
+struct CycleWidget: Widget {
+    var body: some WidgetConfiguration { oneThing("MenufiCycle", .cycle, "Cycle", "Your cycle day, phase and when your period is due.") }
+}
+struct NextMealWidget: Widget {
+    var body: some WidgetConfiguration { oneThing("MenufiMeal", .meal, "Next meal", "What to eat next, and when.") }
+}
+struct CaloriesWidget: Widget {
+    var body: some WidgetConfiguration { oneThing("MenufiCalories", .calories, "Calories", "Calories left today, with eaten and target.") }
+}
+struct WorkoutWidget: Widget {
+    var body: some WidgetConfiguration { oneThing("MenufiWorkout", .workout, "Workout", "Today’s workout or challenge.") }
 }
 
 @main
@@ -509,5 +631,9 @@ struct MenufiWidgetBundle: WidgetBundle {
     var body: some Widget {
         MenufiWidget()
         MenufiSmallWidget()
+        CycleWidget()
+        NextMealWidget()
+        CaloriesWidget()
+        WorkoutWidget()
     }
 }

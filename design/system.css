@@ -529,6 +529,26 @@
 /* Values and subtitles wrap to a second line instead of being cut off with "…". */
 :where(.eb-list-value) { overflow: visible; text-overflow: clip; white-space: normal; }
 
+/* Weekly goals are her own: an empty state on Fitness, and Add / Remove in the sheet. */
+:where(.fitness-empty) { display: grid; gap: var(--s-3); justify-items: start; }   /* the card gives the padding */
+:where(.app-list-head [data-goals-manage][hidden]) { display: none; }
+:where(.fitness-empty-text, .goal-none) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
+:where(.goal-none) { padding: var(--s-3) var(--s-4); }
+:where(.goal-add) { display: grid; gap: var(--s-3); padding: var(--s-5) 0 0; background: none; border-radius: 0; }   /* plain on the sheet, so the field isn't a box in a box */
+:where(.goal-add > .eb-group-label) { margin: 0; }
+:where(.goal-add-chips) { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+:where(.goal-add-chips:empty) { display: none; }
+:where(.goal-add-row) { display: flex; gap: var(--s-2); margin: 0; }
+:where(.goal-add-row .eb-input) { flex: 1; min-width: 0; }
+:where(.goal-add-row .eb-btn) { flex: none; width: auto; }
+/* Craving results: the shared card style, a sentence-case label, no outer margin. */
+:where(.craving-result) { display: grid; gap: var(--s-3); margin-top: 0; padding-top: var(--s-4); background: none; border-radius: 0; overflow: visible; }
+:where(.craving-result-label) { padding: 0; text-transform: none; letter-spacing: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
+:where(.craving-result .craving-logic) { margin: 0; padding: 0; }
+/* each swap is one card; the recommended one gets a white border, and its tag is plain text, not a box */
+:where(.craving-option) { margin: 0; padding: var(--s-4); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); box-shadow: none; }
+:where(.craving-option.rec) { border-color: var(--c-ink); }
+:where(.craving-rec) { padding: 0; background: none; border-radius: 0; text-transform: none; letter-spacing: 0; font-size: var(--t-tiny); font-weight: var(--w-regular); color: var(--c-ink-2); }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

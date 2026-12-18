@@ -1128,7 +1128,7 @@
         <div class="app-stats3">
           <div><span>Burned</span><b>${burned.toLocaleString()}</b></div>
           <div><span>Steps</span><b>${steps}</b></div>
-          <div><span>Goal this week</span><b>${goal ? (lo => `${count} of ${lo === goal.max ? lo : `${lo}–${goal.max}`} ${GOAL_WORD[key]}`)(goalMin(goal, ds)) : '–'}</b></div>
+          <div><span>Goal this week</span><b>${goal ? (lo => `${count} of ${lo === goal.max ? lo : `${lo}–${goal.max}`} ${GOAL_WORD[key] || goal.name.toLowerCase()}`)(goalMin(goal, ds)) : '–'}</b></div>
         </div>
         ${done ? '' : `<div class="fit-alt">${lighter ? '<button type="button" class="app-link-btn" data-fit-alt="lighter">Lighter option</button>' : ''}${opts.length > 1 ? '<button type="button" class="app-link-btn" data-fit-alt="different">Different workout</button>' : ''}</div>`}
       </div>
@@ -2580,54 +2580,86 @@
     const burned = d.reduce((a, x) => a + x.burned, 0), workouts = d.reduce((a, x) => a + x.workouts, 0);
     return { big, label, sub, days, T, avg, burned, workouts };
   }
-  // ── Weekly goals: edit how often, or hide one. Saved in mealPlan_fitnessGoals (backed up). ──
+  // ── Weekly goals: her own. Add, remove, or change how often. Saved in mealPlan_fitnessGoals (backed up). ──
+  // Saved as { v: 2, list: [{ key, name, min, max }] }. Older builds saved { key: { min, max, hidden } }
+  // for four goals everyone had; those are kept only if she changed or ticked them.
   const GOALS_KEY = 'mealPlan_fitnessGoals';
-  const goalNote = (g, n) => String(n || '').replace(/^\d+–\d+× week/, g.min === g.max ? `${g.min}× week` : `${g.min}–${g.max}× week`);
+  const GOAL_IDEAS = ['Weight training', 'Pilates', 'Yoga', 'Walk', 'Running', 'Dance class', 'Badminton', 'Swim', 'Cycling', 'Jump rope'];
+  const clampN = n => Math.min(7, Math.max(1, parseInt(n) || 1));
   function applyGoalEdits() {
     if (typeof FITNESS_GOALS === 'undefined') return;
-    let saved = {}; try { saved = JSON.parse(localStorage.getItem(GOALS_KEY) || '{}'); } catch {}
-    FITNESS_GOALS.forEach(g => {
-      if (!g._orig) g._orig = { min: g.min, max: g.max, note: g.note };
-      const e = saved[g.key] || {};
-      g.min = e.min || g._orig.min; g.max = Math.max(g.min, e.max || g._orig.max);
-      g.hidden = !!e.hidden; g.note = goalNote(g, g._orig.note);
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(GOALS_KEY) || 'null'); } catch {}
+    let list = [];
+    if (saved && saved.v === 2 && Array.isArray(saved.list)) list = saved.list;
+    else {
+      const old = saved || {}, counts = getFitnessCounts();
+      list = GOAL_PRESETS.filter(p => {
+        const e = old[p.key];
+        if (e && e.hidden) return false;
+        return (counts[p.key] || 0) > 0 || !!(e && (e.min !== p.min || e.max !== p.max));
+      }).map(p => { const e = old[p.key] || {}; return { key: p.key, name: p.name, min: e.min || p.min, max: e.max || p.max }; });
+      // Write the new shape only when there was something to carry over, so a fresh
+      // device never pushes an empty list over goals still on their way from sync.
+      if (saved || list.length) { try { localStorage.setItem(GOALS_KEY, JSON.stringify({ v: 2, list })); } catch {} }
+    }
+    FITNESS_GOALS.length = 0;
+    list.forEach(g => {
+      if (!g || !g.key || !g.name) return;
+      const min = clampN(g.min);
+      FITNESS_GOALS.push({ key: g.key, name: g.name, min, max: Math.max(min, clampN(g.max)) });
     });
   }
   function openGoalsSheet() {
     if (document.querySelector('.goals-sheet')) return;
-    let saved = {}; try { saved = JSON.parse(localStorage.getItem(GOALS_KEY) || '{}'); } catch {}
-    const draft = {}; FITNESS_GOALS.forEach(g => { draft[g.key] = { min: g.min, max: g.max, hidden: !!g.hidden }; });
+    let draft = FITNESS_GOALS.map(g => ({ key: g.key, name: g.name, min: g.min, max: g.max }));
     const ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay';
-    const rowHTML = g => { const d = draft[g.key]; return `<div class="goal-edit${d.hidden ? ' off' : ''}" data-goal="${g.key}">
-        <div class="goal-edit-top"><b>${esc(g.name)}</b><button type="button" class="pf-switch${d.hidden ? '' : ' on'}" data-goal-show role="switch" aria-checked="${!d.hidden}" aria-label="Show ${esc(g.name)}"></button></div>
+    const rowHTML = d => `<div class="goal-edit" data-goal="${esc(d.key)}">
+        <div class="goal-edit-top"><b>${esc(d.name)}</b><button type="button" class="app-link-btn" data-goal-remove aria-label="Remove ${esc(d.name)}">Remove</button></div>
         <div class="goal-edit-range">
           <span class="goal-step"><button type="button" data-goal-step="min:-1" aria-label="Fewer, at least">−</button><b>${d.min}</b><button type="button" data-goal-step="min:1" aria-label="More, at least">+</button></span>
           <span>to</span><span class="goal-step"><button type="button" data-goal-step="max:-1" aria-label="Fewer, at most">−</button><b>${d.max}</b><button type="button" data-goal-step="max:1" aria-label="More, at most">+</button></span>
           <span>times a week</span>
-        </div></div>`; };
-    const paint = () => { ov.querySelector('.goals-list').innerHTML = FITNESS_GOALS.map(rowHTML).join(''); };
+        </div></div>`;
+    const has = name => draft.some(d => actBase(d.name) === actBase(name));
+    const paint = () => {
+      ov.querySelector('.goals-list').innerHTML = draft.length ? draft.map(rowHTML).join('') : '<p class="goal-none">No goals yet. Pick one below or type your own.</p>';
+      ov.querySelector('.goal-add-chips').innerHTML = GOAL_IDEAS.filter(n => !has(n)).map(n => `<button type="button" class="eb-chip" data-goal-add="${esc(n)}">${esc(n)}</button>`).join('');
+    };
+    const add = name => {
+      const n = String(name || '').trim().replace(/\s+/g, ' ');
+      if (!n || has(n)) return;
+      const slug = actBase(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'goal';
+      let key = 'g_' + slug, i = 2; while (draft.some(d => d.key === key) || GOAL_PRESETS.some(p => p.key === key)) key = `g_${slug}-${i++}`;
+      draft.push({ key, name: n.charAt(0).toUpperCase() + n.slice(1), min: 2, max: 3 });
+      paint();
+    };
     ov.innerHTML = `<div class="eb-cal app-sheet goals-sheet" role="dialog" aria-modal="true" aria-label="Weekly goals">
       <div class="app-sheet-head"><b>Weekly goals</b><button type="button" class="eb-icon-btn" data-goals-x aria-label="Close">${ICONS.close}</button></div>
       <div class="app-sheet-body"><div class="goals-list"></div>
+        <div class="goal-add"><p class="eb-group-label">Add a goal</p><div class="goal-add-chips"></div>
+          <form class="goal-add-row"><input class="eb-input" type="text" name="goal" placeholder="Or type one, like Tennis" aria-label="Activity for a new goal" autocomplete="off" maxlength="40"><button type="submit" class="eb-btn secondary">Add</button></form></div>
         <div class="eb-cta-row"><button type="button" class="eb-btn secondary" data-goals-x>Cancel</button><button type="button" class="eb-btn primary" data-goals-save>Save</button></div></div></div>`;
     document.body.appendChild(ov); paint();
+    ov.querySelector('.goal-add-row').addEventListener('submit', e => { e.preventDefault(); const f = e.target.goal; add(f.value); f.value = ''; });
     ov.addEventListener('click', e => {
       const t = e.target;
       if (t === ov || t.closest('[data-goals-x]')) return ov.remove();
-      const row = t.closest('[data-goal]'), d = row && draft[row.dataset.goal];
-      if (t.closest('[data-goal-show]') && d) { d.hidden = !d.hidden; return paint(); }
+      const ad = t.closest('[data-goal-add]'); if (ad) return add(ad.dataset.goalAdd);
+      const row = t.closest('[data-goal]'), d = row && draft.find(x => x.key === row.dataset.goal);
+      if (t.closest('[data-goal-remove]') && d) { draft = draft.filter(x => x !== d); return paint(); }
       const st = t.closest('[data-goal-step]');
       if (st && d) {
         const [k, n] = st.dataset.goalStep.split(':');
-        d[k] = Math.min(7, Math.max(1, d[k] + +n));
+        d[k] = clampN(d[k] + +n);
         if (k === 'min' && d.max < d.min) d.max = d.min;
         if (k === 'max' && d.min > d.max) d.min = d.max;
         return paint();
       }
       if (t.closest('[data-goals-save]')) {
-        try { localStorage.setItem(GOALS_KEY, JSON.stringify(draft)); } catch {}
+        try { localStorage.setItem(GOALS_KEY, JSON.stringify({ v: 2, list: draft })); } catch {}
         applyGoalEdits(); ov.remove();
         try { renderFitness(); } catch {}
+        try { renderFitnessPage(); } catch {}
       }
     });
   }

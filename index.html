@@ -2400,7 +2400,22 @@ function renderActivity() {
 }
 
 // Map a logged activity onto its weekly fitness goal.
+// Which of her weekly goals a logged activity counts toward, or null.
+// Goals she added match by activity name ("Pilates (30 min)" counts for Pilates).
+// The four goals older builds gave everyone keep their word match.
+const ACT_ALIAS = { 'strength training': 'weight training', run: 'running', 'dance workout': 'dance class', walking: 'walk' };
+function actBase(name) {
+  const n = String(name || '').toLowerCase().replace(/\s*\(.*\)\s*$/, '').trim();
+  return ACT_ALIAS[n] || n;
+}
 function fitnessKeyForActivity(name) {
+  const base = actBase(name);
+  const own = FITNESS_GOALS.find(g => !GOAL_PRESETS.some(p => p.key === g.key) && actBase(g.name) === base);
+  if (own) return own.key;
+  const k = presetGoalKey(name);
+  return k && FITNESS_GOALS.some(g => g.key === k) ? k : null;
+}
+function presetGoalKey(name) {
   const n = String(name || '').toLowerCase();
   if (n.includes('weight') || n.includes('strength')) return 'strength';
   if (n.includes('step') || n.includes('walk')) return 'steps10k';
@@ -2444,12 +2459,16 @@ function addActivity(name, cal, quiet) {
   renderTracker();
 }
 
-const FITNESS_GOALS = [
-  { key: 'strength',  name: 'Weight training',        emoji: '🏋️', min: 3, max: 4, note: '3–4× week · 1hr each' },
-  { key: 'cardio',    name: 'Dance / Sports / Running', emoji: '💃', min: 3, max: 5, note: 'Dance, badminton, tennis, running' },
-  { key: 'steps10k',  name: '10k steps',              emoji: '🚶', min: 5, max: 7, note: 'Daily goal' },
-  { key: 'pilates',   name: 'Pilates / Abs',          emoji: '🧘', min: 1, max: 3, note: 'When you can' },
+// The four goals older builds gave everyone. Only used to keep the ones a
+// tester changed or ticked (app.js applyGoalEdits); new users start with none.
+const GOAL_PRESETS = [
+  { key: 'strength',  name: 'Weight training',        min: 3, max: 4 },
+  { key: 'cardio',    name: 'Dance / Sports / Running', min: 3, max: 5 },
+  { key: 'steps10k',  name: '10k steps',              min: 5, max: 7 },
+  { key: 'pilates',   name: 'Pilates / Abs',          min: 1, max: 3 },
 ];
+// Her own weekly goals, filled from mealPlan_fitnessGoals by app.js applyGoalEdits.
+const FITNESS_GOALS = [];
 
 function currentWeekKey(from) {
   const d = from ? new Date(from) : new Date();
@@ -2494,7 +2513,15 @@ function renderFitness() {
   // PMS and period weeks lower strength and cardio by one, on purpose (display only; saved counts don't change).
   const minOf = g => window.EBGoalMin ? EBGoalMin(g) : g.min;
   const ph = window.EBApp && EBApp.phaseOf ? (EBApp.phaseOf(dateToStr(new Date())) || {}).phase : null;
-  const easy = ph === 'luteal' || ph === 'menstrual';
+  const shown = FITNESS_GOALS.filter(g => !g.hidden);
+  document.querySelectorAll('.fit-goals .app-list-head [data-goals-manage]').forEach(b => { b.hidden = !shown.length; });
+  if (!shown.length) {
+    listEl.innerHTML = `<div class="fitness-empty"><p class="fitness-empty-text">No weekly goals yet. Add one, like pilates twice a week, and logging it ticks it off here.</p>
+      <button type="button" class="eb-btn secondary" data-goals-manage>Add a goal</button></div>`;
+    if (sumEl) { sumEl.textContent = 'No weekly goals yet'; sumEl.classList.remove('has-burn'); }
+    return;
+  }
+  const easy = (ph === 'luteal' || ph === 'menstrual') && shown.some(g => g.key === 'strength' || g.key === 'cardio');
   listEl.innerHTML = FITNESS_GOALS.filter(g => !g.hidden).map(g => {
     const count = counts[g.key] || 0, min = minOf(g);
     const isMet = count >= min;
@@ -2525,14 +2552,13 @@ function renderFitness() {
     });
   });
 
-  const shown = FITNESS_GOALS.filter(g => !g.hidden);
   const metCount = shown.filter(g => (counts[g.key] || 0) >= minOf(g)).length;
   if (metCount === 0 && Object.keys(counts).length === 0) {
     sumEl.textContent = 'Tap to track this week';
     sumEl.classList.remove('has-burn');
   } else {
     sumEl.textContent = `${metCount} of ${shown.length} targets hit this week`;
-    if (metCount === FITNESS_GOALS.length) sumEl.classList.add('has-burn');
+    if (metCount === shown.length) sumEl.classList.add('has-burn');
     else sumEl.classList.remove('has-burn');
   }
 }
