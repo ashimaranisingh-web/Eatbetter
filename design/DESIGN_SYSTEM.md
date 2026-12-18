@@ -106,7 +106,7 @@ Space comes from the parent, never the child. Components have no outer margins: 
 - **Lists:** rows 12 top and bottom (16 at the sides when the list has no padding of its own), at least `--tap-min` tall, a hairline between rows, never after the last. Title to its grey line 4.
 - **Lists in a card:** the card has no padding; the rows carry the spacing (12 top and bottom, 16 at the sides). No inner panel.
 - **Pages opened inside the app** fill the screen and end with the tab bar's height + the safe area + 48 of space, so the last line can always scroll clear of the tab bar.
-- **Tap targets** stay 44 even when the visible thing is smaller: the extra comes from an invisible tap area, not padding.
+- **Tap targets** stay 44 even when the visible thing is smaller: the extra comes from an invisible tap area, not padding. In practice: add the control's class to the shared tap-area rule in `system.css` (a centred `::after`, at least `--tap-min` each way; switches use `::before` because `::after` is the knob). Text fields can't carry one, so they are `min-height: var(--tap-min)`.
 - **No exceptions.** If a layout seems to need a value off this scale, ask.
 - **Check it:** open the app with `?spacing=1` to outline every box (blue) and every stack (pink). Off for everyone else.
 

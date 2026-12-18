@@ -468,6 +468,18 @@
 :where(html body.has-tabs .ob.pf .ob-body) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5)); }
 :where(html body.has-tabs:has(> .eb-explore-bar) .ob.pf .ob-body) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5) + var(--s-7)); }
 
+/* Tap area: small controls keep their drawn size, but an invisible layer centred
+   on them is at least 44 × 44, so a finger can't miss. Switches use ::before
+   (their ::after is the knob); everything else uses ::after. */
+:where(.eb-chip, .ml-main, .ml-hidden button, .goal-step button, .eb-step-btn, .ml-step, .app-link-btn, .craving-btn, .as-input .eb-mic) { position: relative; }   /* the setup mic is already placed inside its text box */
+:where(.eb-chip, .ml-main, .ml-hidden button, .goal-step button, .eb-step-btn, .ml-step, .app-link-btn, .craving-btn, .eb-mic)::after,
+:where(.pf-switch)::before {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%;
+}
+/* A text field can't carry an invisible layer, so it is simply 44 tall; its send button matches. */
+:where(.craving-input, .craving-btn) { min-height: var(--tap-min); }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
