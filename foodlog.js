@@ -1199,7 +1199,7 @@
     const pg = document.createElement('div');
     pg.className = 'fl-page nf-page'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'New food');
     const field = (k, label, extra = '') => `<label><span>${label}</span><input class="eb-input" data-nf-f="${k}" ${extra}></label>`;
-    pg.innerHTML = `<div class="flp-head"><button type="button" class="flp-back" data-nf="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><b>New food</b><span></span></div>
+    pg.innerHTML = `<div class="flp-head"><button type="button" class="flp-back" data-nf="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>New food</b></div>
       <div class="nf-intro"><p class="nf-step">Step 1 of 2</p><h2>Add a food to your foods</h2>
         <p>Save it once and it shows up in search on Plan, Log and Guide days. Next, you’ll pick how much you ate.</p></div>
       <div class="nf-form">

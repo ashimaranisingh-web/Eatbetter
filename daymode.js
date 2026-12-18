@@ -356,7 +356,7 @@
     if (open) search.setAttribute('role', 'dialog'); else search.removeAttribute('role');
     search.setAttribute('aria-label', 'Search food');
     search.innerHTML = !window.EBFoodLog ? ''
-      : open ? `<div class="flp-head"><button type="button" class="flp-back" data-tools-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><b>Add food</b><span></span></div>${EBFoodLog.html(d, { compact: true })}`
+      : open ? `<div class="flp-head"><button type="button" class="flp-back" data-tools-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Add food</b></div>${EBFoodLog.html(d, { compact: true })}`
       : '';
     body.innerHTML = mode === 'guide' ? guideHTML(d) : mode === 'log' ? '' : foodsHTML();
     if (window.EBFoodLog) EBFoodLog.mounted();

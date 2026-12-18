@@ -280,7 +280,7 @@
   }
   function infoHTML() {
     return `<div class="hzi-page" role="dialog" aria-modal="true" aria-label="Hormones explained">
-      <header class="hzi-head"><button type="button" class="hzi-back" data-hz-info-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>Hormones explained</b><span></span></header>
+      <header class="hzi-head"><button type="button" class="hzi-back" data-hz-info-close aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>Hormones explained</b></header>
       <div class="hzi-body">
         ${chartsHTML()}
         <p class="hzi-lead">Women and men make the <b>same five hormones</b>. In men they stay fairly steady. In women they rise and fall in a pattern that repeats every month, and that pattern shapes energy, mood, hunger and sleep.</p>

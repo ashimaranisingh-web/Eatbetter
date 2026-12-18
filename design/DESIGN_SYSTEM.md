@@ -38,6 +38,12 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
+**Titles, one style per role:**
+- **Page title:** back arrow (44 tap area, its centre 38 from the edge), then the title on the left, `--t-headline` regular. No "Back" word, no centred title, no line under it. Pages: Profile, PMS plan, Craving, Add food, Hormones explained.
+- **Sheet title:** `--t-headline` regular, left, close × on the right (Today's log, Weekly goals, New challenge).
+- **Section title:** `--t-title` medium, `--c-ink` ("Today", "This week", and Profile's "Nutrition plan", "Privacy"…). Never grey.
+- Exception: the food detail sheet (star · food name · ×) centres the food's name, because it's the item, not a screen.
+
 ## 4. Shape and spacing
 **Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), switches (track `--r-pill`, knob `--r-dot`, the iOS standard), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines (Weekly goals: one panel, goals split by hairlines). Inside a card, a value is plain text in its row (Profile Name), a stepper is just its − and + buttons, and on a sheet a field's label sits above it with no panel around the pair. **Pick one** is always `.eb-radio` on the right of the row: round, `--check` size, selected = `--c-btn-primary` fill with a `--c-btn-primary-text` dot; the row itself doesn't fill. Borders, not shadows. Spacing rules are in §12.
 

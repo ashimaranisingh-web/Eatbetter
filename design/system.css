@@ -485,6 +485,19 @@
 :where(.eb-mic.is-listening) { color: var(--c-ink); }
 :where(.eb-textarea-wrap .eb-mic) { position: absolute; right: 0; bottom: 0; }
 
+/* Page header, one style everywhere: a back arrow (44 tap area), then the title
+   on the left at the headline size. No "Back" word, no centred title, no line under it. */
+:where(.flp-head, .hzi-head) { display: flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); border-bottom: 0; }
+:where(.hzi-head) { padding-inline: var(--s-4); }   /* full-screen page: arrow lines up with Profile's */
+:where(.flp-back, .hzi-back) { display: grid; place-items: center; flex: none; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; background: none; color: var(--c-ink); }
+:where(.flp-head > b, .hzi-head > b) { flex: 1; text-align: left; font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
+
+/* Sheet titles: one size, the same as page titles (headline, regular). */
+:where(.app-sheet-head > b, .ch-sheet-head > b) { font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
+
+/* Section labels in Profile and sub-pages: the same as the tabs' section titles ("Today", "This week"). */
+:where(.eb-group-label) { font-size: var(--t-title); font-weight: var(--w-medium); color: var(--c-ink); text-transform: none; letter-spacing: 0; }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
