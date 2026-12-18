@@ -462,6 +462,12 @@
 :where(.ob-num-result) { display: grid; gap: var(--s-2); margin: 0; }
 :where(.ob-num-result > *) { margin: 0; }
 
+/* Profile fills the screen; the floating tab bar sits on top of it, and the
+   page's own padding keeps the last row clear of the bar (same as .app-subpage-body). */
+:where(html body.has-tabs .ob.pf) { bottom: 0; padding-bottom: 0; }
+:where(html body.has-tabs .ob.pf .ob-body) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5)); }
+:where(html body.has-tabs:has(> .eb-explore-bar) .ob.pf .ob-body) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5) + var(--s-7)); }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

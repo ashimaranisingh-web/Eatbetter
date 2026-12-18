@@ -266,8 +266,6 @@
 
 /* ── Tabs: Home · Food · Fitness · Chat · Profile ── */
 @layer l0_0_1_1 { :where(.eb-tabbar button) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-1); background: none; border: 0; color: var(--c-ink-2); font: var(--w-regular) var(--t-tiny) var(--font-text); cursor: pointer; } }
-/* Chat and Profile open above the content but keep the tab bar visible */
-@layer l0_0_3_1 { :where(body.has-tabs .ob.pf) { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: 0; } }
 @layer l0_0_2_1 { :where(body.has-tabs .as-sheet) { padding-bottom: 0; } }
 @layer l0_0_2_1 { :where(body.has-tabs .eb-header-actions) { display: none; } }
 @layer l0_0_2_1 { :where(body.has-tabs .day-tabs) { position: static; padding: 0 0 var(--s-4); background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; } }
@@ -468,7 +466,6 @@
 
 /* ── Floating tab bar + round Luna button (Sumeria) ── */
 @layer l0_0_1_0 { :where(.eb-tabbar-pill) { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-1); padding: var(--s-2); border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-card) 92%, transparent); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); box-shadow: none; } }
-@layer l0_0_3_1 { :where(body.has-tabs .ob.pf) { bottom: 0; } }
 @layer l0_0_2_1 { :where(body.has-tabs .as-overlay) { bottom: 0; } }
 @layer l0_0_2_1 { :where(body.has-tabs .as-input) { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-4)); } }
 @layer l0_0_2_1 { :where(body.has-tabs .pf-body) { padding-bottom: calc(var(--tabbar-h) + var(--s-7)); } }
@@ -1754,8 +1751,6 @@
    app column), translucent white, hairline on top, home-indicator space below. */
 @layer l1_0_1_2 { :where(html body .eb-tabbar-pill) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 var(--s-1); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @layer l1_0_2_2 { :where(html.safe-fallback body.has-tabs) { padding-bottom: calc(var(--tabbar-h) + var(--s-6) + var(--s-5)); } }
-/* Account opens above the content but keeps the tab bar */
-@layer l1_0_4_2 { :where(html.safe-fallback body.has-tabs .ob.pf) { bottom: calc(var(--tabbar-h) + 34px); } }
 
 /* Scan drawer */
 @layer l0_1_2_1 { :where(html.safe-fallback #flSheet .fl-sheet), :where(html.safe-fallback #foodsSheet .fl-sheet) { padding-bottom: 50px; } }
@@ -2256,7 +2251,6 @@
 @layer l1_0_1_2 { :where(html body .eb-tabbar) { left: 0; right: 0; bottom: 0; height: auto; display: block; margin: 0 auto; padding: 0 0 env(safe-area-inset-bottom, 0); background: var(--c-glass); border: 0; border-top: 0.5px solid var(--c-line); box-shadow: none; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); padding-bottom: calc(var(--safe-bottom) + var(--s-4)); } }
 @layer l1_0_2_2 { :where(html.safe-fallback body .eb-tabbar) { padding-bottom: 50px; } }  /* 34 home bar + 16 */
 @layer l1_0_1_2 { :where(html body.has-tabs) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-4) + var(--s-5)); } }
-@layer l0_0_3_2 { :where(html body.has-tabs .ob.pf) { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-4)); } }
 @layer l1_0_1_2 { :where(html body .eb-toast), :where(html body .app-undo) { bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-4) + var(--s-4)); } }
 @layer l1_0_1_2 { :where(html body .as-sheet) { padding-bottom: calc(var(--s-4) + var(--safe-bottom)); } }
 @layer l1_0_1_2 { :where(html body .app-lsheet) { margin-bottom: calc(var(--safe-bottom) + var(--s-4)); } }
