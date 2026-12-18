@@ -16,7 +16,11 @@
   --c-ink-2:       #A1A1AA; /* secondary text: always plain grey */
   --c-ink-3:       #8E8E93; /* small labels, inactive tab icons */
   --c-advice:      #D4D4D8; /* advice sentences on cards */
+  --c-brand:       #FFFFFF; /* the clover's heart leaf (one token, white for now) */
+  --c-brand-leaf:  rgba(255,255,255,0.85); /* the clover's other three leaves */
   --c-check:       rgba(255,255,255,0.28); /* empty checkbox outline */
+  --c-check-on:    rgba(255,255,255,0.40); /* done checkbox outline */
+  --c-check-fill:  rgba(255,255,255,0.12); /* done checkbox fill (never solid white) */
   --c-glass:       rgba(255,255,255,0.10); /* glass: selected day */
   --c-debug-pad:   rgba(0,200,255,0.35); /* dev only (?spacing=1): padding outline */
   --c-debug-gap:   rgba(255,80,200,0.35); /* dev only (?spacing=1): gap outline */
@@ -59,14 +63,16 @@
   --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 16px; --r-btn: 12px; --r-btn-2: 10px;
   /* Shape rule: rounded rectangles for cards, buttons, checkboxes, segmented controls and the avatar, with modest corners.
      Fully round only for chips and status pills (--r-pill), the tab bar and its active tab (--r-tabbar), and the tiny phase dots (--r-dot). */
-  --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 6px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%;
-  --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --icon-inline: 16px; --dot-strip: 6px; --menu-w: 260px; --check: 22px; --tick-w: 7px; --tick-h: 12px; --tick-line: 2px; --avatar: 44px; --icon: 24px;
+  --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%;
+  --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --icon-inline: 16px; --dot-strip: 6px; --wk-bar-w: 6px; --wk-bar-h: 64px; --menu-w: 260px; --check: 20px; --tick-w: 7px; --tick-h: 12px; --tick-line: 2px; --avatar: 44px; --icon: 24px;
   --line: 1px; --check-line: 1.5px;
   --ring-r: 130px; --ring-dot: 8px; --splash-mark-top: 330px; --splash-logo: 96px; --splash-side: 24px; --splash-bottom: 40px; --dot-step: 40ms;
   --glow-top: -180px; --glow-height: 520px;
 
   /* Motion */
   --eb-ease: cubic-bezier(.2,.8,.2,1); --fade: 200ms; --tick: 150ms;
+  /* Tick sequence (a ticked row leaving a list): tick 150 → pause to 600 → leave 250 → close the gap 250. Ease out, no bounce. */
+  --ease-out: cubic-bezier(.22,1,.36,1); --row-leave: 250ms; --row-enter: 250ms; --row-shift: 40px; --row-rise: 12px;
   --phone-w: 430px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
 
 } }

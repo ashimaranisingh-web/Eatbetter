@@ -12,7 +12,7 @@ import { staticChecks, NOT_APP } from './static.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = join(ROOT, 'audit'), SHOTS = join(OUT, 'screens');
 const VIEW = { width: 393, height: 852 };
-const PHASES = [{ key: 'period', day: 2 }, { key: 'follicular', day: 8 }, { key: 'ovulation', day: 14 }, { key: 'pms', day: 22 }];
+const PHASES = [{ key: 'period', day: 2 }, { key: 'follicular', day: 8 }, { key: 'ovulation', day: 14 }, { key: 'pms', day: 22 }, { key: 'nocycle', day: 0 }];   // nocycle: no period dates yet
 const RANK = { Blocks: 0, Wrong: 1, Polish: 2 };
 
 // ── A small local web server for the app files ──
@@ -46,8 +46,13 @@ function browserPath() {
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function fixtureFor(day) {
   const fx = JSON.parse(readFileSync(join(OUT, 'fixture.json'), 'utf8'));
-  const start = new Date(); start.setDate(start.getDate() - (day - 1));
   const p = JSON.parse(fx.eb_profile);
+  if (!day) {   // no cycle data at all: the person skipped the period question
+    p.cycle.lastStart = null; p.cycle.history = []; fx.eb_profile = JSON.stringify(p);
+    delete fx.mealPlan_cycleStart; delete fx.mealPlan_cycleHistory; delete fx.eb_cycle_daily;
+    return fx;
+  }
+  const start = new Date(); start.setDate(start.getDate() - (day - 1));
   p.cycle.lastStart = iso(start); p.cycle.history = [iso(start)];
   fx.eb_profile = JSON.stringify(p); fx.mealPlan_cycleStart = iso(start);
   return fx;
@@ -60,7 +65,7 @@ function codeShape() {
   const walk = dir => { for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) { if (!/^(node_modules|www|ios|\.git|\.claude|audit|scripts|vendor)$/.test(f)) walk(p); continue; }
-    if (!/\.(js|html)$/.test(f)) continue;
+    if (!/\.(js|html)$/.test(f) || f === 'menufi-standalone.html') continue;   // a generated copy, not app code
     const s = readFileSync(p, 'utf8');
     for (const m of s.matchAll(/(?:getItem|setItem|removeItem)\(\s*['"`]([A-Za-z][\w.-]*)(\$\{)?/g)) keys.add(m[1] + (m[2] ? '…' : ''));
     // Keys saved through helper functions: any quoted name with the app's own prefixes.

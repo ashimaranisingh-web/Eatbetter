@@ -198,7 +198,6 @@
   }
 
   // ── Today's challenges card (Fitness) ──
-  const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function cardHTML() {
     const s = load(), ds = today(s.settings.tz);
     const live = s.list.filter(ch => !ch.archived);
@@ -214,8 +213,8 @@
       const light = st.factor < 1 && (st.status === 'active' || st.status === 'done')
         ? `<p class="ch-note">Lighter today: ${amount(ch, st.target)} instead of ${amount(ch, st.base)}. ${cyclePhase(ds) === 'period' ? 'Period days' : 'PMS days'} count just the same.</p>` : '';
       const repeat = st.repeat && st.status === 'active' ? '<p class="ch-note">Yesterday’s target is back. No rush, it’s still yours.</p>' : '';
-      const right = st.status === 'done' ? `<button type="button" class="ch-done ch-tick on" data-ch-undo="${ch.id}" role="checkbox" aria-checked="true" aria-label="Done. Tap to undo">${CHECK}</button>`
-        : st.status === 'active' ? `<button type="button" class="ch-done ch-tick" data-ch-done="${ch.id}" role="checkbox" aria-checked="false" aria-label="Mark done"></button>`
+      const right = st.status === 'done' ? `<button type="button" class="ch-done ch-tick on" data-ch-undo="${ch.id}" role="checkbox" aria-checked="true" aria-label="Done. Tap to undo">${EBIcons.tick}</button>`
+        : st.status === 'active' ? `<button type="button" class="ch-done ch-tick" data-ch-done="${ch.id}" role="checkbox" aria-checked="false" aria-label="Mark done">${EBIcons.tick}</button>`
         : `<span class="ch-tag">${st.status === 'rest' ? 'Rest day' : st.status === 'paused' ? 'Paused' : 'Starts ' + new Date(ch.start + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>`;
       return `<li class="ch-row ${st.status}">
         <div class="ch-main">
@@ -241,7 +240,7 @@
     if (!items.length) return '';
     const todo = items.filter(x => x.st.status === 'active');
     return `<button type="button" class="app-card ch-home" data-go-challenges>
-        <span class="ch-home-dot${todo.length ? '' : ' done'}">${todo.length ? '' : CHECK}</span>
+        <span class="ch-home-dot${todo.length ? '' : ' done'}" aria-hidden="true">${EBIcons.tick}</span>
         <span><small>${todo.length ? 'Today’s challenge' : 'Challenges done'}</small><b>${(todo.length ? todo : items).map(x => phrase(x.ch, x.st.target)).join(', ')}</b></span>
       </button>`;
   }

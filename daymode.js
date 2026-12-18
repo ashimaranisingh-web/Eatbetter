@@ -79,23 +79,34 @@
   // opens inside the same card (no overlay), so nothing can cover it.
   let menuOpen = false;
   const CHEVRON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
-  // Plan / Log / Guide for this day: a quiet line at the bottom of Nutrition (the default lives in Profile).
+  // Plan / Log / Guide for this day: a small switch beside the Nutrition headline (the default lives in Profile).
+  // Its menu drops down in place with each mode's one-line explainer.
   function pickerHTML(d, mode, locked) {
     const m = MODES.find(x => x.v === mode);
-    return `<div class="app-dm${menuOpen ? ' open' : ''}">
-        <div class="app-dm-line"><span>Today you’re using <b>${m.t}</b>. ${esc(m.line)}</span>
-          <button type="button" class="app-link-btn" data-dm-toggle aria-expanded="${menuOpen}" aria-label="Change how you eat today">${menuOpen ? 'Close' : 'Change'}</button></div>
-        ${menuOpen ? `<ul class="app-dm-menu" role="listbox" aria-label="How you eat today">${MODES.map(x => `<li>
-            <button type="button" class="app-dm-opt${x.v === mode ? ' on' : ''}" role="option" aria-selected="${x.v === mode}" data-dm-pick="${x.v}">
-              <span><b>${x.t}</b><small>${x.line}</small></span><i class="eb-radio" aria-hidden="true"></i>
-            </button></li>`).join('')}</ul>` : ''}
+    return `<div class="app-dm">
+        <button type="button" class="app-dm-btn" data-dm-toggle aria-haspopup="dialog" aria-expanded="${menuOpen}" aria-label="How you eat today: ${m.t}. Change"><b>${m.t}</b>${CHEVRON}</button>
+      </div>`;
+  }
+  // The three modes open in a sheet (a floating menu next to the headline would run off the screen).
+  function sheetHTML(mode) {
+    return `<div class="eb-cal app-sheet app-dm-sheet" role="dialog" aria-modal="true" aria-label="How you eat today">
+        <div class="app-sheet-head"><b>How you eat today</b><button type="button" class="eb-icon-btn" data-dm-close aria-label="Close">${EB.ICONS.close}</button></div>
+        <div class="app-food-rows" role="listbox" aria-label="How you eat today">${MODES.map(x => `
+          <button type="button" class="app-food-row app-dm-opt${x.v === mode ? ' on' : ''}" role="option" aria-selected="${x.v === mode}" data-dm-pick="${x.v}">
+            <span><b>${x.t}</b><small>${x.line}</small></span><i class="eb-radio" aria-hidden="true"></i></button>`).join('')}</div>
       </div>`;
   }
   function paintPicker(focus) {
     const box = $('dayModeBox'); if (!box) return;
     const d = ds();
     box.innerHTML = pickerHTML(d, modeFor(d), hasFood(d));
-    if (focus === 'menu') { const o = box.querySelector('.app-dm-opt.on'); if (o) o.focus(); }
+    let ov = document.querySelector('.app-dm-ov');
+    if (!menuOpen) { if (ov) ov.remove(); }
+    else {
+      if (!ov) { ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay app-dm-ov'; document.body.appendChild(ov); }
+      ov.innerHTML = sheetHTML(modeFor(d));
+    }
+    if (focus === 'menu') { const o = document.querySelector('.app-dm-ov .app-dm-opt.on'); if (o) o.focus(); }
     if (focus === 'btn') { const b = box.querySelector('[data-dm-toggle]'); if (b) b.focus(); }
   }
 
@@ -114,7 +125,7 @@
           `<button type="button" class="eb-seg-btn${g.n === n ? ' on' : ''}" data-guide-n="${n}" role="radio" aria-checked="${g.n === n}"${g.done.length && g.n !== n ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>
       <p class="app-guide-why">You have <b>${T.cal.toLocaleString()} cal</b> a day${deficit > 0 ? `, with a ${deficit.toLocaleString()} cal deficit included` : ''}${pms ? ' (plus about 150 for PMS days)' : ''}. Aim for <b>${T.p} g protein</b>, ${T.c} g carbs and ${T.f} g fat.</p>
       <ul class="app-guide-list">${meals.map((m, i) => `<li class="${m.done ? 'done' : ''}">
-          <button type="button" class="app-guide-tick" data-guide-done="${i}" aria-pressed="${m.done}" aria-label="${esc(m.name)} done"></button>
+          <button type="button" class="app-guide-tick" data-guide-done="${i}" aria-pressed="${m.done}" aria-label="${esc(m.name)} done">${EBIcons.tick}</button>
           <div class="app-guide-text">
             <div class="app-guide-head"><b>${esc(m.name)}</b><span>${m.lo}–${m.hi} cal</span></div>
             <p><span class="app-guide-size">${size(m, i)}</span> · about ${m.p} g protein</p>
@@ -374,7 +385,7 @@
     refresh();
   }
   document.addEventListener('keydown', e => {
-    if (!menuOpen || !e.target.closest || !e.target.closest('.app-dm')) return;
+    if (!menuOpen || !e.target.closest || !e.target.closest('.app-dm, .app-dm-ov')) return;
     if (e.key === 'Escape') { menuOpen = false; return paintPicker('btn'); }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       const opts = [...document.querySelectorAll('.app-dm-opt:not([disabled])')], i = opts.indexOf(document.activeElement);
@@ -390,7 +401,7 @@
     if (t.closest('[data-dm-toggle]')) { menuOpen = !menuOpen; return paintPicker(menuOpen && e.detail === 0 ? 'menu' : null); }   // keyboard opens (detail 0) move focus into the menu; taps don't, so no focus ring appears
     const pick = t.closest('[data-dm-pick]');
     if (pick) { if (pick.disabled) return; menuOpen = false; const same = pick.dataset.dmPick === modeFor(ds()); if (same) return paintPicker('btn'); const v = pick.dataset.dmPick; return confirmSwitch(v).then(yes => { if (!yes) return paintPicker(); guideToLog(ds()); setMode(v); }); }
-    if (menuOpen && !t.closest('.app-dm')) { menuOpen = false; paintPicker(); }
+    if (menuOpen && (t.closest('[data-dm-close]') || t.classList.contains('app-dm-ov') || !t.closest('.app-dm, .app-dm-ov'))) { menuOpen = false; return paintPicker('btn'); }
     const m = t.closest('[data-daymode]');
     if (m && !m.disabled) {
       const d = ds(); if (hasFood(d)) return;

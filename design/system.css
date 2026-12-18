@@ -16,6 +16,7 @@
 :where(.app-page) { position: relative; isolation: isolate; }
 :where(.app-page)::before { content: ''; position: absolute; z-index: -1; left: 50%; top: var(--glow-top); width: var(--phone-w); max-width: 100vw; height: var(--glow-height); transform: translateX(-50%); background: var(--glow); pointer-events: none; transition: opacity var(--fade) ease; }
 :where(body.fl-page-open .app-page)::before { opacity: 0; }
+:where(html.ph-none .app-page)::before { background: none; }   /* the glow appears only once a phase is known */
 
 /* ── Cards: black on black, hairline border, no shadow ── */
 :where(.app-card, .app-goals, .ml-group, .ch-card, .app-tile, .app-grocery, .drawer-group, .prep-card, .eb-card, .eb-list, .app-modecard, .tracker, .slot-card, .insight-card) {
@@ -107,10 +108,6 @@
 :where(.app-listcard > .app-card) { margin: 0; }
 
 /* ── Checkboxes: 22px soft squares; done = white with a black tick ── */
-:where(.app-tick, .ml-tick) { width: var(--tap-min); height: var(--tap-min); flex: none; background: none; border: 0; box-shadow: none; display: grid; place-items: center; padding: 0; }
-:where(.app-tick, .ml-tick)::before { width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: transparent; transition: background var(--tick) ease, border-color var(--tick) ease; }
-:where(.app-tick.on, .app-tick[aria-checked="true"], .ml-tick.on, .ml-tick[aria-checked="true"])::before { background: var(--c-btn-primary); border-color: var(--c-btn-primary); }
-:where(.app-tick.on, .app-tick[aria-checked="true"], .ml-tick.on, .ml-tick[aria-checked="true"]) { color: var(--c-btn-primary-text); background: none; }
 
 /* ── Number card ── */
 :where(.app-num-label) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
@@ -118,8 +115,6 @@
 :where(.app-num b) { font-size: var(--t-number); font-weight: var(--w-light); line-height: var(--lh-tight); color: var(--c-ink); }
 :where(.app-unit) { padding: var(--s-1) var(--s-2); border-radius: var(--r-pill); background: var(--c-raised); font-size: var(--t-small); color: var(--c-ink-2); }
 :where(.app-sum-big b, .app-big) { font-weight: var(--w-light); }
-:where(.wkm-ok) { background: var(--c-ink); }
-:where(.wkm-bar) { background: var(--c-raised); }
 
 /* ── Tab bar: floating, white pill for the active tab ── */
 :where(html body .eb-tabbar) { left: var(--s-4); right: var(--s-4); bottom: calc(var(--safe-bottom) + var(--s-5)); height: var(--tabbar-h); max-width: calc(var(--phone-w) - 2 * var(--s-4)); margin: 0 auto; padding: 0;
@@ -223,9 +218,6 @@
 :where(.fit-other.open .cyc-chev) { rotate: 180deg; }
 
 /* ── Nutrition: Today in numbers ── */
-:where(#calEquation) { display: block; }
-:where(#calEquation .cal-facts) { margin-top: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
-:where(#calEquation .cal-facts .cal-term) { display: grid; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 :where(.tracker-mini-left) { display: block; text-align: center; font-size: var(--t-small); color: var(--c-ink); }
 
 :where(.app-head-link) { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink-2); cursor: pointer; }
@@ -238,6 +230,7 @@
 :where(#pageFood[data-dayview="log"] #slotSection) { display: block; }
 :where(.app-food-rows) { display: grid; grid-template-columns: 1fr; justify-content: stretch; align-items: stretch; gap: 0; min-height: 0; margin-top: var(--s-4); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
 :where(.app-food-row) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--s-4); border: 0; background: none; font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.app-food-rows[hidden]) { display: none; }
 :where(.app-food-row + .app-food-row) { border-top: var(--line) solid var(--c-line); }
 :where(.app-food-row span) { display: grid; gap: var(--s-1); }
 :where(.app-food-row b) { font-size: var(--t-body); font-weight: var(--w-regular); }
@@ -263,10 +256,6 @@
 
 /* Goal circles: the tick and the bigger tap area both used ::after and merged
    into one huge V. Tap area moves to ::before; the tick is black on white. */
-:where(html body .stub) { width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: none; }
-:where(html body .stub.filled) { border-color: var(--c-btn-primary); background: var(--c-btn-primary); }
-:where(html body .stub)::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tap-min); height: var(--tap-min); translate: -50% -50%; }
-:where(html body .stub.filled)::after { left: 50%; top: 45%; width: var(--tick-w); height: var(--tick-h); translate: -50% -50%; rotate: 45deg; transform: none; border-color: var(--c-btn-primary-text); }
 
 /* ── Motion: small, and none with Reduce Motion ── */
 :where(.app-home-body, .app-cycle-body) { animation: ebSysFade var(--fade) ease; }
@@ -295,20 +284,26 @@
 :where(.app-dm-line b) { font-weight: var(--w-medium); color: var(--c-ink); }
 :where(#pageFood > #dayModeBox .app-dm-menu) { position: static; width: auto; margin: var(--s-2) 0 0; }
 
-/* ── Checkboxes: one look everywhere. Empty = 22px rounded square outline; done = white fill with a black tick. ── */
-:where(.app-tick, .ml-tick)::before { grid-area: 1 / 1; }
-:where(.app-tick.on, .app-tick[aria-checked="true"])::after { content: ''; grid-area: 1 / 1; width: var(--tick-w); height: var(--tick-h); box-sizing: border-box;
-  border: solid var(--c-btn-primary-text); border-width: 0 var(--tick-line) var(--tick-line) 0; rotate: 45deg; translate: 0 calc(-1 * var(--tick-line)); }
-:where(.ml-tick.on svg, .ml-tick[aria-checked="true"] svg) { color: var(--c-btn-primary-text); stroke: var(--c-btn-primary-text); }
-:where(.eb-check) { width: var(--check); height: var(--check); border-radius: var(--r-check); border-width: var(--check-line); }
-:where(.eb-row.on .eb-check) { background: var(--c-btn-primary); border-color: var(--c-btn-primary); color: var(--c-btn-primary-text); }
-:where(.ch-done.ch-tick)::before { width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); }
-:where(.ch-done.ch-tick.on)::before { border-color: var(--c-btn-primary); background: var(--c-btn-primary); }
-:where(.ch-done.ch-tick svg) { color: transparent; stroke: transparent; }
-:where(.ch-done.ch-tick.on svg) { color: var(--c-btn-primary-text); stroke: var(--c-btn-primary-text); }
-:where(.app-guide-tick) { width: var(--check); height: var(--check); border-radius: var(--r-check); box-shadow: inset 0 0 0 var(--check-line) var(--c-check); }
-:where(li.done .app-guide-tick) { background: var(--c-btn-primary); box-shadow: none; }
-:where(#pageFood .app-day-actions .reset-btn, #pageFood .app-wrapup, #pageFood .app-wrapup b, #pageFood .app-wrapup i) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
+/* ── Checkboxes: one component everywhere (DESIGN_SYSTEM.md §checkbox).
+   Not done: 20px rounded square, 1.5px outline at 28% white, no fill.
+   Done: 12% white fill, outline at 40% white, a thin white tick (EBIcons.tick) that draws in over 150ms.
+   Buttons keep a 44×44 tap area; the 20px box is their ::before. Boxes inside a tappable row are the element itself. ── */
+:where(.app-tick, .ml-tick, .ch-done.ch-tick) { width: var(--tap-min); height: var(--tap-min); flex: none; background: none; border: 0; box-shadow: none; display: grid; place-items: center; padding: 0; color: var(--c-ink); }
+:where(.app-tick, .ml-tick, .ch-done.ch-tick)::before { content: ''; grid-area: 1 / 1; box-sizing: border-box; width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: none; transition: background var(--tick) var(--ease-out), border-color var(--tick) var(--ease-out); }
+:where(.eb-check, .app-guide-tick, html body .stub, .ch-home-dot) { position: relative; box-sizing: border-box; width: var(--check); height: var(--check); flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-ink); }
+/* Their box is a layer behind the tick (like the 44px buttons' ::before), so the tick never sits inside a bordered element. */
+:where(.eb-check, .app-guide-tick, html body .stub, .ch-home-dot)::after { content: ''; position: absolute; inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none; translate: none; box-sizing: border-box; border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: none; transition: background var(--tick) var(--ease-out), border-color var(--tick) var(--ease-out); pointer-events: none; }
+:where(html body .stub)::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tap-min); height: var(--tap-min); translate: -50% -50%; }
+:where(html body .stub.in-range-marker:not(.filled))::after { border-style: dashed; }
+:where(.app-tick.on, .app-tick[aria-checked="true"], .ml-tick.on, .ml-tick[aria-checked="true"], .ch-done.ch-tick.on)::before,
+:where(.eb-row.on .eb-check, li.done .app-guide-tick, .app-guide-tick[aria-pressed="true"], html body .stub.filled, .ch-home-dot.done)::after { background: var(--c-check-fill); border-color: var(--c-check-on); }
+:where(.eb-check, .app-guide-tick, html body .stub, .ch-home-dot) .eb-tickmark { position: relative; z-index: 1; }
+:where(.eb-tickmark) { grid-area: 1 / 1; width: var(--check); height: var(--check); fill: none; stroke: currentColor; stroke-width: var(--check-line); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:where(.eb-tickmark path) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--tick) var(--ease-out); }
+:where(.app-tick.on, .app-tick[aria-checked="true"], .ml-tick.on, .ml-tick[aria-checked="true"], .ch-done.ch-tick.on, .eb-row.on .eb-check, li.done .app-guide-tick, .app-guide-tick[aria-pressed="true"], html body .stub.filled, .ch-home-dot.done) .eb-tickmark path { stroke-dashoffset: 0; }
+/* Done rows: the title turns grey, never struck through. */
+:where(.app-plan-row.is-done .app-plan-text b, .ml-row.done .ml-name, .fit-main.is-done .app-plan-text b) { color: var(--c-ink-2); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { :where(.eb-tickmark path) { transition: none; } }
 
 /* ═══ Spacing (DESIGN_SYSTEM.md §12) ═══
    Space comes from the parent's gap or the box's own padding. Children carry no outer margins.
@@ -346,12 +341,17 @@
 /* Nutrition: the day card */
 :where(.app-modecard) { padding: var(--s-4); margin: 0; }
 :where(.app-modecard .tracker) { padding: 0; gap: var(--s-3); }
-:where(#calEquation) { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: start; column-gap: var(--s-1); margin: 0; padding: 0; border: 0; }
-:where(#calEquation .cal-term) { display: grid; justify-items: center; align-content: start; gap: var(--s-1); min-width: 0; min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; color: var(--c-ink); text-align: center; }
-:where(#calEquation .cal-term b) { font-size: var(--t-headline); font-weight: var(--w-regular); color: var(--c-ink); white-space: nowrap; }
+/* Nutrition day card = Number card: "Left today" and the big number, a ⋯ menu, one hairline, three facts (Burned opens Fitness). */
+:where(#calEquation) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin: 0; padding: 0; border: 0; }
+:where(#calEquation .cal-top) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+:where(#calEquation .cal-top .app-num) { margin: 0; }
+:where(#calEquation .cal-more) { flex: none; color: var(--c-ink-2); }
+:where(#calEquation .cal-facts) { display: grid; grid-template-columns: repeat(3, 1fr); }
+:where(#calEquation .cal-term) { display: grid; gap: var(--s-1); align-content: start; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--c-ink); text-align: left; }
+:where(#calEquation .cal-burned) { min-height: var(--tap-min); cursor: pointer; }
 :where(#calEquation .cal-term span) { display: inline-flex; align-items: center; font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(#calEquation .cal-term span svg) { width: var(--icon-inline); height: var(--icon-inline); }
-:where(#calEquation .cal-op) { font-style: normal; font-size: var(--t-body); line-height: var(--lh-tight); color: var(--c-ink-3); padding-top: var(--s-1); }
+:where(#calEquation .cal-term b) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink); white-space: nowrap; }
 :where(.cal-foot) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
 :where(.cal-foot > *) { flex: none; white-space: nowrap; }
 :where(.cal-foot .app-macros-toggle) { order: 0; width: auto; margin: 0; padding: 0; min-height: var(--tap-min); }
@@ -414,7 +414,7 @@
 :where(.on > .eb-radio, [aria-checked="true"] > .eb-radio, [aria-selected="true"] > .eb-radio)::after { background: var(--c-btn-primary-text); }
 :where(#dayModeBox .app-dm-opt.on) { background: none; }
 :where(.pf-track-opt) { align-items: center; }
-:where(.pf-track-opt > span, #dayModeBox .app-dm-opt > span) { flex: 1; }   /* the radio shows the choice; no filled row */
+:where(.pf-track-opt > span, .app-dm-opt > span) { flex: 1; }   /* the radio shows the choice; no filled row */
 
 /* ── One box, never a box inside a box (audit #4) ── */
 :where(.ob.pf .pf-inline) { background: none; border: 0; box-shadow: none; padding: 0; min-height: var(--tap-min); }   /* a settings value: plain text in its row */
@@ -549,6 +549,55 @@
 :where(.craving-option) { margin: 0; padding: var(--s-4); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); box-shadow: none; }
 :where(.craving-option.rec) { border-color: var(--c-ink); }
 :where(.craving-rec) { padding: 0; background: none; border-radius: 0; text-transform: none; letter-spacing: 0; font-size: var(--t-tiny); font-weight: var(--w-regular); color: var(--c-ink-2); }
+/* Home week bars: thin pills on an 8% white track. An empty day is just the track; today's letter is white. */
+:where(.app-wkmini .wkm-bar) { width: var(--wk-bar-w); max-width: none; height: var(--wk-bar-h); border-radius: var(--r-pill); background: var(--c-line); box-shadow: none; overflow: hidden; }
+:where(.app-wkmini li.future .wkm-bar, .app-wkmini .wkm[aria-pressed="true"] .wkm-bar) { background: var(--c-line); box-shadow: none; }
+:where(.app-wkmini .wkm-bar i.wkm-ok) { background: var(--c-ink); border-radius: var(--r-pill); }
+:where(.app-wkmini .wkm-bar i.wkm-ok.cut) { border-radius: 0; }
+:where(.app-wkmini .wkm-bar i.wkm-x) { background: var(--c-ink); border-radius: var(--r-pill) var(--r-pill) 0 0; }
+:where(.app-wkmini .wkm-d) { color: var(--c-ink-2); }
+:where(.app-wkmini li.today .wkm-d, .app-wkmini .wkm[aria-pressed="true"] .wkm-n) { color: var(--c-ink); }
+
+/* Cycle set-up (Home only, no period date yet): title, a date row that opens the app's date sheet, Start. Left-aligned. */
+:where(.app-cycle-setup) { display: grid; gap: var(--s-4); padding: var(--s-4); text-align: left; }
+:where(.app-cycle-setup-title) { margin: 0; font-size: var(--t-title); font-weight: var(--w-medium); line-height: var(--lh-body); color: var(--c-ink); }
+:where(.app-date-row) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--tap-min); padding: 0; margin: 0;
+  border: 0; border-block: var(--line) solid var(--c-line); border-radius: 0; background: none; font: inherit; font-size: var(--t-body); color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.app-date-row.empty) { color: var(--c-ink-2); }
+:where(.app-date-row svg) { width: var(--icon-inline); height: var(--icon-inline); color: var(--c-ink-3); }
+/* "Add date" inside a headline: a text link at the headline's own size. */
+:where(.app-add-date) { display: inline; min-height: 0; font-size: inherit; line-height: inherit; color: var(--c-ink-2); text-decoration: underline; text-decoration-thickness: var(--line); text-underline-offset: var(--s-1); }
+
+:where(.app-explore) { display: grid; gap: var(--s-1); padding: var(--s-2) var(--s-2) var(--s-4) var(--s-4); }   /* the close button's own 44px tap area makes up the top and right */
+:where(.app-explore-top) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+:where(.app-explore-title) { margin: 0; font-size: var(--t-title); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.app-explore-body) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-explore .app-link-btn) { justify-self: start; color: var(--c-ink); }
+
+/* Nutrition meals: one List card, one row per meal. The row opens its sheet; the checkbox (or chevron) sits on the right. */
+:where(.ml-prow) { cursor: default; }
+:where(.ml-open) { flex: 1; min-width: 0; min-height: var(--tap-min); display: flex; align-items: center; gap: var(--s-3); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+:where(.ml-go) { flex: none; color: var(--c-ink-3); }
+:where(.ml-go svg) { width: var(--icon-inline); height: var(--icon-inline); }
+:where(.app-list-inner > .ml-partial) { display: grid; gap: var(--s-3); padding: var(--s-3) var(--s-4) var(--s-4); border-top: var(--line) solid var(--c-line); }
+:where(.app-list-inner > .ml-partial + .app-plan-row) { border-top: var(--line) solid var(--c-line); }
+:where(.ml-sheet) { display: grid; gap: var(--s-3); }
+:where(.ml-sheet .app-food-rows) { margin: 0; }
+:where(.ml-sheet-item) { justify-content: space-between; padding-right: var(--s-2); cursor: default; }
+
+/* Tick sequence (app.js tickSequence): the ticked row slides left and fades; the rows below close the gap. Ease out, no bounce. */
+:where(.row-leaving) { translate: calc(-1 * var(--row-shift)) 0; opacity: 0; transition: translate var(--row-leave) var(--ease-out), opacity var(--row-leave) var(--ease-out); pointer-events: none; }
+:where(.row-flip.row-in) { opacity: 0; translate: 0 var(--row-rise); }
+:where(.row-flip.row-in-left) { opacity: 0; translate: calc(-1 * var(--row-shift)) 0; }
+:where(.row-flip.row-go) { transition: translate var(--row-enter) var(--ease-out), opacity var(--row-enter) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  :where(.row-leaving, .row-flip.row-in, .row-flip.row-in-left) { translate: none; }
+}
+
+/* The clover mark (clover.js): flat, white. Heart leaf --c-brand, the other three --c-brand-leaf. */
+:where(.clv path) { fill: var(--c-brand-leaf); stroke: none; }
+:where(.clv .clv-top path) { fill: var(--c-brand); }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
