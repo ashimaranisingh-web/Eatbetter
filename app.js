@@ -2425,6 +2425,7 @@
     const list = getActivities(ds);
     list.push({ name: o.name, cal: o.kcal, ts: Date.now(), suggested: ds });
     setActivities(ds, list);
+    if (typeof tickGoalForActivity === 'function') tickGoalForActivity(o.name, ds);
     window.EBNative && EBNative.haptic();
     renderActivity(); renderTracker(); try { renderWeeklyTracker(); } catch {}
     EB.toast(`${o.name} logged`);

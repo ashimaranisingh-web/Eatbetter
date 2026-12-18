@@ -2404,6 +2404,23 @@ function fitnessKeyForActivity(name) {
   return null;
 }
 
+// Logging a session ticks its weekly goal too — no double entry. Shared by the
+// manual log (addActivity) and the suggested-workout tick (app.js logWorkout).
+// The tally only holds this week, so a workout dated in another week doesn't count.
+function tickGoalForActivity(name, ds) {
+  const key = fitnessKeyForActivity(name);
+  if (!key) return;
+  if (ds && currentWeekKey(ds + 'T00:00') !== currentWeekKey()) return;
+  const goal = FITNESS_GOALS.find(g => g.key === key);
+  const counts = getFitnessCounts();
+  const next = (counts[key] || 0) + 1;
+  if (goal && next <= goal.max) {
+    counts[key] = next;
+    setFitnessCounts(counts);
+    renderFitness();
+  }
+}
+
 function addActivity(name, cal, quiet) {
   const trimmed = String(name || '').trim();
   const c = parseInt(cal);
@@ -2413,18 +2430,7 @@ function addActivity(name, cal, quiet) {
   current.push({ name: trimmed, cal: c, ts: Date.now() });
   setActivities(currentDay, current);
 
-  // Logging a session should tick its weekly goal too — no double entry.
-  const key = fitnessKeyForActivity(trimmed);
-  if (key) {
-    const goal = FITNESS_GOALS.find(g => g.key === key);
-    const counts = getFitnessCounts();
-    const next = (counts[key] || 0) + 1;
-    if (goal && next <= goal.max) {
-      counts[key] = next;
-      setFitnessCounts(counts);
-      renderFitness();
-    }
-  }
+  tickGoalForActivity(trimmed);
 
   renderActivity();
   renderTracker();
@@ -2437,8 +2443,8 @@ const FITNESS_GOALS = [
   { key: 'pilates',   name: 'Pilates / Abs',          emoji: '🧘', min: 1, max: 3, note: 'When you can' },
 ];
 
-function currentWeekKey() {
-  const d = new Date();
+function currentWeekKey(from) {
+  const d = from ? new Date(from) : new Date();
   d.setHours(0, 0, 0, 0);
   const day = d.getDay();
   const daysFromMonday = day === 0 ? 6 : day - 1;

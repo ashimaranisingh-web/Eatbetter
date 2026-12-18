@@ -1,6 +1,6 @@
 # Menufi audit: findings (18 Dec 2026)
 
-**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
+**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) and #25 fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
 
 Part 2 of the audit brief: nothing has been fixed yet. Each row is **one root cause**, with every place it shows up.
 Screens: `audit/screens/` (run `npm run audit` to regenerate). Full machine list: `audit/report.md`.
@@ -34,7 +34,7 @@ How serious: **Blocks** = broken, misleading or unreadable · **Wrong** = breaks
 
 | 23 ✅ | Hormones explained | The small "Women / Men" chart boxes are tinted with the hormone's colour (purple before batch 1). | The box background mixes in the section colour. | Charts: hormone colours are never for backgrounds | `.hzi-art` (`noir.css:1141`) | Wrong (fixed: box is now `--c-card`) |
 | 24 | Code only | `.talk-quick-btn` and its styles aren't used anywhere any more. | Left over from an older screen. | Clean-up | `index.html:467` | Polish (new) |
-| 25 | Fitness (PMS day) | Today's Pilates is ticked as done on the workout card, but "Goal this week" and This week both say "0 of 1–3 pilates". | Not checked yet: the tick may log a workout under a kind that the Pilates goal doesn't count. Found while checking #17. | Content: one number, one meaning | workout tick (`app.js` `data-log-opt`) and goal counts (`index.html` fitness list) | Wrong (new, not yet approved) |
+| 25 ✅ | Fitness (PMS day) | Today's Pilates is ticked as done on the workout card, but "Goal this week" and This week both say "0 of 1–3 pilates". | Not checked yet: the tick may log a workout under a kind that the Pilates goal doesn't count. Found while checking #17. | Content: one number, one meaning | workout tick (`app.js` `data-log-opt`) and goal counts (`index.html` fitness list) | Wrong (approved, fixed) |
 
 ## Checked and fine
 
