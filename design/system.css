@@ -424,6 +424,44 @@
 :where(.ch-sheet-body .ch-field) { padding: 0; background: none; border-radius: 0; }   /* label above its field, straight on the sheet */
 :where(.ob-num .eb-stepper) { background: none; border: 0; box-shadow: none; }   /* the number card is the box; − and + are the controls */
 
+/* ── No outer margins (audit #6): space comes from the parent's gap, or the box's own padding ── */
+/* A group: label, optional note and its list, 8 apart. Groups sit in a column 16 apart. */
+:where(.eb-group) { display: grid; gap: var(--s-2); }
+:where(.eb-group) > :where(*) { margin-block: 0; }
+:where(.pf-body) { display: grid; align-content: start; grid-auto-rows: max-content; gap: var(--s-4); }   /* max-content: a grid in a fixed-height scroller would squash clipped rows to 0 */
+:where(.pf-body) > :where(*) { margin-block: 0; }
+:where(.pf-end) { padding-top: var(--s-4); }   /* the last group stands a step further apart: two gaps */
+:where(.pf-end .pf-danger-link) { justify-self: center; margin: 0; }
+:where(.eb-group-note.center) { margin: 0; }
+/* Nutrition and Fitness */
+:where(.ml-hidden, #mealPlanFoot .app-tools-crave, .fitness-week-note) { margin-block: 0; }
+:where(.fitness-row) { display: grid; gap: var(--s-2); }
+:where(.fitness-row-top) { margin: 0; }
+/* Hormone chart: the day line and its text read as one block under the slider */
+:where(.hc-read) { display: grid; gap: var(--s-1); padding-top: var(--s-2); }
+:where(.hc-read > .hc-dayline, .hc-read > .hc-desc) { margin: 0; }
+/* Hormones explained */
+:where(.hzi-body) { display: grid; align-content: start; grid-auto-rows: max-content; gap: var(--s-4); }
+:where(.hzi-body) > :where(*) { margin-block: 0; }
+:where(.hzi-title > div) { display: grid; gap: var(--s-1); }
+:where(.hzi-title > div > *) { margin: 0; }
+/* Log today and food search */
+:where(.cl-past, .cl-hint) { margin-block: 0; }
+:where(.fl-compact) { gap: var(--s-2); }
+:where(.fl-compact > .fl-results) { margin: 0; padding-bottom: var(--s-4); }
+:where(.fl-compact .fl-hint) { margin: 0; padding-inline: var(--s-1); }
+/* Setup: title and fields in one column; fields 24 apart from .ob-fields' gap */
+:where(.ob-body:has(> .ob-title)) { display: flex; flex-direction: column; gap: var(--s-5); padding-top: var(--s-5); }
+:where(.ob-body:has(> .ob-title)) > :where(*) { margin-block: 0; flex: none; }
+:where(.ob-title) { margin: 0; }
+:where(.eb-field-gap, .ob-fields > .ob-section) { margin-top: 0; }
+:where(.eb-field > .ob-note, .eb-field > .eb-field-note, .eb-field .ob-note, .eb-field .eb-field-note) { margin: 0; }
+:where(.ob-num) { display: grid; gap: var(--s-2); }
+:where(.ob-num p) { margin: 0; }
+:where(.ob-fields > .eb-field-note) { margin: 0; }
+:where(.ob-num-result) { display: grid; gap: var(--s-2); margin: 0; }
+:where(.ob-num-result > *) { margin: 0; }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

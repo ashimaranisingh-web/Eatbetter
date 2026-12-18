@@ -247,13 +247,13 @@
       body.innerHTML = `
         <p class="app-mp-lead">${matched ? `<b>${matched} dishes</b> use foods you mentioned, so they come up most. ` : ''}Cross out anything that doesn’t work for you and it won’t be planned.</p>
         ${groups.map(g => `
-          <p class="eb-group-label">${MEAL_NAMES[g.slot]}</p>
+          <section class="eb-group"><p class="eb-group-label">${MEAL_NAMES[g.slot]}</p>
           <div class="eb-list dish-list">${g.dishes.map(d => `
             <button type="button" class="eb-list-row dish-row${d.out ? ' out' : ''}" data-dish="${esc(d.name)}" data-slot="${g.slot}" aria-pressed="${d.out}">
               <span class="eb-row-text"><span class="eb-list-label dish-name">${esc(d.name)}</span>
                 <span class="eb-list-value">${d.hits.length ? `<span class="dish-tag">You eat ${esc(d.hits[0])}</span> ` : ''}${esc(d.what)}</span></span>
               <span class="dish-x" aria-hidden="true">${d.out ? '↺' : '✕'}</span>
-            </button>`).join('')}</div>`).join('')}
+            </button>`).join('')}</div></section>`).join('')}
         <button type="button" class="eb-btn primary app-mp-go" data-dish-done>${esc(cta)}</button>`;
     };
     paint();

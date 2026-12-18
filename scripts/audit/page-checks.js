@@ -211,12 +211,22 @@
     }
 
     // Overlapping text (two pieces of text drawn on top of each other)
+    // Not an overlap when one is scrolled behind something solid (a sticky footer): at the overlap point,
+    // the top element sits under an opaque fill that isn't shared by both.
+    const hiddenBehind = (a, b, x, y) => {
+      const top = document.elementFromPoint(x, y); if (!top) return false;
+      const upper = a.contains(top) || top.contains(a) ? a : b.contains(top) || top.contains(b) ? b : null;
+      if (!upper) return false;
+      const lower = upper === a ? b : a;
+      for (let p = top; p && !p.contains(lower); p = p.parentElement) if (rgb(getComputedStyle(p).backgroundColor)[3] >= 0.95) return true;
+      return false;
+    };
     const leaves = all.filter(e => ownText(e) && !inTabbar(e) && getComputedStyle(e).position !== 'fixed');
     for (let i = 0; i < leaves.length; i++) for (let j = i + 1; j < leaves.length; j++) {
       const a = leaves[i], b = leaves[j]; if (a.contains(b) || b.contains(a)) continue;
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (ox > 2 && oy > 2) add('Overlapping', 'Blocks', a, `overlaps ${label(b)}`);
+      if (ox > 2 && oy > 2 && !hiddenBehind(a, b, (Math.max(ra.left, rb.left) + Math.min(ra.right, rb.right)) / 2, (Math.max(ra.top, rb.top) + Math.min(ra.bottom, rb.bottom)) / 2)) add('Overlapping', 'Blocks', a, `overlaps ${label(b)}`);
     }
     return out;
   };

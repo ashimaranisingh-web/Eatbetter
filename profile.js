@@ -51,17 +51,17 @@
   const PRIVACY_URL = 'https://ashimaranisingh-web.github.io/Eatbetter/privacy.html';
   function accountHTML() {
     if (!EBSync.signedIn()) return `
-        <p class="eb-group-label">Account</p>
+        <section class="eb-group"><p class="eb-group-label">Account</p>
         <div class="eb-list">
           <button type="button" class="eb-list-row" data-pf="signIn"><span class="eb-row-text"><span class="eb-list-label">Sign in or create account</span>
             <span class="eb-list-value">Saves everything to your email</span></span>${ICONS.chevron}</button>
-        </div>`;
+        </div></section>`;
     return `
-        <p class="eb-group-label">Account</p>
+        <section class="eb-group"><p class="eb-group-label">Account</p>
         <div class="eb-list">
           <button type="button" class="eb-list-row" data-pf="signOut"><span class="eb-list-label">Sign out</span></button>
         </div>
-        <p class="eb-group-note">Everything saves to your account by itself.</p>`;
+        <p class="eb-group-note">Everything saves to your account by itself.</p></section>`;
   }
 
   // "My details" is one row on Account that opens its own page.
@@ -80,12 +80,12 @@
         <span class="eb-icon-btn" aria-hidden="true"></span>
       </div>
       <div class="ob-body pf-body">
-        <div class="eb-list">${steps.map(s => detailsRow(s, p)).join('')}</div>
+        <section class="eb-group"><div class="eb-list">${steps.map(s => detailsRow(s, p)).join('')}</div>
         ${window.EBDayMode && EBDayMode.openDishes && p.food.diet ? `<div class="eb-list">
           <button type="button" class="eb-list-row" data-pf="dishes"><span class="eb-row-text"><span class="eb-list-label">Dishes in My Plan</span>
             <span class="eb-list-value">${(p.food.skip || []).length ? `${p.food.skip.length} crossed out` : 'See and cross out dishes'}</span></span>${ICONS.chevron}</button>
         </div>` : ''}
-        <p class="eb-group-note">Your plan updates when you change these.</p>
+        <p class="eb-group-note">Your plan updates when you change these.</p></section>
       </div>`;
   }
 
@@ -118,16 +118,16 @@
         </div>
 
         ${window.EBDayMode && EBDayMode.MODES ? `
-        <p class="eb-group-label">Nutrition plan</p>
+        <section class="eb-group"><p class="eb-group-label">Nutrition plan</p>
         <p class="eb-group-note pf-track-note">Applies from today. Best kept the same for a while, so your weeks compare fairly.</p>
         <div class="pf-track" role="radiogroup" aria-label="How you track food">${EBDayMode.MODES.map(m => {
           const on = EBDayMode.currentMode() === m.v;
           return `<button type="button" class="pf-track-opt${on ? ' on' : ''}" data-track-mode="${m.v}" role="radio" aria-checked="${on}">
             <span><b>${m.t}</b><small>${m.line}</small></span><i class="eb-radio" aria-hidden="true"></i></button>`;
-        }).join('')}</div>` : ''}
+        }).join('')}</div></section>` : ''}
 
         ${window.EBHealth && EBHealth.native ? `
-        <p class="eb-group-label">Apple Health</p>
+        <section class="eb-group"><p class="eb-group-label">Apple Health</p>
         <div class="eb-list">
           ${EBHealth.isConnected()
             ? `<button type="button" class="eb-list-row" data-pf="healthSync"><span class="eb-row-text"><span class="eb-list-label">Sync now</span>
@@ -135,9 +135,9 @@
                <button type="button" class="eb-list-row" data-pf="healthOff"><span class="eb-list-label">Stop syncing</span></button>`
             : `<button type="button" class="eb-list-row" data-pf="healthOn"><span class="eb-row-text"><span class="eb-list-label">Connect Apple Health</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span>${ICONS.chevron}</button>`}
-        </div>` : ''}
+        </div></section>` : ''}
 
-        <p class="eb-group-label">About you</p>
+        <section class="eb-group"><p class="eb-group-label">About you</p>
         <div class="eb-list">
           <button type="button" class="eb-list-row" data-pf="details"><span class="eb-row-text"><span class="eb-list-label">My Details</span>
             <span class="eb-list-value">Goal, body, cycle, food and more · ${setCount} of ${steps.length} set</span></span>${ICONS.chevron}</button>
@@ -147,26 +147,26 @@
             <span class="eb-list-value">One word on the Menstruation page, with energy and mood</span></span><span class="pf-switch${p.showLibido !== false ? ' on' : ''}" aria-hidden="true"></span></button>
           <button type="button" class="eb-list-row" data-pf="redo"><span class="eb-row-text"><span class="eb-list-label">See the Intro Again</span>
             <span class="eb-list-value">The welcome and setup questions, with your answers filled in</span></span>${ICONS.chevron}</button>
-        </div>
+        </div></section>
 
 
         ${isOwner ? `
-        <p class="eb-group-label">Meal Assistant · only you see this</p>
+        <section class="eb-group"><p class="eb-group-label">Meal Assistant · only you see this</p>
         <div class="eb-list">
           <label class="eb-list-row is-input"><span class="eb-list-label">Claude API Key</span>
             <input type="password" class="pf-inline" data-pf="apiKey" value="${esc(p.apiKey)}" placeholder="Optional" autocomplete="off" spellcheck="false"></label>
         </div>
-        <p class="eb-group-note">Lets the app ask Claude for calories of foods it doesn’t know. Stays on this phone.</p>` : ''}
+        <p class="eb-group-note">Lets the app ask Claude for calories of foods it doesn’t know. Stays on this phone.</p></section>` : ''}
 
-        ${window.EBAnalytics && EBAnalytics.enabled() ? `<p class="eb-group-label">Privacy</p>
+        ${window.EBAnalytics && EBAnalytics.enabled() ? `<section class="eb-group"><p class="eb-group-label">Privacy</p>
         <div class="eb-list">
           <button type="button" class="eb-list-row" data-pf="stats" role="switch" aria-checked="${EBAnalytics.statsOn()}"><span class="eb-row-text"><span class="eb-list-label">Usage Stats and Screen Replays</span>
             <span class="eb-list-value">Never health, cycle, weight or food details</span></span><span class="pf-switch${EBAnalytics.statsOn() ? ' on' : ''}" aria-hidden="true"></span></button>
-        </div>` : ''}
+        </div></section>` : ''}
 
         ${window.EBSync && EBSync.enabled() ? accountHTML() : ''}
 
-        <div class="eb-list pf-actions">
+        <section class="eb-group pf-end"><div class="eb-list pf-actions">
           <a class="eb-list-row" href="${FEEDBACK_URL}" target="_blank" rel="noopener"><span class="eb-row-text"><span class="eb-list-label">Send Feedback</span>
             <span class="eb-list-value">What you love, what’s annoying. It takes a minute</span></span>${ICONS.chevron}</a>
           <a class="eb-list-row" href="${PRIVACY_URL}" target="_blank" rel="noopener"><span class="eb-row-text"><span class="eb-list-label">Privacy and food data</span>
@@ -175,7 +175,7 @@
         <p class="eb-group-note center">Not medical advice. Check with your doctor before big diet changes.</p>
         ${window.EBSync && EBSync.signedIn()
           ? '<button type="button" class="pf-danger-link" data-pf="deleteAcct">Delete account</button>'
-          : '<button type="button" class="pf-danger-link" data-pf="erase">Erase everything</button>'}
+          : '<button type="button" class="pf-danger-link" data-pf="erase">Erase everything</button>'}</section>
       </div>`;
   }
 

@@ -86,6 +86,8 @@ The standard for every chart in the app.
 Text in a chart uses only `--c-ink` and `--c-ink-2`.
 
 ## 12. Spacing
+
+**No outer margins, in practice.** A column of things is a grid or flex with a gap; the children have `margin-block: 0`. A section label, its optional note and its list are one `.eb-group` (gap `--s-2`); groups sit in the page's column 16 apart. When one item must stand further apart (Profile's last group), it gets its own `padding-top`, not a margin. A grid inside a fixed-height scroller needs `grid-auto-rows: max-content`, or rows with clipped content collapse to 0.
 Space comes from the parent, never the child. Components have no outer margins: the space between things is the parent's `gap`, the space inside a box is that box's own `padding`. Every gap on screen has one source.
 
 | Token | Value | Use |

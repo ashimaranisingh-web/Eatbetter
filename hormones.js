@@ -125,8 +125,8 @@
         </div>
         <div class="hc-days" aria-hidden="true">${marks.map(d => `<span data-d="${d}"${Math.abs(d - today) < 3.2 ? ' hidden' : ''} style="left:${pct(xOf(d, len), W)}">${d}</span>`).join('')}<b class="hc-today" style="left:${pct(xOf(today, len), W)}">Today</b></div>
         <input type="range" class="hc-slider" min="1" max="${len}" step="1" value="${today}" aria-label="Day of the cycle" data-hz-slider>
-        <p class="hc-dayline"><span class="hc-dnum">Day ${today}</span> · <span class="hc-swap hc-dname">${n.name}</span></p>
-        <p class="hc-desc hc-swap" aria-live="polite">${n.text}</p>
+        <div class="hc-read"><p class="hc-dayline"><span class="hc-dnum">Day ${today}</span> · <span class="hc-swap hc-dname">${n.name}</span></p>
+        <p class="hc-desc hc-swap" aria-live="polite">${n.text}</p></div>
       </div>
       <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels.</span><b>How your hormones work</b></button>
     </div>`;
