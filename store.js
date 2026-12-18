@@ -106,7 +106,7 @@
     document.documentElement.dataset.theme = t;
     document.documentElement.classList.toggle('noir', NOIR);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = NOIR ? '#000000' : '#f6f6f4';
+    if (meta) meta.content = '#000000';   // status bar colour: browsers need a literal here (matches --c-page)
     document.dispatchEvent(new CustomEvent('eb:theme', { detail: t }));
   }
   function setThemePref(pref) {

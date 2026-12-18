@@ -52,19 +52,18 @@
   --tabbar-h: 64px; --tabbar-clearance: 112px; --tabbar-gap: 0px;
 
   /* Shape: soft rectangles; circles only for avatar, pills and dots */
-  --r-card: 24px; --r-inset: 18px; --r-inner: 12px; --r-small: 8px; --r-check: 6px; --r-tabbar: 32px; --r-pill: 999px;
-  --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --dot-strip: 6px; --menu-w: 260px; --check: 22px; --tick-w: 7px; --tick-h: 12px; --avatar: 44px; --icon: 24px;
+  /* Buttons: rounded rectangles, never pills or circles */
+  --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 18px; --r-btn: 12px; --r-btn-2: 10px;
+  /* Shape rule: rounded rectangles for everything (cards, buttons, chips, checkboxes, avatar). No circles or full pills;
+     only the tiny phase dots stay round. Corners stay modest. */
+  --r-card: 20px; --r-inset: 14px; --r-inner: 12px; --r-small: 8px; --r-check: 6px; --r-tabbar: 20px; --r-pill: var(--r-small); --r-dot: 50%;
+  --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --dot-strip: 6px; --menu-w: 260px; --check: 22px; --tick-w: 7px; --tick-h: 12px; --tick-line: 2px; --avatar: 44px; --icon: 24px;
   --line: 1px; --check-line: 1.5px;
+  --ring-r: 130px; --ring-dot: 8px; --splash-mark-top: 330px; --splash-logo: 96px; --splash-side: 24px; --splash-bottom: 40px; --dot-step: 40ms;
   --glow-top: -180px; --glow-height: 520px;
 
   /* Motion */
   --eb-ease: cubic-bezier(.2,.8,.2,1); --fade: 200ms; --tick: 150ms;
   --phone-w: 430px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* Old names, kept as aliases while older rules still use them. New work uses the names above. */
-  --c-divider: var(--c-line); --c-edge: var(--c-line-strong); --c-track: var(--c-raised); --c-tabbar: var(--c-raised);
-  --c-ink-off: var(--c-ink-3); --c-tap: var(--c-ink);
-  --t-hero: var(--t-number); --t-header: var(--t-headline); --w-semibold: var(--w-medium); --w-bold: var(--w-medium);
-  --cy-top: var(--c-page); --cy-mid: var(--c-page); --cy-deep: var(--c-page); --cy-abyss: var(--c-page);
-  --cy-tint: var(--c-ink-2); --cy-accent: var(--ph-now); --cy-glass: var(--c-glass); --cy-glass-strong: var(--c-glass);
 } }

@@ -26,15 +26,25 @@
 :where(.app-muted, .app-meta, .app-quick-sub, small) { color: var(--c-ink-2); }
 
 /* ── Buttons: one white primary; everything else quiet ── */
-:where(.eb-btn, .app-opt-btn, .app-pill-btn, .ch-manage) { background: var(--c-inset); color: var(--c-ink); border: var(--line) solid var(--c-line-strong); box-shadow: none; font-weight: var(--w-medium); }
-:where(.eb-btn.primary, .app-opt-btn.primary) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border-color: var(--c-btn-primary); }
-:where(.app-pill-btn) { min-height: var(--tap-min); padding: 0 var(--s-4); border-radius: var(--r-pill); font-size: var(--t-small); cursor: pointer; }
+/* ── Buttons: exactly three styles (DESIGN_SYSTEM.md §5). Rounded rectangles, never pills or circles. ── */
+/* Secondary: inset fill, strong hairline, white 14/500, 44 tall, 12px corners */
+:where(.eb-btn, .app-opt-btn, .app-pill-btn, .ml-build, .ml-repeat, .talk-open-claude:not([data-danger]), .talk-cancel, .eb-consent-yes, .eb-consent-no, .skip-done-btn, .reset-original-btn, #dayModeBox .app-dm-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--btn-h-2); padding: 0 var(--btn-pad);
+  border: var(--line) solid var(--c-line-strong); border-radius: var(--r-btn-2); background: var(--c-inset); box-shadow: none;
+  font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); text-decoration: none; cursor: pointer; }
+/* Primary: one per screen. White, black 16/500, full width, 52 tall, 14px corners */
+:where(.eb-btn.primary, .app-opt-btn.primary) { display: flex; box-sizing: border-box; width: 100%; min-height: var(--btn-h); border-color: var(--c-btn-primary); border-radius: var(--r-btn); background: var(--c-btn-primary); font-size: var(--t-body); color: var(--c-btn-primary-text); }
+/* Text link: no fill or border, grey 14, 44 tap area */
+:where(.eb-link, .app-link-btn, .ch-manage, .ch-text-btn, .eb-text-btn, .app-macros-toggle, .ml-acts button) {
+  display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-decoration: none; cursor: pointer; }
+:where(.eb-btn:disabled, .app-opt-btn:disabled) { opacity: .4; cursor: default; }
+/* Icon buttons sit bare: no box or circle behind the icon */
+:where(.hc-play, .eb-icon-btn) { display: inline-grid; place-items: center; min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-ink-2); }
 
 /* Show more / Show less: a quiet text link, not a box */
 :where(#pageHome .app-weekcard .app-week-more) { display: flex; align-items: center; justify-content: center; gap: var(--s-1); width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: none; color: var(--c-ink-2); font-size: var(--t-small); }
 /* Builder confirm (coffee, shake, add ingredient): a secondary button */
-:where(.talk-open-claude:not([data-danger])) { background: var(--c-inset); color: var(--c-ink); border: var(--line) solid var(--c-line-strong); border-radius: var(--r-pill); font-weight: var(--w-medium); }
-:where(.talk-cancel) { border-radius: var(--r-pill); }
 
 /* ── Header ── */
 :where(.app-head-tools) { gap: var(--s-2); }
@@ -78,7 +88,6 @@
 :where(.app-list-head) { align-items: center; min-height: var(--tap-min); }
 :where(.app-list-head .app-list-title span) { margin-left: var(--s-1); }
 /* A text action with a leading icon: "+ Log today" */
-:where(.app-link-btn) { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); cursor: pointer; }
 /* Screen-reader-only text */
 :where(.eb-sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Headers: half the old top and bottom padding */
@@ -144,7 +153,6 @@
 :where(#pageFood #modeNote) { display: block; margin: 0 var(--s-1) var(--s-3); font-size: var(--t-body); color: var(--c-advice); }
 :where(#pageFood .mode-preview) { padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--c-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 :where(#dayModeBox .app-dm) { position: relative; overflow: visible; background: none; }
-:where(#dayModeBox .app-dm-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border: var(--line) solid var(--c-line-strong); border-radius: var(--r-pill); background: var(--c-inset); }
 :where(#dayModeBox .app-dm-btn b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(#dayModeBox .app-dm-btn svg) { color: var(--c-ink-2); }
 :where(#dayModeBox .app-dm-menu) { position: absolute; right: 0; top: calc(100% + var(--s-2)); z-index: 30; min-width: var(--menu-w); margin: 0; padding: var(--s-2); list-style: none; border: var(--line) solid var(--c-line); border-radius: var(--r-inset); background: var(--c-raised); }
@@ -158,8 +166,8 @@
 :where(.fit-why .cycle-dot) { flex: none; translate: 0 -2px; }
 
 /* ── Segmented switches (kg/lb, Normal/PMS, energy…) everywhere, onboarding included ── */
-:where(.eb-seg) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--s-1); gap: 0; border: 0; border-radius: var(--r-pill); background: var(--c-raised); }
-:where(.eb-seg .eb-seg-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border-radius: var(--r-pill); color: var(--c-ink-2); }
+:where(.eb-seg) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--s-1); gap: 0; border: 0; border-radius: var(--r-btn-2); background: var(--c-raised); }
+:where(.eb-seg .eb-seg-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border: 0; border-radius: var(--r-small); background: none; color: var(--c-ink-2); }
 :where(.eb-seg :is(.on, [aria-checked="true"], [aria-pressed="true"])) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); box-shadow: none; }
 :where(.ob-fields > .eb-seg:first-child) { width: fit-content; min-width: var(--menu-w); }
 
@@ -255,6 +263,8 @@
 
 /* Goal circles: the tick and the bigger tap area both used ::after and merged
    into one huge V. Tap area moves to ::before; the tick is black on white. */
+:where(html body .stub) { width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: none; }
+:where(html body .stub.filled) { border-color: var(--c-btn-primary); background: var(--c-btn-primary); }
 :where(html body .stub)::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tap-min); height: var(--tap-min); translate: -50% -50%; }
 :where(html body .stub.filled)::after { left: 50%; top: 45%; width: var(--tick-w); height: var(--tick-h); translate: -50% -50%; rotate: 45deg; transform: none; border-color: var(--c-btn-primary-text); }
 
@@ -263,3 +273,41 @@
 }
 @keyframes ebSysFade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
+
+/* ── Splash (onboarding welcome + launch): plain black, the clover in a ring of 28 phase dots ── */
+:where(.ob.ob-splash, .launch-splash) { background: var(--c-page); }
+:where(.spl-mark) { position: absolute; left: 50%; top: var(--splash-mark-top); width: 0; height: 0; display: grid; place-items: center; }
+:where(.spl-mark .clv) { position: absolute; width: var(--splash-logo); height: var(--splash-logo); translate: -50% -50%; left: 0; top: 0; margin: 0; }
+:where(.spl-ring) { position: absolute; left: 0; top: 0; }
+:where(.spl-dot) { position: absolute; left: 0; top: 0; width: var(--ring-dot); height: var(--ring-dot); border-radius: var(--r-dot); background: var(--dot-c);
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--ring-r)));
+  opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: calc(var(--i) * var(--dot-step)); }
+@keyframes splDot { to { opacity: 1; } }
+:where(.spl-text) { position: absolute; left: var(--splash-side); right: var(--splash-side); bottom: calc(var(--splash-bottom) + var(--btn-h) + var(--tap-min) + var(--s-6) + var(--safe-bottom)); display: grid; gap: var(--s-2); text-align: left; }
+:where(.spl-line) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
+:where(.spl-sub) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-3); }
+:where(.spl-sub b) { font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.ob-splash .spl-foot) { position: absolute; left: var(--page-margin); right: var(--page-margin); width: auto; max-width: none; transform: none; margin: 0; bottom: calc(var(--splash-bottom) + var(--safe-bottom)); display: grid; gap: var(--s-2); padding: 0; background: none; }
+:where(.spl-signin) { justify-self: center; }
+@media (prefers-reduced-motion: reduce) { :where(.spl-dot) { animation: none; opacity: 1; } }
+
+/* Plan / Log / Guide: a quiet line at the bottom of Nutrition */
+:where(#pageFood > #dayModeBox) { margin-top: var(--s-5); padding-top: var(--s-4); border-top: var(--line) solid var(--c-line); }
+:where(.app-dm-line) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-dm-line b) { font-weight: var(--w-medium); color: var(--c-ink); }
+:where(#pageFood > #dayModeBox .app-dm-menu) { position: static; width: auto; margin: var(--s-2) 0 0; }
+
+/* ── Checkboxes: one look everywhere. Empty = 22px rounded square outline; done = white fill with a black tick. ── */
+:where(.app-tick, .ml-tick)::before { grid-area: 1 / 1; }
+:where(.app-tick.on, .app-tick[aria-checked="true"])::after { content: ''; grid-area: 1 / 1; width: var(--tick-w); height: var(--tick-h); box-sizing: border-box;
+  border: solid var(--c-btn-primary-text); border-width: 0 var(--tick-line) var(--tick-line) 0; rotate: 45deg; translate: 0 calc(-1 * var(--tick-line)); }
+:where(.ml-tick.on svg, .ml-tick[aria-checked="true"] svg) { color: var(--c-btn-primary-text); stroke: var(--c-btn-primary-text); }
+:where(.eb-check) { width: var(--check); height: var(--check); border-radius: var(--r-check); border-width: var(--check-line); }
+:where(.eb-row.on .eb-check) { background: var(--c-btn-primary); border-color: var(--c-btn-primary); color: var(--c-btn-primary-text); }
+:where(.ch-done.ch-tick)::before { width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); }
+:where(.ch-done.ch-tick.on)::before { border-color: var(--c-btn-primary); background: var(--c-btn-primary); }
+:where(.ch-done.ch-tick svg) { color: transparent; stroke: transparent; }
+:where(.ch-done.ch-tick.on svg) { color: var(--c-btn-primary-text); stroke: var(--c-btn-primary-text); }
+:where(.app-guide-tick) { width: var(--check); height: var(--check); border-radius: var(--r-check); box-shadow: inset 0 0 0 var(--check-line) var(--c-check); }
+:where(li.done .app-guide-tick) { background: var(--c-btn-primary); box-shadow: none; }
+:where(#pageFood .app-day-actions .reset-btn, #pageFood .app-wrapup, #pageFood .app-wrapup b, #pageFood .app-wrapup i) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }

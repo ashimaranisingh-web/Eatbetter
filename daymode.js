@@ -80,12 +80,12 @@
   let menuOpen = false;
   const CHEVRON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
   const CHECK = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+  // Plan / Log / Guide for this day: a quiet line at the bottom of Nutrition (the default lives in Profile).
   function pickerHTML(d, mode, locked) {
     const m = MODES.find(x => x.v === mode);
     return `<div class="app-dm${menuOpen ? ' open' : ''}">
-        <button type="button" class="app-dm-btn" data-dm-toggle aria-haspopup="listbox" aria-expanded="${menuOpen}" aria-label="How you eat today: ${m.t}">
-          <b>${m.t}</b>${CHEVRON}
-        </button>
+        <div class="app-dm-line"><span>Today you’re using <b>${m.t}</b>. ${esc(m.line)}</span>
+          <button type="button" class="app-link-btn" data-dm-toggle aria-expanded="${menuOpen}" aria-label="Change how you eat today">${menuOpen ? 'Close' : 'Change'}</button></div>
         ${menuOpen ? `<ul class="app-dm-menu" role="listbox" aria-label="How you eat today">${MODES.map(x => `<li>
             <button type="button" class="app-dm-opt${x.v === mode ? ' on' : ''}" role="option" aria-selected="${x.v === mode}" data-dm-pick="${x.v}">
               <span><b>${x.t}</b><small>${x.line}</small></span>${x.v === mode ? CHECK : ''}
@@ -325,10 +325,10 @@
     let tools = $('dayModeTools');
     if (!tools) {
       tools = document.createElement('div'); tools.id = 'dayModeTools'; tools.className = 'app-tools app-food-rows';
-      const chev = '<svg class="cyc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+      const chev = `<span class="cyc-chev">${EBIcons.chevron}</span>`;
       tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Craving something?</b><small>Swaps that suit this phase</small></span>${chev}</button>
         <div class="app-food-row"><button type="button" class="app-food-row-main" data-tools-search><span><b>Ate something else?</b><small>Search any food</small></span></button>
-          <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></div>`;
+          <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode">${EBIcons.scan}</button></div>`;
     }
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.

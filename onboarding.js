@@ -357,7 +357,7 @@
   // questions (no answers, not shown on the review or profile pages).
   const firstName = p => (p.name || '').trim().split(/\s+/)[0];
   const pmsExtra = () => { try { return PMS_TARGETS.cal - TARGETS.cal; } catch { return 150; } };
-  const phaseColor = k => { try { return PHASE_META[k].color; } catch { return 'var(--c-tap)'; } };
+  const phaseColor = k => { try { return PHASE_META[k].color; } catch { return 'var(--c-ink)'; } };
 
   // Example foods for the cycle screen, matched to what the person eats.
   const ironFoods = p => ({
@@ -806,25 +806,34 @@
 
   // Splash → welcome: the mark springs in and turns (2s), the name rises,
   // then the tagline (1s later), then the buttons.
+  // The clover inside a ring of 28 dots: one per day of a cycle, coloured by phase,
+  // day 1 at the top, running clockwise (5 period, 7 follicular, 3 ovulation, 13 PMS).
+  function ringHTML() {
+    const runs = [['period', 5], ['follicular', 7], ['ovulation', 3], ['pms', 13]];
+    const days = runs.flatMap(([ph, n]) => Array(n).fill(ph));
+    return `<span class="spl-ring" aria-hidden="true">${days.map((ph, i) =>
+      `<i class="spl-dot" style="--i:${i};--a:${(i / 28) * 360}deg;--dot-c:var(--ph-${ph})"></i>`).join('')}</span>`;
+  }
+  window.EBSplashRing = ringHTML;
   function renderWelcome() {
     el.classList.add('ob-splash');
+    const logo = window.EBClover ? EBClover.svg({ animate: true, size: 96 }) : '';
     el.innerHTML = `
-      <div class="ob-splash-mark">
-        ${LOGO}
-        <p class="ob-splash-name">Menufi</p>
-        <p class="ob-splash-meaning"><span style="--i:0"><b>Me</b>nstruation</span><span style="--i:1"><b>Nu</b>trition</span><span style="--i:2"><b>Fi</b>tness</span></p>
-        <p class="ob-splash-meaning ob-splash-copy">All your needs in one app.</p>
+      <div class="spl-mark">${ringHTML()}${logo}</div>
+      <div class="spl-text">
+        <h1 class="spl-line" id="obTitle"><span class="eb-sr">Menufi. </span>Eat and move with your cycle.</h1>
+        <p class="spl-sub"><b>Me</b>nstruation · <b>Nu</b>trition · <b>Fi</b>tness</p>
       </div>
-      <div class="ob-body ob-welcome">
-        <h1 class="ob-title ob-splash-tag eb-sr-only" id="obTitle">Menufi. All your needs in one app.</h1>
-      </div>
-      <div class="ob-foot ob-splash-cta">
+      <div class="ob-foot spl-foot">
         <button type="button" class="eb-btn primary" data-ob="start">Get started</button>
+        ${window.EBSync && EBSync.enabled() ? '<button type="button" class="eb-link spl-signin" data-ob="signin">I already have an account</button>' : ''}
       </div>`;
     el.onclick = (e) => {
       const a = e.target.closest('[data-ob]'); if (!a) return;
       if (a.dataset.ob === 'theme') { EB.toggleTheme(); renderWelcome(); }
       if (a.dataset.ob === 'start') { idx = 0; renderStep(); }
+      // Returning user: sign in; if her saved profile is complete, go straight to the app.
+      if (a.dataset.ob === 'signin' && window.EBSync) EBSync.openSignIn(() => { if (EBOnboarding.isDone()) location.reload(); else { idx = 0; renderStep(); } });
       if (a.dataset.ob === 'voice') startVoice();
       // For building and testing: fill the app with sample data and skip onboarding.
       if (a.dataset.ob === 'dummy' && window.EBApp) { close(); EBApp.seedDummy(); }
@@ -1298,7 +1307,7 @@
     try { if (sessionStorage.getItem('eb_launch_seen')) return; sessionStorage.setItem('eb_launch_seen', '1'); } catch {}
     const s = document.createElement('div');
     s.className = 'launch-splash'; s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = `${LOGO}<p class="launch-name">Menufi</p><p class="launch-tag"><span><b>Me</b>nstruation</span> <span><b>Nu</b>trition</span> <span><b>Fi</b>tness</span></p><p class="launch-tag launch-copy">All your needs in one app.</p>`;
+    s.innerHTML = `<div class="spl-mark">${ringHTML()}${window.EBClover ? EBClover.svg({ animate: true, size: 96 }) : ''}</div>`;
     document.body.appendChild(s);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const done = () => { if (!s.isConnected) return; s.classList.add('out'); setTimeout(() => s.remove(), 400); };

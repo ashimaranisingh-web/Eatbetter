@@ -11,100 +11,100 @@
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-list-value, .app-muted, .app-meta, .eb-field-note, .ob-lead, .acct-lead, .app-mp-lead, .eb-privacy, .ml-sub, .wk-sub, .app-quick-sub)) { color: var(--c-ink-2); } }
 @layer l1_3_2_3 { :where(html.noir body :is(.eb-group-label, .eb-group-note, .ml-head, .ml-head span, .cal-term-label, .cal-term-sub, .metric-label, .app-card-label, .app-rail-label, .tracker-label, .cycle-day-name, .ob-eyebrow, .wk-label, .wk-k, small)) { color: var(--c-ink-2); } }
 @layer l0_2_2_2 { :where(html.noir body :is(.ml-head, .eb-group-label, .app-card-label, .app-rail-label, .cal-term-label, .metric-label, .ob-eyebrow)) { text-transform: uppercase; letter-spacing: .06em; } }
-@layer l1_2_2_2 { :where(html.noir body :is(.ml-head, .eb-group-label, .app-card-label, .app-rail-label, .cal-term-label, .metric-label, .ob-eyebrow)) { font-size: var(--t-tiny); font-weight: var(--w-semibold); } }
+@layer l1_2_2_2 { :where(html.noir body :is(.ml-head, .eb-group-label, .app-card-label, .app-rail-label, .cal-term-label, .metric-label, .ob-eyebrow)) { font-size: var(--t-tiny); font-weight: var(--w-medium); } }
 
 /* ── Cards: near-black with a fine light edge ── */
-@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-goals, .app-tile, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .app-lsheet, .pf-track > *, .dish-list)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0; color: var(--c-ink); } }
-@layer l1_3_3_2 { :where(html.noir body .eb-list-row + .eb-list-row), :where(html.noir body .ml-row + .ml-row) { box-shadow: inset 0 .5px 0 var(--c-divider); border-top: 0; } }
+@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-goals, .app-tile, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .app-lsheet, .pf-track > *, .dish-list)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
+@layer l1_3_3_2 { :where(html.noir body .eb-list-row + .eb-list-row), :where(html.noir body .ml-row + .ml-row) { box-shadow: inset 0 .5px 0 var(--c-line); border-top: 0; } }
 
 /* Counters: the numbers that matter sit on a lifted surface with an accent strip */
-@layer l1_4_2_2 { :where(html.noir body :is(#tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0; border-left: 3px solid var(--c-tap); } }
-@layer l1_4_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini, #tracker.is-stuck)) { background: var(--c-tabbar); color: var(--c-ink); box-shadow: none; } }
-@layer l0_0_3_2 { :where(html.noir body .cal-term-val.burned) { color: var(--c-tap); } }
-@layer l0_0_2_2 { :where(html.noir body .burned) { color: var(--c-tap); } }
+@layer l1_4_2_2 { :where(html.noir body :is(#tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; border-left: 3px solid var(--c-ink); } }
+@layer l1_4_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini, #tracker.is-stuck)) { background: var(--c-raised); color: var(--c-ink); box-shadow: none; } }
+@layer l0_0_3_2 { :where(html.noir body .cal-term-val.burned) { color: var(--c-ink); } }
+@layer l0_0_2_2 { :where(html.noir body .burned) { color: var(--c-ink); } }
 @layer l1_2_2_2 { :where(html.noir body .bar), :where(html.noir body .wk-bar), :where(html.noir body .week-bar) { background: var(--c-raised); } }
 
 /* ── Controls ── */
-@layer l0_3_2_3 { :where(html.noir body :is(.eb-input, .pf-inline, .eb-textarea, .craving-input, .modal-input, .activity-input, .fl-search, .fl-search input, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="date"])) { caret-color: var(--c-tap); } }
-@layer l1_3_2_3 { :where(html.noir body :is(.eb-input, .pf-inline, .eb-textarea, .craving-input, .modal-input, .activity-input, .fl-search, .fl-search input, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="date"])) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-edge); } }
+@layer l0_3_2_3 { :where(html.noir body :is(.eb-input, .pf-inline, .eb-textarea, .craving-input, .modal-input, .activity-input, .fl-search, .fl-search input, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="date"])) { caret-color: var(--c-ink); } }
+@layer l1_3_2_3 { :where(html.noir body :is(.eb-input, .pf-inline, .eb-textarea, .craving-input, .modal-input, .activity-input, .fl-search, .fl-search input, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="date"])) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-line-strong); } }
 @layer l1_3_1_3 { :where(html.noir body)::placeholder { color: var(--c-ink-2); } }
 /* Segmented / Normal-PMS: filled accent, like the original */
-@layer l1_3_4_2 { :where(html.noir body :is(.eb-seg button.on, .eb-seg button[aria-pressed="true"], .eb-seg button[aria-checked="true"], .mode-toggle-bar .mode-btn.active)) { background: var(--c-tap); color: var(--c-ink); box-shadow: 0 2px 8px var(--cy-glass-strong); } }
+@layer l1_3_4_2 { :where(html.noir body :is(.eb-seg button.on, .eb-seg button[aria-pressed="true"], .eb-seg button[aria-checked="true"], .mode-toggle-bar .mode-btn.active)) { background: var(--c-ink); color: var(--c-ink);  } }
 /* Buttons */
 @layer l1_3_4_2 { :where(html.noir body .eb-btn.primary:disabled) { background: var(--c-raised); color: var(--c-ink-2); } }
 @layer l1_3_3_2 { :where(html.noir body :is(.eb-btn.secondary, .eb-btn.ghost)) { background: var(--c-raised); color: var(--c-ink); border: 0; } }
-@layer l1_3_2_2 { :where(html.noir body :is(.eb-link, .app-opt-btn, .ml-add, .builder-open-btn)) { color: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.eb-link, .app-opt-btn, .ml-add, .builder-open-btn)) { color: var(--c-ink); } }
 @layer l1_0_2_2 { :where(html.noir body .eb-icon-btn) { color: var(--c-ink); } }
 /* Chips */
-@layer l1_3_2_2 { :where(html.noir body .eb-chip) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-edge); } }
-@layer l1_3_3_2 { :where(html.noir body .eb-chip.on) { background: var(--cy-glass-strong); color: var(--c-tap); border-color: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body .eb-chip) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-line-strong); } }
+@layer l1_3_3_2 { :where(html.noir body .eb-chip.on) { background: var(--c-glass); color: var(--c-ink); border-color: var(--c-ink); } }
 /* Round ticks */
-@layer l1_2_2_2 { :where(html.noir body :is(.ml-tick, .slot-check, .app-tick, .ch-tick, .eb-check)) { border-color: var(--c-edge); background-color: transparent; } }
-@layer l1_3_3_2 { :where(html.noir body :is(.ml-tick.on, .ml-tick[aria-checked="true"], .slot-check:checked, .app-tick.on, .ch-tick.on)) { background-color: var(--c-tap); border-color: var(--c-tap); } }
+@layer l1_2_2_2 { :where(html.noir body :is(.ml-tick, .slot-check, .app-tick, .ch-tick, .eb-check)) { border-color: var(--c-line-strong); background-color: transparent; } }
+@layer l1_3_3_2 { :where(html.noir body :is(.ml-tick.on, .ml-tick[aria-checked="true"], .slot-check:checked, .app-tick.on, .ch-tick.on)) { background-color: var(--c-ink); border-color: var(--c-ink); } }
 /* Switch */
 @layer l0_0_2_2 { :where(html.noir body .pf-switch) { background: var(--c-raised); } }
-@layer l1_3_3_2 { :where(html.noir body .pf-switch.on) { background: var(--c-tap); } }
+@layer l1_3_3_2 { :where(html.noir body .pf-switch.on) { background: var(--c-ink); } }
 
 /* ── Meal list: coloured edge + chip label per meal, like the original slot cards ── */
-@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="wakeup"]) { --slot-accent: var(--c-tap); --slot-chip: var(--c-raised); --slot-chip-tx: var(--c-tap); } }
-@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="coffee"]), :where(html.noir body .ml-sec[data-slot="protein"]), :where(html.noir body .ml-sec[data-slot="snack"]) { --slot-accent: var(--c-tap); --slot-chip: var(--c-raised); --slot-chip-tx: var(--c-tap); } }
-@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="breakfast"]) { --slot-accent: var(--c-tap); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-tap); } }
-@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="lunch"]) { --slot-accent: var(--c-tap); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-tap); } }
-@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="dinner"]) { --slot-accent: var(--c-tap); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-tap); } }
-@layer l0_0_4_3 { :where(html.noir body .ml-sec[data-slot] .ml-head > span) { display: inline-block; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); background: var(--slot-chip, var(--c-raised)); color: var(--slot-chip-tx, var(--c-ink-2)); font-size: var(--t-tiny); font-weight: var(--w-bold); letter-spacing: .09em; } }
+@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="wakeup"]) { --slot-accent: var(--c-ink); --slot-chip: var(--c-raised); --slot-chip-tx: var(--c-ink); } }
+@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="coffee"]), :where(html.noir body .ml-sec[data-slot="protein"]), :where(html.noir body .ml-sec[data-slot="snack"]) { --slot-accent: var(--c-ink); --slot-chip: var(--c-raised); --slot-chip-tx: var(--c-ink); } }
+@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="breakfast"]) { --slot-accent: var(--c-ink); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-ink); } }
+@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="lunch"]) { --slot-accent: var(--c-ink); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-ink); } }
+@layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot="dinner"]) { --slot-accent: var(--c-ink); --slot-chip: var(--c-card); --slot-chip-tx: var(--c-ink); } }
+@layer l0_0_4_3 { :where(html.noir body .ml-sec[data-slot] .ml-head > span) { display: inline-block; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); background: var(--slot-chip, var(--c-raised)); color: var(--slot-chip-tx, var(--c-ink-2)); font-size: var(--t-tiny); font-weight: var(--w-medium); letter-spacing: .09em; } }
 
 /* ── Calendar strip ── */
-@layer l1_4_1_2 { :where(html.noir body #cycleSection) { border-bottom-color: var(--c-divider); } }
+@layer l1_4_1_2 { :where(html.noir body #cycleSection) { border-bottom-color: var(--c-line); } }
 
 /* ── Tab bar ── */
 @layer l0_2_2_2 { :where(html.noir body .eb-tabbar) { -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px); } }
-@layer l1_2_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-tabbar); border-top: .5px solid var(--c-divider); box-shadow: none; } }
-@layer l1_3_3_3 { :where(html.noir body .eb-tabbar button[aria-current="page"]), :where(html.noir body .eb-tabbar button.active), :where(html.noir body .eb-tabbar button.on) { color: var(--c-tap); } }
+@layer l1_2_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); border-top: .5px solid var(--c-line); box-shadow: none; } }
+@layer l1_3_3_3 { :where(html.noir body .eb-tabbar button[aria-current="page"]), :where(html.noir body .eb-tabbar button.active), :where(html.noir body .eb-tabbar button.on) { color: var(--c-ink); } }
 
 /* ── Sheets and dialogs ── */
 @layer l1_4_2_2 { :where(html.noir body :is(.eb-cal, .modal, .phase-popup, .talk-popup, .as-sheet, #flSheet .fl-sheet, #foodsSheet .fl-sheet, .eb-explore-card, .app-sheet, .ch-sheet)) { background: var(--c-card); color: var(--c-ink); box-shadow: none; } }
-@layer l1_2_2_2 { :where(html.noir body :is(.eb-cal-overlay, .app-sheet-overlay, .phase-popup-overlay, .talk-popup-overlay, .eb-explore-sheet)) { background: var(--c-tabbar); } }
+@layer l1_2_2_2 { :where(html.noir body :is(.eb-cal-overlay, .app-sheet-overlay, .phase-popup-overlay, .talk-popup-overlay, .eb-explore-sheet)) { background: var(--c-raised); } }
 @layer l1_3_2_2 { :where(html.noir body .eb-toast), :where(html.noir body .app-undo) { background: var(--c-raised); color: var(--c-ink); } }
 
 /* ── Account highlights ── */
-@layer l1_3_2_2 { :where(html.noir body .pf-test-card) { background: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body .pf-test-card) { background: var(--c-ink); } }
 @layer l0_0_2_2 { :where(html.noir body .pf-avatar-img) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body .eb-explore-bar) { background: var(--c-raised); box-shadow: none; } }
 @layer l1_3_3_2 { :where(html.noir body .dish-list .dish-x) { background: var(--c-raised); color: var(--c-ink-2); } }
-@layer l1_3_2_2 { :where(html.noir body .dish-tag) { background: var(--cy-glass-strong); color: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body .dish-tag) { background: var(--c-glass); color: var(--c-ink); } }
 
 /* ── Second pass: everything the audit still found light ── */
-@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .app-today-setup, .app-weekcard, .app-shortcuts, .app-foods, .app-logcta, .app-cycle-card, .app-period-log, .app-log-card, .app-health, .app-goals, .ch-card, .fitness-row)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0; color: var(--c-ink); } }
-@layer l1_4_2_2 { :where(html.noir body :is(.app-energy-card, .app-weekcard, #tracker:not(.is-stuck))) { background: var(--c-card); border-left: 3px solid var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .app-today-setup, .app-weekcard, .app-shortcuts, .app-foods, .app-logcta, .app-cycle-card, .app-period-log, .app-log-card, .app-health, .app-goals, .ch-card, .fitness-row)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
+@layer l1_4_2_2 { :where(html.noir body :is(.app-energy-card, .app-weekcard, #tracker:not(.is-stuck))) { background: var(--c-card); border-left: 3px solid var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.ml-row, .ml-add)) { background: transparent; color: var(--c-ink); } }
-@layer l1_3_2_2 { :where(html.noir body .ml-add) { color: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body .ml-add) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.app-budget-bar, .wk-bar)) { background: var(--c-raised); } }
-@layer l1_3_3_2 { :where(html.noir body :is(.eb-seg-btn.on, .eb-seg-btn[aria-pressed="true"], .eb-seg-btn[aria-checked="true"], .eb-seg-btn.active)) { background: var(--c-tap); color: var(--c-ink); } }
+@layer l1_3_3_2 { :where(html.noir body :is(.eb-seg-btn.on, .eb-seg-btn[aria-pressed="true"], .eb-seg-btn[aria-checked="true"], .eb-seg-btn.active)) { background: var(--c-ink); color: var(--c-ink); } }
 @layer l0_2_3_2 { :where(html.noir body :is(.app-date, .app-budget-line, .fitness-name, .app-week-more, .app-link, .reset-btn, .fitness-tally, p, span, li, label, button):not(.hz-card *)) { color: inherit; } }
 @layer l1_3_2_2 { :where(html.noir body :is(.app-date, .app-budget-line, .fitness-name)) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.app-week-more, .reset-btn, .fitness-tally, .app-link)) { color: var(--c-ink-2); } }
-@layer l1_3_2_2 { :where(html.noir body :is(.cycle-setup-btn, .activity-add-btn)) { background: var(--c-tap); color: var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.cycle-setup-btn, .activity-add-btn)) { background: var(--c-ink); color: var(--c-ink); } }
 @layer l0_4_1_2 { :where(html.noir body #cycleStartInput) { color-scheme: dark; } }
 @layer l1_4_1_2 { :where(html.noir body #cycleStartInput) { background: var(--c-raised); color: var(--c-ink); } }
-@layer l0_0_2_2 { :where(html.noir body .stub) { background: transparent; border-color: var(--c-edge); } }
-@layer l1_3_3_2 { :where(html.noir body .stub.filled) { background: var(--c-tap); border-color: var(--c-tap); } }
+@layer l0_0_2_2 { :where(html.noir body .stub) { background: transparent; border-color: var(--c-line-strong); } }
+@layer l1_3_3_2 { :where(html.noir body .stub.filled) { background: var(--c-ink); border-color: var(--c-ink); } }
 /* Ticks drawn with ::before: empty = dark ring, done = accent */
-@layer l1_1_3_3 { :where(html.noir body :is(.ml-tick, .ch-done.ch-tick, .app-tick))::before { background: transparent; border: 1.5px solid var(--cy-glass-strong); } }
-@layer l1_3_4_3 { :where(html.noir body :is(.ml-tick.on, .ch-done.ch-tick.on, .app-tick.on, .app-tick[aria-checked="true"], .ch-tick[aria-checked="true"]))::before { background: var(--c-tap); border-color: var(--c-tap); } }
+@layer l1_1_3_3 { :where(html.noir body :is(.ml-tick, .ch-done.ch-tick, .app-tick))::before { background: transparent; border: 1.5px solid var(--c-glass); } }
+@layer l1_3_4_3 { :where(html.noir body :is(.ml-tick.on, .ch-done.ch-tick.on, .app-tick.on, .app-tick[aria-checked="true"], .ch-tick[aria-checked="true"]))::before { background: var(--c-ink); border-color: var(--c-ink); } }
 @layer l1_3_4_2 { :where(html.noir body .ch-home .ch-home-dot:not(.done)) { box-shadow: none; background: transparent; } }
 /* Rows sit on top of their swipe actions, so they must be opaque */
 @layer l1_3_2_3 { :where(html.noir body :is(.fl-label, .fl-sub, .fl-head2 small)) { color: var(--c-ink-2); } }
 
 /* ── Setup screens ── */
 @layer l1_3_2_2 { :where(html.noir body .ob-progress) { background: var(--c-raised); } }
-@layer l1_3_2_3 { :where(html.noir body .ob-progress > span) { background: var(--c-tap); } }
-@layer l1_3_2_2 { :where(html.noir body :is(.eb-row, .ob-picked, .ob-section, .ob-num, .ob-why, .ob-targets-big, .eb-stepper, .ob-voice, .eb-cal-grid)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0; color: var(--c-ink); } }
-@layer l1_3_3_3 { :where(html.noir body :is(.eb-row.on, .eb-row[aria-pressed="true"], .eb-row[aria-checked="true"], .eb-row:has(input:checked))) { box-shadow: 0 0 0 1.5px var(--c-tap); background: var(--cy-glass-strong); } }
+@layer l1_3_2_3 { :where(html.noir body .ob-progress > span) { background: var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.eb-row, .ob-picked, .ob-section, .ob-num, .ob-why, .ob-targets-big, .eb-stepper, .ob-voice, .eb-cal-grid)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
+@layer l1_3_3_3 { :where(html.noir body :is(.eb-row.on, .eb-row[aria-pressed="true"], .eb-row[aria-checked="true"], .eb-row:has(input:checked))) { box-shadow: 0 0 0 1.5px var(--c-ink); background: var(--c-glass); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-row-title)) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-row-desc, .eb-hint, .ob-note, .eb-label-note, .ob-num-top, .ob-targets-sub)) { color: var(--c-ink-2); } }
-@layer l1_3_2_2 { :where(html.noir body :is(.ob-how-ico, .ob-why-ico)) { background: var(--cy-glass-strong); color: var(--c-tap); } }
-@layer l1_3_2_2 { :where(html.noir body .ob-never) { background: var(--cy-glass-strong); color: var(--c-ink-2); } }
-@layer l1_3_2_3 { :where(html.noir body .ob-never b) { color: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.ob-how-ico, .ob-why-ico)) { background: var(--c-glass); color: var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body .ob-never) { background: var(--c-glass); color: var(--c-ink-2); } }
+@layer l1_3_2_3 { :where(html.noir body .ob-never b) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-step-btn, .eb-mic)) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_1_2_3 { :where(html.noir body .ob-foot)::before { background: linear-gradient(transparent, var(--c-page)); } }
 
@@ -120,15 +120,15 @@
 /* Meal details sheet: grouped boxes on the dark sheet */
 @layer l1_3_2_2 { :where(html.noir body :is(.ml-info-what, .ml-info-acts)) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_3_2_3 { :where(html.noir body .ml-info-what p) { color: var(--c-ink-2); } }
-@layer l1_3_2_3 { :where(html.noir body .ml-info-acts button) { color: var(--c-tap); } }
-@layer l1_3_2_4 { :where(html.noir body .ml-info-acts button + button) { box-shadow: inset 0 .5px 0 var(--c-edge); } }
+@layer l1_3_2_3 { :where(html.noir body .ml-info-acts button) { color: var(--c-ink); } }
+@layer l1_3_2_4 { :where(html.noir body .ml-info-acts button + button) { box-shadow: inset 0 .5px 0 var(--c-line-strong); } }
 @layer l1_3_3_3 { :where(html.noir body .ml-info-acts button.del) { color: var(--c-ink); } }
-@layer l1_3_3_2 { :where(html.noir body :is(.app-tip, .ch-preview, .ch-toggle, .app-daymode-pick, .ch-sheet .eb-input)) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-edge); } }
+@layer l1_3_3_2 { :where(html.noir body :is(.app-tip, .ch-preview, .ch-toggle, .app-daymode-pick, .ch-sheet .eb-input)) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-line-strong); } }
 /* Challenge sheet: day preview squares and progress track */
 @layer l1_3_2_3 { :where(html.noir body .ch-days span) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_3_2_3 { :where(html.noir body .ch-days small) { color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .ch-bar) { background: var(--c-raised); } }
-@layer l1_3_2_3 { :where(html.noir body .ch-bar i) { background: var(--c-tap); } }
+@layer l1_3_2_3 { :where(html.noir body .ch-bar i) { background: var(--c-ink); } }
 /* "Craving something?" between Coffee and Protein: same 16px rhythm as the cards */
 @layer l0_4_2_2 { :where(html.noir body #slotSection .app-crave-link) { min-height: 32px; text-align: left; } }
 @layer l1_4_2_2 { :where(html.noir body #slotSection .app-crave-link) { margin: var(--s-3) var(--s-4) 0; padding: 0; } }
@@ -143,7 +143,7 @@
 @layer l1_4_3_2 { :where(html.noir body #slotSection .ml-sec + .ml-sec), :where(html.noir body #slotSection .app-crave-link + .ml-sec) { margin-top: var(--s-4); } }
 /* Planned meal actions along the bottom of the card, like the original */
 /* Replacing a meal: target banner above the search */
-@layer l0_3_2_2 { :where(html.noir body .fl-replace) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-2); padding: var(--s-3) var(--s-4); background: var(--c-card); border-radius: var(--r-inner); box-shadow: 0 0 0 .5px var(--c-edge); border-left: 3px solid var(--c-tap); } }
+@layer l0_3_2_2 { :where(html.noir body .fl-replace) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-2); padding: var(--s-3) var(--s-4); background: var(--c-card); border-radius: var(--r-inner); box-shadow: 0 0 0 .5px var(--c-line-strong); border-left: 3px solid var(--c-ink); } }
 @layer l0_3_2_3 { :where(html.noir body .fl-replace b) { display: block; font-size: var(--t-small); margin-bottom: var(--s-1); } }
 @layer l0_3_2_3 { :where(html.noir body .fl-replace span) { font-size: var(--t-small); color: var(--c-ink-2); line-height: 1.45; } }
 @layer l0_3_2_3 { :where(html.noir body .fl-replace strong) { color: var(--c-ink); } }
@@ -157,18 +157,18 @@
 /* Food names like the original cards: 15px medium */
 @layer l0_1_2_2 { :where(html.noir body #slotSection .ml-name) { font-size: var(--t-small); font-weight: var(--w-regular); line-height: 1.35; } }
 /* CTA colours like the original: secondary grey, the main action green + semibold */
-@layer l1_4_3_2 { :where(html.noir body #slotSection :is([data-ml-add], .ml-add[onclick^="openBuilder"])) { color: var(--c-tap); font-weight: var(--w-semibold); } }
+@layer l1_4_3_2 { :where(html.noir body #slotSection :is([data-ml-add], .ml-add[onclick^="openBuilder"])) { color: var(--c-ink); font-weight: var(--w-medium); } }
 @layer l1_4_3_2 { :where(html.noir body #slotSection :is([data-ml-restore], [data-ml-part], .ml-acts [data-ml-replace], .ml-add[onclick^="repeatLastBuild"])) { color: var(--c-ink-2); font-weight: var(--w-regular); } }
 
 /* Two actions per row across meal cards: equal halves, each centred */
-@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-acts) { display: flex; border-top: .5px solid var(--c-divider); display: flex; justify-content: stretch; } }
+@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-acts) { display: flex; border-top: .5px solid var(--c-line); display: flex; justify-content: stretch; } }
 @layer l0_4_2_3 { :where(html.noir body #slotSection .ml-acts button) { flex: 1 1 0; text-align: center; padding: 0 var(--s-2); min-height: 48px; white-space: nowrap; font-size: var(--t-small); } }
 @layer l0_4_3_3 { :where(html.noir body #slotSection .ml-acts button:first-child), :where(html.noir body #slotSection .ml-acts.ml-acts-one button) { flex: 1 1 0; text-align: center; padding: 0 var(--s-2); min-height: 48px; white-space: nowrap; font-size: var(--t-small); } }
 @layer l0_4_4_3 { :where(html.noir body #slotSection .ml-acts button:last-child:not(:first-child)) { flex: 1 1 0; text-align: center; padding: 0 var(--s-2); min-height: 48px; white-space: nowrap; font-size: var(--t-small); } }
 @layer l1_4_2_2 { :where(html.noir body #slotSection .ml-repeat) { color: var(--c-ink-2); font-weight: var(--w-regular); } }
 
 /* ── Craving page ── */
-@layer l1_0_2_2 { :where(html.noir body .craving-btn) { background: var(--c-tap); color: var(--c-ink); border: 0; } }
+@layer l1_0_2_2 { :where(html.noir body .craving-btn) { background: var(--c-ink); color: var(--c-ink); border: 0; } }
 @layer l1_3_2_2 { :where(html.noir body .craving-result) { background: transparent; box-shadow: none; border: 0; overflow: visible; } }
 @layer l1_3_2_2 { :where(html.noir body .craving-result-label) { padding: var(--s-4) 0 var(--s-2); } }
 @layer l0_3_2_2 { :where(html.noir body .craving-logic) { margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.5; color: var(--c-ink-2); } }
@@ -187,15 +187,15 @@
 @layer l1_3_2_3 { :where(html.noir body :is(.hero-kicker, .cyc-guide dt)) { color: var(--c-ink-2); } }
 /* Date picker: no boxes around the grid; picked day = accent circle, today = accent ring */
 @layer l1_3_2_2 { :where(html.noir body .eb-cal-grid) { background: transparent; box-shadow: none; } }
-@layer l1_3_3_2 { :where(html.noir body .eb-cal-day.on) { background: var(--c-tap); color: var(--c-ink); } }
-@layer l1_3_4_2 { :where(html.noir body .eb-cal-day.today:not(.on)) { box-shadow: inset 0 0 0 1.5px var(--c-tap); color: var(--c-ink); background: transparent; } }
+@layer l1_3_3_2 { :where(html.noir body .eb-cal-day.on) { background: var(--c-ink); color: var(--c-ink); } }
+@layer l1_3_4_2 { :where(html.noir body .eb-cal-day.today:not(.on)) { box-shadow: inset 0 0 0 1.5px var(--c-ink); color: var(--c-ink); background: transparent; } }
 /* Hairline dividers between log sections and history rows, not bright white */
-@layer l1_3_2_3 { :where(html.noir body :is(.app-daylog-sec, .app-period-list li, .app-hist-top)) { border-color: var(--c-edge); } }
+@layer l1_3_2_3 { :where(html.noir body :is(.app-daylog-sec, .app-period-list li, .app-hist-top)) { border-color: var(--c-line-strong); } }
 
 /* ── Food drawer: dark groups, controls and menus ── */
 @layer l0_1_2_2 { :where(html.noir body #flSheet .fl-group) { background: var(--c-raised); } }
-@layer l0_1_3_2 { :where(html.noir body #flSheet .fl-grow + .fl-grow) { border-color: var(--c-edge); box-shadow: none; } }
-@layer l0_1_2_2 { :where(html.noir body #flSheet .fl-grow) { border-color: var(--c-edge); box-shadow: none; } }
+@layer l0_1_3_2 { :where(html.noir body #flSheet .fl-grow + .fl-grow) { border-color: var(--c-line-strong); box-shadow: none; } }
+@layer l0_1_2_2 { :where(html.noir body #flSheet .fl-grow) { border-color: var(--c-line-strong); box-shadow: none; } }
 @layer l1_1_2_3 { :where(html.noir body #flSheet .fl-step button) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_1_2_3 { :where(html.noir body #flSheet :is(.fl-menu, .fl-menu select, .fl-grow > span)) { background-color: transparent; color: var(--c-ink); } }
 @layer l0_1_2_4 { :where(html.noir body #flSheet .fl-menu select option) { background: var(--c-raised); color: var(--c-ink); } }
@@ -241,7 +241,7 @@
 @layer l0_0_1_0 { :where(.mood-head) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-3) var(--s-1); } }
 @layer l0_0_1_1 { :where(.mood-head > div) { display: grid; gap: var(--s-1); text-align: left; } }
 @layer l0_0_1_1 { :where(.mood-pad svg) { width: 100%; height: 100%; display: block; } }
-@layer l0_0_1_0 { :where(.mood-pad) { width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; border-radius: var(--r-card); touch-action: none; cursor: crosshair; background-color: var(--c-raised); background-image: radial-gradient(circle, var(--cy-glass) 1.2px, transparent 1.6px); background-size: 24px 24px; background-position: 12px 12px; position: relative; } }
+@layer l0_0_1_0 { :where(.mood-pad) { width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; border-radius: var(--r-card); touch-action: none; cursor: crosshair; background-color: var(--c-raised); background-image: radial-gradient(circle, var(--c-glass) 1.2px, transparent 1.6px); background-size: 24px 24px; background-position: 12px 12px; position: relative; } }
 @layer l0_0_1_0 { :where(.mood-empty) { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--t-small); color: var(--c-ink-2); pointer-events: none; transition: opacity .15s; } }
 @layer l0_0_3_0 { :where(.mood-pad.has-face .mood-empty) { opacity: 0; } }
 @layer l0_0_1_0 { :where(.mood-tools) { display: flex; justify-content: center; gap: var(--s-6); margin: var(--s-1) 0 var(--s-2); } }
@@ -254,16 +254,16 @@
 @layer l0_0_1_0 { :where(.app-hist-bar) { width: 100%; } }
 
 /* ── Account: destructive action as a small link at the very bottom ── */
-@layer l0_0_1_0 { :where(.pf-danger-link) { display: block; margin: var(--s-1) auto var(--s-5); padding: var(--s-3) var(--s-4); min-height: 44px; background: none; border: 0; font: var(--w-regular) var(--t-small) var(--font-text, inherit); font-family: inherit; color: var(--c-ink, var(--c-tap)); cursor: pointer; } }
+@layer l0_0_1_0 { :where(.pf-danger-link) { display: block; margin: var(--s-1) auto var(--s-5); padding: var(--s-3) var(--s-4); min-height: 44px; background: none; border: 0; font: var(--w-regular) var(--t-small) var(--font-text, inherit); font-family: inherit; color: var(--c-ink, var(--c-ink)); cursor: pointer; } }
 
 /* ── Confirm popup (EB.ask) ── */
-@layer l0_0_1_0 { :where(.eb-ask-overlay) { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--s-5); background: var(--c-tabbar); animation: ebAskIn .15s ease-out; } }
+@layer l0_0_1_0 { :where(.eb-ask-overlay) { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--s-5); background: var(--c-raised); animation: ebAskIn .15s ease-out; } }
 @layer l0_0_1_0 { :where(.eb-ask) { width: min(100%, 340px); padding: var(--s-5); border-radius: var(--r-card); background: var(--c-card, var(--c-btn-primary)); color: var(--c-ink); box-shadow: none; } }
-@layer l0_0_1_1 { :where(.eb-ask h2) { margin: 0 0 var(--s-2); font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_0_1_1 { :where(.eb-ask h2) { margin: 0 0 var(--s-2); font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_0_1_1 { :where(.eb-ask p) { margin: 0 0 var(--s-5); font-size: var(--t-small); line-height: 1.45; color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .eb-ask) { background: var(--c-card); } }
 @layer l1_3_2_3 { :where(html.noir body .eb-ask p) { color: var(--c-ink-2); } }
-@layer l1_3_4_2 { :where(html.noir body .eb-btn.primary.danger) { background: var(--c-tap); color: var(--c-ink); } }
+@layer l1_3_4_2 { :where(html.noir body .eb-btn.primary.danger) { background: var(--c-ink); color: var(--c-ink); } }
 @layer l0_0_3_0 { :where(.eb-btn.primary.danger) { background: var(--c-ink); } }
 @keyframes ebAskIn { from { opacity: 0; } }
 
@@ -290,18 +290,18 @@
    with a dot on each side so the two colours are always visible. The day's
    numbers below lose their box and sit on the black page, so the switch is
    the only strong shape at the top. */
-@layer l0_1_2_2 { :where(html.noir body #pageFood .mode-toggle-bar) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: var(--s-1) 0 var(--s-4); padding: var(--s-1); border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); } }
+@layer l0_1_2_2 { :where(html.noir body #pageFood .mode-toggle-bar) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: var(--s-1) 0 var(--s-4); padding: var(--s-1); border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
 @layer l0_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; transition: background .2s, color .2s; } }
-@layer l1_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { padding: 0 var(--s-3); border-radius: var(--r-small); font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink-2); background: transparent; box-shadow: none; } }
-@layer l0_2_2_3 { :where(html.noir body #pageFood .mode-toggle-bar #btnPMS)::before { background: var(--c-tap); } }
+@layer l1_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { padding: 0 var(--s-3); border-radius: var(--r-small); font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink-2); background: transparent; box-shadow: none; } }
+@layer l0_2_2_3 { :where(html.noir body #pageFood .mode-toggle-bar #btnPMS)::before { background: var(--c-ink); } }
 @layer l0_1_4_3 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn.active)::before { background: var(--c-btn-primary); } }
 /* No explanation line under the switch: the switch speaks for itself */
 
 /* Day numbers: no box, straight on the black page */
 @layer l0_2_2_2 { :where(html.noir body #pageFood #tracker:not(.is-stuck)) { background: transparent; box-shadow: none; border: 0; border-left: 0; padding: var(--s-1) 0 var(--s-3); margin-bottom: var(--s-2); } }
 /* The day's target takes the mode's colour, so it reads as set by the switch above */
-@layer l0_5_2_2 { :where(html.noir body #pageFood #tracker .cal-term-sub) { font-weight: var(--w-semibold); } }
-@layer l1_5_2_2 { :where(html.noir body #pageFood #tracker .cal-term-sub) { color: var(--c-tap); } }
+@layer l0_5_2_2 { :where(html.noir body #pageFood #tracker .cal-term-sub) { font-weight: var(--w-medium); } }
+@layer l1_5_2_2 { :where(html.noir body #pageFood #tracker .cal-term-sub) { color: var(--c-ink); } }
 
 /* ── Plan days: one quiet row under the numbers ──────────────────────────────
    "Craving some junk? Find alternatives" on the left, search + scan on the right.
@@ -315,7 +315,7 @@
 @layer l0_0_1_0 { :where(.fl-bar-row) { display: flex; align-items: center; gap: var(--s-2); } }
 @layer l0_0_2_0 { :where(.fl-bar-row .fl-search) { flex: 1; min-width: 0; } }
 @layer l0_0_1_0 { :where(.fl-close-search) { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-small); background: none; color: var(--c-ink-2, var(--c-ink-2)); cursor: pointer; } }
-@layer l1_3_2_3 { :where(html.noir body .app-tools-crave b) { color: var(--c-tap); } }
+@layer l1_3_2_3 { :where(html.noir body .app-tools-crave b) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body .app-tools-crave) { color: var(--c-ink-2); } }
 /* One × only: the close button beside the bar also clears the search */
 @layer l1_0_2_0 { :where(.fl-bar-row .fl-clear) { display: none; } }
@@ -326,25 +326,25 @@
 /* The switch sits on the block's grey, no second box around it */
 @layer l1_4_3_2 { :where(html.noir body #pageFood .app-modecard .mode-toggle-bar) { margin: 0 0 var(--s-3); padding: 0; background: transparent; box-shadow: none; } }
 /* Switch → numbers: 16px of air and a hairline between them */
-@layer l1_5_3_2 { :where(html.noir body #pageFood .app-modecard #tracker:not(.is-stuck)) { margin: 0; padding: 0; padding-top: var(--s-4); border-top: .5px solid var(--c-edge); } }
+@layer l1_5_3_2 { :where(html.noir body #pageFood .app-modecard #tracker:not(.is-stuck)) { margin: 0; padding: 0; padding-top: var(--s-4); border-top: .5px solid var(--c-line-strong); } }
 /* Food sheet: no macro split bar, the protein / carbs / fat line says it */
 @layer l1_0_1_0 { :where(.fl-macbar) { display: none; } }
 
 /* ── Craving swaps: one card each, Log on the right ── */
-@layer l0_3_2_2 { :where(html.noir body .craving-option) { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); border-radius: var(--r-inner); box-shadow: 0 0 0 .5px var(--c-edge); } }
+@layer l0_3_2_2 { :where(html.noir body .craving-option) { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); border-radius: var(--r-inner); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
 @layer l1_3_2_2 { :where(html.noir body .craving-option) { padding: var(--s-3); border: 0; background: var(--c-card); } }
-@layer l1_3_3_2 { :where(html.noir body .craving-option.rec) { box-shadow: 0 0 0 1px var(--c-tap); } }
+@layer l1_3_3_2 { :where(html.noir body .craving-option.rec) { box-shadow: 0 0 0 1px var(--c-ink); } }
 @layer l0_0_1_0 { :where(.craving-option-main) { flex: 1; min-width: 0; display: grid; gap: var(--s-1); } }
-@layer l0_3_2_2 { :where(html.noir body .craving-option-name) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_3_2_2 { :where(html.noir body .craving-option-name) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_3_2_2 { :where(html.noir body .craving-option-why) { font-size: var(--t-small); } }
 @layer l1_3_2_2 { :where(html.noir body .craving-option-why) { color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.craving-option-meta) { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--c-ink-2, var(--c-ink-2)); } }
 @layer l1_3_2_3 { :where(html.noir body .craving-option-meta span) { color: var(--c-ink-2); } }
-@layer l0_0_1_0 { :where(.craving-rec) { justify-self: start; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); font-size: var(--t-tiny); font-weight: var(--w-semibold); letter-spacing: .06em; text-transform: uppercase; background: var(--cy-glass-strong, var(--c-raised)); color: var(--c-tap, var(--c-tap)); } }
-@layer l1_3_2_2 { :where(html.noir body .craving-rec) { color: var(--c-tap); } }
-@layer l0_0_1_0 { :where(.craving-log) { flex: none; min-width: 64px; min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: var(--r-small); font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; background: var(--c-raised, var(--c-raised)); color: var(--c-tap, var(--c-tap)); } }
-@layer l1_3_2_2 { :where(html.noir body .craving-log) { color: var(--c-tap); } }
-@layer l1_3_4_2 { :where(html.noir body .craving-option.rec .craving-log) { background: var(--c-tap); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.craving-rec) { justify-self: start; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); font-size: var(--t-tiny); font-weight: var(--w-medium); letter-spacing: .06em; text-transform: uppercase; background: var(--c-glass, var(--c-raised)); color: var(--c-ink, var(--c-ink)); } }
+@layer l1_3_2_2 { :where(html.noir body .craving-rec) { color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.craving-log) { flex: none; min-width: 64px; min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: var(--r-small); font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; background: var(--c-raised, var(--c-raised)); color: var(--c-ink, var(--c-ink)); } }
+@layer l1_3_2_2 { :where(html.noir body .craving-log) { color: var(--c-ink); } }
+@layer l1_3_4_2 { :where(html.noir body .craving-option.rec .craving-log) { background: var(--c-ink); color: var(--c-ink); } }
 /* Food search: meal-time choices were white with white text in the dark design */
 /* The divider above the numbers is a straight line: no rounded corners on the numbers block */
 /* Inside the mode block: no lines around the numbers, and the Macros toggle sits under the macros */
@@ -356,9 +356,9 @@
 /* ── Nutrition: "Wrap up my day" at the bottom, and its summary sheet ── */
 @layer l0_0_1_0 { :where(.wrap) { display: grid; gap: var(--s-3); } }
 @layer l0_0_1_0 { :where(.wrap-sec) { padding: var(--s-3); border-radius: var(--r-small); background: var(--c-raised, var(--c-raised)); } }
-@layer l0_3_2_2 { :where(html.noir body .wrap-label) { margin: 0 0 var(--s-1); font-weight: var(--w-semibold); letter-spacing: .06em; text-transform: uppercase; } }
+@layer l0_3_2_2 { :where(html.noir body .wrap-label) { margin: 0 0 var(--s-1); font-weight: var(--w-medium); letter-spacing: .06em; text-transform: uppercase; } }
 @layer l1_3_2_2 { :where(html.noir body .wrap-label) { font-size: var(--t-tiny); color: var(--c-ink-2); } }
-@layer l0_3_2_2 { :where(html.noir body .wrap-big) { margin: 0; font-size: var(--t-header); font-weight: var(--w-semibold); } }
+@layer l0_3_2_2 { :where(html.noir body .wrap-big) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-medium); } }
 @layer l1_3_2_2 { :where(html.noir body .wrap-big) { color: var(--c-ink); } }
 @layer l0_3_2_3 { :where(html.noir body .wrap-big span) { font-size: var(--t-small); font-weight: var(--w-regular); } }
 @layer l1_3_2_3 { :where(html.noir body .wrap-big span) { color: var(--c-ink-2); } }
@@ -367,9 +367,9 @@
 @layer l1_3_2_3 { :where(html.noir body .wrap-rows span) { color: var(--c-ink-2); } }
 @layer l0_3_2_3 { :where(html.noir body .wrap-rows b) { font-weight: var(--w-regular); text-align: right; } }
 @layer l1_3_2_3 { :where(html.noir body .wrap-rows b) { color: var(--c-ink); } }
-@layer l0_3_2_2 { :where(html.noir body .wrap-hero) { box-shadow: inset 0 0 0 1px var(--c-tap); } }
-@layer l1_3_2_2 { :where(html.noir body .wrap-hero) { background: var(--cy-glass-strong); } }
-@layer l1_3_3_2 { :where(html.noir body .wrap-hero .wrap-big) { color: var(--c-tap); } }
+@layer l0_3_2_2 { :where(html.noir body .wrap-hero) { box-shadow: inset 0 0 0 1px var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body .wrap-hero) { background: var(--c-glass); } }
+@layer l1_3_3_2 { :where(html.noir body .wrap-hero .wrap-big) { color: var(--c-ink); } }
 @layer l0_3_2_2 { :where(html.noir body .wrap-note) { margin: var(--s-1) 0 0; font-size: var(--t-small); } }
 @layer l1_3_2_2 { :where(html.noir body .wrap-note) { color: var(--c-ink-2); } }
 @layer l0_3_2_2 { :where(html.noir body .wrap-fine) { margin: 0; font-size: var(--t-small); } }
@@ -380,25 +380,25 @@
 @layer l1_3_3_2 { :where(html.noir body .wrap-sheet .app-sheet-head) { padding: 0; } }
 @layer l1_3_3_3 { :where(html.noir body .wrap-sheet .app-sheet-head b) { text-align: left; } }
 /* Normal / PMS: no dots, the fill colour carries the mode */
-@layer l0_1_3_3 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn)::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c-tap); content: none; display: none; } }
+@layer l0_1_3_3 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn)::before { content: ''; width: 8px; height: 8px; border-radius: var(--r-small); flex: none; background: var(--c-ink); content: none; display: none; } }
 
 /* ── Wrap up: a quiet text action at the bottom (tertiary) ── */
 @layer l0_1_1_0 { :where(#pageFood .app-wrapup) { display: flex; align-items: center; justify-content: center; gap: var(--s-1); width: 100%; min-height: 44px; margin: var(--s-4) 0 var(--s-5); padding: var(--s-2) 0; background: none; border: 0; font: inherit; cursor: pointer; } }
 @layer l0_1_1_1 { :where(#pageFood .app-wrapup small) { display: none; } }
-@layer l0_3_2_3 { :where(html.noir body #pageFood .app-wrapup b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l1_3_2_3 { :where(html.noir body #pageFood .app-wrapup b) { color: var(--c-tap); } }
+@layer l0_3_2_3 { :where(html.noir body #pageFood .app-wrapup b) { font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l1_3_2_3 { :where(html.noir body #pageFood .app-wrapup b) { color: var(--c-ink); } }
 @layer l0_4_2_3 { :where(html.noir body #pageFood .app-wrapup i) { font-style: normal; font-size: var(--t-body); } }
-@layer l1_4_2_3 { :where(html.noir body #pageFood .app-wrapup i) { color: var(--c-tap); } }
+@layer l1_4_2_3 { :where(html.noir body #pageFood .app-wrapup i) { color: var(--c-ink); } }
 
 /* ── "Want different meals? Change your plan's foods": same style as the craving line ── */
 @layer l0_1_1_0 { :where(#mealPlanFoot .app-mp-text) { display: block; margin: var(--s-4) 0 0; min-height: 44px; } }
 
 /* ── Fitness: weekly goal rows, no box around each one ── */
 @layer l1_3_2_2 { :where(html.noir body .fitness-row) { background: transparent; box-shadow: none; border: 0; border-radius: 0; } }
-@layer l1_3_3_2 { :where(html.noir body .fitness-row + .fitness-row) { border-top: .5px solid var(--c-divider); } }
+@layer l1_3_3_2 { :where(html.noir body .fitness-row + .fitness-row) { border-top: .5px solid var(--c-line); } }
 
 /* ── Home: the cycle day number, 24px ── */
-@layer l1_1_2_2 { :where(html body #pageHome .app-hero-card .hero-num) { font-size: var(--t-hero); line-height: 1; } }
+@layer l1_1_2_2 { :where(html body #pageHome .app-hero-card .hero-num) { font-size: var(--t-number); line-height: 1; } }
 
 /* ── Fitness: Today's challenges ── */
 @layer l0_0_1_0 { :where(.ch-side) { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); align-self: stretch; justify-content: space-between; } }
@@ -409,24 +409,24 @@
 @layer l1_3_3_2 { :where(html.noir body .ch-done.ch-tick) { width: 44px; height: 44px; min-width: 44px; margin: 0 0 0 0; padding: 0; background: transparent; box-shadow: none; border: 0; } }
 @layer l0_3_4_2 { :where(html.noir body .ch-done.ch-tick.on) { display: grid; place-items: center; } }
 @layer l1_3_4_2 { :where(html.noir body .ch-done.ch-tick.on) { width: 44px; height: 44px; min-width: 44px; margin: 0 0 0 0; padding: 0; background: transparent; box-shadow: none; border: 0; } }
-@layer l1_3_3_3 { :where(html.noir body .ch-done.ch-tick)::before { width: 28px; height: 28px; border-radius: 50%; } }
-@layer l1_3_4_3 { :where(html.noir body .ch-done.ch-tick.on)::before { background: var(--c-tap); border-color: var(--c-tap); } }
+@layer l1_3_3_3 { :where(html.noir body .ch-done.ch-tick)::before { width: 28px; height: 28px; border-radius: var(--r-small); } }
+@layer l1_3_4_3 { :where(html.noir body .ch-done.ch-tick.on)::before { background: var(--c-ink); border-color: var(--c-ink); } }
 /* Manage at the bottom of the card, + New challenge under the card: quiet text actions */
-@layer l0_0_1_0 { :where(.ch-manage), :where(.ch-new-out), :where(.ch-text-btn) { font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; min-height: 44px; padding: 0 var(--s-1); } }
+@layer l0_0_1_0 { :where(.ch-manage), :where(.ch-new-out), :where(.ch-text-btn) { font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; min-height: 44px; padding: 0 var(--s-1); } }
 @layer l1_0_1_0 { :where(.ch-manage), :where(.ch-new-out), :where(.ch-text-btn) { background: none; border: 0; box-shadow: none; } }
-@layer l1_3_2_2 { :where(html.noir body :is(.ch-manage, .ch-new-out, .ch-text-btn)) { color: var(--c-tap); text-decoration: none; } }
+@layer l1_3_2_2 { :where(html.noir body :is(.ch-manage, .ch-new-out, .ch-text-btn)) { color: var(--c-ink); text-decoration: none; } }
 @layer l0_0_1_0 { :where(.ch-new-out) { display: block; margin: var(--s-1) auto var(--s-4); } }
 @layer l0_0_2_0 { :where(.ch-mrow .ch-text-btn) { padding: 0 var(--s-2); } }
 
 /* Challenges card: 12px padding, 8px gaps, sizes on the type scale */
 @layer l1_3_3_2 { :where(html.noir body .ch-card:not(.ch-empty)) { display: grid; gap: var(--s-2); padding: var(--s-3); } }
-@layer l1_3_2_2 { :where(html.noir body .ch-row) { border-top-color: var(--c-divider); padding: var(--s-2) 0; gap: var(--s-2); align-items: stretch; } }
+@layer l1_3_2_2 { :where(html.noir body .ch-row) { border-top-color: var(--c-line); padding: var(--s-2) 0; gap: var(--s-2); align-items: stretch; } }
 @layer l1_3_3_2 { :where(html.noir body .ch-row:first-child) { padding-top: 0; } }
 @layer l1_3_3_2 { :where(html.noir body .ch-row:last-child) { padding-bottom: 0; } }
 @layer l1_3_2_2 { :where(html.noir body .ch-main) { gap: var(--s-2); } }
-@layer l1_3_2_3 { :where(html.noir body .ch-top b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l1_3_2_3 { :where(html.noir body .ch-top b) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l1_3_2_2 { :where(html.noir body .ch-target) { font-size: var(--t-small); color: var(--c-ink-2); } }
-@layer l1_3_2_3 { :where(html.noir body .ch-target b) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l1_3_2_3 { :where(html.noir body .ch-target b) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body .ch-bar) { margin: 0; } }
 @layer l0_0_1_0 { :where(.ch-side) { gap: var(--s-2); } }
 @layer l1_0_3_0 { :where(.ch-side .ch-done.ch-tick) { margin: 0 0 0 0; } }
@@ -437,7 +437,7 @@
 @layer l0_0_2_0 { :where(.ch-head .ch-manage) { min-height: 0; line-height: 16px; padding: var(--s-4) var(--s-2); margin: 0 0; } }
 /* Burned today: a 0.5px white line at 20% between items */
 @layer l0_0_2_3 { :where(html.noir body .app-burned-list li) { border-top: 0; } }
-@layer l1_3_2_4 { :where(html.noir body .app-burned-list li + li) { border-top: .5px solid var(--c-edge); } }
+@layer l1_3_2_4 { :where(html.noir body .app-burned-list li + li) { border-top: .5px solid var(--c-line-strong); } }
 /* Burned today: 16px above and below each line */
 @layer l0_0_3_3 { :where(html.noir body .app-burned-list li:first-child) { padding-top: var(--s-2); } }
 @layer l0_0_3_3 { :where(html.noir body .app-burned-list li:last-child) { padding-bottom: 0; } }
@@ -450,12 +450,12 @@
 @layer l0_0_1_0 { :where(.goal-edit) { padding: var(--s-3); border-radius: var(--r-small); background: var(--c-raised, var(--c-raised)); display: grid; gap: var(--s-3); } }
 @layer l0_0_2_0 { :where(.goal-edit.off) { opacity: .5; } }
 @layer l0_0_1_0 { :where(.goal-edit-top) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); } }
-@layer l0_3_2_3 { :where(html.noir body .goal-edit-top b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_3_2_3 { :where(html.noir body .goal-edit-top b) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_0_1_0 { :where(.goal-edit-range) { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-small); } }
 @layer l1_3_3_3 { :where(html.noir body .goal-edit-range > span:not(.goal-step)) { color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.goal-step) { display: inline-flex; align-items: center; border-radius: var(--r-small); background: var(--c-card, var(--c-card)); } }
 @layer l0_0_1_1 { :where(.goal-step button) { width: 36px; height: 36px; border: 0; background: none; color: var(--c-ink, var(--c-ink)); font-size: var(--t-body); cursor: pointer; } }
-@layer l0_3_2_3 { :where(html.noir body .goal-step b) { min-width: 20px; text-align: center; font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_3_2_3 { :where(html.noir body .goal-step b) { min-width: 20px; text-align: center; font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_0_2_0 { :where(.goal-edit .pf-switch) { flex: none; } }
 
 /* ── Mood faces: a sharp, light neon glow in the day's colour ── */
@@ -474,15 +474,15 @@
 
 /* ── Current weight under the dates (Profile → Show Current Weight): a slim banner in the mode's colour ── */
 @layer l0_0_1_0 { :where(.cycle-weight) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin: var(--s-3) 0 0; padding: var(--s-3); border-radius: var(--r-small); font-size: var(--t-small); } }
-@layer l1_3_2_2 { :where(html.noir body .cycle-weight) { background: var(--cy-glass-strong); } }
+@layer l1_3_2_2 { :where(html.noir body .cycle-weight) { background: var(--c-glass); } }
 @layer l1_3_2_3 { :where(html.noir body .cycle-weight span) { color: var(--c-ink); } }
-@layer l0_3_2_3 { :where(html.noir body .cycle-weight b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l1_3_2_3 { :where(html.noir body .cycle-weight b) { color: var(--c-tap); } }
+@layer l0_3_2_3 { :where(html.noir body .cycle-weight b) { font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l1_3_2_3 { :where(html.noir body .cycle-weight b) { color: var(--c-ink); } }
 
 /* ── Home: Today checklist (next meal, challenge, workout) and the folded Energy card ── */
 @layer l1_4_2_2 { :where(html.noir body #pageHome .app-todaylist) { display: grid; gap: 0; padding: var(--s-3); } }
 @layer l1_4_3_2 { :where(html.noir body #pageHome .app-todaylist > :is(.app-today-next, .ch-home-slot, .app-quick-row)) { padding: var(--s-3) 0; margin: 0; border: 0; } }
-@layer l1_4_4_2 { :where(html.noir body #pageHome .app-todaylist > :is(.app-today-next, .ch-home-slot, .app-quick-row) + :is(.app-today-next, .ch-home-slot, .app-quick-row)) { border-top: .5px solid var(--c-edge); } }
+@layer l1_4_4_2 { :where(html.noir body #pageHome .app-todaylist > :is(.app-today-next, .ch-home-slot, .app-quick-row) + :is(.app-today-next, .ch-home-slot, .app-quick-row)) { border-top: .5px solid var(--c-line-strong); } }
 @layer l1_4_3_2 { :where(html.noir body #pageHome .app-todaylist > :last-child) { padding-bottom: 0; } }
 @layer l0_4_3_2 { :where(html.noir body #pageHome .app-todaylist .ch-home) { width: 100%; } }
 @layer l1_4_3_2 { :where(html.noir body #pageHome .app-todaylist .ch-home) { padding: 0; margin: 0; } }
@@ -490,19 +490,19 @@
 @layer l1_1_2_0 { :where(#pageHome .app-energy-card .ch-head) { margin: 0; } }
 
 /* ── Coach card on Home: she stands on the left, her line in a bubble ── */
-@layer l0_0_3_2 { :where(html.noir body .app-coach .coach-img) { width: 118px; height: auto; align-self: end; margin-left: 0; display: block; filter: drop-shadow(0 6px 14px var(--c-tabbar)); } }
+@layer l0_0_3_2 { :where(html.noir body .app-coach .coach-img) { width: 118px; height: auto; align-self: end; margin-left: 0; display: block; filter: drop-shadow(0 6px 14px var(--c-raised)); } }
 @layer l0_0_3_3 { :where(html.noir body .app-coach .coach-bubble p) { margin: 0; font-size: var(--t-small); line-height: 1.4; font-weight: var(--w-regular); color: var(--c-ink); } }
 /* Coach: no card behind her, she stands on the page itself */
 @layer l1_3_2_2 { :where(html.noir body .app-coach) { background: transparent; box-shadow: none; border: 0; padding: 0; overflow: visible; } }
 
 /* Coach line: no bubble, just a thin line from her to the words */
-@layer l0_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); background: var(--c-raised); box-shadow: 0 0 0 .5px var(--c-edge); } }
+@layer l0_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); background: var(--c-raised); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
 @layer l1_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { background: transparent; box-shadow: none; padding: 0 0 0 var(--s-5); margin: 0 0 var(--s-5); } }
-@layer l0_0_3_3 { :where(html.noir body .app-coach .coach-bubble)::before { content: ''; position: absolute; left: -6px; top: 22px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--c-raised); box-shadow: -0.5px 0.5px 0 var(--c-edge); left: -8px; top: 50%; width: 22px; height: 1px; transform: none; background: var(--cy-glass-strong); box-shadow: none; } }
+@layer l0_0_3_3 { :where(html.noir body .app-coach .coach-bubble)::before { content: ''; position: absolute; left: -6px; top: 22px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--c-raised); box-shadow: -0.5px 0.5px 0 var(--c-line-strong); left: -8px; top: 50%; width: 22px; height: 1px; transform: none; background: var(--c-glass); box-shadow: none; } }
 @layer l0_3_3_3 { :where(html.noir body .app-coach .coach-bubble small) { display: block; margin-top: var(--s-2); font-size: var(--t-tiny); } }
 @layer l1_3_3_3 { :where(html.noir body .app-coach .coach-bubble small) { color: var(--c-ink-2); display: none; } }
 /* She stands behind the Today card: it overlaps her a little */
-@layer l0_0_2_2 { :where(html.noir body .app-coach) { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px; background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border: 0; position: relative; z-index: 0; margin-bottom: 0; } }
+@layer l0_0_2_2 { :where(html.noir body .app-coach) { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px; background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; position: relative; z-index: 0; margin-bottom: 0; } }
 @layer l0_1_3_2 { :where(html.noir body .app-coach + .app-card) { position: relative; z-index: 1; } }
 
 /* ── Coach motion ── */
@@ -543,39 +543,39 @@
 /* ══ Today line, Time picker, meal cards, edit sheet, review, search page ══ */
 /* One line under the calendar / current weight: eaten · burned · left */
 @layer l0_0_1_0 { :where(.app-sum) { padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); margin-bottom: var(--s-4); } }
-@layer l1_3_2_2 { :where(html.noir body .app-sum) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); } }
+@layer l1_3_2_2 { :where(html.noir body .app-sum) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
 @layer l0_0_1_0 { :where(.app-sum-line) { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); margin: 0; font-size: var(--t-small); } }
-@layer l0_3_2_3 { :where(html.noir body .app-sum-line b) { font-weight: var(--w-semibold); font-variant-numeric: tabular-nums; } }
+@layer l0_3_2_3 { :where(html.noir body .app-sum-line b) { font-weight: var(--w-medium); font-variant-numeric: tabular-nums; } }
 @layer l1_3_2_3 { :where(html.noir body .app-sum-line b) { color: var(--c-ink); } }
 @layer l0_3_2_3 { :where(html.noir body .app-sum-line i) { font-style: normal; } }
 @layer l1_3_2_3 { :where(html.noir body .app-sum-line i) { color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.app-sum-bar) { height: 4px; border-radius: var(--r-small); margin: var(--s-2) 0 var(--s-2); overflow: hidden; } }
 @layer l0_3_2_3 { :where(html.noir body .app-sum-bar i) { display: block; height: 100%; border-radius: var(--r-small); transition: width .4s ease; } }
-@layer l1_3_2_3 { :where(html.noir body .app-sum-bar i) { background: var(--c-tap); } }
+@layer l1_3_2_3 { :where(html.noir body .app-sum-bar i) { background: var(--c-ink); } }
 /* Over: plain grey, never red */
 
 /* Time today + meal idea */
 
 /* Meal card header: kcal · protein */
-@layer l0_1_2_4 { :where(html.noir body #slotSection .ml-head em b) { color: var(--c-ink); font-weight: var(--w-semibold); } }
+@layer l0_1_2_4 { :where(html.noir body #slotSection .ml-head em b) { color: var(--c-ink); font-weight: var(--w-medium); } }
 /* Show N more / Show less */
-@layer l0_0_1_0 { :where(.ml-more) { display: block; width: 100%; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; } }
-@layer l1_4_2_2 { :where(html.noir body #slotSection .ml-more) { color: var(--c-tap); border-top: .5px solid var(--c-divider); } }
+@layer l0_0_1_0 { :where(.ml-more) { display: block; width: 100%; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; } }
+@layer l1_4_2_2 { :where(html.noir body #slotSection .ml-more) { color: var(--c-ink); border-top: .5px solid var(--c-line); } }
 /* Tag on a row */
-@layer l0_0_1_0 { :where(.ml-tag) { font-style: normal; display: inline-block; margin-left: var(--s-1); padding: 0 var(--s-2); border-radius: var(--r-small); font-size: var(--t-tiny); font-weight: var(--w-semibold); } }
+@layer l0_0_1_0 { :where(.ml-tag) { font-style: normal; display: inline-block; margin-left: var(--s-1); padding: 0 var(--s-2); border-radius: var(--r-small); font-size: var(--t-tiny); font-weight: var(--w-medium); } }
 @layer l1_3_2_2 { :where(html.noir body .ml-tag) { background: var(--c-raised); color: var(--c-ink-2); } }
-@layer l1_3_2_2 { :where(html.noir body .ml-tag-worth), :where(html.noir body .ml-tag-more) { background: var(--cy-glass-strong); color: var(--c-tap); } }
+@layer l1_3_2_2 { :where(html.noir body .ml-tag-worth), :where(html.noir body .ml-tag-more) { background: var(--c-glass); color: var(--c-ink); } }
 
 /* Edit sheet */
 @layer l0_0_2_0 { :where(.ml-edit .app-sheet-head) { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); } }
-@layer l0_0_1_1 { :where(.ml-edit-live b) { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-header); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; } }
+@layer l0_0_1_1 { :where(.ml-edit-live b) { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-headline); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; } }
 @layer l0_0_2_3 { :where(html.noir body .ml-edit-live span) { font-size: var(--t-small); } }
 @layer l1_0_2_3 { :where(html.noir body .ml-edit-live span) { color: var(--c-ink-2); } }
-@layer l0_0_1_0 { :where(.ml-edit-label) { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-tiny); font-weight: var(--w-semibold); text-transform: uppercase; letter-spacing: .06em; } }
+@layer l0_0_1_0 { :where(.ml-edit-label) { margin: var(--s-4) 0 var(--s-2); font-size: var(--t-tiny); font-weight: var(--w-medium); text-transform: uppercase; letter-spacing: .06em; } }
 @layer l0_0_1_1 { :where(.ml-edit-label span) { text-transform: none; letter-spacing: 0; font-weight: var(--w-regular); } }
 @layer l0_0_1_0 { :where(.ml-edit-qty) { display: grid; grid-template-columns: 48px 1fr 48px; gap: var(--s-2); } }
 @layer l0_0_1_1 { :where(.ml-edit-qty input) { text-align: center; font-size: var(--t-body); min-height: 48px; } }
-@layer l0_0_1_0 { :where(.ml-step) { min-height: 48px; border-radius: var(--r-inner); border: 0; font-size: var(--t-header); font-weight: var(--w-regular); cursor: pointer; } }
+@layer l0_0_1_0 { :where(.ml-step) { min-height: 48px; border-radius: var(--r-inner); border: 0; font-size: var(--t-headline); font-weight: var(--w-regular); cursor: pointer; } }
 @layer l0_0_2_2 { :where(html.noir body .ml-step) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.ml-edit-units) { margin-top: var(--s-2); } }
 @layer l0_0_2_2 { :where(html.noir body .ml-edit-unit) { margin: var(--s-2) 0 0; font-size: var(--t-small); } }
@@ -586,11 +586,11 @@
 
 /* End-of-day review */
 @layer l0_0_1_0 { :where(.ml-review) { margin-top: var(--s-4); padding: var(--s-3) var(--s-4) var(--s-4); border-radius: var(--r-inner); } }
-@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-review) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); } }
+@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-review) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
 @layer l0_1_3_2 { :where(html.noir body #slotSection .ml-review .ml-head) { margin: 0 0 var(--s-2); } }
 @layer l0_0_1_1 { :where(.ml-review dl) { margin: 0; display: grid; gap: var(--s-3); } }
 @layer l0_0_1_2 { :where(.ml-review dl > div) { display: grid; gap: var(--s-1); } }
-@layer l0_0_1_1 { :where(.ml-review dt) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l0_0_1_1 { :where(.ml-review dt) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l0_0_1_1 { :where(.ml-review dd) { margin: 0; font-size: var(--t-small); line-height: 1.45; } }
 @layer l1_3_2_3 { :where(html.noir body .ml-review dt) { color: var(--c-ink-2); } }
 @layer l1_3_2_3 { :where(html.noir body :is(.ml-review dd, .ml-review > p)) { color: var(--c-ink); } }
@@ -601,16 +601,16 @@
 @layer l0_1_1_0 { :where(#dayModeSearch.fl-page) { position: fixed; inset: 0; z-index: 250; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(env(safe-area-inset-top) + var(--s-2)) var(--s-4) calc(env(safe-area-inset-bottom) + var(--s-5)); margin: 0; max-width: none; } }
 @layer l0_1_2_2 { :where(html.noir body #dayModeSearch.fl-page) { background: var(--c-page); } }
 @layer l0_0_1_0 { :where(.flp-head) { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 44px; margin-bottom: var(--s-2); } }
-@layer l0_0_1_1 { :where(.flp-head b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_0_1_1 { :where(.flp-head b) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_0_1_0 { :where(.flp-back) { justify-self: start; display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; padding: 0 var(--s-2) 0 0; border: 0; background: none; font: inherit; font-size: var(--t-body); cursor: pointer; } }
-@layer l1_0_2_2 { :where(html.noir body .flp-back) { color: var(--c-tap); } }
+@layer l1_0_2_2 { :where(html.noir body .flp-back) { color: var(--c-ink); } }
 /* Guide days: a tap target that looks like the search bar */
 @layer l0_0_1_0 { :where(.fl-fakebar) { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 44px; padding: 0 var(--s-3); border-radius: var(--r-inner); border: 0; font: inherit; font-size: var(--t-body); text-align: left; cursor: pointer; } }
 @layer l1_3_2_2 { :where(html.noir body .fl-fakebar) { background: var(--c-raised); color: var(--c-ink-2); } }
 /* Review inside "Your day, wrapped" */
 @layer l0_0_1_0 { :where(.wrap-review) { margin: 0; display: grid; gap: var(--s-3); } }
 @layer l0_0_1_1 { :where(.wrap-review > div) { display: grid; gap: var(--s-1); } }
-@layer l0_0_1_1 { :where(.wrap-review dt) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l0_0_1_1 { :where(.wrap-review dt) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l0_0_1_1 { :where(.wrap-review dd) { margin: 0; font-size: var(--t-small); line-height: 1.45; } }
 @layer l1_3_2_3 { :where(html.noir body .wrap-review dt) { color: var(--c-ink-2); } }
 @layer l1_3_2_3 { :where(html.noir body .wrap-review dd) { color: var(--c-ink); } }
@@ -620,7 +620,7 @@
 @layer l0_0_1_0 { :where(.ml-edit-live) { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-1) 0 var(--s-2); flex-wrap: wrap; } }
 @layer l0_0_1_0 { :where(.ml-edit-macros) { flex-basis: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; list-style: none; } }
 @layer l0_0_1_1 { :where(.ml-edit-macros li) { display: grid; gap: var(--s-1); padding: var(--s-2); border-radius: var(--r-small); font-size: var(--t-small); } }
-@layer l1_0_1_2 { :where(.ml-edit-macros li b) { font-family: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l1_0_1_2 { :where(.ml-edit-macros li b) { font-family: inherit; font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l1_3_2_3 { :where(html.noir body .ml-edit-macros li) { background: var(--c-raised); color: var(--c-ink-2); } }
 @layer l1_3_2_4 { :where(html.noir body .ml-edit-macros li b) { color: var(--c-ink); } }
 
@@ -631,9 +631,9 @@
 /* ══ Groceries: tile on Nutrition + To buy / Stocked sheet ══ */
 @layer l0_0_1_0 { :where(.app-grocery) { display: flex; align-items: center; gap: var(--s-3); width: 100%; margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4); border: 0; border-radius: var(--r-inner); font: inherit; text-align: left; cursor: pointer; } }
 @layer l0_0_1_0 { :where(.app-grocery-t) { flex: 1; min-width: 0; display: grid; gap: var(--s-1); } }
-@layer l0_0_1_1 { :where(.app-grocery-t b) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l0_0_1_1 { :where(.app-grocery-t b) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l1_0_2_3 { :where(html.noir body .app-grocery-t span) { color: var(--c-ink-2); } }
-@layer l1_0_3_2 { :where(html.noir body .app-grocery .app-tile-ico) { color: var(--c-tap); } }
+@layer l1_0_3_2 { :where(html.noir body .app-grocery .app-tile-ico) { color: var(--c-ink); } }
 
 @layer l0_0_1_0 { :where(.gr-sheet) { max-height: 88vh; display: flex; flex-direction: column; } }
 @layer l0_3_3_2 { :where(html.noir body .gr-sheet .app-sheet-head) { align-items: center; } }
@@ -646,23 +646,23 @@
 @layer l0_0_2_0 { :where(.gr-add .eb-btn) { flex: none; min-height: 44px; padding: 0 var(--s-4); width: auto; } }
 @layer l0_0_1_0 { :where(.gr-list) { margin: 0; padding: 0; list-style: none; border-radius: var(--r-inner); overflow: hidden; } }
 @layer l0_0_1_0 { :where(.gr-item) { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); } }
-@layer l1_3_3_2 { :where(html.noir body .gr-item + .gr-item) { border-top: .5px solid var(--c-divider); } }
+@layer l1_3_3_2 { :where(html.noir body .gr-item + .gr-item) { border-top: .5px solid var(--c-line); } }
 @layer l0_0_1_0 { :where(.gr-name) { flex: 1; min-width: 0; display: grid; font-size: var(--t-small); } }
 @layer l0_0_1_1 { :where(.gr-name small) { font-size: var(--t-small); } }
 @layer l1_3_2_2 { :where(html.noir body .gr-name) { color: var(--c-ink); } }
 @layer l1_3_2_3 { :where(html.noir body .gr-name small) { color: var(--c-ink-2); } }
-@layer l0_0_1_0 { :where(.gr-del), :where(.gr-plus) { flex: none; width: 40px; height: 40px; border: 0; background: none; font-size: var(--t-header); line-height: 1; cursor: pointer; border-radius: var(--r-small); } }
+@layer l0_0_1_0 { :where(.gr-del), :where(.gr-plus) { flex: none; width: 40px; height: 40px; border: 0; background: none; font-size: var(--t-headline); line-height: 1; cursor: pointer; border-radius: var(--r-small); } }
 @layer l1_3_2_2 { :where(html.noir body .gr-del) { color: var(--c-ink-2); background: transparent; } }
-@layer l0_3_2_2 { :where(html.noir body .gr-plus) { font-weight: var(--w-semibold); } }
-@layer l1_3_2_2 { :where(html.noir body .gr-plus) { color: var(--c-tap); background: transparent; } }
+@layer l0_3_2_2 { :where(html.noir body .gr-plus) { font-weight: var(--w-medium); } }
+@layer l1_3_2_2 { :where(html.noir body .gr-plus) { color: var(--c-ink); background: transparent; } }
 @layer l0_0_1_0 { :where(.gr-empty) { margin: var(--s-3) var(--s-1); font-size: var(--t-small); line-height: 1.45; } }
 @layer l1_3_2_2 { :where(html.noir body .gr-empty) { color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.gr-plan) { margin-top: var(--s-5); } }
 @layer l0_0_1_0 { :where(.gr-plan-head) { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-2); } }
-@layer l0_0_1_1 { :where(.gr-plan-head p) { margin: 0; font-size: var(--t-tiny); font-weight: var(--w-semibold); text-transform: uppercase; letter-spacing: .06em; } }
+@layer l0_0_1_1 { :where(.gr-plan-head p) { margin: 0; font-size: var(--t-tiny); font-weight: var(--w-medium); text-transform: uppercase; letter-spacing: .06em; } }
 @layer l1_3_2_3 { :where(html.noir body .gr-plan-head p) { color: var(--c-ink-2); } }
-@layer l0_3_3_2 { :where(html.noir body .gr-plan-head .eb-link) { font-weight: var(--w-semibold); min-height: 36px; } }
-@layer l1_3_3_2 { :where(html.noir body .gr-plan-head .eb-link) { color: var(--c-tap); } }
+@layer l0_3_3_2 { :where(html.noir body .gr-plan-head .eb-link) { font-weight: var(--w-medium); min-height: 36px; } }
+@layer l1_3_3_2 { :where(html.noir body .gr-plan-head .eb-link) { color: var(--c-ink); } }
 
 /* "You're looking around" bar: out of the way while a sheet, page or setup is open */
 @layer l1_0_2_1 { :where(body:has(.eb-cal-overlay, .ob, .fl-page, .eb-explore-sheet) .eb-explore-bar) { display: none; } }
@@ -670,17 +670,17 @@
 
 /* Groceries: one list, checkbox on the right, add box pinned to the bottom */
 @layer l0_0_2_0 { :where(.gr-sheet .app-sheet-body) { overflow-y: auto; flex: 1; min-height: 0; } }
-@layer l1_3_2_2 { :where(html.noir body .gr-add) { border-top: .5px solid var(--c-divider); } }
+@layer l1_3_2_2 { :where(html.noir body .gr-add) { border-top: .5px solid var(--c-line); } }
 @layer l0_0_1_0 { :where(.gr-bar) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); } }
 @layer l0_0_1_0 { :where(.gr-count) { margin: 0; font-size: var(--t-small); } }
 @layer l1_3_2_2 { :where(html.noir body .gr-count) { color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.gr-filter) { min-height: 36px; padding: 0 var(--s-4); border-radius: var(--r-card); font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); cursor: pointer; border: 1px solid transparent; } }
-@layer l1_3_3_2 { :where(html.noir body .gr-filter.on) { background: var(--cy-glass-strong); color: var(--c-tap); border-color: var(--c-tap); } }
-@layer l0_0_1_0 { :where(.gr-check) { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0 var(--s-2) 0 var(--s-1); border-radius: 50%; padding: 0; cursor: pointer; } }
+@layer l1_3_3_2 { :where(html.noir body .gr-filter.on) { background: var(--c-glass); color: var(--c-ink); border-color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.gr-check) { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0 var(--s-2) 0 var(--s-1); border-radius: var(--r-small); padding: 0; cursor: pointer; } }
 @layer l1_3_2_2 { :where(html.noir body .gr-check) { background: transparent; border: 2px solid var(--c-ink-2); } }
-@layer l1_3_3_2 { :where(html.noir body .gr-check.on) { background: var(--c-tap); border-color: var(--c-tap); } }
-@layer l0_0_1_0 { :where(.gr-badge) { flex: none; font-style: normal; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); font-size: var(--t-small); font-weight: var(--w-semibold); } }
-@layer l1_3_2_2 { :where(html.noir body .gr-badge) { background: var(--cy-glass-strong); color: var(--c-tap); } }
+@layer l1_3_3_2 { :where(html.noir body .gr-check.on) { background: var(--c-ink); border-color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.gr-badge) { flex: none; font-style: normal; padding: var(--s-1) var(--s-2); border-radius: var(--r-small); font-size: var(--t-small); font-weight: var(--w-medium); } }
+@layer l1_3_2_2 { :where(html.noir body .gr-badge) { background: var(--c-glass); color: var(--c-ink); } }
 @layer l1_3_4_2 { :where(html.noir body .gr-item.stocked .gr-name) { color: var(--c-ink-2); } }
 
 /* Every sheet: title on the left, close in the top-right corner (same round button everywhere) */
@@ -688,7 +688,7 @@
 @layer l0_3_2_3 { :where(html.noir body :is(.app-sheet-head, .ch-sheet-head) b) { flex: 1; } }
 @layer l1_3_2_3 { :where(html.noir body :is(.app-sheet-head, .ch-sheet-head) b) { text-align: left; font-size: var(--t-body); } }
 @layer l0_3_4_2 { :where(html.noir body .ch-sheet-head :is([data-acct="close"], [data-sheet-close], [data-ch-x], .eb-icon-btn:last-child)) { right: 0; top: 50%; transform: translateY(-50%); place-items: center; } }
-@layer l1_3_4_2 { :where(html.noir body .ch-sheet-head :is([data-acct="close"], [data-sheet-close], [data-ch-x], .eb-icon-btn:last-child)) { position: absolute; width: 30px; height: 30px; min-height: 0; border-radius: 50%; background: var(--c-raised); color: var(--c-ink-2); display: grid; padding: 0; border: 0; } }
+@layer l1_3_4_2 { :where(html.noir body .ch-sheet-head :is([data-acct="close"], [data-sheet-close], [data-ch-x], .eb-icon-btn:last-child)) { position: absolute; width: 30px; height: 30px; min-height: 0; border-radius: var(--r-small); background: var(--c-raised); color: var(--c-ink-2); display: grid; padding: 0; border: 0; } }
 @layer l0_3_4_3 { :where(html.noir body .ch-sheet-head :is([data-acct="close"], .eb-icon-btn:last-child) svg) { stroke-width: 2.6; } }
 @layer l1_3_4_3 { :where(html.noir body .ch-sheet-head :is([data-acct="close"], .eb-icon-btn:last-child) svg) { width: 14px; height: 14px; } }
 
@@ -700,30 +700,30 @@
 
 /* Menstruation: one "Your cycle" card; history folded under "See history" */
 @layer l0_0_1_0 { :where(.cyc-history) { margin: 0; } }
-@layer l0_0_1_1 { :where(.cyc-history > summary) { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; } }
+@layer l0_0_1_1 { :where(.cyc-history > summary) { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; } }
 @layer l0_0_1_2 { :where(.cyc-history > summary)::-webkit-details-marker { display: none; } }
-@layer l0_0_1_2 { :where(.cyc-history > summary)::after { content: '\203A'; font-size: var(--t-header); font-weight: var(--w-regular); transition: transform .2s ease; } }
+@layer l0_0_1_2 { :where(.cyc-history > summary)::after { content: '\203A'; font-size: var(--t-headline); font-weight: var(--w-regular); transition: transform .2s ease; } }
 @layer l0_0_2_2 { :where(.cyc-history[open] > summary)::after { transform: rotate(90deg); } }
 @layer l0_0_1_2 { :where(.cyc-history > summary span) { margin-left: auto; margin-right: var(--s-3); font-size: var(--t-small); font-weight: var(--w-regular); } }
-@layer l0_0_2_2 { :where(html.noir body .cyc-now-label) { border-top: .5px solid var(--c-edge); padding-top: var(--s-4); margin-top: var(--s-2); } }
+@layer l0_0_2_2 { :where(html.noir body .cyc-now-label) { border-top: .5px solid var(--c-line-strong); padding-top: var(--s-4); margin-top: var(--s-2); } }
 @layer l1_3_2_4 { :where(html.noir body :is(.cyc-history > summary span, .cyc-history > summary::after)) { color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.cyc-history-body) { display: grid; gap: var(--s-3); padding-bottom: var(--s-2); } }
 
 /* Fitness: "+ New challenge" as the primary button */
-@layer l0_3_4_2 { :where(html.noir body .ch-new-out.eb-btn.primary) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border-radius: var(--r-inner); font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l1_3_4_2 { :where(html.noir body .ch-new-out.eb-btn.primary) { background: var(--c-tap); color: var(--c-ink); } }
+@layer l0_3_4_2 { :where(html.noir body .ch-new-out.eb-btn.primary) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border-radius: var(--r-inner); font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l1_3_4_2 { :where(html.noir body .ch-new-out.eb-btn.primary) { background: var(--c-ink); color: var(--c-ink); } }
 
 /* Fitness: common workouts as chips (name + duration; calories counted, not shown) */
 @layer l0_3_2_2 { :where(html body .app-log-card .activity-presets) { flex-wrap: wrap; } }
 @layer l1_3_2_2 { :where(html body .app-log-card .activity-presets) { display: flex; gap: var(--s-2); margin: var(--s-4) 0 0; grid-template-columns: none; } }
 @layer l0_3_3_2 { :where(html.noir body .activity-check.wk-chip) { align-items: baseline; gap: var(--s-2); width: auto; min-height: 40px; border-radius: var(--r-card); cursor: pointer; align-items: center; } }
-@layer l1_3_3_2 { :where(html.noir body .activity-check.wk-chip) { display: inline-flex; padding: 0 var(--s-4); border: 1px solid var(--c-edge); background: var(--c-raised); } }
+@layer l1_3_3_2 { :where(html.noir body .activity-check.wk-chip) { display: inline-flex; padding: 0 var(--s-4); border: 1px solid var(--c-line-strong); background: var(--c-raised); } }
 @layer l0_0_2_1 { :where(.activity-check.wk-chip input) { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; } }
 @layer l0_3_4_2 { :where(html.noir body .activity-check.wk-chip .preset-dur) { font-size: var(--t-small); } }
 @layer l1_3_4_2 { :where(html.noir body .activity-check.wk-chip .preset-dur) { color: var(--c-ink-2); } }
-@layer l1_3_4_3 { :where(html.noir body .activity-check.wk-chip:has(input:checked)) { background: var(--cy-glass-strong); border-color: var(--c-tap); } }
-@layer l1_3_5_3 { :where(html.noir body .activity-check.wk-chip:has(input:checked) :is(.activity-check-name, .preset-dur)) { color: var(--c-tap); } }
-@layer l0_3_4_3 { :where(html.noir body .activity-check.wk-chip:has(input:focus-visible)) { outline: 2px solid var(--c-tap); outline-offset: 2px; } }
+@layer l1_3_4_3 { :where(html.noir body .activity-check.wk-chip:has(input:checked)) { background: var(--c-glass); border-color: var(--c-ink); } }
+@layer l1_3_5_3 { :where(html.noir body .activity-check.wk-chip:has(input:checked) :is(.activity-check-name, .preset-dur)) { color: var(--c-ink); } }
+@layer l0_3_4_3 { :where(html.noir body .activity-check.wk-chip:has(input:focus-visible)) { outline: 2px solid var(--c-ink); outline-offset: 2px; } }
 
 /* Rule of 8: the calendar strip (and Current weight) to the first card = 16, like every card gap */
 @layer l1_3_3_2 { :where(html.noir body .app-band:has(.app-shared)) { padding-bottom: 0; margin-bottom: var(--s-4); } }
@@ -733,25 +733,25 @@
 @layer l1_3_4_2 { :where(html.noir body .app-log-card .activity-check.wk-chip) { border-radius: var(--r-card); width: auto; border-bottom-width: 1px; column-gap: var(--s-2); row-gap: 0; } }
 
 /* Add-food sheet: fibre joins protein, carbs and fat (gap on the 8 grid) */
-@layer l0_1_1_2 { :where(html body #flSheet .m-fib) { background: var(--c-tap); } }
+@layer l0_1_1_2 { :where(html body #flSheet .m-fib) { background: var(--c-ink); } }
 
 /* Edit sheet: the name is editable in place, styled as the title */
 @layer l0_0_1_0 { :where(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
-@layer l0_3_3_2 { :where(html.noir body .ml-edit .ml-edit-name) { flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 0 var(--s-2); border-radius: var(--r-small); font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l1_3_3_2 { :where(html.noir body .ml-edit .ml-edit-name) { border: 0; background: transparent; color: var(--c-ink); box-shadow: inset 0 -1px 0 var(--c-edge); } }
+@layer l0_3_3_2 { :where(html.noir body .ml-edit .ml-edit-name) { flex: 1; min-width: 0; min-height: 40px; margin: 0; padding: 0 var(--s-2); border-radius: var(--r-small); font: inherit; font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l1_3_3_2 { :where(html.noir body .ml-edit .ml-edit-name) { border: 0; background: transparent; color: var(--c-ink); box-shadow: inset 0 -1px 0 var(--c-line-strong); } }
 @layer l0_3_4_2 { :where(html.noir body .ml-edit .ml-edit-name:focus) { outline: none; } }
-@layer l1_3_4_2 { :where(html.noir body .ml-edit .ml-edit-name:focus) { background: var(--c-raised); box-shadow: inset 0 0 0 1px var(--c-tap); } }
+@layer l1_3_4_2 { :where(html.noir body .ml-edit .ml-edit-name:focus) { background: var(--c-raised); box-shadow: inset 0 0 0 1px var(--c-ink); } }
 
 /* Edit sheet radios: no box, just the dot and text; the chosen one turns green */
 @layer l0_3_3_2 { :where(html.noir body .ml-edit .fl-radio) { gap: 0 var(--s-2); } }
 @layer l0_3_3_2 { :where(html.noir body .ml-edit .fl-radio-opt) { min-height: 40px; border-radius: 0; font-size: var(--t-small); } }
 @layer l1_3_3_2 { :where(html.noir body .ml-edit .fl-radio-opt) { background: transparent; border: 0; box-shadow: none; padding: 0; color: var(--c-ink); } }
-@layer l0_3_4_2 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"]) { font-weight: var(--w-semibold); } }
-@layer l1_3_4_2 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"]) { color: var(--c-tap); background: transparent; } }
-@layer l1_3_4_3 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"] i) { border-color: var(--c-tap); background: radial-gradient(circle, var(--c-tap) 0 4px, transparent 4.5px); } }
+@layer l0_3_4_2 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"]) { font-weight: var(--w-medium); } }
+@layer l1_3_4_2 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"]) { color: var(--c-ink); background: transparent; } }
+@layer l1_3_4_3 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"] i) { border-color: var(--c-ink); background: radial-gradient(circle, var(--c-ink) 0 4px, transparent 4.5px); } }
 
 /* Coach: the shine only crosses her sunglasses */
-@layer l0_3_3_2 { :where(html.noir body .app-coach .coach-glint) { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 42%, var(--cy-glass-strong) 50%, transparent 58%) no-repeat; background-size: 260% 100%; background-position: 160% 0; -webkit-mask: url(img/coach-bust.png) center / 100% 100% no-repeat; mask: url(img/coach-bust.png) center / 100% 100% no-repeat; mix-blend-mode: screen; animation: coachGlint 7s ease-in-out 2s infinite; clip-path: inset(21% 34% 71% 35% round 6px); background: linear-gradient(112deg, transparent 44%, var(--cy-glass-strong) 50%, transparent 56%) no-repeat; background-size: 260% 100%; } }
+@layer l0_3_3_2 { :where(html.noir body .app-coach .coach-glint) { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 42%, var(--c-glass) 50%, transparent 58%) no-repeat; background-size: 260% 100%; background-position: 160% 0; -webkit-mask: url(img/coach-bust.png) center / 100% 100% no-repeat; mask: url(img/coach-bust.png) center / 100% 100% no-repeat; mix-blend-mode: screen; animation: coachGlint 7s ease-in-out 2s infinite; clip-path: inset(21% 34% 71% 35% round 6px); background: linear-gradient(112deg, transparent 44%, var(--c-glass) 50%, transparent 56%) no-repeat; background-size: 260% 100%; } }
 
 /* ══ Tab bar: icons only; the selected tab grows a pill and its name slides in on the right ══ */
 @layer l0_0_2_2 { :where(html.noir body .eb-tabbar-pill) { align-items: center; justify-content: space-between; gap: var(--s-2); } }
@@ -759,9 +759,9 @@
 @layer l0_3_2_3 { :where(html.noir body .eb-tabbar-pill button) { flex: 0 0 auto; align-items: center; justify-content: center; gap: 0; min-width: 44px; transition: background-color .3s ease, padding .3s ease, gap .3s ease, color .2s ease; } }
 @layer l1_3_2_3 { :where(html.noir body .eb-tabbar-pill button) { display: inline-flex; flex-direction: row; height: 44px; padding: 0 var(--s-3); border-radius: var(--r-pill); background: transparent; color: var(--c-ink-2); } }
 @layer l0_3_2_4 { :where(html.noir body .eb-tabbar-pill button span) { display: inline-block; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; line-height: 1; transition: max-width .35s cubic-bezier(.2,.8,.2,1), opacity .2s ease .05s; } }
-@layer l1_3_2_4 { :where(html.noir body .eb-tabbar-pill button span) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l1_3_2_4 { :where(html.noir body .eb-tabbar-pill button span) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l0_3_3_3 { :where(html.noir body .eb-tabbar-pill button.on) { gap: var(--s-2); } }
-@layer l1_3_3_3 { :where(html.noir body .eb-tabbar-pill button.on) { padding: 0 var(--s-4) 0 var(--s-3); background: var(--cy-glass-strong); color: var(--c-tap); } }
+@layer l1_3_3_3 { :where(html.noir body .eb-tabbar-pill button.on) { padding: 0 var(--s-4) 0 var(--s-3); background: var(--c-glass); color: var(--c-ink); } }
 @layer l0_3_3_4 { :where(html.noir body .eb-tabbar-pill button.on span) { max-width: 120px; opacity: 1; } }
 @layer l0_0_3_4 { :where(html.noir body .eb-tabbar-pill button.on)::before, :where(html.noir body .eb-tabbar-pill button.on)::after { display: none; } }
 @media (prefers-reduced-motion: reduce) {
@@ -796,9 +796,9 @@
 @layer l0_3_2_2 { :where(html.noir body .fl-fix-name) { display: grid; gap: var(--s-1); margin: var(--s-2) 0; } }
 
 /* ══ Home: Calories card ══ */
-@layer l1_3_3_2 { :where(html.noir body .app-weekcard .app-sum) { background: transparent; box-shadow: none; padding: 0 0 var(--s-3); margin: 0 0 var(--s-3); border-radius: 0; border-bottom: .5px solid var(--c-edge); border-bottom: 0; padding: 0; margin: var(--s-2) 0 0; } }
+@layer l1_3_3_2 { :where(html.noir body .app-weekcard .app-sum) { background: transparent; box-shadow: none; padding: 0 0 var(--s-3); margin: 0 0 var(--s-3); border-radius: 0; border-bottom: .5px solid var(--c-line-strong); border-bottom: 0; padding: 0; margin: var(--s-2) 0 0; } }
 @layer l0_0_1_0 { :where(.app-sum-big) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; } }
-@layer l0_0_1_1 { :where(.app-sum-big b) { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-hero); font-weight: var(--w-bold); line-height: 1.1; font-variant-numeric: tabular-nums; } }
+@layer l0_0_1_1 { :where(.app-sum-big b) { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-number); font-weight: var(--w-medium); line-height: 1.1; font-variant-numeric: tabular-nums; } }
 @layer l0_3_2_3 { :where(html.noir body .app-sum-big span) { font-size: var(--t-small); } }
 @layer l1_3_2_3 { :where(html.noir body .app-sum-big span) { color: var(--c-ink-2); } }
 @layer l0_3_3_2 { :where(html.noir body .app-weekcard .app-sum-line) { display: block; font-size: var(--t-small); margin: 0; } }
@@ -807,7 +807,7 @@
 @layer l0_0_1_1 { :where(.app-wkmini li) { display: grid; justify-items: center; gap: var(--s-1); } }
 @layer l0_0_1_0 { :where(.wkm-bar) { position: relative; display: block; width: 100%; max-width: 32px; height: 48px; border-radius: var(--r-small); overflow: hidden; } }
 @layer l0_0_1_1 { :where(.wkm-bar i) { position: absolute; left: 0; right: 0; bottom: 0; border-radius: var(--r-small); } }
-@layer l0_3_4_3 { :where(html.noir body .app-wkmini li.future .wkm-bar) { box-shadow: inset 0 0 0 1px var(--c-edge); } }
+@layer l0_3_4_3 { :where(html.noir body .app-wkmini li.future .wkm-bar) { box-shadow: inset 0 0 0 1px var(--c-line-strong); } }
 @layer l1_3_4_3 { :where(html.noir body .app-wkmini li.future .wkm-bar) { background: transparent; } }
 @layer l0_0_1_0 { :where(.app-wk-verdict) { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.4; } }
 @layer l1_3_2_2 { :where(html.noir body .app-wk-verdict) { color: var(--c-ink-2); } }
@@ -815,10 +815,10 @@
 
 /* ══ One label style everywhere: 13px, semibold, grey, sentence case ══
    (meal chips like "BREAKFAST · 9–10AM" and the cycle-day kicker are their own components) */
-@layer l1_3_3_2 { :where(html.noir body :is(.app-card-label, .eb-group-label, .app-rail-label, .ml-edit-label, .gr-plan-head p, .cyc-sub, .wrap-label, .cal-term-label, .metric-label, .tracker-label, .wk-label, .ch-head .app-card-label)) { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: 0; color: var(--c-ink-2); } }
+@layer l1_3_3_2 { :where(html.noir body :is(.app-card-label, .eb-group-label, .app-rail-label, .ml-edit-label, .gr-plan-head p, .cyc-sub, .wrap-label, .cal-term-label, .metric-label, .tracker-label, .wk-label, .ch-head .app-card-label)) { font-size: var(--t-small); font-weight: var(--w-medium); text-transform: none; letter-spacing: 0; color: var(--c-ink-2); } }
 
 /* ══ Nutrition numbers card: no empty header; 8 padding, 16 between sections, 8 within ══ */
-@layer l0_1_2_2 { :where(html.noir body #pageFood .app-modecard) { margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); padding: var(--s-2); } }
+@layer l0_1_2_2 { :where(html.noir body #pageFood .app-modecard) { margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); padding: var(--s-2); } }
 @layer l0_2_1_2 { :where(html.noir body #tracker #calEquation) { margin: 0; } }
 @layer l0_2_1_2 { :where(html.noir body #tracker #trackerGrid) { margin: var(--s-4) 0 0; } }
 @layer l0_2_1_2 { :where(html.noir body #tracker #macrosToggle) { min-height: 40px; } }
@@ -830,17 +830,17 @@
 @layer l0_0_1_0 { :where(.gr-swipe-wrap) { position: relative; overflow: hidden; list-style: none; } }
 @layer l0_3_3_2 { :where(html.noir body .gr-swipe-wrap .gr-item) { position: relative; z-index: 1; transition: transform .25s ease; min-height: 48px; padding: var(--s-1) var(--s-2) var(--s-1) var(--s-3); } }
 @layer l1_3_3_2 { :where(html.noir body .gr-swipe-wrap .gr-item) { background: var(--c-raised); border-top: 0; } }
-@layer l0_0_1_0 { :where(.gr-swipe-act) { position: absolute; top: 0; right: 0; bottom: 0; width: 88px; border: 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); cursor: pointer; } }
-@layer l1_3_2_2 { :where(html.noir body .gr-swipe-act) { background: var(--c-tap); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.gr-swipe-act) { position: absolute; top: 0; right: 0; bottom: 0; width: 88px; border: 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); cursor: pointer; } }
+@layer l1_3_2_2 { :where(html.noir body .gr-swipe-act) { background: var(--c-ink); color: var(--c-ink); } }
 @media (prefers-reduced-motion: reduce) { @layer l0_1_3_2 { :where(html.noir body .gr-swipe-wrap .gr-item) { transition: none; } } }
 
 /* "To buy only" is a checkbox, not a chip */
 @layer l0_3_2_2 { :where(html.noir body .gr-filter) { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 40px; font-size: var(--t-small); font-weight: var(--w-regular); cursor: pointer; } }
 @layer l1_3_2_2 { :where(html.noir body .gr-filter) { padding: 0; border: 0; background: transparent; color: var(--c-ink); } }
 @layer l0_3_2_3 { :where(html.noir body .gr-filter input) { appearance: none; -webkit-appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border-radius: var(--r-small); border: 2px solid var(--c-ink-2); display: grid; place-items: center; cursor: pointer; } }
-@layer l0_3_3_3 { :where(html.noir body .gr-filter input:checked) { background: var(--c-tap); border-color: var(--c-tap); } }
+@layer l0_3_3_3 { :where(html.noir body .gr-filter input:checked) { background: var(--c-ink); border-color: var(--c-ink); } }
 @layer l0_3_3_4 { :where(html.noir body .gr-filter input:checked)::after { content: ''; width: 5px; height: 10px; border: solid var(--c-btn-primary); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); } }
-@layer l0_3_3_3 { :where(html.noir body .gr-filter input:focus-visible) { outline: 2px solid var(--c-tap); outline-offset: 2px; } }
+@layer l0_3_3_3 { :where(html.noir body .gr-filter input:focus-visible) { outline: 2px solid var(--c-ink); outline-offset: 2px; } }
 @layer l1_3_4_2 { :where(html.noir body .gr-swipe-wrap.open .gr-item) { transform: translateX(-88px); } }
 @layer l1_3_5_2 { :where(html.noir body .gr-swipe-wrap:has(.gr-swipe-act:focus-visible) .gr-item) { transform: translateX(-88px); } }
 
@@ -852,7 +852,7 @@
 /* Week bars: tap a day to see what was eaten */
 @layer l0_0_2_0 { :where(.app-wkmini .wkm) { display: grid; justify-items: center; gap: var(--s-1); width: 100%; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } }
 @layer l0_0_3_0 { :where(.app-wkmini .wkm:disabled) { cursor: default; } }
-@layer l0_0_1_0 { :where(.wkm-n) { height: 16px; font-size: var(--t-tiny); font-weight: var(--w-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; visibility: hidden; } }
+@layer l0_0_1_0 { :where(.wkm-n) { height: 16px; font-size: var(--t-tiny); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; white-space: nowrap; visibility: hidden; } }
 @layer l0_0_4_0 { :where(.app-wkmini .wkm[aria-pressed="true"] .wkm-n) { visibility: visible; } }
 @layer l0_3_5_2 { :where(html.noir body .app-wkmini .wkm[aria-pressed="true"] .wkm-bar) { box-shadow: 0 0 0 1.5px var(--c-ink-2); } }
 /* Nutrition equation now reads like Home: Target − Eaten + Burned = Left */
@@ -877,15 +877,15 @@
 /* Current weight lives on Home only */
 @layer l1_4_2_2 { :where(html.noir body #cycleSection .cycle-weight) { display: none; } }
 /* Every meal card keeps its coloured left edge (Wake up, Coffee, Protein too) */
-@layer l0_1_3_2 { :where(html.noir body #slotSection .ml-sec[data-slot]) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-edge); border-left: 3px solid var(--slot-accent, var(--c-edge)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3); border-left: 3px solid var(--slot-accent, var(--c-edge)); } }
+@layer l0_1_3_2 { :where(html.noir body #slotSection .ml-sec[data-slot]) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border-left: 3px solid var(--slot-accent, var(--c-line-strong)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3); border-left: 3px solid var(--slot-accent, var(--c-line-strong)); } }
 /* Edit on the regulars, next to the calorie target */
 @layer l0_1_2_3 { :where(html.noir body #slotSection .ml-head em) { color: var(--c-ink-2); font-size: var(--t-small); font-weight: var(--w-regular); text-transform: none; letter-spacing: 0; margin-left: auto; } }
-@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-slot-edit) { min-height: 32px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); cursor: pointer; } }
+@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-slot-edit) { min-height: 32px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); cursor: pointer; } }
 @layer l0_4_3_3 { :where(html.noir body #slotSection .ml-head:not(:has(em)) .ml-slot-edit) { margin-left: auto; } }
 /* Hidden regulars: add them back */
 @layer l0_4_2_2 { :where(html.noir body #slotSection .ml-hidden) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: var(--s-4) 0 0; font-size: var(--t-small); } }
 @layer l1_4_2_2 { :where(html.noir body #slotSection .ml-hidden) { color: var(--c-ink-2); } }
-@layer l0_4_2_3 { :where(html.noir body #slotSection .ml-hidden button) { min-height: 32px; padding: 0 var(--s-3); border: 1px solid var(--c-edge); border-radius: var(--r-card); background: none; font: inherit; font-size: var(--t-small); cursor: pointer; } }
+@layer l0_4_2_3 { :where(html.noir body #slotSection .ml-hidden button) { min-height: 32px; padding: 0 var(--s-3); border: 1px solid var(--c-line-strong); border-radius: var(--r-card); background: none; font: inherit; font-size: var(--t-small); cursor: pointer; } }
 @layer l1_4_2_3 { :where(html.noir body #slotSection .ml-hidden button) { color: var(--c-ink); } }
 /* Pre-brekkie page (Edit on the Pre-brekkie card) */
 @layer l0_0_1_0 { :where(.pb-page) { position: fixed; inset: 0; z-index: 250; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(env(safe-area-inset-top) + var(--s-2)) var(--s-4) calc(env(safe-area-inset-bottom) + var(--s-5)); } }
@@ -898,7 +898,7 @@
 @layer l0_0_1_1 { :where(.pb-list small) { font-size: var(--t-small); } }
 @layer l1_3_2_3 { :where(html.noir body .pb-list small) { color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .pb-empty) { color: var(--c-ink-2); } }
-@layer l0_0_1_0 { :where(.pb-del) { min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; } }
+@layer l0_0_1_0 { :where(.pb-del) { min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; } }
 @layer l1_3_2_2 { :where(html.noir body .pb-del) { color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.pb-empty) { margin: var(--s-4) 0 0; font-size: var(--t-small); } }
 @layer l1_0_1_0 { :where(.pb-add-label) { margin: var(--s-5) 0 var(--s-2); } }
@@ -913,12 +913,12 @@
 @layer l1_0_1_2 { :where(html body .pb-page) { left: 0; right: 0; width: auto; max-width: 430px; margin-left: auto; margin-right: auto; } }
 @layer l0_0_1_0 { :where(.pb-search) { margin: var(--s-2) 0 0; } }
 @layer l1_0_1_0 { :where(.pb-results) { margin-top: var(--s-2); } }
-@layer l0_0_1_0 { :where(.pb-addbtn) { min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; white-space: nowrap; } }
-@layer l1_3_2_2 { :where(html.noir body .pb-addbtn) { color: var(--c-tap); } }
+@layer l0_0_1_0 { :where(.pb-addbtn) { min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; white-space: nowrap; } }
+@layer l1_3_2_2 { :where(html.noir body .pb-addbtn) { color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.pb-own) { margin: var(--s-4) 0 0; } }
-@layer l0_0_1_1 { :where(.pb-own summary) { min-height: 44px; display: flex; align-items: center; font-size: var(--t-small); font-weight: var(--w-semibold); cursor: pointer; list-style: none; } }
+@layer l0_0_1_1 { :where(.pb-own summary) { min-height: 44px; display: flex; align-items: center; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; list-style: none; } }
 @layer l0_0_1_2 { :where(.pb-own summary)::-webkit-details-marker { display: none; } }
-@layer l1_3_2_3 { :where(html.noir body .pb-own summary) { color: var(--c-tap); } }
+@layer l1_3_2_3 { :where(html.noir body .pb-own summary) { color: var(--c-ink); } }
 @layer l0_0_2_0 { :where(.pb-own .pb-form) { margin-top: var(--s-2); } }
 /* Pre-brekkie search bar: same look as Add food's */
 @layer l0_0_2_0 { :where(.pb-page .pb-search) { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-inner); } }
@@ -939,8 +939,8 @@
 @layer l1_3_3_3 { :where(html.noir body .app-page :is(.activity-item-src, .app-muted, .app-cycle-bar-ends span, .app-hist-top em, .app-macros-toggle span, .app-meta, .app-quick-sub, .app-tolog-line, .app-tile > span, .ch-note, .ch-day, .ch-tag, .fitness-name, .fitness-tally, .fitness-tally span, .ml-sub, .wkm-d, dt, dd small, small)) { font-size: var(--t-tiny); } }
 @layer l1_3_3_4 { :where(html.noir body .app-page :is(.activity-add-btn, .eb-seg-btn, .cycle-today-btn, .cycle-month, .app-card-label, .preset-dur, .app-grocery-t > span, .app-sum-line, .cal-term-label, .cyc-sub, .cyc-history summary > span, .ml-slot-edit, .ml-head > em)) { font-size: var(--t-small); } }
 @layer l0_0_3_3 { :where(html.noir body .app-page :is(.app-grocery-t > b, .app-sum-big > span, .cyc-history > summary)) { font-size: var(--t-body); } }
-@layer l1_3_3_3 { :where(html.noir body .app-page :is(.cal-op, .ch-target > b, .cycle-month-btn, .app-card > i)) { font-size: var(--t-header); } }
-@layer l1_3_3_2 { :where(html.noir body .app-page .hero-num) { font-size: var(--t-hero); } }
+@layer l1_3_3_3 { :where(html.noir body .app-page :is(.cal-op, .ch-target > b, .cycle-month-btn, .app-card > i)) { font-size: var(--t-headline); } }
+@layer l1_3_3_2 { :where(html.noir body .app-page .hero-num) { font-size: var(--t-number); } }
 
 /* ══ Spacing: the last off-grid values onto 4 / 8 ══ */
 @layer l1_3_3_2 { :where(html.noir body .app-page :is(.app-logrow-text, .app-cycle-bar, .activity-item-name, .cal-equation, .ml-main, .app-grocery-t, .app-tile, .hero-stack)) { row-gap: var(--s-1); column-gap: var(--s-1); } }
@@ -957,7 +957,7 @@
 
 /* ══ WCAG contrast ══ */
 /* "34 days" in Previous cycles was dark grey on dark (1.8:1) → standard grey (5.5:1) */
-/* PMS buttons: white on #f13294 was 3.7:1 → #d81b72 is 4.9:1. Pink text keeps the lighter accent (6.1:1). */
+/* PMS buttons */
 /* Log and Guide days show logged food as the Plan meal cards */
 @layer l1_2_1_2 { :where(html body #pageFood:is([data-dayview="log"], [data-dayview="guide"]) #slotSection) { display: block; } }
 @layer l1_2_3_2 { :where(html body #pageFood[data-dayview="guide"] #slotSection:has(.ml:empty)) { display: none; } }
@@ -970,9 +970,9 @@
 @layer l0_0_3_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt) { min-height: 44px; white-space: nowrap; } }
 @layer l1_0_3_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: var(--t-small); color: var(--c-ink); } }
 @layer l0_0_3_3 { :where(html.noir body .fl-meal-radio .fl-radio-opt i) { border-color: var(--c-ink-2); background: none; } }
-@layer l0_3_4_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on) { font-weight: var(--w-semibold); } }
-@layer l1_3_4_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on) { color: var(--c-tap); } }
-@layer l1_3_4_3 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on i) { border-color: var(--c-tap); background: radial-gradient(circle, var(--c-tap) 0 4px, transparent 4.5px); } }
+@layer l0_3_4_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on) { font-weight: var(--w-medium); } }
+@layer l1_3_4_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on) { color: var(--c-ink); } }
+@layer l1_3_4_3 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on i) { border-color: var(--c-ink); background: radial-gradient(circle, var(--c-ink) 0 4px, transparent 4.5px); } }
 @layer l1_0_2_2 { :where(html.noir body .fl-grow-meal) { padding: 0 var(--s-2); } }
 /* The amount drawer sits above every page and the builders */
 @layer l0_1_1_0 { :where(#flSheet .fl-sheet-bg) { z-index: 1100; } }
@@ -982,18 +982,18 @@
 @layer l1_0_1_0 { :where(.nf-page) { left: 0; right: 0; margin: 0 auto; } }
 @layer l1_3_2_2 { :where(html.noir body .nf-page) { background: var(--c-page); } }
 @layer l0_0_1_0 { :where(.nf-intro) { margin: var(--s-2) 0 var(--s-4); } }
-@layer l0_0_1_1 { :where(.nf-intro h2) { margin: var(--s-1) 0 var(--s-2); font-size: var(--t-header); line-height: 24px; font-weight: var(--w-semibold); } }
+@layer l0_0_1_1 { :where(.nf-intro h2) { margin: var(--s-1) 0 var(--s-2); font-size: var(--t-headline); line-height: 24px; font-weight: var(--w-medium); } }
 @layer l0_0_1_1 { :where(.nf-intro p) { margin: 0; font-size: var(--t-small); line-height: 20px; } }
 @layer l1_3_2_3 { :where(html.noir body .nf-intro p) { color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .nf-sub) { color: var(--c-ink-2); } }
-@layer l0_3_3_2 { :where(html.noir body .nf-intro .nf-step) { font-size: var(--t-tiny); font-weight: var(--w-semibold); letter-spacing: .04em; text-transform: uppercase; } }
-@layer l1_3_3_2 { :where(html.noir body .nf-intro .nf-step) { color: var(--c-tap); } }
+@layer l0_3_3_2 { :where(html.noir body .nf-intro .nf-step) { font-size: var(--t-tiny); font-weight: var(--w-medium); letter-spacing: .04em; text-transform: uppercase; } }
+@layer l1_3_3_2 { :where(html.noir body .nf-intro .nf-step) { color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.nf-form) { display: grid; gap: var(--s-2); } }
 @layer l0_0_1_1 { :where(.nf-form label) { display: grid; gap: var(--s-1); font-size: var(--t-small); } }
-@layer l0_0_1_0 { :where(.nf-sub) { margin: var(--s-2) 0 0; font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l0_0_1_0 { :where(.nf-sub) { margin: var(--s-2) 0 0; font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l0_0_1_0 { :where(.nf-two) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); } }
 @layer l0_0_3_0 { :where(.nf-form .fl-err:empty) { display: none; } }
-@layer l0_0_1_0 { :where(.pb-own-link) { display: block; margin: var(--s-4) 0 0; min-height: 44px; font-weight: var(--w-semibold); } }
+@layer l0_0_1_0 { :where(.pb-own-link) { display: block; margin: var(--s-4) 0 0; min-height: 44px; font-weight: var(--w-medium); } }
 /* Clover mark, top right of each page: that page's leaf lit, the rest dimmed */
 @layer l0_0_1_0 { :where(.app-band) { position: relative; } }
 @layer l0_0_1_0 { :where(.app-clover) { position: absolute; top: 28px; right: var(--s-4); width: 32px; height: 32px; pointer-events: none; z-index: 2; } }
@@ -1010,12 +1010,6 @@
 @keyframes obc-shift { to { transform: rotate(var(--b)); } }
 @keyframes obc-pop { to { transform: scale(1); } }
 /* Name and words follow once the clover is whole */
-@layer l0_0_2_0 { :where(.ob-splash .ob-splash-mark) { z-index: 2; } }
-@layer l1_0_2_0 { :where(.ob-splash .ob-splash-mark) { animation-delay: 2.5s; } }
-@layer l1_0_1_0 { :where(.ob-splash-name) { animation-delay: 2.6s; } }
-@layer l1_0_1_0 { :where(.ob-splash-meaning) { animation-delay: 2.75s; } }
-@layer l1_0_3_0 { :where(.ob-splash .ob-title.ob-splash-tag) { animation-delay: 3.2s; } }
-@layer l1_0_2_0 { :where(.ob-splash .ob-splash-cta) { animation-delay: 3.6s; } }
 /* Clover always pinned top right (Home had a rule pulling it into the page flow) */
 @layer l0_3_4_2 { :where(html.noir body .app-page .app-band > .app-clover) { width: 32px; height: 32px; } }
 @layer l1_3_4_2 { :where(html.noir body .app-page .app-band > .app-clover) { position: absolute; display: block; left: auto; right: var(--s-4); bottom: auto; margin: 0; } }
@@ -1024,17 +1018,13 @@
 @layer l0_1_2_2 { :where(html.noir body #pageHome .app-head) { box-sizing: border-box; min-height: 56px; display: flex; align-items: center; } }
 @layer l1_1_2_2 { :where(html.noir body #pageHome .app-head) { padding: var(--s-4) var(--s-1) var(--s-4) var(--s-1); margin: 0; } }
 @layer l0_1_3_2 { :where(html.noir body #pageHome .app-head .app-head-row) { height: 24px; margin: 0; } }
-@layer l0_1_3_2 { :where(html.noir body #pageHome .app-head .app-date) { font-size: var(--t-header); font-weight: var(--w-regular); line-height: 24px; margin: 0; color: var(--c-ink); letter-spacing: 0; } }
+@layer l0_1_3_2 { :where(html.noir body #pageHome .app-head .app-date) { font-size: var(--t-headline); font-weight: var(--w-regular); line-height: 24px; margin: 0; color: var(--c-ink); letter-spacing: 0; } }
 /* Every header is 16 + 56 tall, so the clover's centre is the title's centre: 16 + 16 + 12 − 16 = 28 */
 @layer l1_3_4_2 { :where(html.noir body .app-page .app-band > .app-clover) { top: 28px; } }
 /* Launch splash: the same clover story as onboarding, once per launch */
 @layer l0_0_1_0 { :where(.launch-splash) { position: fixed; inset: 0; z-index: 5000; background: var(--c-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); transition: opacity .4s ease; } }
 @layer l0_0_2_0 { :where(.launch-splash.out) { opacity: 0; pointer-events: none; } }
-@layer l0_0_2_0 { :where(.launch-splash .launch-name), :where(.launch-splash .launch-tag) { margin: 0; opacity: 0; transform: translateY(8px); animation: ob-rise .5s cubic-bezier(.22,1,.36,1) forwards; } }
-@layer l0_0_2_0 { :where(.launch-splash .launch-name) { font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); animation-delay: 2.1s; } }
-@layer l0_0_2_0 { :where(.launch-splash .launch-tag) { font-size: var(--t-small); color: var(--c-ink-2); animation-delay: 2.3s; } }
 @keyframes ob-rise { to { opacity: 1; transform: none; filter: none; } }
-@media (prefers-reduced-motion: reduce) { @layer l0_0_2_0 { :where(.launch-splash .launch-name), :where(.launch-splash .launch-tag) { animation: none; opacity: 1; transform: none; } } }
 
 /* ══ Clover from the real leaf photo (clover.js) ══ */
 @layer l0_0_1_0 { :where(.clv) { display: block; overflow: visible; } }
@@ -1052,7 +1042,6 @@
 @keyframes clvFade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { @layer l0_0_2_0 { :where(.clv-anim .clv-piece) { scale: 1; rotate: 0deg; opacity: 1; } }
 @layer l1_0_2_0 { :where(.clv-anim .clv-piece) { animation: none; } } }
-@layer l0_0_3_0 { :where(.ob-splash .ob-splash-mark .clv) { margin-bottom: var(--s-2); } }
 @layer l0_0_2_0 { :where(.launch-splash .clv) { margin-bottom: var(--s-2); } }
 /* Nutrition bottom row: Reset day (quiet, left) · Ready to wrap up? (accent, right) */
 @layer l0_1_2_2 { :where(html.noir body #pageFood .app-day-actions) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin: var(--s-4) 0 var(--s-5); } }
@@ -1060,12 +1049,6 @@
 @layer l0_1_3_2 { :where(html.noir body #pageFood .app-day-actions .reset-btn) { min-height: 44px; padding: 0; margin: 0; font-size: var(--t-body); color: var(--c-ink-2); background: none; } }
 /* Splash text: Menufi, the three words, then the line in the same small size */
 @layer l1_0_1_0 { :where(.eb-sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; } }
-@layer l0_0_2_0 { :where(.ob-splash .ob-splash-copy) { margin-top: 0; } }
-@layer l1_0_2_0 { :where(.ob-splash .ob-splash-copy) { animation-delay: 2.9s; } }
-@layer l0_0_2_0 { :where(.launch-splash .launch-tag) { font-size: var(--t-small); letter-spacing: .04em; color: var(--c-ink-2); } }
-@layer l0_0_2_1 { :where(.launch-splash .launch-tag b) { color: var(--c-ink); font-weight: var(--w-bold); } }
-@layer l0_0_2_2 { :where(.launch-splash .launch-tag span + span) { margin-left: var(--s-2); } }
-@layer l0_0_2_0 { :where(.launch-splash .launch-copy) { margin-top: 0; animation-delay: 2.45s; } }
 /* Clover sits in the title row (in the flow), at its right end, centred on the title */
 @layer l0_0_4_2 { :where(html.noir body .app-page .app-head .app-clover) { position: static; top: auto; right: auto; display: block; flex: none; width: 32px; height: 32px; margin: 0 0 0 auto; } }
 @layer l1_0_3_2 { :where(html.noir body .app-page .app-head) { display: flex; align-items: center; } }
@@ -1079,31 +1062,31 @@
 /* ═══ Cycle log drawer (app.js logSheetHTML) ═══ */
 @layer l0_0_1_0 { :where(.cl-sheet) { display: flex; flex-direction: column; max-height: 88vh; } }
 @layer l0_0_2_0 { :where(.cl-sheet .cl-body) { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; padding-bottom: var(--s-2); } }
-@layer l0_0_2_0 { :where(.cl-sheet .cl-day) { font-style: normal; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink-2, var(--c-ink-2)); margin-left: var(--s-2); } }
+@layer l0_0_2_0 { :where(.cl-sheet .cl-day) { font-style: normal; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink-2, var(--c-ink-2)); margin-left: var(--s-2); } }
 @layer l0_0_1_0 { :where(.cl-hint) { display: flex; gap: var(--s-2); align-items: flex-start; margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2, var(--c-ink-2)); } }
-@layer l0_0_1_1 { :where(.cl-hint i) { flex: none; width: 18px; height: 12px; margin-top: var(--s-1); border-radius: var(--r-small); border: 1.5px dashed var(--c-tap); } }
-@layer l0_3_3_2 { :where(html.noir body .eb-chip.likely) { outline: 1.5px dashed var(--c-tap); outline-offset: -1.5px; } }
-@layer l1_3_3_2 { :where(html.noir body .eb-chip.likely) { box-shadow: inset 0 0 0 1.5px transparent; color: var(--c-tap); } }
-@layer l0_0_1_0 { :where(.cl-history) { margin-top: var(--s-4); border-top: .5px solid var(--c-edge, var(--c-edge)); padding-top: var(--s-3); } }
-@layer l0_0_1_1 { :where(.cl-history summary) { display: flex; justify-content: space-between; font-weight: var(--w-semibold); font-size: var(--t-small); cursor: pointer; list-style: none; } }
+@layer l0_0_1_1 { :where(.cl-hint i) { flex: none; width: 18px; height: 12px; margin-top: var(--s-1); border-radius: var(--r-small); border: 1.5px dashed var(--c-ink); } }
+@layer l0_3_3_2 { :where(html.noir body .eb-chip.likely) { outline: 1.5px dashed var(--c-ink); outline-offset: -1.5px; } }
+@layer l1_3_3_2 { :where(html.noir body .eb-chip.likely) { box-shadow: inset 0 0 0 1.5px transparent; color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.cl-history) { margin-top: var(--s-4); border-top: .5px solid var(--c-line-strong, var(--c-line-strong)); padding-top: var(--s-3); } }
+@layer l0_0_1_1 { :where(.cl-history summary) { display: flex; justify-content: space-between; font-weight: var(--w-medium); font-size: var(--t-small); cursor: pointer; list-style: none; } }
 @layer l0_0_1_2 { :where(.cl-history summary)::-webkit-details-marker { display: none; } }
 @layer l0_0_1_2 { :where(.cl-history summary span) { color: var(--c-ink-2, var(--c-ink-2)); font-weight: var(--w-regular); } }
 @layer l0_0_1_1 { :where(.cl-history ul) { list-style: none; margin: var(--s-2) 0 0; padding: 0; } }
-@layer l0_0_1_2 { :where(.cl-history li button) { all: unset; box-sizing: border-box; display: block; width: 100%; padding: var(--s-3) 0; border-bottom: .5px solid var(--c-divider, var(--c-divider)); cursor: pointer; } }
+@layer l0_0_1_2 { :where(.cl-history li button) { all: unset; box-sizing: border-box; display: block; width: 100%; padding: var(--s-3) 0; border-bottom: .5px solid var(--c-line, var(--c-line)); cursor: pointer; } }
 @layer l0_0_1_3 { :where(.cl-history li button > span) { display: flex; justify-content: space-between; font-size: var(--t-small); } }
 @layer l0_0_1_2 { :where(.cl-history li em) { font-style: normal; color: var(--c-ink-2, var(--c-ink-2)); font-size: var(--t-small); } }
 @layer l0_0_1_2 { :where(.cl-history li small) { display: block; margin-top: var(--s-1); font-size: var(--t-small); color: var(--c-ink-2, var(--c-ink-2)); } }
-@layer l0_0_1_0 { :where(.cl-actions) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); padding-top: var(--s-3); border-top: .5px solid var(--c-divider, var(--c-divider)); } }
+@layer l0_0_1_0 { :where(.cl-actions) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); padding-top: var(--s-3); border-top: .5px solid var(--c-line, var(--c-line)); } }
 
 /* Title row with the play button; the sweep hides the cursor transition so it tracks smoothly. */
 /* One component: a single card with a fine white edge; the two graphs sit inside without their own boxes. */
 /* ══ Hormones card: Women and Men on one scale, one lit line (DESIGN_SYSTEM.md §14) ══ */
 @layer l0_0_1_0 { :where(.hc-head) { display: flex; align-items: center; gap: var(--s-3); } }
 @layer l0_0_1_1 { :where(.hc-head > div) { flex: 1; min-width: 0; } }
-@layer l0_0_1_0 { :where(.hc-title) { margin: 0; font-size: var(--t-header); font-weight: var(--w-semibold); line-height: var(--lh-tight); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.hc-title) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-medium); line-height: var(--lh-tight); color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.hc-sub) { margin: var(--s-1) 0 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.hc-play) { flex: none; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--c-glass); color: var(--c-ink); cursor: pointer; } }
-@layer l0_0_2_0 { :where(.hc-playing .hc-play) { color: var(--cy-accent); } }
+@layer l0_0_2_0 { :where(.hc-playing .hc-play) { color: var(--ph-now); } }
 @layer l0_0_1_0 { :where(.hc-chips) { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-5) 0; } }
 @layer l0_0_1_0 { :where(.hc-chip) { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border: 0; border-radius: var(--r-pill); font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); background: var(--c-glass); color: var(--c-ink-2); cursor: pointer; transition: background-color 300ms ease, color 300ms ease; } }
 @layer l0_0_1_1 { :where(.hc-chip)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%; } }
@@ -1125,9 +1108,9 @@
 @layer l0_0_1_0 { :where(.hc-days) { position: relative; height: var(--s-4); margin-top: var(--s-2); } }
 @layer l0_0_1_1 { :where(.hc-days span) { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; } }
 @layer l0_0_1_0 { :where(.hc-today) { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; } }
-@layer l0_0_1_0 { :where(.hc-today) { font-weight: var(--w-semibold); color: var(--c-ink); } }
-@layer l0_0_1_0 { :where(.hc-slider) { display: block; width: 100%; height: var(--tap-min); margin: 0; accent-color: var(--cy-accent); } }
-@layer l0_0_1_0 { :where(.hc-dayline) { margin: var(--s-4) 0 0; font-size: var(--t-body); font-weight: var(--w-semibold); line-height: var(--lh-body); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.hc-today) { font-weight: var(--w-medium); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.hc-slider) { display: block; width: 100%; height: var(--tap-min); margin: 0; accent-color: var(--ph-now); } }
+@layer l0_0_1_0 { :where(.hc-dayline) { margin: var(--s-4) 0 0; font-size: var(--t-body); font-weight: var(--w-medium); line-height: var(--lh-body); color: var(--c-ink); } }
 @layer l0_0_2_0 { :where(.hc-slider + .hc-dayline) { margin-top: var(--s-2); } }
 @layer l0_0_1_0 { :where(.hc-desc) { margin: var(--s-1) 0 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.hc-key) { color: var(--c-ink); } }
@@ -1144,42 +1127,42 @@
 @layer l0_0_2_0 { :where(.hzi-overlay.in) { transform: none; } }
 @media (prefers-reduced-motion: reduce) { @layer l0_0_1_0 { :where(.hzi-overlay) { transition: none; } } }
 @layer l0_0_1_0 { :where(.hzi-page) { height: 100%; display: flex; flex-direction: column; color: var(--c-ink); } }
-@layer l0_0_1_0 { :where(.hzi-head) { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: calc(var(--safe-top, env(safe-area-inset-top, 0)) + var(--s-2)) var(--s-2) var(--s-2); border-bottom: .5px solid var(--c-divider, var(--c-divider)); } }
-@layer l0_0_1_1 { :where(.hzi-head b) { text-align: center; font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_0_1_0 { :where(.hzi-head) { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: calc(var(--safe-top, env(safe-area-inset-top, 0)) + var(--s-2)) var(--s-2) var(--s-2); border-bottom: .5px solid var(--c-line, var(--c-line)); } }
+@layer l0_0_1_1 { :where(.hzi-head b) { text-align: center; font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_0_1_0 { :where(.hzi-back) { width: 44px; height: 44px; border: 0; background: none; color: var(--c-ink); display: grid; place-items: center; cursor: pointer; } }
 @layer l0_0_1_0 { :where(.hzi-body) { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: var(--s-4) var(--s-4) calc(env(safe-area-inset-bottom, 0) + var(--s-6)); } }
 @layer l0_0_1_0 { :where(.hzi-lead) { font-size: var(--t-small); line-height: 1.5; color: var(--c-ink-2, var(--c-ink-2)); margin: var(--s-1) 0 var(--s-5); } }
 @layer l0_0_1_1 { :where(.hzi-lead b) { color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.hzi-sec) { border-radius: var(--r-card); box-shadow: none; padding: var(--s-4); margin-bottom: var(--s-4); } }
 @layer l0_0_1_0 { :where(.hzi-title) { display: flex; gap: var(--s-3); align-items: flex-start; } }
-@layer l0_0_1_1 { :where(.hzi-title > i) { flex: none; width: 12px; height: 12px; margin-top: var(--s-2); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); } }
-@layer l0_0_1_1 { :where(.hzi-title h3) { margin: 0; font-size: var(--t-header); font-weight: var(--w-bold); color: var(--c); } }
+@layer l0_0_1_1 { :where(.hzi-title > i) { flex: none; width: 12px; height: 12px; margin-top: var(--s-2); border-radius: var(--r-dot); background: var(--c); } }
+@layer l0_0_1_1 { :where(.hzi-title h3) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c); } }
 @layer l0_0_1_1 { :where(.hzi-title p) { margin: var(--s-1) 0 0; font-size: var(--t-small); color: var(--c-ink-2, var(--c-ink-2)); } }
 @layer l0_0_1_0 { :where(.hzi-art) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: var(--s-4) 0 var(--s-3); padding: var(--s-3); border-radius: var(--r-inner); background: color-mix(in srgb, var(--c) 8%, var(--c-card)); } }
 @layer l0_0_1_1 { :where(.hzi-art > div) { display: flex; flex-direction: column; gap: var(--s-2); } }
 @layer l0_0_1_1 { :where(.hzi-art svg) { width: 100%; height: 44px; display: block; } }
 @layer l0_0_1_1 { :where(.hzi-art small) { grid-column: 1 / -1; font-size: var(--t-tiny); color: var(--c-ink-2, var(--c-ink-2)); } }
-@layer l0_0_1_0 { :where(.hzi-who) { font-size: var(--t-tiny); font-weight: var(--w-bold); letter-spacing: .06em; text-transform: uppercase; } }
-@layer l0_0_2_0 { :where(.hzi-who.her) { color: var(--c-tap); } }
-@layer l0_0_2_1 { :where(.hzi-dl dt.her) { color: var(--c-tap); } }
-@layer l0_0_2_0 { :where(.hzi-who.him) { color: var(--c-tap); } }
-@layer l0_0_2_1 { :where(.hzi-dl dt.him) { color: var(--c-tap); } }
+@layer l0_0_1_0 { :where(.hzi-who) { font-size: var(--t-tiny); font-weight: var(--w-medium); letter-spacing: .06em; text-transform: uppercase; } }
+@layer l0_0_2_0 { :where(.hzi-who.her) { color: var(--c-ink); } }
+@layer l0_0_2_1 { :where(.hzi-dl dt.her) { color: var(--c-ink); } }
+@layer l0_0_2_0 { :where(.hzi-who.him) { color: var(--c-ink); } }
+@layer l0_0_2_1 { :where(.hzi-dl dt.him) { color: var(--c-ink); } }
 @layer l0_0_1_0 { :where(.hzi-dl) { margin: 0; display: grid; gap: var(--s-3); } }
-@layer l0_0_1_1 { :where(.hzi-dl dt) { display: flex; align-items: center; gap: var(--s-1); font-size: var(--t-tiny); font-weight: var(--w-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-2, var(--c-ink-2)); margin-bottom: var(--s-1); } }
+@layer l0_0_1_1 { :where(.hzi-dl dt) { display: flex; align-items: center; gap: var(--s-1); font-size: var(--t-tiny); font-weight: var(--w-medium); letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink-2, var(--c-ink-2)); margin-bottom: var(--s-1); } }
 @layer l0_0_1_1 { :where(.hzi-dl dd) { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--c-ink); } }
-@layer l0_0_1_2 { :where(.hzi-dl dd b) { color: var(--c-ink); font-weight: var(--w-semibold); } }
+@layer l0_0_1_2 { :where(.hzi-dl dd b) { color: var(--c-ink); font-weight: var(--w-medium); } }
 @layer l0_0_1_0 { :where(.hzi-foot) { margin-top: var(--s-2); } }
 /* Craving swaps ("Craving sweet? Try …"): dark pills like the rest of the app, not the light theme's white chips. */
-@layer l0_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { font-weight: var(--w-semibold); } }
-@layer l1_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { background: var(--c-raised, var(--c-raised)); color: var(--c-tap, var(--c-tap)); box-shadow: none; } }
-@layer l1_3_4_2 { :where(html.noir body .app-swap .app-opt-btn:active) { background: var(--cy-glass-strong, var(--c-raised)); } }
+@layer l0_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { font-weight: var(--w-medium); } }
+@layer l1_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { background: var(--c-raised, var(--c-raised)); color: var(--c-ink, var(--c-ink)); box-shadow: none; } }
+@layer l1_3_4_2 { :where(html.noir body .app-swap .app-opt-btn:active) { background: var(--c-glass, var(--c-raised)); } }
 /* "Now" tag on the current phase: tinted dark pill, not the light theme's pastel one. */
 
 /* Cycle: the log is a full-width button, matching "+ New challenge". */
 @layer l0_4_5_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary:active) { opacity: .85; } }
 /* Hormone card spacing: 16px between title, Women, legend and Men; 12px before the disclaimer. */
 /* Log drawer: period section */
-@layer l0_1_1_0 { :where(#cycLogSheet .cl-past) { display: inline-block; margin: var(--s-2) 0 0; padding: var(--s-2) 0; min-height: 44px; background: none; border: 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap, var(--c-tap)); cursor: pointer; } }
+@layer l0_1_1_0 { :where(#cycLogSheet .cl-past) { display: inline-block; margin: var(--s-2) 0 0; padding: var(--s-2) 0; min-height: 44px; background: none; border: 0; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink, var(--c-ink)); cursor: pointer; } }
 @layer l0_1_1_0 { :where(#cycLogSheet .cl-check) { margin: var(--s-1) 0 0; font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2, var(--c-ink-2)); } }
 /* Mood sheet: header centred with the close button; what was logged that day as chips. */
 @layer l0_0_1_0 { :where(.mood-head) { align-items: center; } }
@@ -1202,11 +1185,11 @@
 
 /* One card title */
 @layer l0_5_2_3 { :where(html.noir body :is(.app-card-label, .cyc-history > summary)) { margin-bottom: var(--s-1); } }
-@layer l1_5_2_3 { :where(html.noir body :is(.app-card-label, .cyc-history > summary)) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); text-transform: none; letter-spacing: 0; } }
+@layer l1_5_2_3 { :where(html.noir body :is(.app-card-label, .cyc-history > summary)) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); text-transform: none; letter-spacing: 0; } }
 /* Sub-labels inside a card stay small and grey */
 
 /* One text action */
-@layer l1_5_5_2 { :where(html.noir body :is(.eb-link, .app-opt-btn:not(.primary):not(.done):not(:disabled), .ml-add, .builder-open-btn, .cycle-today-btn, .cl-past)) { color: var(--c-tap); font-weight: var(--w-semibold); text-decoration: none; } }
+@layer l1_5_5_2 { :where(html.noir body :is(.eb-link, .app-opt-btn:not(.primary):not(.done):not(:disabled), .ml-add, .builder-open-btn, .cycle-today-btn, .cl-past)) { color: var(--c-ink); font-weight: var(--w-medium); text-decoration: none; } }
 
 /* Chips inside cards: filled, no outline */
 @layer l1_5_5_3 { :where(html.noir body :is(.app-card, .drawer-group) :is(.eb-chip, .wk-chip):not(.on):not(:has(input:checked))) { border-color: transparent; box-shadow: none; background: var(--c-raised); } }
@@ -1222,101 +1205,101 @@
 @layer l0_0_1_2 { :where(html.noir body) { --ts-case: none; } }
 
 /* ── Home (exact mapping) ── */
-@layer l1_4_3_2 { :where(html.noir body #pageHome .app-head .app-date) { letter-spacing: -0.6px; font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); line-height: 1.25; } }
+@layer l1_4_3_2 { :where(html.noir body #pageHome .app-head .app-date) { letter-spacing: -0.6px; font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
 @layer l0_1_2_4 { :where(html.noir body :is(#pageHome .coach-bubble p, #pageHome .coach-bubble p span)) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; } }
-@layer l1_5_3_2 { :where(html.noir body :is(.app-card-label, .app-energy-card > .app-card-label)) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); text-transform: none; letter-spacing: normal; line-height: 1.4; } }
-@layer l0_0_2_3 { :where(html.noir body .app-sum-big b) { font-size: var(--t-hero); font-weight: var(--w-bold); color: var(--c-ink); line-height: 1.25; } }
+@layer l1_5_3_2 { :where(html.noir body :is(.app-card-label, .app-energy-card > .app-card-label)) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); text-transform: none; letter-spacing: normal; line-height: 1.4; } }
+@layer l0_0_2_3 { :where(html.noir body .app-sum-big b) { font-size: var(--t-number); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
 @layer l1_5_2_3 { :where(html.noir body .app-sum-big span) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 @layer l1_5_2_2 { :where(html.noir body .app-sum-line) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); line-height: 1.4; } }
-@layer l1_4_2_2 { :where(html.noir body :is(.wkm-d, .wkm-n)) { font-size: var(--t-tiny); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
-@layer l1_5_3_2 { :where(html.noir body :is(.wkm-today .wkm-d, .wkm-d.today, .is-today .wkm-d)) { color: var(--c-tap); } }
+@layer l1_4_2_2 { :where(html.noir body :is(.wkm-d, .wkm-n)) { font-size: var(--t-tiny); font-weight: var(--w-medium); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
+@layer l1_5_3_2 { :where(html.noir body :is(.wkm-today .wkm-d, .wkm-d.today, .is-today .wkm-d)) { color: var(--c-ink); } }
 @layer l1_5_2_2 { :where(html.noir body .app-wk-verdict) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink-2); line-height: 1.4; } }
-@layer l0_0_2_3 { :where(html.noir body .app-wk-verdict b) { color: var(--c-ink); font-weight: var(--w-semibold); font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
-@layer l1_3_2_3 { :where(html.noir body :is(#pageHome .app-week-more, #pageHome .app-week-more i)) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); } }
-@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-num) { font-size: var(--t-header); font-weight: var(--w-bold); color: var(--c-tap, var(--c-tap)); line-height: 1.25; } }
+@layer l0_0_2_3 { :where(html.noir body .app-wk-verdict b) { color: var(--c-ink); font-weight: var(--w-medium); font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
+@layer l1_3_2_3 { :where(html.noir body :is(#pageHome .app-week-more, #pageHome .app-week-more i)) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); } }
+@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-num) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink, var(--c-ink)); line-height: 1.25; } }
 @layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-kicker) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; line-height: 1.4; } }
-@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-phase) { font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); text-transform: none; letter-spacing: normal; line-height: 1.25; } }
+@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-phase) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); text-transform: none; letter-spacing: normal; line-height: 1.25; } }
 @layer l1_6_2_2 { :where(html.noir body #pageHome .app-hero-feel) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; } }
 @layer l1_4_2_2 { :where(html.noir body .app-meta) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; line-height: 1.4; } }
 @layer l0_0_2_2 { :where(html.noir body .app-next-name) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; } }
-@layer l1_6_2_2 { :where(html.noir body #pageHome .app-tolog-line) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); } }  /* has data-go="food": tappable */
+@layer l1_6_2_2 { :where(html.noir body #pageHome .app-tolog-line) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); } }  /* has data-go="food": tappable */
 @layer l1_4_2_2 { :where(html.noir body #pageHome .app-quick-sub) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l0_0_3_2 { :where(html.noir body .app-energy .eb-seg-btn) { font-size: var(--t-small); font-weight: var(--w-semibold); white-space: nowrap; padding-left: var(--s-1); padding-right: var(--s-1); } }
+@layer l0_0_3_2 { :where(html.noir body .app-energy .eb-seg-btn) { font-size: var(--t-small); font-weight: var(--w-medium); white-space: nowrap; padding-left: var(--s-1); padding-right: var(--s-1); } }
 @layer l0_0_2_3 { :where(html.noir body .app-rail-tile b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
-@layer l1_5_3_4 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) span) { color: var(--c-tap); } }
+@layer l1_5_3_4 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) span) { color: var(--c-ink); } }
 
 /* ── Shared across tabs ── */
-@layer l1_5_3_2 { :where(html.noir body .app-head :is(h1, .app-title)) { font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); line-height: 1.25; } }
-@layer l1_4_2_2 { :where(html.noir body .cycle-month) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
-@layer l0_0_2_2 { :where(html.noir body .cycle-day-name) { font-size: var(--t-tiny); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
+@layer l1_5_3_2 { :where(html.noir body .app-head :is(h1, .app-title)) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
+@layer l1_4_2_2 { :where(html.noir body .cycle-month) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
+@layer l0_0_2_2 { :where(html.noir body .cycle-day-name) { font-size: var(--t-tiny); font-weight: var(--w-medium); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 @layer l0_0_2_2 { :where(html.noir body .cycle-day-num) { font-size: var(--t-body); font-weight: var(--w-regular); } }
 
 /* ── Menstruation tab ── */
 @layer l1_3_3_3 { :where(html.noir body :is(.app-head .app-hero-line, .app-head .app-hero-line b)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l0_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-tap); color: var(--c-ink); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-semibold); cursor: pointer; } }
-@layer l1_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l1_4_1_3 { :where(html.noir body #pageCycle dt) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
+@layer l0_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-ink); color: var(--c-ink); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-medium); cursor: pointer; } }
+@layer l1_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l1_4_1_3 { :where(html.noir body #pageCycle dt) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 @layer l1_6_1_3 { :where(html.noir body #pageCycle dd) { color: var(--c-ink-2); } }
 @layer l1_6_1_5 { :where(html.noir body :is(#pageCycle dd span b, .app-food-list li > span > b)) { font-weight: var(--w-regular); color: var(--c-ink); } }
 
 /* ── Nutrition tab ── */
-@layer l1_4_3_2 { :where(html.noir body .mode-toggle-bar .mode-btn) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
-@layer l1_0_2_2 { :where(html.noir body .cal-term-val) { font-weight: var(--w-semibold); } }
+@layer l1_4_3_2 { :where(html.noir body .mode-toggle-bar .mode-btn) { font-size: var(--t-small); font-weight: var(--w-medium); } }
+@layer l1_0_2_2 { :where(html.noir body .cal-term-val) { font-weight: var(--w-medium); } }
 @layer l1_5_2_2 { :where(html.noir body :is(.app-tools-crave, .app-mp-text)) { color: var(--c-ink-2); } }
-@layer l1_4_2_3 { :where(html.noir body .ml-head span) { font-size: var(--t-small); font-weight: var(--w-semibold); text-transform: none; letter-spacing: normal; } }  /* keeps its meal colour: it names the meal */
+@layer l1_4_2_3 { :where(html.noir body .ml-head span) { font-size: var(--t-small); font-weight: var(--w-medium); text-transform: none; letter-spacing: normal; } }  /* keeps its meal colour: it names the meal */
 @layer l0_0_2_3 { :where(html.noir body .ml-head em) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 @layer l1_4_2_2 { :where(html.noir body .ml-name) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
 @layer l1_4_2_2 { :where(html.noir body :is(.ml-sub, .ml-cal)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l1_5_2_3 { :where(html.noir body :is(.ml-swipe, .ml-acts) button) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); } }
+@layer l1_5_2_3 { :where(html.noir body :is(.ml-swipe, .ml-acts) button) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); } }
 
 /* ── Fitness tab ── */
-@layer l1_0_4_2 { :where(html.noir body .app-card > .eb-btn.primary) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
-@layer l0_0_2_2 { :where(html.noir body .activity-add-btn) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l1_0_4_2 { :where(html.noir body .app-card > .eb-btn.primary) { font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l0_0_2_2 { :where(html.noir body .activity-add-btn) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l1_5_2_3 { :where(html.noir body :is(.preset-dur, .fitness-tally, .fitness-tally span)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l1_5_2_3 { :where(html.noir body .app-health-text b) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l1_5_2_3 { :where(html.noir body .app-health-text b) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 @layer l1_4_2_2 { :where(html.noir body .fitness-name) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
 
 /* ── Sticky mini bars (Nutrition / Fitness, shown while scrolling) ── */
-@layer l0_0_3_2 { :where(html.noir body .tracker-mini .cal-term-val) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_0_3_2 { :where(html.noir body .tracker-mini .cal-term-val) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 
 /* ── Profile ── */
-@layer l1_0_2_2 { :where(html.noir body .pf-title) { font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); line-height: 1.25; } }
-@layer l1_0_2_2 { :where(html.noir body .pf-avatar-edit) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); } }
+@layer l1_0_2_2 { :where(html.noir body .pf-title) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
+@layer l1_0_2_2 { :where(html.noir body .pf-avatar-edit) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); } }
 @layer l0_0_2_2 { :where(html.noir body .eb-list-label) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
 @layer l0_0_2_3 { :where(html.noir body :is(.eb-group-note, .pf-track-opt small)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 
 /* ── Role classes for markup that used inline font styles ── */
-@layer l1_4_2_2 { :where(html.noir body .type-label) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
+@layer l1_4_2_2 { :where(html.noir body .type-label) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 @layer l1_0_2_2 { :where(html.noir body .type-secondary) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 @layer l1_5_2_2 { :where(html.noir body .type-body) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
 
 /* ── Sheets and modals ── */
-@layer l1_5_3_3 { :where(html.noir body :is(.ch-sheet-head > b, .ch-sheet-head b:first-child, .mood-head b, .modal-title)) { font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); line-height: 1.25; } }
+@layer l1_5_3_3 { :where(html.noir body :is(.ch-sheet-head > b, .ch-sheet-head b:first-child, .mood-head b, .modal-title)) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
 @layer l1_5_3_2 { :where(html.noir body :is(.ch-sheet-head .cl-day, .mood-head span, .cl-hint, .mood-empty small)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l1_5_2_3 { :where(html.noir body :is(.app-daylog-sec > p, .modal-label)) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
-@layer l1_5_2_2 { :where(html.noir body .eb-chip) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
-@layer l1_5_3_2 { :where(html.noir body :is(.cl-actions, .eb-cta-row) .eb-btn) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l1_5_2_3 { :where(html.noir body :is(.app-daylog-sec > p, .modal-label)) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
+@layer l1_5_2_2 { :where(html.noir body .eb-chip) { font-size: var(--t-small); font-weight: var(--w-medium); } }
+@layer l1_5_3_2 { :where(html.noir body :is(.cl-actions, .eb-cta-row) .eb-btn) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 
 /* ── Decisions on the open items ── */
 /* Tappable text that used inline styles */
-@layer l1_5_2_2 { :where(html.noir body .type-action) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-tap); text-decoration: none; } }
+@layer l1_5_2_2 { :where(html.noir body .type-action) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); text-decoration: none; } }
 /* "Now": pink is only for the cycle day number, so the text is white; the pill keeps its phase tint */
 /* Week in words: three steps instead of 14–36px */
-@layer l1_5_3_2 { :where(html.noir body .app-words-cloud .wc-1) { font-size: var(--t-header); font-weight: var(--w-bold); color: var(--c-ink); } }
-@layer l1_5_3_2 { :where(html.noir body .app-words-cloud .wc-2) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l1_5_3_2 { :where(html.noir body .app-words-cloud .wc-1) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); } }
+@layer l1_5_3_2 { :where(html.noir body .app-words-cloud .wc-2) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 @layer l1_5_3_2 { :where(html.noir body .app-words-cloud .wc-3) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 /* Erase everything: tappable but destructive, so it stays white, not green */
 /* Home "Show more": week budget and day table */
 @layer l1_5_3_2 { :where(html.noir body :is(.app-budget .end, .app-week-lines button > span, .app-weekdays .wk-d, .app-weekdays .wk-diff, .app-week-insight)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l1_5_2_4 { :where(html.noir body .app-week-lines button > b) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l1_5_2_4 { :where(html.noir body .app-week-lines button > b) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 @layer l1_5_3_2 { :where(html.noir body .app-weekdays .wk-n) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
 /* Secondary text everywhere (an older rule shrank some of it to 11px) */
 @layer l1_4_2_2 { :where(html.noir body :is(.app-muted, .fitness-week-note)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 /* Leftovers an older rule held at 11px (small, stat labels, tile sub-lines) → secondary */
 @layer l1_5_2_3 { :where(html.noir body :is(.app-page, .app-sheet, .ch-sheet, .app-subpage) small), :where(html.noir body :is(.app-stats3 span, .app-hist-top em, .app-cycle-bar-ends span, .app-tile > span)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); font-style: normal; text-transform: none; letter-spacing: normal; } }
-@layer l0_0_2_3 { :where(html.noir body .app-stats3 b) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l0_0_2_3 { :where(html.noir body .app-stats3 b) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 /* "Macros ▾" works like "Show more" */
-@layer l1_4_2_3 { :where(html.noir body :is(.app-macros-toggle, .app-macros-toggle span, .app-macros-toggle i)) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); font-style: normal; } }
+@layer l1_4_2_3 { :where(html.noir body :is(.app-macros-toggle, .app-macros-toggle span, .app-macros-toggle i)) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); font-style: normal; } }
 /* Glyphs (‹ › − + =) sit at body size in grey */
 @layer l1_4_2_3 { :where(html.noir body :is(.cycle-month-btn, .cal-op, .app-card > i)) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink-2); font-style: normal; } }
 
@@ -1345,7 +1328,7 @@
 @layer l1_6_2_3 { :where(html.noir body #pageCycle :is(.cyc-now-tag, .cyc-next-body > p, .cyc-meals-label)) { font-weight: var(--w-regular); } }
 /* Tiles (Bedside Snack Drinks, Meal Prep Jars): item names → body */
 @layer l0_0_2_3 { :where(html.noir body .app-tile > b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
-@layer l0_0_2_3 { :where(html.noir body .week-mini b) { font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l0_0_2_3 { :where(html.noir body .week-mini b) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 /* Nutrition numbers sit straight under Normal / PMS: no divider line */
 
 /* ── One surface, one padding, one edge (Dec 6) ──
@@ -1358,7 +1341,7 @@
 @layer l1_4_2_2 { :where(html.noir body .app-head) { padding-left: 0; padding-right: 0; } }
 /* Cycle day is a key number too: hero size (one hero per card, not per screen).
    The old -6px pull-left put it outside the card's 16px padding. */
-@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-num) { font-size: var(--t-hero); font-weight: var(--w-bold); line-height: 1; margin: 0; } }
+@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-num) { font-size: var(--t-number); font-weight: var(--w-medium); line-height: 1; margin: 0; } }
 @layer l1_4_3_2 { :where(html.noir body .app-hero-card .hero-cycle) { align-items: center; gap: var(--s-3); } }
 
 /* ── Fonts ──
@@ -1374,24 +1357,24 @@
 /* ── Cards: no borders, no shadows. Glass on main places, solid on tasks ── */
 @layer l1_5_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-modecard, .ml-sec, .eb-list, .ch-card, .pf-track-opt, .app-grocery, .cyc-history, .eb-card, .insight-card)) { background: var(--c-card); border: 0; box-shadow: none; } }
 @layer l0_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); } }
-@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { background: var(--cy-glass); } }
+@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { background: var(--c-glass); } }
 /* meal cards keep their coloured left edge (it names the meal) */
 @layer l1_5_3_2 { :where(html.noir body :is(.app-card.app-coach, .hz-card)) { background: transparent; } }
 /* things inside a card */
 @layer l1_5_2_3 { :where(html.noir body :is(.app-rail-tile, .app-tile, .eb-input, .pf-inline, .eb-textarea, .modal-input, .activity-input, input[type="text"], input[type="email"], input[type="number"], input[type="date"], select, textarea)) { background: var(--c-raised); border-color: transparent; box-shadow: none; } }
 /* dividers between rows only */
-@layer l1_5_3_2 { :where(html.noir body :is(.eb-list-row + .eb-list-row, .ml-row + .ml-row, .app-quick-row, .app-today-next + *)) { box-shadow: none; border-top-color: var(--c-divider); } }
+@layer l1_5_3_2 { :where(html.noir body :is(.eb-list-row + .eb-list-row, .ml-row + .ml-row, .app-quick-row, .app-today-next + *)) { box-shadow: none; border-top-color: var(--c-line); } }
 
 /* ── Buttons ── */
 /* Primary: white pill on tasks, glass pill on main places. One per screen. */
 @layer l1_0_3_2 { :where(html.noir body :is(.eb-btn.primary, .modal-save)) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; } }
-@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary)) { background: var(--cy-glass-strong); color: var(--c-ink); } }
+@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary)) { background: var(--c-glass); color: var(--c-ink); } }
 /* Secondary: raised pill on tasks, glass pill on main places */
 @layer l0_0_3_2 { :where(html.noir body :is(.eb-btn.secondary, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn)) { background: var(--c-raised); color: var(--c-ink); border: 0; border-radius: var(--r-pill); box-shadow: none; } }
-@layer l1_6_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn)) { background: var(--cy-glass-strong); } }
+@layer l1_6_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn)) { background: var(--c-glass); } }
 /* Text actions: no background, green */
 @layer l1_4_3_2 { :where(html.noir body :is(.app-opt-btn:not(.primary), .app-week-more, .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action)) { background: transparent; box-shadow: none; border: 0; } }
-@layer l1_5_3_2 { :where(html.noir body :is(.app-opt-btn:not(.primary), .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action)) { color: var(--c-tap); } }
+@layer l1_5_3_2 { :where(html.noir body :is(.app-opt-btn:not(.primary), .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action)) { color: var(--c-ink); } }
 /* Chips: raised + white text; selected = white + black text */
 @layer l1_5_3_2 { :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn)) { background: var(--c-raised); color: var(--c-ink); border: 0; box-shadow: none; } }
 @layer l1_5_4_3 { :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked))), :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked)) *) { background-color: var(--c-ink); color: var(--c-btn-primary-text); } }
@@ -1401,8 +1384,8 @@
 @layer l1_4_3_3 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"])) { background: var(--c-raised); box-shadow: none; } }
 /* ── Colour clean-up found by the audit ── */
 /* outlines and light-theme lines → one divider, or none */
-@layer l1_3_2_3 { :where(html.noir body :is(.cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note)) { border-color: var(--c-divider); } }
-@layer l1_5_3_2 { :where(html.noir body .ml-row + .ml-row) { border-top: .5px solid var(--c-divider); } }
+@layer l1_3_2_3 { :where(html.noir body :is(.cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note)) { border-color: var(--c-line); } }
+@layer l1_5_3_2 { :where(html.noir body .ml-row + .ml-row) { border-top: .5px solid var(--c-line); } }
 /* rows inside a glass card don't get their own fill */
 @layer l0_0_3_2 { :where(html.noir body .ml-group .ml-row) { background: transparent; } }
 /* swipe actions on a meal row: raised */
@@ -1411,8 +1394,8 @@
 @layer l0_0_2_2 { :where(html.noir body .app-food-search) { background: var(--c-raised); border: 0; } }
 /* the chart's play button is a control, not data: glass */
 /* "Now": raised pill */
-@layer l0_1_2_2 { :where(html.noir body #pageCycle .cyc-now-tag) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink); font-style: normal; background: var(--c-raised); } }
-@layer l1_6_2_4 { :where(html.noir body #pageCycle :is(details.cyc-now, details.cyc-now li, .cyc-next-body li, .app-food-list li, .cyc-next > li, .app-period-list > li)) { border-color: var(--c-divider); } }
+@layer l0_1_2_2 { :where(html.noir body #pageCycle .cyc-now-tag) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); font-style: normal; background: var(--c-raised); } }
+@layer l1_6_2_4 { :where(html.noir body #pageCycle :is(details.cyc-now, details.cyc-now li, .cyc-next-body li, .app-food-list li, .cyc-next > li, .app-period-list > li)) { border-color: var(--c-line); } }
 /* ── Task screens: sheets, modals and popups are plain black, no shadow ── */
 @layer l1_5_2_2 { :where(html.noir body :is(.modal, .app-sheet, .ch-sheet, .eb-cal, .talk-popup, .phase-popup, .mood-sheet)) { background: var(--c-page); box-shadow: none; border: 0; } }
 @layer l0_0_2_2 { :where(html.noir body :is(.quick-pick-acc, .quick-pick-list)) { border: 0; box-shadow: none; } }
@@ -1423,24 +1406,24 @@
    The picked day gets the raised highlight; today loses its own highlight while
    another day is picked (it keeps its bold number so you can still find it). */
 @layer l0_1_6_2 { :where(html.noir body #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked)) { background: transparent; box-shadow: none; } }
-@layer l1_5_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.today .cycle-day-num) { font-weight: var(--w-semibold); } }
+@layer l1_5_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.today .cycle-day-num) { font-weight: var(--w-medium); } }
 
 /* ── Fixes found by the cleanup (Dec 6) ── */
 /* Phase popup: grey sentence-case date line, header-size title, body text, white primary */
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-phase) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
-@layer l1_5_2_2 { :where(html.noir body .phase-popup-title) { font-size: var(--t-header); font-weight: var(--w-semibold); color: var(--c-ink); line-height: 1.25; } }
+@layer l1_5_2_2 { :where(html.noir body .phase-popup-title) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-body) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; background: var(--c-card); border: 0; box-shadow: none; } }
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-pills) { background: var(--c-card); border: 0; box-shadow: none; } }
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-pill) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink); background: var(--c-raised); border: 0; text-transform: none; } }
-@layer l1_5_2_2 { :where(html.noir body .phase-popup-close) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; font-size: var(--t-body); font-weight: var(--w-semibold); } }
+@layer l1_5_2_2 { :where(html.noir body .phase-popup-close) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; font-size: var(--t-body); font-weight: var(--w-medium); } }
 
 /* Add / Edit meal form */
-@layer l0_0_3_4 { :where(html.noir body :is(.quick-pick-summary > span:not(.quick-pick-caret), .quick-pick-acc summary > span:first-child)) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l0_0_3_4 { :where(html.noir body :is(.quick-pick-summary > span:not(.quick-pick-caret), .quick-pick-acc summary > span:first-child)) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 @layer l1_0_2_2 { :where(html.noir body .quick-pick-caret) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 @layer l1_0_2_2 { :where(html.noir body .mf-n) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 @layer l0_0_2_3 { :where(html.noir body .mf-main > b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
 @layer l1_3_2_3 { :where(html.noir body :is(.mf-main > span, .mf-macros, .mf-side, .mf-side > b, .mf-side > span, .modal-macro-label)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l0_0_2_2 { :where(html.noir body :is(.modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn)) { font-size: var(--t-small); font-weight: var(--w-semibold); } }
+@layer l0_0_2_2 { :where(html.noir body :is(.modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn)) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 
 /* Text actions that can't be tapped right now are grey, not dim green */
 @layer l1_6_3_2 { :where(html.noir body :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled])) { color: var(--c-ink-2); opacity: 1; } }
@@ -1451,43 +1434,43 @@
 
 /* §2 + §4 Gradients: full on Home; a very subtle one, the same on Menstruation, Nutrition and Fitness */
 @layer l1_0_2_2 { :where(html.noir:has(body[data-tab])) { background: var(--c-page); } }
-@layer l1_5_2_2 { :where(html.noir body[data-tab="home"]) { background: linear-gradient(in oklab 180deg, var(--cy-top) 0px, var(--cy-mid) 170px, var(--cy-deep) 300px, var(--cy-abyss) 480px, var(--c-page) 820px) no-repeat, var(--c-page); } }
-@layer l1_5_2_2 { :where(html.noir body:is([data-tab="cycle"], [data-tab="food"], [data-tab="fitness"])) { background: linear-gradient(in oklab 180deg, var(--cy-abyss) 0px, color-mix(in oklab, var(--cy-abyss) 50%, var(--c-page)) 160px, var(--c-page) 360px) no-repeat, var(--c-page); } }
+@layer l1_5_2_2 { :where(html.noir body[data-tab="home"]) { background: linear-gradient(in oklab 180deg, var(--c-page) 0px, var(--c-page) 170px, var(--c-page) 300px, var(--c-page) 480px, var(--c-page) 820px) no-repeat, var(--c-page); } }
+@layer l1_5_2_2 { :where(html.noir body:is([data-tab="cycle"], [data-tab="food"], [data-tab="fitness"])) { background: linear-gradient(in oklab 180deg, var(--c-page) 0px, color-mix(in oklab, var(--c-page) 50%, var(--c-page)) 160px, var(--c-page) 360px) no-repeat, var(--c-page); } }
 @layer l1_6_2_2 { :where(html.noir body[data-tab] :is(.container, .app-page, .app-band, .app-head, #cycleSection)) { background: transparent; } }
 
 /* §5 Surfaces on the main tabs: glass cards with a thin bright edge; glass tiles and chips */
 @layer l0_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); } }
-@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { background: var(--cy-glass); box-shadow: inset 0 0 0 1px var(--c-edge); } }
-@layer l1_7_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-rail-tile, .app-tile, .mode-toggle-bar, #cycleSection .cycle-day-cell.picked)) { background: var(--cy-glass); } }
+@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { background: var(--c-glass); box-shadow: inset 0 0 0 1px var(--c-line-strong); } }
+@layer l1_7_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-rail-tile, .app-tile, .mode-toggle-bar, #cycleSection .cycle-day-cell.picked)) { background: var(--c-glass); } }
 
 /* §7 Buttons and chips on the main tabs */
-@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary)) { background: var(--cy-glass-strong); color: var(--c-ink); } }
-@layer l1_6_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn)) { background: var(--cy-glass); color: var(--c-ink); } }
-@layer l1_6_9_3 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-chip, .eb-seg-btn, .wk-chip, .mode-toggle-bar .mode-btn):not(.on):not(.active):not(.selected):not([aria-pressed="true"]):not([aria-checked="true"]):not(:has(input:checked))) { background: var(--cy-glass); color: var(--c-ink); } }
+@layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary)) { background: var(--c-glass); color: var(--c-ink); } }
+@layer l1_6_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn)) { background: var(--c-glass); color: var(--c-ink); } }
+@layer l1_6_9_3 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-chip, .eb-seg-btn, .wk-chip, .mode-toggle-bar .mode-btn):not(.on):not(.active):not(.selected):not([aria-pressed="true"]):not([aria-checked="true"]):not(:has(input:checked))) { background: var(--c-glass); color: var(--c-ink); } }
 @layer l1_5_4_3 { :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked))) { background-color: var(--c-btn-primary); color: var(--c-btn-primary-text); } }
 @layer l1_5_2_2 { :where(html.noir body :is(.eb-btn, .modal-save, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn, .eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .phase-popup-close)) { border-radius: var(--r-pill); } }
 
-/* §3 Text that follows the cycle; disabled and placeholders use --c-ink-off */
-@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-num) { color: var(--c-tap); } }
-@layer l1_5_1_3 { :where(html.noir body)::placeholder { color: var(--c-ink-off); } }
-@layer l1_6_3_2 { :where(html.noir body :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled])) { color: var(--c-ink-off); } }
+/* §3 Text that follows the cycle; disabled and placeholders use --c-ink-3 */
+@layer l1_5_3_2 { :where(html.noir body .app-hero-card .hero-num) { color: var(--c-ink); } }
+@layer l1_5_1_3 { :where(html.noir body)::placeholder { color: var(--c-ink-3); } }
+@layer l1_6_3_2 { :where(html.noir body :is(.eb-link, .app-opt-btn, .type-action, .cl-past):is(:disabled, [disabled])) { color: var(--c-ink-3); } }
 /* meal cards: same edge as every other card; the label carries the meal */
 @layer l0_0_3_2 { :where(html.noir body .ml-sec[data-slot]) { border-left: 0; } }   /* no one-sided edge: the meal label names the meal */
-@layer l1_3_3_3 { :where(html.noir body .ml-head span:first-child) { color: var(--c-tap); background: var(--cy-glass-strong); } }
+@layer l1_3_3_3 { :where(html.noir body .ml-head span:first-child) { color: var(--c-ink); background: var(--c-glass); } }
 
 /* §3 Status: no red, orange or yellow. Destructive and over-target use --c-ink */
 @layer l1_5_3_2 { :where(html.noir body :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger], .reset-btn)) { color: var(--c-ink); background: transparent; } }
 
 /* §5 Tab bar: blur; active pill; icon and label of each tab share one colour */
 @layer l0_5_2_2 { :where(html.noir body .eb-tabbar) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); } }
-@layer l1_5_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-tabbar); box-shadow: none; } }
+@layer l1_5_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); box-shadow: none; } }
 /* one layer only: the row of tabs sits on the bar's background (two layers left a lighter strip below) */
-@layer l1_5_3_3 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"])) { background: var(--cy-glass-strong); color: var(--c-tap); } }
+@layer l1_5_3_3 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"])) { background: var(--c-glass); color: var(--c-ink); } }
 @layer l1_5_2_5 { :where(html.noir body .eb-tabbar-pill button svg :is(path, circle, rect, line, polyline, polygon, ellipse)) { stroke: currentColor; } }
 @layer l1_5_4_4 { :where(html.noir body .eb-tabbar-pill button svg [fill]:not([fill="none"])) { fill: currentColor; } }
 
 /* Bars (§3, Part B5): track, past days tinted at 55%, today white, over target = white cap */
-@layer l1_5_2_2 { :where(html.noir body :is(.wkm-bar, .wk-bar, .app-sum-bar, .app-budget-bar, .bar)) { background: var(--c-track); } }
+@layer l1_5_2_2 { :where(html.noir body :is(.wkm-bar, .wk-bar, .app-sum-bar, .app-budget-bar, .bar)) { background: var(--c-raised); } }
 @layer l0_5_3_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li :is(.wkm-ok, .wk-bar > i)) { opacity: .55; } }
 @layer l1_5_3_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li :is(.wkm-ok, .wk-bar > i)) { background: var(--c-ink-2); } }
 @layer l0_5_4_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li.today :is(.wkm-ok, .wk-bar > i)) { opacity: 1; } }
@@ -1495,25 +1478,25 @@
 @layer l0_5_4_4 { :where(html.noir body :is(.wkm-x, .app-weekdays li .wk-bar > i.over)) { opacity: 1; } }
 @layer l1_5_4_4 { :where(html.noir body :is(.wkm-x, .app-weekdays li .wk-bar > i.over)) { background: var(--c-ink); } }
 @layer l0_5_2_3 { :where(html.noir body :is(.app-sum-bar > i, .app-budget-bar > i, .bar-fill)) { opacity: 1; } }
-@layer l1_5_2_3 { :where(html.noir body :is(.app-sum-bar > i, .app-budget-bar > i, .bar-fill)) { background: var(--c-tap); } }
+@layer l1_5_2_3 { :where(html.noir body :is(.app-sum-bar > i, .app-budget-bar > i, .bar-fill)) { background: var(--c-ink); } }
 @layer l1_5_4_3 { :where(html.noir body .app-wkmini li.today .wkm-d) { color: var(--c-ink); } }
 
 /* §3 Dots: each day's own accent (set per dot by cycleAccentFor) */
-@layer l0_0_2_2 { :where(html.noir body .cycle-dot) { background: var(--dot, var(--c-ink-off)); box-shadow: none; } }
+@layer l0_0_2_2 { :where(html.noir body .cycle-dot) { background: var(--dot, var(--c-ink-3)); box-shadow: none; } }
 /* "Today" (back to today on Home): a secondary button on a main tab */
-@layer l1_0_2_2 { :where(html.noir body .app-back-today) { background: var(--cy-glass); color: var(--c-ink); border-radius: var(--r-pill); } }
+@layer l1_0_2_2 { :where(html.noir body .app-back-today) { background: var(--c-glass); color: var(--c-ink); border-radius: var(--r-pill); } }
 /* Picked date on the strip: the "selected" style (DESIGN_SYSTEM §7), so it stands out on black and on the gradient */
 @layer l1_7_3_2 { :where(html.noir body #cycleSection .cycle-day-cell.picked) { background: var(--c-btn-primary); box-shadow: none; } }
 @layer l1_5_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num)) { color: var(--c-btn-primary-text); } }
 /* Clover: sits on a small dark glass circle (same-colour glass vanished on the gradient) so it reads on every day (same clover size; the circle adds 4px around it) */
-@layer l0_0_2_2 { :where(html.noir body .app-clover) { box-sizing: content-box; padding: var(--s-1); top: var(--s-5); right: var(--s-3); border-radius: 50%; background: var(--c-tabbar); box-shadow: inset 0 0 0 1px var(--c-edge); } }
+@layer l0_0_2_2 { :where(html.noir body .app-clover) { box-sizing: content-box; padding: var(--s-1); top: var(--s-5); right: var(--s-3); border-radius: var(--r-small); background: var(--c-raised); box-shadow: inset 0 0 0 1px var(--c-line-strong); } }
 
 /* Seamless top on every main tab: a blur-only band behind the status bar that fades out,
    so content scrolling under it softens instead of hitting a hard edge. No colour of its own,
    so it blends into the gradient on Home and the black on the other tabs. */
 @layer l0_0_3_3 { :where(html.noir:has(body[data-tab]:is([data-tab="home"], [data-tab="cycle"], [data-tab="food"], [data-tab="fitness"])))::before { content: ''; position: fixed; inset: 0 0 auto 0; height: calc(var(--safe-top) + 24px); z-index: 150; pointer-events: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(var(--c-page) 50%, transparent); mask-image: linear-gradient(var(--c-page) 50%, transparent); } }
 /* Sticky summary bars (Nutrition, Fitness): same blur, and a soft bottom edge instead of a hard line */
-@layer l0_0_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini)) { background: var(--c-tabbar); box-shadow: none; border: 0; -webkit-mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); padding-bottom: var(--s-5); } }
+@layer l0_0_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini)) { background: var(--c-raised); box-shadow: none; border: 0; -webkit-mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); padding-bottom: var(--s-5); } }
 /* Meal rows are see-through on glass cards, so their swipe actions only show while a row is swiped */
 @layer l0_0_7_2 { :where(html.noir body .ml-row-wrap:not(:has(> .ml-row.open)):not(:has(> .ml-row[style*="translate"])) > .ml-swipe) { visibility: hidden; } }
 /* Ticks on the accent fill: the accent is light, so the mark is dark (like text on the white primary button) */
@@ -1554,10 +1537,10 @@
 @layer l0_1_5_2 { :where(html.noir body #pageHome .app-clover .clv.clv-lit .clv-piece) { opacity: 1; } }
 /* Home: where she is in her cycle, as two lines of text under the header (read-only, so not a card) */
 @layer l1_1_2_2 { :where(html.noir body #pageHome .app-cycle-line) { margin: 0 0 var(--s-3); padding: 0; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); } }
-@layer l0_1_2_3 { :where(html.noir body #pageHome .app-cycle-line b) { font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l0_1_2_3 { :where(html.noir body #pageHome .app-cycle-line b) { font-weight: var(--w-medium); color: var(--c-ink); } }
 /* Coach bubble: the cycle day as a small label above her line */
 @layer l0_0_4_2 { :where(html.noir body .app-coach .coach-bubble .coach-day) { display: block; margin: 0 0 var(--s-1); line-height: var(--lh-body); } }
-@layer l1_0_4_2 { :where(html.noir body .app-coach .coach-bubble .coach-day) { font-size: var(--t-small); font-weight: var(--w-semibold); color: var(--c-ink-2); } }
+@layer l1_0_4_2 { :where(html.noir body .app-coach .coach-bubble .coach-day) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink-2); } }
 /* Month row: month and arrows on the left, "Go to today" in the right corner of the same row */
 /* Profile → Nutrition plan: the note sits under its header, above the options */
 @layer l1_5_2_2 { :where(html.noir body .pf-track-note) { margin: var(--s-1) var(--s-4) var(--s-3); } }
@@ -1573,10 +1556,10 @@
 /* Home's header is the same as the other tabs' */
 @layer l1_6_2_3 { :where(html.noir body #pageHome .app-head h1) { margin: 0; } }
 /* One title style on every tab: same size, weight and line box, so switching tabs never moves anything */
-@layer l1_6_3_3 { :where(html.noir body .app-page .app-head h1) { font-size: var(--t-header); font-weight: var(--w-semibold); line-height: var(--lh-tight); margin: 0; } }
+@layer l1_6_3_3 { :where(html.noir body .app-page .app-head h1) { font-size: var(--t-headline); font-weight: var(--w-medium); line-height: var(--lh-tight); margin: 0; } }
 /* A mood face on the picked (white) date is drawn dark so it stays visible */
 @layer l0_6_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.picked .cycle-face) { stroke: var(--c-btn-primary-text); color: var(--c-btn-primary-text); filter: none; } }
 /* Header row: tab title on the left, ‹ Month › on the right (moved in by hoistCycleControls) */
 @layer l0_0_2_0 { :where(.app-head-row .cycle-month-nav) { display: flex; align-items: center; gap: var(--s-1); } }
-@layer l0_0_2_0 { :where(.app-head-row .cycle-month) { min-width: 0; font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); } }
+@layer l0_0_2_0 { :where(.app-head-row .cycle-month) { min-width: 0; font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
 /* "Jump to today": a snack bar above the tab bar, only while away from today */

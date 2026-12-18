@@ -223,10 +223,10 @@
   // It tints the header of every tab, the widget and the weekly poster.
   // word: the big word on Home. The pattern lives in shell.css (body[data-phase]).
   const PHASE_STYLE = {
-    menstrual:  { get deep() { return phaseAccent('menstrual', '--cy-deep'); }, word: 'Period' },
-    follicular: { get deep() { return phaseAccent('follicular', '--cy-deep'); }, word: 'Follicular' },
-    ovulation:  { get deep() { return phaseAccent('ovulation', '--cy-deep'); }, word: 'Ovulation' },
-    luteal:     { get deep() { return phaseAccent('luteal', '--cy-deep'); }, word: 'PMS' },
+    menstrual:  { get deep() { return phaseAccent('menstrual', 'page'); }, word: 'Period' },
+    follicular: { get deep() { return phaseAccent('follicular', 'page'); }, word: 'Follicular' },
+    ovulation:  { get deep() { return phaseAccent('ovulation', 'page'); }, word: 'Ovulation' },
+    luteal:     { get deep() { return phaseAccent('luteal', 'page'); }, word: 'PMS' },
   };
   function applyTint() {
     const info = phaseOf(todayStr()), st = info && PHASE_STYLE[info.phase];
@@ -240,7 +240,7 @@
       const vi = phaseOf(seen);
       if (!vi || vi.phase !== 'luteal') { const p = typeof firstPMSDay === 'function' && firstPMSDay(seen); if (p) c = cycleDayInfo(p) || c; }
     }
-    // On <html>, not <body>: --c-tap and --c-ink-2 are defined on :root from the --cy-* values,
+    // On <html>, not <body>: --c-ink and --c-ink-2 are defined on :root from the --cy-* values,
     // so the day's colours must be set at that same level for the roles to follow them.
     const root = document.documentElement;
     if (c && typeof applyCycleTheme === 'function') applyCycleTheme(root, c.day, c.len, c.ovu);
@@ -451,7 +451,7 @@
       rows += planRow({ ico: EBIcons.bowl, title: past ? (cal ? `${cal.toLocaleString()} of ${target.toLocaleString()} cal` : 'Nothing logged') : 'Your meal plan', sub: 'Food', tick: '', go: 'food' });
     }
     return `<section class="app-listcard">
-        <div class="app-list-head"><p class="app-list-title">${label}</p><button type="button" class="app-link-btn app-head-link" data-go="food">Full day<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <div class="app-list-head"><p class="app-list-title">${label}</p><button type="button" class="app-link-btn app-head-link" data-go="food">Full day${EBIcons.chevron}</button></div>
         <div class="app-list-outer">
           <div class="app-list-inner">${rows}</div>
           ${isToday ? `<div class="app-plan-foot"><span>${done} of ${total} done today</span></div>` : ''}
@@ -971,8 +971,7 @@
     ovulation: 'Estrogen and LH peak. These are your strongest, most social days.',
     luteal: 'Progesterone rises. Energy dips and cravings creep up, especially near the end.' };
   const COMING = { menstrual: 'rest days, iron-rich food', follicular: 'energy builds, lift heavier', ovulation: 'strongest days, extra protein', luteal: 'a little more food, gentler workouts' };
-  const CHEV = '<svg class="cyc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-  const CHEV_DOWN = '<svg class="cyc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const CHEV = `<span class="cyc-chev">${EBIcons.chevron}</span>`, CHEV_DOWN = `<span class="cyc-chev">${EBIcons.chevronDown}</span>`;
   const HL_NAME = { menstrual: 'Your period', follicular: 'Follicular', ovulation: 'Ovulation', luteal: 'PMS' };   // headline words
   const PHASE_NAME = { menstrual: 'Period', follicular: 'Follicular', ovulation: 'Ovulation', luteal: 'Luteal (PMS)' };
   // Runs of the same phase from a date: the one it's in, then the next three.
@@ -1051,7 +1050,7 @@
           <div class="cyc-next-body">${phaseDetail(r.phase, diet, false)}</div></details></li>`).join('')}</ul></div>
       </section>` : '';
     const logRow = `<button type="button" class="cyc-logrow" data-cyclog-open aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        ${EBIcons.plus}
         <span><b>${isToday ? 'Log today' : `Log ${short(ds)}`}</b><small>Period, mood, symptoms</small></span>${CHEV}</button>`;
     const pat = patternsHTML(p);
     const avgCycle = pat.stats[0][1], rest = pat.stats.slice(1);
@@ -1420,8 +1419,7 @@
     modeCard.appendChild($('tracker'));
     food.appendChild(modeCard);
     const dmBox = document.createElement('div'); dmBox.id = 'dayModeBox'; dmBox.className = 'app-dm-box';
-    const fTools = document.createElement('div'); fTools.className = 'app-head-tools'; fTools.appendChild(dmBox);
-    foodHead.firstChild.appendChild(fTools);
+
     home.appendChild($('weeklyTrackerSection'));   // the week card lives on Home only
     food.appendChild($('cravingWrap'));
     // The craving finder reads as its own thing, not a second search bar.
@@ -1440,8 +1438,8 @@
       park.appendChild(extras);
       const tiles = document.createElement('div'); tiles.className = 'app-tiles';
       tiles.innerHTML = `
-        <button type="button" class="app-tile" data-sheet="bedside"><span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M10 8h4M10 16h4"/></svg></span><b>Snack drawer</b><span>What’s stocked</span></button>
-        <button type="button" class="app-tile" data-sheet="prep"><span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v3H8zM7 6h10a1 1 0 011 1v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7a1 1 0 011-1zM6 11h12"/></svg></span><b>Meal prep</b><span>3 jars</span></button>`;
+        <button type="button" class="app-tile" data-sheet="bedside"><span class="app-tile-ico" aria-hidden="true">${EBIcons.drawer}</span><b>Snack drawer</b><span>What’s stocked</span></button>
+        <button type="button" class="app-tile" data-sheet="prep"><span class="app-tile-ico" aria-hidden="true">${EBIcons.jar}</span><b>Meal prep</b><span>3 jars</span></button>`;
       food.appendChild(tiles);
     }
     // Groceries: To buy + Stocked. Shown on every kind of day, so it sits apart from the tiles.
@@ -1449,7 +1447,7 @@
     groc.type = 'button'; groc.className = 'app-tile app-grocery'; groc.dataset.grocery = '';
     const paintGroc = () => {
       const c = window.EBGrocery ? EBGrocery.counts() : { buy: 0, stock: 0 };
-      groc.innerHTML = `<span class="app-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a2 2 0 002 1.6h7.6a2 2 0 002-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span>
+      groc.innerHTML = `<span class="app-tile-ico" aria-hidden="true">${EBIcons.cart}</span>
         <b>Groceries</b><span>${c.buy ? `${c.buy} to buy` : `${c.stock} stocked`}</span>`;
     };
     paintGroc(); setTimeout(paintGroc, 0); window.addEventListener('eb:grocery', paintGroc); window.addEventListener('eb:synced', paintGroc);
@@ -1458,6 +1456,7 @@
     kitchen.innerHTML = '<div class="app-list-head"><h2 class="app-list-title">Kitchen</h2></div>';
     const kRow = food.querySelector('.app-tiles') || document.createElement('div'); kRow.className = 'app-kitchen-row';
     kRow.prepend(groc); kitchen.appendChild(kRow); food.appendChild(kitchen);
+    food.appendChild(dmBox);   // Plan / Log / Guide: one quiet line at the bottom
     const searchBar = document.createElement('button');
     searchBar.type = 'button'; searchBar.className = 'app-food-search'; searchBar.dataset.foodSearch = '';
     searchBar.innerHTML = `${TAB_ICONS.search}<span>Search food to log</span>`;
@@ -1506,8 +1505,8 @@
         const td = document.createElement('div'); td.className = 'app-fit-today';
         // Today's workout (+ heads-up) → this week's goals → challenge (if running) → "Did something else?" → burned → Apple Health.
         const other = document.createElement('div'); other.className = 'app-food-rows fit-other';
-        other.innerHTML = `<button type="button" class="app-food-row" data-fit-other aria-expanded="false"><span><b>Did something else?</b><small>Log a workout Apple Health didn’t catch</small></span><svg class="cyc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <button type="button" class="app-food-row" data-ch-new><span><b>Start a challenge</b><small>A small daily goal, like push-ups</small></span><svg class="cyc-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+        other.innerHTML = `<button type="button" class="app-food-row" data-fit-other aria-expanded="false"><span><b>Did something else?</b><small>Log a workout Apple Health didn’t catch</small></span><span class="cyc-chev">${EBIcons.chevronDown}</span></button>
+          <button type="button" class="app-food-row" data-ch-new><span><b>Start a challenge</b><small>A small daily goal, like push-ups</small></span><span class="cyc-chev">${EBIcons.chevron}</span></button>`;
         activityGroup.before(td); td.after(goals); goals.after(ch); ch.after(other); other.after(activityGroup);
         activityGroup.classList.add('fit-log'); activityGroup.hidden = true;
         activityGroup.after(bn); bn.after(hl);
@@ -1718,7 +1717,7 @@
     const isMain = s => !s.fixed && !BUILDERS[s.id] && s.defaultMeal;
     const nextSlot = ds >= dateToStr(new Date()) ? all.find(s => isMain(s) && !hidden.includes(s.id) && !logged(s.id).length) : null;
     const secs = slots.map(slot => {
-      const edit = HIDEABLE.includes(slot.id) ? `<button type="button" class="ml-slot-edit" data-ml-slotedit="${slot.id}" aria-label="Edit ${esc(slot.name)}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>` : '';
+      const edit = HIDEABLE.includes(slot.id) ? `<button type="button" class="ml-slot-edit" data-ml-slotedit="${slot.id}" aria-label="Edit ${esc(slot.name)}">${EBIcons.pencil}</button>` : '';
       // Chip shows the meal name only (no time). The regulars show Edit instead of a calorie number.
       const head = (right) => `<p class="ml-head"><span>${esc(slot.name)}</span>${right && !edit ? `<em>${right}</em>` : ''}${edit}</p>`;
       // Wake up: tick each item
@@ -2658,7 +2657,7 @@
       <p class="wk-burn"><b>${n0(S.burned)}</b> cal · ${S.workouts} workout${S.workouts === 1 ? '' : 's'}</p>
       <p class="wk-k">Your week by cycle</p>
       <div class="wk-week" role="img" aria-label="Calories each day, coloured by cycle phase">${d.map((x, i) => `
-        <div><span class="wk-bar" style="height:${x.eat.cal ? Math.max(8, 72 * x.eat.cal / top) : 4}px;background:${x.info ? PHASE_META[x.info.phase].color : 'var(--c-edge)'}"></span>
+        <div><span class="wk-bar" style="height:${x.eat.cal ? Math.max(8, 72 * x.eat.cal / top) : 4}px;background:${x.info ? PHASE_META[x.info.phase].color : 'var(--c-line-strong)'}"></span>
           <b>${'MTWTFSS'[i]}</b><small>${x.info ? `D${x.info.dayNum}` : ''}</small></div>`).join('')}</div>
       <div class="wk-key">${[...new Set(d.filter(x => x.info).map(x => x.info.phase))].map(ph => `<span><i style="background:${PHASE_META[ph].color}"></i>${PHASE_STYLE[ph].word}</span>`).join('')}</div>
       <button type="button" class="eb-btn primary" data-week-share>Share as image</button>
@@ -2687,8 +2686,8 @@
     const n0 = v => Math.round(v).toLocaleString();
     const today = phaseOf(todayStr()), st = today && PHASE_STYLE[today.phase];
     const tok = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();   // poster colours come from the tokens
-    g.fillStyle = st ? st.deep : tok('--cy-deep'); g.fillRect(0, 0, W, H);
-    if (today) { g.fillStyle = tok('--c-track'); g.font = F(900, 900); g.textAlign = 'right'; g.fillText(String(today.dayNum), W + 140, 820); g.textAlign = 'left'; }
+    g.fillStyle = st ? st.deep : tok('page'); g.fillRect(0, 0, W, H);
+    if (today) { g.fillStyle = tok('--c-raised'); g.font = F(900, 900); g.textAlign = 'right'; g.fillText(String(today.dayNum), W + 140, 820); g.textAlign = 'left'; }
     const text = (str, x, y, w, px, a = 1, align = 'left') => { g.globalAlpha = a; g.font = F(w, px); g.textAlign = align; g.fillText(str, x, y); g.globalAlpha = 1; g.textAlign = 'left'; };
     g.fillStyle = tok('--c-ink');
 
@@ -2728,7 +2727,7 @@
     const top = Math.max(T.cal, ...d.map(x => x.eat.cal));
     d.forEach((x, i) => {
       const X = 72 + i * (colW + gap), h = x.eat.cal ? Math.max(16, maxH * x.eat.cal / top) : 12;
-      g.fillStyle = x.info ? PHASE_META[x.info.phase].color : tok('--c-edge');
+      g.fillStyle = x.info ? PHASE_META[x.info.phase].color : tok('--c-line-strong');
       g.beginPath(); g.roundRect ? g.roundRect(X, base - h, colW, h, 10) : g.rect(X, base - h, colW, h); g.fill();
       g.lineWidth = 4; g.strokeStyle = tok('--c-ink'); g.stroke();
       g.fillStyle = tok('--c-ink');

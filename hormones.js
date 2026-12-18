@@ -1,6 +1,6 @@
 // Hormones card on the Cycle tab: the same five hormones over the same days,
 // hers (a monthly cycle) above, a man's (flat all month) below, on one x- and
-// y-scale. Only one line is lit at a time (--cy-accent); chips pick which.
+// y-scale. Only one line is lit at a time (--ph-now); chips pick which.
 // Typical shapes, not her measurements. Design rules: DESIGN_SYSTEM.md §14.
 (function () {
   const H = [['e2', 'Estradiol'], ['p4', 'Progesterone'], ['lh', 'LH'], ['fsh', 'FSH'], ['t', 'Testosterone']];
@@ -265,7 +265,7 @@
   function spark(k, fn, step) {
     const w = 140, h = 44, pts = [];
     for (let d = 1; d <= 28 + 1e-9; d += step) pts.push([4 + (d - 1) / 27 * (w - 8), 4 + (1 - fn(k, d, 28)) * (h - 8)]);
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${path(pts)}" fill="none" style="stroke:var(--cy-accent)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${path(pts)}" fill="none" style="stroke:var(--ph-now)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   }
   const GLAND = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>';
   // The whole month at a glance: women's chart, then men's, every line lit.
@@ -286,7 +286,7 @@
       <div class="hzi-body">
         ${chartsHTML()}
         <p class="hzi-lead">Women and men make the <b>same five hormones</b>. In men they stay fairly steady. In women they rise and fall in a pattern that repeats every month, and that pattern shapes energy, mood, hunger and sleep.</p>
-        ${H.map(([k, n]) => { const a = ABOUT[k]; return `<section class="hzi-sec" style="--c:var(--cy-accent)">
+        ${H.map(([k, n]) => { const a = ABOUT[k]; return `<section class="hzi-sec" style="--c:var(--ph-now)">
           <div class="hzi-title"><i></i><div><h3>${n}</h3><p>${a.what}</p></div></div>
           <div class="hzi-art">
             <div><span class="hzi-who her">Women</span>${spark(k, female, .25)}</div>
