@@ -2988,11 +2988,17 @@ function updateModeNote() {
   const ds = viewedPlanDate(), pmsDay = isPMSDay(ds), previewing = !!(pmsPreview && pmsPreview.ds === ds);
   const next = !pmsDay && typeof firstPMSDay === 'function' ? firstPMSDay(ds) : null;
   const nice = d => new Date(d + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-  el.textContent = !getCycleStart() ? 'Add your period date and the PMS plan switches on by itself on your PMS days.'
+  // One line on why today's plan is what it is, plus a quiet link to preview the PMS plan.
+  const ph = window.EBApp && EBApp.phaseOf ? (EBApp.phaseOf(ds) || {}).phase : null;
+  const WHY = { menstrual: 'Period: your usual plan, warm and iron-rich.', follicular: 'Follicular: your usual plan, fresh and lighter.',
+    ovulation: 'Ovulation: your usual plan, with extra protein.', luteal: 'PMS week: a little more food and more carbs, on purpose.' };
+  const line = !getCycleStart() ? 'Add your period date and the plan follows your cycle by itself.'
     : previewing && pmsPreview.on ? `Preview of the PMS plan.${next ? ` It starts by itself on ${nice(next)}.` : ''}`
-    : previewing ? 'Preview of your usual plan. This is a PMS day, so the PMS plan is what counts.'
-    : pmsDay ? 'A PMS day: more calories and comforting meals, set by your cycle.'
-    : `Your usual plan.${next ? ` PMS meals start by themselves on ${nice(next)}.` : ''}`;
+    : previewing ? 'Preview of your usual plan. Today follows the PMS plan.'
+    : pmsDay ? WHY.luteal : (WHY[ph] || 'Your usual plan.');
+  const pms = isPMSMode();
+  const link = !getCycleStart() ? '' : previewing ? 'Back to today’s plan' : pmsDay ? '' : 'Preview PMS plan';
+  el.innerHTML = `<span>${line}</span>${link ? ` <button type="button" class="eb-link mode-preview" onclick="choosePMS(${!pms})">${link}</button>` : ''}`;
 }
 
 function saveCycleStart() {

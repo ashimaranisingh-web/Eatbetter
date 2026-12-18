@@ -1025,16 +1025,16 @@
 @layer l0_0_1_1 { :where(.ob-num-top > b) { font-size: var(--t-body); font-weight: var(--w-semibold); color: var(--c-ink); white-space: nowrap; } }
 @layer l0_0_1_1 { :where(.ob-num p) { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--c-ink-2); } }
 @layer l0_0_1_0 { :where(.ob-num-tag) { font-style: normal; font-size: var(--t-small); font-weight: var(--w-regular); padding: var(--s-1) var(--s-2); border-radius: var(--r-small); margin-left: var(--s-1); vertical-align: 2px; } }
-@layer l0_0_2_0 { :where(.ob-num-tag.healthy) { background: var(--cy-glass-strong); color: var(--c-tap); } }
-@layer l0_0_2_0 { :where(.ob-num-tag.underweight), :where(.ob-num-tag.overweight) { background: var(--c-tap); color: var(--c-tap); } }
-@layer l0_0_2_0 { :where(.ob-num-tag.obese) { background: var(--c-btn-primary); color: var(--c-tap); } }
+@layer l0_0_2_0 { :where(.ob-num-tag.healthy) { background: var(--c-raised); color: var(--c-ink); } }
+@layer l0_0_2_0 { :where(.ob-num-tag.underweight), :where(.ob-num-tag.overweight) { background: var(--c-raised); color: var(--c-ink); } }
+@layer l0_0_2_0 { :where(.ob-num-tag.obese) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l0_0_2_0 { :where(.ob-num-deficit .eb-stepper) { min-width: 156px; padding: var(--s-1); } }
 @layer l0_0_2_0 { :where(.ob-num-deficit .eb-step-val) { font-size: var(--t-small); } }
 @layer l0_0_2_0 { :where(.ob-num-deficit .eb-link) { font-size: var(--t-small); padding: 0; margin-left: var(--s-1); color: var(--c-tap); text-decoration: underline; background: none; border: 0; } }
 @layer l0_0_1_0 { :where(.ob-num-warn) { padding: var(--s-2) var(--s-3); border-radius: var(--r-small); } }
 @layer l0_0_3_1 { :where(.ob-num p.ob-num-warn.steep), :where(.ob-num p.ob-num-warn.below) { background: var(--c-btn-primary); color: var(--c-tap); } }
 @layer l0_0_3_1 { :where(.ob-num p.ob-num-warn.slow) { background: var(--cy-glass-strong); color: var(--c-tap); } }
-@layer l0_0_1_0 { :where(.ob-num-result) { margin: var(--s-4) 0 var(--s-3); padding: var(--s-4); border-radius: var(--r-inner); background: var(--c-ink, var(--c-card)); color: var(--c-ink); } }
+@layer l0_0_1_0 { :where(.ob-num-result) { margin: var(--s-4) 0 var(--s-3); padding: var(--s-4); border-radius: var(--r-inner); background: var(--c-card); border: var(--line) solid var(--c-line); color: var(--c-ink); } }
 @layer l0_0_1_1 { :where(.ob-num-result > span) { font-size: var(--t-small); color: var(--c-ink-2); } }
 @layer l0_0_1_1 { :where(.ob-num-result > b) { display: block; font-size: var(--t-header); font-weight: var(--w-semibold); margin-top: var(--s-1); } }
 @layer l0_0_1_1 { :where(.ob-num-result p) { margin: var(--s-2) 0 0; font-size: var(--t-small); line-height: 1.45; color: var(--c-ink-2); } }

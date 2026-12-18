@@ -205,7 +205,6 @@
     const finished = s.list.filter(ch => ch.archived);
     if (!live.length) return `<div class="app-card ch-card ch-empty">
         <p class="app-card-label">Daily challenges</p>
-        <p class="app-muted">Build a habit a little at a time: 10 push-ups today, 20 tomorrow. I’ll remind you every day${native ? '' : ' in the iPhone app'}.</p>
         <button type="button" class="eb-btn primary sm" data-ch-new>Start a challenge</button>
         ${finished.length ? `<p class="app-muted small">${finished.length} finished. Nicely done.</p>` : ''}
       </div>`;

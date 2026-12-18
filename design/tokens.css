@@ -53,7 +53,7 @@
 
   /* Shape: soft rectangles; circles only for avatar, pills and dots */
   --r-card: 24px; --r-inset: 18px; --r-inner: 12px; --r-small: 8px; --r-check: 6px; --r-tabbar: 32px; --r-pill: 999px;
-  --dot: 8px; --icon-row: 22px; --dot-strip: 6px; --check: 22px; --avatar: 44px; --icon: 24px;
+  --dot: 8px; --icon-row: 22px; --dot-strip: 6px; --menu-w: 260px; --check: 22px; --tick-w: 7px; --tick-h: 12px; --avatar: 44px; --icon: 24px;
   --line: 1px; --check-line: 1.5px;
   --glow-top: -180px; --glow-height: 520px;
 

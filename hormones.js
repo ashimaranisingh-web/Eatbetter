@@ -4,6 +4,9 @@
 // Typical shapes, not her measurements. Design rules: DESIGN_SYSTEM.md §14.
 (function () {
   const H = [['e2', 'Estradiol'], ['p4', 'Progesterone'], ['lh', 'LH'], ['fsh', 'FSH'], ['t', 'Testosterone']];
+  // Chips show short names; the eye button swaps in the full ones.
+  const SHORT = { e2: 'E2', p4: 'P4', lh: 'LH', fsh: 'FSH', t: 'T' };
+  const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   // Each hormone's colour token (design/tokens.css), carried as --hc on its line, dot and chip.
   const HC = { e2: 'estradiol', p4: 'progesterone', lh: 'lh', fsh: 'fsh', t: 'testosterone' };
   const hc = k => `--hc:var(--c-hormone-${HC[k]})`;
@@ -108,11 +111,12 @@
     const dot = (fn, ph) => H.map(([k]) => `<i class="hc-dot${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)};left:${pct(xOf(today, len), W)};top:${pct(yOf(fn(k, today, len), ph), ph)}"></i>`).join('');
     return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}" data-day="${today}" data-pin="" data-sel="${sel}" data-note="${n.id}">
       <div class="hc-head">
-        <div><h2 class="hc-title">Your body changes every week</h2><p class="hc-sub">Be kind to yourself.</p></div>
-        <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button>
+        <div><h2 class="hc-title">Your hormones</h2></div>
+        <span class="hc-tools"><button type="button" class="hc-play hc-eye" data-hz-names aria-pressed="false" aria-label="Show full hormone names">${EYE}</button>
+        <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button></span>
       </div>
       <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
-        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i>${name}</button>`).join('')}</div>
+        `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i><span class="hc-short">${SHORT[k]}</span><span class="hc-full">${name}</span></button>`).join('')}</div>
       <div class="hc-block">
         <p class="hc-label">Women · ${len}-day cycle</p>
         <div class="hc-plot" data-hz-scrub style="aspect-ratio:${W} / ${PH_F}">
@@ -127,16 +131,7 @@
         <p class="hc-dayline"><span class="hc-dnum">Day ${today}</span> · <span class="hc-swap hc-dname">${n.name}</span></p>
         <p class="hc-desc hc-swap" aria-live="polite">${n.text}</p>
       </div>
-      <div class="hc-block">
-        <p class="hc-label">Men · same ${len} days</p>
-        <div class="hc-plot hc-men" style="aspect-ratio:${W} / ${PH_M}">
-          <svg viewBox="0 0 ${W} ${PH_M}" preserveAspectRatio="none" aria-hidden="true">${hisLines(len, sel)}${scrub(PH_M)}</svg>
-          ${dot((k, d) => male(k, d), PH_M)}
-        </div>
-        <p class="hc-dayline">No monthly peak</p>
-        <p class="hc-desc">Men make sperm every day, so their levels stay flat all month. Only testosterone moves: it rises each morning and dips at night.</p>
-      </div>
-      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels. Different bodies, not better or worse.</span></button>
+      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels. Learn how your hormones work</span></button>
     </div>`;
   }
 
@@ -212,6 +207,8 @@
   }
   document.addEventListener('click', e => {
     if (!e.target.closest) return;
+    const nm = e.target.closest('[data-hz-names]');
+    if (nm) { const card = nm.closest('[data-hz]'), on = !card.classList.contains('hc-names'); card.classList.toggle('hc-names', on); nm.setAttribute('aria-pressed', String(on)); nm.setAttribute('aria-label', on ? 'Show short hormone names' : 'Show full hormone names'); return; }
     const b = e.target.closest('[data-hz-play]');
     if (b) { if (window.EBNative && EBNative.haptic) EBNative.haptic('light'); return play(b.closest('[data-hz]')); }
     // Chips toggle: pick one or more hormones (no hand-off while any are picked); none picked = automatic.
