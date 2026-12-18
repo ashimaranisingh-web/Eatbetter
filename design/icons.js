@@ -19,6 +19,7 @@
     // Barcode in a frame
     scan: '<path d="M3.5 8V6a2.5 2.5 0 0 1 2.5-2.5h2M16 3.5h2A2.5 2.5 0 0 1 20.5 6v2M20.5 16v2a2.5 2.5 0 0 1-2.5 2.5h-2M8 20.5H6A2.5 2.5 0 0 1 3.5 18v-2"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    info: '<circle data-f cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.6v.1"/>',
     chevron: '<path d="M9.5 6l6 6-6 6"/>',
     chevronDown: '<path d="M6 9.5l6 6 6-6"/>',
     // Pencil with an eraser band

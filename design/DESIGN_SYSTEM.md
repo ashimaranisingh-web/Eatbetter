@@ -19,7 +19,8 @@ Use them only for: the week-strip dots and the dot next to a phase name; the pha
 | Primary (one per screen) | `--c-btn-primary` fill, `--c-btn-primary-text`, `--t-body` `--w-medium` | full width, `--btn-h` tall, `--r-btn` corners |
 | Secondary | `--c-inset` fill, `--line` `--c-line-strong` border, white `--t-small` `--w-medium` | `--btn-h-2` tall, `--r-btn-2` corners, `--btn-pad` sides |
 | Text link | no fill or border, `--c-ink-2` `--t-small` | `--tap-min` tap area |
-Icon buttons sit bare (no box or circle). Chips and status labels aren't buttons; they use `--r-pill` (a small 8px corner, not a full pill).
+Icon buttons sit bare (no box or circle). Chips and status labels aren't buttons; they're fully round (`--r-pill`).
+**Selection:** in a segmented control (3 / 4 / 5 meals, any either/or picker) the picked option is the **secondary selection**: a `--c-select-2` grey block with white text. White fill stays for the one primary action on a screen.
 
 ## 3. Type
 One font: the system font (`--font-text`). Weights: `--w-light` (big numbers only), `--w-regular` (almost everything), `--w-medium` (small titles, button labels). No 600 or 700, no bold.
@@ -36,18 +37,21 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
 ## 4. Shape and spacing
-**Rounded rectangles for everything:** cards `--r-card`, a card inside a card `--r-inset`, the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, chips, pills, segmented controls, the avatar and the tab bar's active tab `--r-small`/`--r-pill` (8px), checkboxes and the weekly-goal boxes `--check` squares with `--r-check` corners. Corners stay modest: never fully round, never circles. The only round things are the tiny phase dots (`--dot`, `--dot-strip`, the splash ring), which use `--r-dot`. No box or circle behind a small icon or dot. Borders, not shadows: cards get a `--line` border in `--c-line`. Separate two kinds of information with one hairline; no lines between items of the same kind. Side margin and gap between cards `--s-4`; inside cards `--s-4`. Tap targets at least `--tap-min`.
+**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), and the tiny phase dots (`--r-dot`). No other circles. Borders, not shadows. Spacing rules are in §12.
 
 ## 5. Components (design/system.css)
 - **Phase card:** dot + phase name, status pill on the right; advice sentence; one hairline; three facts (label `--t-tiny` `--c-ink-3` above value `--t-small` white, no column lines); glowing bottom edge (`.app-glow-edge`, `--edge-*`).
 - **List card:** title outside the card with a grey detail on the right; outer card (`--c-card`, `--s-2` padding) around an inset list (`--c-inset`, `--r-inset`); rows = bare icon, title with a grey line under it, checkbox; a "Full day ›" text link in the title row; progress text in the footer.
-- **Number card:** grey label, big number (`--t-number`, light) with a unit chip; the daily bar chart (kept by decision instead of a progress bar); one hairline; three facts.
+- **Number card:** grey label 4 above the big number (`.app-numblock`), the big number (`--t-number`, light) with a unit chip; the daily bar chart (kept by decision); one hairline; three facts.
+- **Day sum (Nutrition):** Target − Eaten + Burned = Left, values `--t-headline` regular, labels `--t-tiny` `--c-ink-3`, operators `--c-ink-3`. Burned has a small chevron and opens Fitness. Under it, one hairline and a row: Macros on the left, "Show PMS plan ›" on the right (opens the PMS plan page: what changes, why, when it's on).
 - **Heads-up card:** dot in the next phase's colour + short title, grey text, glowing edge in that colour. No fill or coloured border.
 - **Week strip:** letters `--t-small` `--c-ink-3`, `--dot-strip` phase dot. Selected day is glass: `--c-glass` fill, `--c-glass-edge` inside border, slight blur, `--r-inner`.
-- **Tab bar:** floating, `--tabbar-h` tall, `--r-tabbar` corners, `--c-tabbar-bg` with blur and a `--c-line` border. Active tab: white rounded rectangle, black icon and label. Inactive: icon only, `--c-ink-3`.
+- **Tab bar:** floating, `--tabbar-h` tall, `--r-tabbar` corners, `--c-tabbar-bg` with blur and a `--c-line` border. Active tab: white, fully round, black icon and label. Inactive: icon only, `--c-ink-3`.
 - **Checkbox:** one look everywhere (meal ticks, plan ticks, Guide ticks, weekly goals, challenge ticks, setup rows): empty = `--check` square, `--check-line` outline in `--c-check`, `--r-check` corners; done = white fill with a black tick (`--tick-w`, `--tick-h`, `--tick-line`). A done box always shows its tick.
 - **Mood faces** on the week strip are drawn in that day's phase colour, never black.
 - **Plan / Log / Guide:** the default lives in Profile; Nutrition has one quiet line at the bottom ("Today you're using Guide. … Change").
+- **Section:** a title (`--t-title` medium, white) above its card, 8 apart, sharing the card's left edge; an optional grey detail or text link on the right. Every titled block on the four tabs follows this, including Your hormones, This week and Burned today.
+- **No sticky headers** for now.
 - **Splash:** plain black, the clover (`--splash-logo`) at `--splash-mark-top` inside a ring of 28 phase dots (`--ring-r`, `--ring-dot`, one per cycle day, day 1 at the top, clockwise, fading in `--dot-step` apart). Left-aligned "Eat and move with your cycle." (`--t-headline`) over "Menstruation · Nutrition · Fitness" (`--t-small`, `--c-ink-3`, only Me/Nu/Fi white). Primary "Get started", text link "I already have an account". The word "Menufi" isn't written; the clover is the logo.
 
 ## 6. The glow
@@ -78,6 +82,28 @@ The standard for every chart in the app.
 
 **Hormone colours are data only:** lines, dots and chip dots. Never for text, buttons or backgrounds, with one exception: a selected chip is tinted with its own colour so it matches its line.
 Text in a chart uses only `--c-ink` and `--c-ink-2`.
+
+## 12. Spacing
+Space comes from the parent, never the child. Components have no outer margins: the space between things is the parent's `gap`, the space inside a box is that box's own `padding`. Every gap on screen has one source.
+
+| Token | Value | Use |
+|---|---|---|
+| `--s-1` | 4 | label to its value, a title to its grey line, chips in the hormone row |
+| `--s-2` | 8 | section title to its card, header band parts, chips and buttons in a row |
+| `--s-3` | 12 | parts inside a card, list rows top and bottom, icon to text |
+| `--s-4` | 16 | page sides, card padding, between page blocks, list rows left and right |
+| `--s-5` | 24 | between text links in a row |
+| `--s-6` | 32 | rarely |
+| `--s-7` | 40 | bottom of onboarding and the splash |
+
+- **Page:** one stack, 16 between blocks. An empty holder is hidden so it can't double a gap.
+- **Header band:** title row, headline and week strip, 8 apart; nothing extra under the days.
+- **Cards:** 16 padding, 12 between parts. A hairline divider adds no space of its own.
+- **Lists:** rows 12 top and bottom (16 at the sides when the list has no padding of its own), at least `--tap-min` tall, a hairline between rows, never after the last. Title to its grey line 4.
+- **Inset lists** (a list card inside a card): the outer card has 8 padding, the inner list none; its rows carry the spacing.
+- **Tap targets** stay 44 even when the visible thing is smaller: the extra comes from an invisible tap area, not padding.
+- **No exceptions.** If a layout seems to need a value off this scale, ask.
+- **Check it:** open the app with `?spacing=1` to outline every box (blue) and every stack (pink). Off for everyone else.
 
 ## 11. Cascade (how rules win)
 - No `:not(#_x)` specificity hacks and no `!important`, anywhere.

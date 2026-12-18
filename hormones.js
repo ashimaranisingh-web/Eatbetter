@@ -110,12 +110,10 @@
     const dot = (fn, ph) => H.map(([k]) => `<i class="hc-dot${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)};left:${pct(xOf(today, len), W)};top:${pct(yOf(fn(k, today, len), ph), ph)}"></i>`).join('');
     return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}" data-day="${today}" data-pin="" data-sel="${sel}" data-note="${n.id}">
       <div class="hc-head">
-        <div><h2 class="hc-title">Your hormones</h2></div>
-        <span class="hc-tools"><button type="button" class="hc-play" data-hz-info aria-label="How your hormones work">${INFO}</button>
-        <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button></span>
-      </div>
-      <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
+  <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
         `<button type="button" class="hc-chip${k === sel ? ' on' : ''}" data-hz-chip="${k}" style="${hc(k)}" aria-pressed="false"><i class="hc-chip-dot" aria-hidden="true"></i><span aria-hidden="true">${SHORT[k]}</span><span class="eb-sr">${name}</span></button>`).join('')}</div>
+        <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button>
+      </div>
       <div class="hc-block">
         <p class="hc-label">Women · ${len}-day cycle</p>
         <div class="hc-plot" data-hz-scrub style="aspect-ratio:${W} / ${PH_F}">
