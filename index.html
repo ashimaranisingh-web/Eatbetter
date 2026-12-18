@@ -2993,7 +2993,7 @@ function updateModeNote() {
     : previewing ? 'Preview of your usual plan. Today follows the PMS plan.'
     : pmsDay ? WHY.luteal : (WHY[ph] || 'Your usual plan.');
   const pms = isPMSMode();
-  const link = !getCycleStart() ? '' : previewing ? 'Back to today’s plan' : pmsDay ? '' : 'Preview PMS plan';
+  const link = previewing ? 'Back to today’s plan' : '';   // "Show PMS plan" (Nutrition day card) replaced the preview link
   el.innerHTML = `<span>${line}</span>${link ? ` <button type="button" class="eb-link mode-preview" onclick="choosePMS(${!pms})">${link}</button>` : ''}`;
 }
 

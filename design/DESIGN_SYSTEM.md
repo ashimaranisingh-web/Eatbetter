@@ -37,7 +37,7 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
 ## 4. Shape and spacing
-**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), and the tiny phase dots (`--r-dot`). No other circles. Borders, not shadows. Spacing rules are in §12.
+**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines. Borders, not shadows. Spacing rules are in §12.
 
 ## 5. Components (design/system.css)
 - **Phase card:** dot + phase name, status pill on the right; advice sentence; one hairline; three facts (label `--t-tiny` `--c-ink-3` above value `--t-small` white, no column lines); glowing bottom edge (`.app-glow-edge`, `--edge-*`).
@@ -100,7 +100,8 @@ Space comes from the parent, never the child. Components have no outer margins: 
 - **Header band:** title row, headline and week strip, 8 apart; nothing extra under the days.
 - **Cards:** 16 padding, 12 between parts. A hairline divider adds no space of its own.
 - **Lists:** rows 12 top and bottom (16 at the sides when the list has no padding of its own), at least `--tap-min` tall, a hairline between rows, never after the last. Title to its grey line 4.
-- **Inset lists** (a list card inside a card): the outer card has 8 padding, the inner list none; its rows carry the spacing.
+- **Lists in a card:** the card has no padding; the rows carry the spacing (12 top and bottom, 16 at the sides). No inner panel.
+- **Pages opened inside the app** fill the screen and end with the tab bar's height + the safe area + 48 of space, so the last line can always scroll clear of the tab bar.
 - **Tap targets** stay 44 even when the visible thing is smaller: the extra comes from an invisible tap area, not padding.
 - **No exceptions.** If a layout seems to need a value off this scale, ask.
 - **Check it:** open the app with `?spacing=1` to outline every box (blue) and every stack (pink). Off for everyone else.

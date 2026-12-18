@@ -93,8 +93,8 @@
 /* Headers: half the old top and bottom padding */
 :where(.app-page .app-head) { padding-block: var(--s-2); }
 :where(.app-list-head span) { font-size: var(--t-small); color: var(--c-ink-3); }
-:where(.app-list-outer) { padding: var(--s-2); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); }
-:where(.app-list-inner) { background: var(--c-inset); border: var(--line) solid var(--c-line); border-radius: var(--r-inset); overflow: hidden; }
+:where(.app-list-outer) { padding: 0; background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); overflow: hidden; }
+:where(.app-list-inner) { background: none; border: 0; border-radius: 0; }   /* one box, never a box inside a box */
 :where(.app-plan-row) { display: flex; align-items: center; gap: var(--s-3); min-height: var(--s-7); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); cursor: pointer; }
 :where(.app-plan-row + .app-plan-row) { border-top: var(--line) solid var(--c-line); }
 :where(.app-plan-ico) { flex: none; display: grid; color: var(--c-ink); }
@@ -102,7 +102,7 @@
 :where(.app-plan-text) { flex: 1; min-width: 0; display: grid; gap: var(--s-1); }
 :where(.app-plan-text b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :where(.app-plan-text small) { font-size: var(--t-small); color: var(--c-ink-3); }
-:where(.app-plan-foot) { display: flex; align-items: center; justify-content: space-between; padding: var(--s-2) var(--s-2) 0 var(--s-3); }
+:where(.app-plan-foot) { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-4); border-top: var(--line) solid var(--c-line); }
 :where(.app-plan-foot span) { font-size: var(--t-small); color: var(--c-ink-2); }
 :where(.app-listcard > .app-card) { margin: 0; }
 
@@ -391,6 +391,17 @@
 /* Dev only: open the app with ?spacing=1 to outline every box (blue) and every stack with a gap (pink) */
 :where(html.eb-spacing-debug body *) { outline: var(--line) solid var(--c-debug-pad); outline-offset: calc(-1 * var(--line)); }
 :where(html.eb-spacing-debug body :is(.app-page, .app-home-body, .app-cycle-body, .app-band, .app-listcard, .app-card, .app-numblock, .app-stats3 > *)) { outline-color: var(--c-debug-gap); }
+
+/* Meal cards: one box. The rows sit straight in the card, no inner panel */
+:where(#slotSection .ml-sec[data-slot] .ml-group, #slotSection .ml-group) { background: none; border: 0; border-radius: 0; box-shadow: none; }
+:where(#slotSection .ml-row) { background: none; }
+
+/* Pages opened inside the app (PMS plan, cravings…): full height, last line clear of the floating tab bar */
+:where(.app-subpage) { inset: 0; }
+:where(.app-subpage-body > *) { flex-shrink: 0; }   /* a scrolling column must scroll, not squash its blocks */
+:where(.app-subpage-body) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5)); }
+:where(.app-info-drawer) { display: grid; gap: var(--s-3); }
+:where(.app-info-drawer > *) { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
 
 /* Shapes: the tab bar and its active tab are fully round (the one exception for navigation) */
 :where(html body .eb-tabbar, html body .eb-tabbar-pill, html body .eb-tabbar-pill button) { border-radius: var(--r-tabbar); }

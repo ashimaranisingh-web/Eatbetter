@@ -1235,23 +1235,59 @@
     const START = { '1-3': '1–3 days before your period', '4-7': '4–7 days before your period', '7+': 'over a week before your period' };
     if (START[p.cycle.pmsStart]) said.push(`it usually starts ${START[p.cycle.pmsStart]}`);
     const row = (t, v, d) => `<div class="app-plan-row pms-row"><span class="app-plan-text"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><em>${v}</em></div>`;
+    const list = (title, rows, detail) => `<section class="app-listcard"><div class="app-list-head"><h2 class="app-list-title">${title}</h2>${detail ? `<span>${detail}</span>` : ''}</div>
+      <div class="app-list-outer"><div class="app-list-inner">${rows.join('')}</div></div></section>`;
+
+    // The meals on a PMS day: today if the plan is on, otherwise its first day.
+    const mealDs = on ? ds : run ? run.start : null;
+    const KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const dayKey = mealDs ? KEYS[new Date(mealDs + 'T00:00').getDay()] : null;
+    let meals = [];
+    try {
+      meals = (PMS_MEAL_SLOTS || []).filter(sl => ['breakfast', 'lunch', 'snack', 'dinner'].includes(sl.id)).map(sl => {
+        const m = (dayKey && window.getEffectiveDefaultMeal && getEffectiveDefaultMeal(sl, dayKey, true)) || sl.defaultMeal || sl.meal;
+        return m ? row(esc(m.name || m.title || ''), `${Math.round(m.cal || 0)} cal`, sl.name) : '';
+      }).filter(Boolean);
+    } catch {}
+    // Sweet tooth before a period is real: swaps that still feel like dessert.
+    let sweets = [];
+    try { const sw = CRAVING_MAP.find(c => c.tags.includes('sweet')); sweets = sw ? sw.options.slice(0, 5).map(o => row(esc(o.food), esc(o.cal), esc(o.why))) : []; } catch {}
+
     body.innerHTML = `
       <p class="pms-when">${when}</p>
-      <section class="app-listcard"><div class="app-list-head"><h2 class="app-list-title">What changes</h2></div>
-        <div class="app-list-outer"><div class="app-list-inner">
-          ${row('Calories', signed(diff('cal'), ' cal'), 'A little more food each day')}
-          ${row('Carbs', signed(diff('c'), ' g'), 'Mostly slow carbs: oats, rice, fruit')}
-          ${row('Fat', signed(diff('f'), ' g'))}
-          ${row('Protein', signed(diff('p'), ' g'))}
-          ${row('Meals', 'Comfort first', 'Your favourite comfort meals come up first')}
-        </div></div></section>
-      <section class="app-listcard"><div class="app-list-head"><h2 class="app-list-title">Why</h2></div>
-        <div class="app-card"><p>In the days before your period your body burns a little more, and hunger and cravings go up. Eating a bit more, mostly slow carbs, keeps your energy and mood steadier than fighting it.</p>
-        ${said.length ? `<p class="app-muted">You told us ${said.join(', and ')}.</p>` : ''}</div></section>
-      <section class="app-listcard"><div class="app-list-head"><h2 class="app-list-title">When it’s on</h2></div>
-        <div class="app-card"><p>Every PMS day (the days after ovulation, up to your period). You don’t need to switch anything: on those days Nutrition uses this plan by itself, and goes back after.</p></div></section>
+      ${list('What changes', [
+        row('Calories', signed(diff('cal'), ' cal'), 'A little more food each day'),
+        row('Carbs', signed(diff('c'), ' g'), 'Mostly slow carbs: oats, rice, fruit'),
+        row('Fat', signed(diff('f'), ' g')),
+        row('Protein', signed(diff('p'), ' g')),
+        row('Meals', 'Comfort first', 'Your favourite comfort meals come up first')])}
+      ${meals.length ? list('Your PMS meals', meals, mealDs ? fmtShort(mealDs) : '') : ''}
+      ${sweets.length ? list('When you crave something sweet', sweets) : ''}
+      <div class="app-food-rows">
+        <button type="button" class="app-food-row" data-pms-sheet="why"><span><b>Why more food?</b><small>What your body is doing</small></span><span class="cyc-chev">${EBIcons.chevron}</span></button>
+        <button type="button" class="app-food-row" data-pms-sheet="when"><span><b>When is it on?</b><small>${run ? `${fmtShort(run.start)} – ${fmtShort(run.end)}` : 'Once your cycle is set'}</small></span><span class="cyc-chev">${EBIcons.chevron}</span></button>
+      </div>
       <p class="app-muted small">General guidance, not medical advice.</p>`;
+    body._pms = {
+      why: { title: 'Why more food?', html: `<p>In the days before your period your body burns a little more, and hunger and cravings go up. Eating a bit more, mostly slow carbs, keeps your energy and mood steadier than fighting it.</p>${said.length ? `<p class="app-muted">You told us ${said.join(', and ')}.</p>` : ''}` },
+      when: { title: 'When is it on?', html: `<p>Every PMS day: the days after ovulation, up to your period.${run ? ` Next: ${fmtShort(run.start)} – ${fmtShort(run.end)}.` : ''}</p><p class="app-muted">You don’t need to switch anything. On those days Nutrition uses this plan by itself, and goes back after.</p>` }
+    };
   }
+  // A small drawer from the bottom of the screen, for short explanations.
+  function infoDrawer(title, html) {
+    const ov = document.createElement('div');
+    ov.className = 'eb-cal-overlay app-sheet-overlay';
+    ov.innerHTML = `<div class="eb-cal app-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <div class="app-sheet-head"><b>${esc(title)}</b><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Close">${ICONS.close}</button></div>
+      <div class="app-sheet-body app-info-drawer">${html}</div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-sheet-close]')) ov.remove(); });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pms-sheet]'); if (!b) return;
+    const host = b.closest('.app-subpage-body'), info = host && host._pms && host._pms[b.dataset.pmsSheet];
+    if (info) infoDrawer(info.title, info.html);
+  });
   function fmtShort(ds) { return new Date(ds + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
   document.addEventListener('click', e => { if (e.target.closest('[data-pms-plan]')) pmsPlanPage(); });
 
