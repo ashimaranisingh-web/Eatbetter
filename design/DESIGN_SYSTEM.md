@@ -38,6 +38,8 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
+**Outlines are borders, never shadows:** a box that needs an outline gets `border: var(--line) solid var(--c-line)`. A selected state changes the border colour (to `--c-ink`), never its width, so nothing inside shifts. Round things (the chart dot) use a border too, so they stay round on every iOS version.
+
 **Titles, one style per role:**
 - **Page title:** back arrow (44 tap area, its centre 38 from the edge), then the title on the left, `--t-headline` regular. No "Back" word, no centred title, no line under it. Pages: Profile, PMS plan, Craving, Add food, Hormones explained.
 - **Sheet title:** `--t-headline` regular, left, close × on the right (Today's log, Weekly goals, New challenge).

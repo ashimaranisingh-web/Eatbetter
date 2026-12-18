@@ -1,8 +1,8 @@
 # Menufi audit: findings (18 Dec 2026)
 
-**Status:** batch 1 (#1–#3), #23 and batch 2 (#4, #5) and batch 3 (#6) and batch 4 (#7) and batch 5 (#8) and batch 6 (#11, #15) and batch 7 (#12, #17) and batch 8 (#9, #10) and #25 and batch 9 (#13, #22) and #14 fixed. Decisions: sections stay 16 apart; switches are round; the hormone slider goes grey (#12).
+**Status:** all 25 findings fixed (18 Dec 2026). See `audit/FINAL-REPORT.md` for the summary, what's left and why, and the new design rules.
 
-Part 2 of the audit brief: nothing has been fixed yet. Each row is **one root cause**, with every place it shows up.
+Part 2 of the audit brief, kept as the record. Each row is **one root cause**, with every place it shows up; ✅ = fixed.
 Screens: `audit/screens/` (run `npm run audit` to regenerate). Full machine list: `audit/report.md`.
 
 How serious: **Blocks** = broken, misleading or unreadable · **Wrong** = breaks a design rule · **Polish** = small visual issue.
@@ -26,14 +26,13 @@ How serious: **Blocks** = broken, misleading or unreadable · **Wrong** = breaks
 | 15 ✅ | Setup step 4 | The dictate (mic) icon sits in a filled 40 × 40 box. | Old icon-button style. | Shape: no icon inside a circle or box | `.eb-mic` | Wrong |
 | 16 ✅ | Weekly goals, Profile | Switches are fully round (now allowed: decided round; track and knob made fully round in batch 1). | Fully round is allowed for chips, status pills, tab bar, dots and radios, but switches aren't on that list. | Shape list (CLAUDE.md) | `.pf-switch` (`shell.css:2244`) | Question for you: add switches to the round list (iOS standard)? |
 | 17 ✅ | Fitness | The workout card says "4 of 3 strength", but "This week" says "4 of 3–4" for the same goal. | The card shows only the lower end of the goal range. | Content: one number, one meaning | Fitness workout card stats (`app.js`) | Wrong |
-| 18 | Home ("Show more ▾"), Nutrition ("Macros ▾") | A small text triangle instead of the chevron icon used everywhere else; "Show more" is centred while other links sit on the right. | Typed character instead of `EBIcons.chevronDown`. | Icons from `design/icons.js` · Consistency | Home week card, `#macrosToggle` (`app.js`) | Polish |
-| 19 | Setup (selected options, steppers, number cards), hormone chart dots, input focus | Thin outlines drawn with the shadow property (they look like borders, but technically they're shadows): 7 on screen, 19 lines in code. One real offset shadow in `noir.css:501`. | Old way of drawing hairlines. | No shadows | `noir.css` (17 lines, e.g. 17, 21, 77, 101), `noir.css:501`, `shell.css:72` | Polish |
-| 20 | Nutrition (Kitchen) | "Snack drawer" wraps to two lines, so its subtitle sits lower than the other two tiles'. | Tile width at 393px; titles aren't kept to one line. | Polish: alignment | `.app-tile` | Polish |
-| 21 | Profile, Home | Subtitles cut off with "…" (Profile settings rows; long meal names on Home). | Single-line rows. | Content: no cut-off text | `.eb-list-value`, Home "Today" rows | Polish |
+| 18 ✅ | Home ("Show more ▾"), Nutrition ("Macros ▾") | A small text triangle instead of the chevron icon used everywhere else; "Show more" is centred while other links sit on the right. | Typed character instead of `EBIcons.chevronDown`. | Icons from `design/icons.js` · Consistency | Home week card, `#macrosToggle` (`app.js`) | Polish |
+| 19 ✅ | Setup (selected options, steppers, number cards), hormone chart dots, input focus | Thin outlines drawn with the shadow property (they look like borders, but technically they're shadows): 7 on screen, 19 lines in code. One real offset shadow in `noir.css:501`. | Old way of drawing hairlines. | No shadows | `noir.css` (17 lines, e.g. 17, 21, 77, 101), `noir.css:501`, `shell.css:72` | Polish |
+| 20 ✅ | Nutrition (Kitchen) | "Snack drawer" wraps to two lines, so its subtitle sits lower than the other two tiles'. | Tile width at 393px; titles aren't kept to one line. | Polish: alignment | `.app-tile` | Polish |
+| 21 ✅ | Profile, Home | Subtitles cut off with "…" (Profile settings rows; long meal names on Home). | Single-line rows. | Content: no cut-off text | `.eb-list-value`, Home "Today" rows | Polish |
 | 22 ✅ | Menstruation | "How your hormones work" is indented under the info line instead of starting at the card's edge. | It's aligned with the text after the ⓘ icon. | Edges | hormone card foot (`hormones.js`) | Polish |
-
 | 23 ✅ | Hormones explained | The small "Women / Men" chart boxes are tinted with the hormone's colour (purple before batch 1). | The box background mixes in the section colour. | Charts: hormone colours are never for backgrounds | `.hzi-art` (`noir.css:1141`) | Wrong (fixed: box is now `--c-card`) |
-| 24 | Code only | `.talk-quick-btn` and its styles aren't used anywhere any more. | Left over from an older screen. | Clean-up | `index.html:467` | Polish (new) |
+| 24 ✅ | Code only | `.talk-quick-btn` and its styles aren't used anywhere any more. | Left over from an older screen. | Clean-up | `index.html:467` | Polish (new) |
 | 25 ✅ | Fitness (PMS day) | Today's Pilates is ticked as done on the workout card, but "Goal this week" and This week both say "0 of 1–3 pilates". | Not checked yet: the tick may log a workout under a kind that the Pilates goal doesn't count. Found while checking #17. | Content: one number, one meaning | workout tick (`app.js` `data-log-opt`) and goal counts (`index.html` fitness list) | Wrong (approved, fixed) |
 
 ## Checked and fine

@@ -100,7 +100,7 @@
 :where(.app-plan-ico) { flex: none; display: grid; color: var(--c-ink); }
 :where(.app-plan-ico .eb-ico) { width: var(--icon-row); height: var(--icon-row); }
 :where(.app-plan-text) { flex: 1; min-width: 0; display: grid; gap: var(--s-1); }
-:where(.app-plan-text b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.app-plan-text b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }   /* long meal names wrap, never cut off */
 :where(.app-plan-text small) { font-size: var(--t-small); color: var(--c-ink-3); }
 :where(.app-plan-foot) { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-4); border-top: var(--line) solid var(--c-line); }
 :where(.app-plan-foot span) { font-size: var(--t-small); color: var(--c-ink-2); }
@@ -157,7 +157,7 @@
 :where(#dayModeBox .app-dm-btn svg) { color: var(--c-ink-2); }
 :where(#dayModeBox .app-dm-menu) { position: absolute; right: 0; top: calc(100% + var(--s-2)); z-index: 30; min-width: var(--menu-w); margin: 0; padding: var(--s-2); list-style: none; border: var(--line) solid var(--c-line); border-radius: var(--r-inset); background: var(--c-raised); }
 :where(.app-kitchen-row) { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
-:where(.app-kitchen-row .app-tile) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); padding: var(--s-3); margin: 0; text-align: left; }
+:where(.app-kitchen-row .app-tile) { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: var(--s-1); padding: var(--s-3); margin: 0; text-align: left; }   /* subtitle on the bottom line, so a two-line title doesn't push it out of step */
 :where(.app-kitchen-row .app-tile b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(.app-kitchen-row .app-tile span:not(.app-tile-ico)) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 
@@ -509,6 +509,25 @@
 :where(.craving-hint) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
 :where(.craving-chips) { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 :where(#cravingWrap:has(#cravingResult:not(:empty)) .craving-empty) { display: none; }
+
+/* Open/close arrows: the chevron icon at the inline size, turned over when open. */
+:where(.app-week-more, #macrosToggle) > :where(i) { display: inline-grid; place-items: center; font-style: normal; transition: transform var(--fade) ease; }
+:where(.app-week-more, #macrosToggle) > :where(i) svg { width: var(--icon-inline); height: var(--icon-inline); }
+:where(.app-week-more[aria-expanded="true"], #macrosToggle[aria-expanded="true"]) > :where(i) { transform: rotate(180deg); }
+
+/* Outlines are borders, never shadows. Setup's rows, picked answer, steppers and number
+   cards get the card hairline; the chosen row keeps the same width (nothing shifts)
+   and turns full ink. The radio still shows the choice. */
+:where(.eb-row, .ob-picked, .ob-num, .ob-targets-big, .eb-stepper, .ob-voice) { box-shadow: none; border: var(--line) solid var(--c-line); }   /* .ob-section, .ob-why and .eb-cal-grid stay flat, as before */
+:where(.eb-row.on, .eb-row[aria-pressed="true"], .eb-row[aria-checked="true"], .eb-row:has(input:checked)) { box-shadow: none; border-color: var(--c-ink); }
+:where(.ob-num .eb-stepper) { border: 0; }   /* still one box: the number card */
+/* Chart dot: the ring that separates it from the line is a border in the page colour. */
+:where(.hc-dot) { box-shadow: none; box-sizing: content-box; border: var(--check-line) solid var(--c-page); }
+/* Text field focus: the border turns full ink; no glow. */
+:where(.eb-input:focus) { box-shadow: none; }
+
+/* Values and subtitles wrap to a second line instead of being cut off with "…". */
+:where(.eb-list-value) { overflow: visible; text-overflow: clip; white-space: normal; }
 
 /* ── end of l9_system: add new rules above this line ── */
 }

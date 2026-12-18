@@ -1206,7 +1206,7 @@
     pm.hidden = EB.getProfile().cycle.tracks === false;
     b.setAttribute('aria-expanded', macrosOpen);
     b.setAttribute('aria-label', macrosOpen ? 'Hide macros' : 'Show macros');
-    b.innerHTML = `<span>${macrosOpen ? 'Hide macros' : 'Macros'}</span><i aria-hidden="true">▾</i>`;
+    b.innerHTML = `<span>${macrosOpen ? 'Hide macros' : 'Macros'}</span><i aria-hidden="true">${EBIcons.chevronDown}</i>`;
     tr.classList.toggle('macros-open', macrosOpen);
   }
   document.addEventListener('click', e => { if (e.target.closest('#macrosToggle')) { macrosOpen = !macrosOpen; trackerFold(); } });
@@ -2284,7 +2284,7 @@
       ${homeWeekOpen ? `${lose ? `<div class="app-week-lines">
         <div><span>1 kg in</span><b>${kgVal}</b></div>${note}
       </div>` : ''}${weekReviewHTML(d)}` : ''}
-      <button type="button" class="app-week-more" data-home-week aria-expanded="${homeWeekOpen}">${homeWeekOpen ? 'Show less' : 'Show more'} <i aria-hidden="true">▾</i></button>
+      <button type="button" class="app-week-more" data-home-week aria-expanded="${homeWeekOpen}">${homeWeekOpen ? 'Show less' : 'Show more'}<i aria-hidden="true">${EBIcons.chevronDown}</i></button>
     </div></section>`;
   }
   // Week bars: one tap shows that day's number, a second tap (or another day) hides it.
