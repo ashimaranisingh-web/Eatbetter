@@ -7,7 +7,7 @@ const SCALE = new Set([0, 4, 8, 12, 16, 24, 32, 40]);
 const SKIP_DIRS = new Set(['node_modules', 'www', 'ios', '.git', '.claude', 'audit', 'scripts', 'vendor', 'appstore-screenshots', 'screenshots', 'supabase']);
 // Not app screens: the public privacy and support pages, and the tester page. Listed in the report as skipped.
 export const NOT_APP = ['privacy.html', 'support.html', 'testing/menufi-testing.html'];
-const SKIP_FILES = new Set(['design/tokens.css', 'feedback.html', 'menufi-home.html', ...NOT_APP]);
+const SKIP_FILES = new Set(['design/tokens.css', 'feedback.html', 'menufi-home.html', 'menufi-standalone.html', ...NOT_APP]);   // menufi-standalone.html: a generated copy (scripts/build-standalone.py)
 
 function files(root, dir = root, out = []) {
   for (const f of readdirSync(dir)) {

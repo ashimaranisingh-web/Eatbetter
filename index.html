@@ -683,13 +683,7 @@
 
 <div id="weeklyTrackerSection"></div>
 <div class="tracker" id="tracker">
-  <div class="tracker-head">
-    <span class="tracker-label" id="trackerDayLabel">Monday's progress</span>
-    <span style="display:flex;align-items:flex-start;gap:var(--s-3)">
-      <span class="tracker-right"><span class="tracker-stat" id="planTargetLabel"></span><span class="tracker-stat"><small>Maintenance</small><b id="tdeeLabel">2,072</b></span></span>
-      <button class="reset-btn" id="resetBtn" data-danger>Clear day</button>
-    </span>
-  </div>
+  <button class="reset-btn" id="resetBtn" data-danger>Clear day</button><!-- app.js moves it to the bottom of Nutrition -->
 
   <div class="cal-equation" id="calEquation"></div>
   <p class="tracker-stat tracker-goal-row" id="planGapLabel"></p>   <!-- "Eat in a 250 cal deficit…": under the numbers -->
@@ -2295,7 +2289,7 @@ function renderTracker() {
   const C = calorieDay(currentDay), consumed = C.consumed;
   const fmt = (v) => Math.round(v).toLocaleString();
 
-  document.getElementById('trackerDayLabel').textContent = DAY_NAMES[currentDay] + "'s progress";
+  const dayLbl = document.getElementById('trackerDayLabel'); if (dayLbl) dayLbl.textContent = DAY_NAMES[currentDay] + "'s progress";
 
   // The day as one sum, the way it was: Target − Eaten + Burned = Left. Burned opens Fitness.
   const eq = document.getElementById('calEquation');

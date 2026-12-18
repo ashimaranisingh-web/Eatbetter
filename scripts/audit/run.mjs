@@ -60,7 +60,7 @@ function codeShape() {
   const walk = dir => { for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) { if (!/^(node_modules|www|ios|\.git|\.claude|audit|scripts|vendor)$/.test(f)) walk(p); continue; }
-    if (!/\.(js|html)$/.test(f)) continue;
+    if (!/\.(js|html)$/.test(f) || f === 'menufi-standalone.html') continue;   // a generated copy, not app code
     const s = readFileSync(p, 'utf8');
     for (const m of s.matchAll(/(?:getItem|setItem|removeItem)\(\s*['"`]([A-Za-z][\w.-]*)(\$\{)?/g)) keys.add(m[1] + (m[2] ? '…' : ''));
     // Keys saved through helper functions: any quoted name with the app's own prefixes.
