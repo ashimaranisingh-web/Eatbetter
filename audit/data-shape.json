@@ -1,0 +1,112 @@
+{
+  "keysInCode": [
+    "dayMode_",
+    "eb_challenges",
+    "eb_consent",
+    "eb_cycle_daily",
+    "eb_energy",
+    "eb_explore",
+    "eb_explore_bar_off",
+    "eb_files",
+    "eb_food_fav",
+    "eb_food_recent",
+    "eb_food_scanned",
+    "eb_grocery",
+    "eb_guideMeals",
+    "eb_health",
+    "eb_hidden_slots",
+    "eb_label_queue",
+    "eb_lastDayMode",
+    "eb_launch_seen",
+    "eb_moodfaces",
+    "eb_plan",
+    "eb_prebrekkie",
+    "eb_profile",
+    "eb_restore_reload",
+    "eb_review_at",
+    "eb_symptoms",
+    "eb_sync",
+    "eb_test_build",
+    "eb_theme",
+    "eb_time",
+    "eb_week_seen",
+    "eb_wrapped_days",
+    "lastBuild_",
+    "mealPlan_activities_",
+    "mealPlan_checked_",
+    "mealPlan_customIngredients",
+    "mealPlan_custom_",
+    "mealPlan_cycleStart",
+    "mealPlan_fitness",
+    "mealPlan_fitnessGoals",
+    "mealPlan_overrides_",
+    "mealPlan_pms",
+    "mealPlan_pmsOverride",
+    "mealPlan_pmsSurvival",
+    "mealPlan_skipped_",
+    "mealPlan_weight",
+    "mealPlan_wrapped",
+    "slotEaten_",
+    "slots_",
+    "wakeup_checked_",
+    "wakeup_items_",
+    "weekExpanded"
+  ],
+  "supabaseTables": [
+    "food_products",
+    "user_data"
+  ],
+  "localStorageKeysSeen": [
+    "dayMode_YYYY-MM-DD",
+    "eb_consent",
+    "eb_hidden_slots",
+    "eb_lastDayMode",
+    "eb_plan",
+    "eb_profile",
+    "eb_sync",
+    "mealPlan_activities_YYYY-MM-DD",
+    "mealPlan_cycleStart",
+    "mealPlan_fitness",
+    "mealPlan_weight",
+    "slotEaten_YYYY-MM-DD_dinner",
+    "slotEaten_YYYY-MM-DD_snack",
+    "slots_YYYY-MM-DD"
+  ],
+  "widgetData": {
+    "cal": {
+      "burned": "number",
+      "eaten": "number",
+      "left": "number",
+      "target": "number"
+    },
+    "challenge": "null",
+    "days": [
+      {
+        "color": "string",
+        "d": "string",
+        "day": "number",
+        "deep": "string",
+        "label": "string",
+        "periodIn": "number"
+      }
+    ],
+    "meals": [
+      {
+        "detail": "string",
+        "end": "number",
+        "logged": "boolean",
+        "name": "string",
+        "slot": "string",
+        "start": "number",
+        "time": "string"
+      }
+    ],
+    "mealsDate": "string",
+    "name": "string",
+    "workout": {
+      "detail": "string",
+      "done": "boolean",
+      "name": "string"
+    }
+  }
+}

@@ -9,3 +9,6 @@
 - Spacing comes from the parent's gap or the box's own padding; components never have outer margins. Use only spacing tokens (DESIGN_SYSTEM.md §12).
 - No `!important` and no `:not(#_x)` hacks. Rules live in cascade layers (DESIGN_SYSTEM.md §11).
 - If something isn't covered by the design system, ask. Don't invent a value.
+
+## Audit
+- Before finishing any UI change, run `npm run audit`, look at the screenshots of every screen you touched, and fix any new finding. A task isn't done while the audit shows new problems. See `scripts/audit/README.md`.
