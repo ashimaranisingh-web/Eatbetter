@@ -261,22 +261,19 @@
 :where(.app-home-body, .app-cycle-body) { animation: ebSysFade var(--fade) ease; }
 
 
-/* ── Splash (onboarding welcome + launch): plain black, the clover in a ring of 28 phase dots ── */
+/* ── Splash (onboarding welcome + launch): plain black, the glossy M, the line centred under it ── */
 :where(.ob.ob-splash, .launch-splash) { background: var(--c-page); }
 :where(.spl-mark) { position: absolute; left: 50%; top: var(--splash-mark-top); width: 0; height: 0; display: grid; place-items: center; }
-:where(.spl-mark .clv) { position: absolute; width: var(--splash-logo); height: var(--splash-logo); translate: -50% -50%; left: 0; top: 0; margin: 0; }
-:where(.spl-ring) { position: absolute; left: 0; top: 0; }
-:where(.spl-dot) { position: absolute; left: 0; top: 0; width: var(--ring-dot); height: var(--ring-dot); border-radius: var(--r-dot); background: var(--dot-c);
-  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(-1 * var(--ring-r)));
-  opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: calc(var(--i) * var(--dot-step)); }
+:where(.spl-mark .mk) { position: absolute; width: var(--splash-logo); height: var(--splash-logo); translate: -50% -50%; left: 0; top: 0; margin: 0; display: block; user-select: none; -webkit-user-drag: none; }
+:where(.mk-anim) { opacity: 0; scale: var(--mark-from); animation: mkIn var(--mark-in) var(--ease-out) forwards; }
+@keyframes mkIn { to { opacity: 1; scale: 1; } }
 @keyframes splDot { to { opacity: 1; } }
-:where(.spl-text) { position: absolute; left: var(--splash-side); right: var(--splash-side); bottom: calc(var(--splash-bottom) + var(--btn-h) + var(--tap-min) + var(--s-6) + var(--safe-bottom)); display: grid; gap: var(--s-2); text-align: left; }
+:where(.spl-text) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-logo) / 2 + var(--splash-gap)); display: grid; gap: var(--s-2); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
 :where(.spl-line) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
 :where(.spl-sub) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-3); }
-:where(.spl-sub b) { font-weight: var(--w-regular); color: var(--c-ink); }
 :where(.ob-splash .spl-foot) { position: absolute; left: var(--page-margin); right: var(--page-margin); width: auto; max-width: none; transform: none; margin: 0; bottom: calc(var(--splash-bottom) + var(--safe-bottom)); display: grid; gap: var(--s-2); padding: 0; background: none; }
 :where(.spl-signin) { justify-self: center; }
-@media (prefers-reduced-motion: reduce) { :where(.spl-dot) { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { :where(.mk-anim, .spl-text) { animation: none; opacity: 1; scale: 1; } }
 
 /* Plan / Log / Guide: a quiet line at the bottom of Nutrition */
 :where(#pageFood > #dayModeBox) { padding-top: var(--s-4); border-top: var(--line) solid var(--c-line); }
@@ -594,9 +591,6 @@
   :where(.row-leaving, .row-flip.row-in, .row-flip.row-in-left) { translate: none; }
 }
 
-/* The clover mark (clover.js): flat, white. Heart leaf --c-brand, the other three --c-brand-leaf. */
-:where(.clv path) { fill: var(--c-brand-leaf); stroke: none; }
-:where(.clv .clv-top path) { fill: var(--c-brand); }
 
 /* ── end of l9_system: add new rules above this line ── */
 }

@@ -6,7 +6,7 @@ root = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2])
 html = (root / 'index.html').read_text()
 def safe_js(s): return s.replace('</script', '<\\/script').replace('<!--', '<\\!--')
 def data_uri(p, mime): return f"data:{mime};base64," + base64.b64encode((root / p).read_bytes()).decode()
-imgs = {'clover.jpg': data_uri('clover.jpg', 'image/jpeg'), 'img/coach-bust.png': data_uri('img/coach-bust.png', 'image/png')}
+imgs = {'design/brand/m-glossy.png': data_uri('design/brand/m-glossy.png', 'image/png'), 'img/coach-bust.png': data_uri('img/coach-bust.png', 'image/png')}
 def fix_assets(s):
     for k, v in imgs.items(): s = s.replace(f'"{k}"', f'"{v}"').replace(f"'{k}'", f"'{v}'").replace(f'({k})', f'({v})')
     return s
