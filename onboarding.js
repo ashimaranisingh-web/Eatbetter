@@ -799,30 +799,16 @@
     return `<button type="button" class="eb-icon-btn" data-ob="theme" aria-label="Switch to ${light ? 'dark' : 'light'} mode">${light ? ICONS.moon : ICONS.sun}</button>`;
   }
 
-  // Menufi mark: three drops meeting in the middle — Me, Nu, Fi.
-  // The clover story, from the real leaf photo (clover.js): three green leaves grow as a normal
-  // clover, the side leaves swing apart to make room, then the pink "lucky" leaf grows into the gap.
-  const LOGO = window.EBClover ? EBClover.svg({ animate: true, size: 128 }) : '';
-
-  // Splash → welcome: the mark springs in and turns (2s), the name rises,
-  // then the tagline (1s later), then the buttons.
-  // The clover inside a ring of 28 dots: one per day of a cycle, coloured by phase,
-  // day 1 at the top, running clockwise (5 period, 7 follicular, 3 ovulation, 13 PMS).
-  function ringHTML() {
-    const runs = [['period', 5], ['follicular', 7], ['ovulation', 3], ['pms', 13]];
-    const days = runs.flatMap(([ph, n]) => Array(n).fill(ph));
-    return `<span class="spl-ring" aria-hidden="true">${days.map((ph, i) =>
-      `<i class="spl-dot" style="--i:${i};--a:${(i / 28) * 360}deg;--dot-c:var(--ph-${ph})"></i>`).join('')}</span>`;
-  }
-  window.EBSplashRing = ringHTML;
+  // Splash → welcome: just the glossy M (mark.js) settling in on black, the line and
+  // subline centred under it, then the buttons at the bottom.
+  const MARK = () => window.EBMark ? EBMark.html({ animate: true, size: 112 }) : '';
   function renderWelcome() {
     el.classList.add('ob-splash');
-    const logo = window.EBClover ? EBClover.svg({ animate: true, size: 96 }) : '';
     el.innerHTML = `
-      <div class="spl-mark">${ringHTML()}${logo}</div>
+      <div class="spl-mark">${MARK()}</div>
       <div class="spl-text">
         <h1 class="spl-line" id="obTitle"><span class="eb-sr">Menufi. </span>Eat and move with your cycle.</h1>
-        <p class="spl-sub"><b>Me</b>nstruation · <b>Nu</b>trition · <b>Fi</b>tness</p>
+        <p class="spl-sub">Menstruation, nutrition and fitness</p>
       </div>
       <div class="ob-foot spl-foot">
         <button type="button" class="eb-btn primary" data-ob="start">Get started</button>
@@ -1302,12 +1288,12 @@
   // ── Public ──
   window.EBOnboarding = { open, STEPS, titleOf, bindStep, openCalendar, DIETS, CUISINES, isDone: () => !!EB.getProfile().completedAt };
 
-  // Launch: onboarding has its own clover splash; everyone else sees the clover grow once per launch.
+  // Launch: onboarding has its own splash; everyone else sees the M once per launch.
   function launchSplash() {
     try { if (sessionStorage.getItem('eb_launch_seen')) return; sessionStorage.setItem('eb_launch_seen', '1'); } catch {}
     const s = document.createElement('div');
     s.className = 'launch-splash'; s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = `<div class="spl-mark">${ringHTML()}${window.EBClover ? EBClover.svg({ animate: true, size: 96 }) : ''}</div>`;
+    s.innerHTML = `<div class="spl-mark">${MARK()}</div>`;
     document.body.appendChild(s);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const done = () => { if (!s.isConnected) return; s.classList.add('out'); setTimeout(() => s.remove(), 400); };

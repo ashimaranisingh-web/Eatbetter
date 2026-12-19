@@ -16,8 +16,7 @@
   --c-ink-2:       #A1A1AA; /* secondary text: always plain grey */
   --c-ink-3:       #8E8E93; /* small labels, inactive tab icons */
   --c-advice:      #D4D4D8; /* advice sentences on cards */
-  --c-brand:       #FFFFFF; /* the clover's heart leaf (one token, white for now) */
-  --c-brand-leaf:  rgba(255,255,255,0.85); /* the clover's other three leaves */
+  --c-brand:       #FFFFFF; /* the brand white: the M is white glass on black */
   --c-check:       rgba(255,255,255,0.28); /* empty checkbox outline */
   --c-check-on:    rgba(255,255,255,0.40); /* done checkbox outline */
   --c-check-fill:  rgba(255,255,255,0.12); /* done checkbox fill (never solid white) */
@@ -66,11 +65,13 @@
   --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%;
   --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --icon-inline: 16px; --dot-strip: 6px; --wk-bar-w: 6px; --wk-bar-h: 64px; --menu-w: 260px; --check: 20px; --tick-w: 7px; --tick-h: 12px; --tick-line: 2px; --avatar: 44px; --icon: 24px;
   --line: 1px; --check-line: 1.5px;
-  --ring-r: 130px; --ring-dot: 8px; --splash-mark-top: 330px; --splash-logo: 96px; --splash-side: 24px; --splash-bottom: 40px; --dot-step: 40ms;
+  --splash-mark-top: 330px; --splash-logo: 112px; --splash-gap: calc(var(--s-7) * 2); --splash-side: 24px; --splash-bottom: 40px;
   --glow-top: -180px; --glow-height: 520px;
 
   /* Motion */
   --eb-ease: cubic-bezier(.2,.8,.2,1); --fade: 200ms; --tick: 150ms;
+  /* Splash: the M settles in (scale from --mark-from), then the words fade in under it. */
+  --mark-in: 700ms; --mark-from: 0.86; --splash-text-delay: 500ms;
   /* Tick sequence (a ticked row leaving a list): tick 150 → pause to 600 → leave 250 → close the gap 250. Ease out, no bounce. */
   --ease-out: cubic-bezier(.22,1,.36,1); --row-leave: 250ms; --row-enter: 250ms; --row-shift: 40px; --row-rise: 12px;
   --phone-w: 430px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
