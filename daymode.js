@@ -337,9 +337,22 @@
       tools = document.createElement('div'); tools.id = 'dayModeTools'; tools.className = 'app-tools app-food-rows';
       const chev = `<span class="cyc-chev">${EBIcons.chevron}</span>`;
       tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Craving something?</b><small>Swaps that suit this phase</small></span>${chev}</button>
-        <div class="app-food-row"><button type="button" class="app-food-row-main" data-tools-search><span><b>Ate something else?</b><small>Search any food</small></span></button>
-          <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode">${EBIcons.scan}</button></div>`;
+`;
     }
+    // Search sits at the top of the page, above the day's numbers, in every mode.
+    let top = $('dayModeTop');
+    if (!top) {
+      top = document.createElement('div'); top.id = 'dayModeTop'; top.className = 'app-top-search';
+      top.innerHTML = `<div class="app-search-bar"><button type="button" class="app-search-main" data-tools-search><span class="app-top-search-ico" aria-hidden="true">${EBIcons.search}</span><span>Search food to log</span></button>
+          <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode">${EBIcons.scan}</button></div>
+        <button type="button" class="app-pms-toggle" data-pms-toggle role="switch" aria-checked="false"><span>PMS</span><span class="pf-switch" aria-hidden="true"></span></button>`;
+      top.querySelector('[data-pms-toggle]').addEventListener('click', () => { if (typeof choosePMS === 'function') choosePMS(!isPMSMode()); paint(); });
+    }
+    // PMS switch: previews the PMS plan for the date on screen (choosePMS); hidden if she doesn't track her cycle.
+    const pt = top.querySelector('[data-pms-toggle]'), pmsOn = typeof isPMSMode === 'function' && isPMSMode();
+    pt.setAttribute('aria-checked', pmsOn); pt.querySelector('.pf-switch').classList.toggle('on', pmsOn);
+    pt.hidden = !!(window.EB && EB.getProfile && (EB.getProfile().cycle || {}).tracks === false);
+    if (tracker && tracker.nextElementSibling !== top) tracker.after(top);   // search row sits under the calories card
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.
     // Every mode searches on its own full-screen page (Log included); the day page keeps just a bar and the meal cards.
@@ -347,7 +360,7 @@
     page.classList.toggle('tools-open', !!open);
     document.body.classList.toggle('fl-page-open', !!open);
     // Order: numbers → Guide list / plan setup → meals (Eat next first) → the two rows → search page (when open)
-    if (tracker && tracker.nextElementSibling !== body) tracker.after(body);
+    if (tracker && top.nextElementSibling !== body) top.after(body);
     // The finder itself waits, hidden, until the link opens it on its own page.
     if (crave && !crave.classList.contains('in-page') && crave.parentElement !== page) page.appendChild(crave);
     const ci = $('cravingInput');
@@ -360,8 +373,10 @@
     if (foot.nextElementSibling !== tools) foot.after(tools);
     if (tools.nextElementSibling !== search) tools.after(search);
     const p = profile();
-    foot.innerHTML = mode === 'plan' && p && String(p.food && p.food.usual || '').trim()
-      ? `<button type="button" class="app-tools-crave app-mp-text" data-foods-open>Want different meals? <b>Change your plan’s foods</b></button>` : '';
+    // "Change Plan" sits in the bottom buttons (app.js), on Plan days that have a plan.
+    foot.innerHTML = '';
+    const cp = document.querySelector('#dayCtas [data-foods-open]');
+    if (cp) cp.hidden = !(mode === 'plan' && p && String(p.food && p.food.usual || '').trim());
     // Log mode's body has its own full search (with the logged list).
     search.classList.toggle('fl-page', !!open);
     if (open) search.setAttribute('role', 'dialog'); else search.removeAttribute('role');
@@ -378,8 +393,9 @@
     paint();
   }
 
-  function setMode(v) {
-    const d = ds(); if (hasFood(d) || !MODES.some(x => x.v === v)) return;
+  // force: she confirmed a mid-day switch in the picker, so food already logged doesn't block it.
+  function setMode(v, force) {
+    const d = ds(); if ((!force && hasFood(d)) || !MODES.some(x => x.v === v)) return;
     put('dayMode_' + d, v); put('eb_lastDayMode', v);
     window.EBAnalytics && EBAnalytics.track('day_mode_set', { mode: v });
     refresh();
@@ -400,7 +416,7 @@
     const t = e.target;
     if (t.closest('[data-dm-toggle]')) { menuOpen = !menuOpen; return paintPicker(menuOpen && e.detail === 0 ? 'menu' : null); }   // keyboard opens (detail 0) move focus into the menu; taps don't, so no focus ring appears
     const pick = t.closest('[data-dm-pick]');
-    if (pick) { if (pick.disabled) return; menuOpen = false; const same = pick.dataset.dmPick === modeFor(ds()); if (same) return paintPicker('btn'); const v = pick.dataset.dmPick; return confirmSwitch(v).then(yes => { if (!yes) return paintPicker(); guideToLog(ds()); setMode(v); }); }
+    if (pick) { if (pick.disabled) return; menuOpen = false; const same = pick.dataset.dmPick === modeFor(ds()); if (same) return paintPicker('btn'); const v = pick.dataset.dmPick; return confirmSwitch(v).then(yes => { if (!yes) return paintPicker(); guideToLog(ds()); setMode(v, true); }); }
     if (menuOpen && (t.closest('[data-dm-close]') || t.classList.contains('app-dm-ov') || !t.closest('.app-dm, .app-dm-ov'))) { menuOpen = false; return paintPicker('btn'); }
     const m = t.closest('[data-daymode]');
     if (m && !m.disabled) {

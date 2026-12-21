@@ -876,11 +876,11 @@
     if (!st.slot) st.slot = defaultSlot();
     compact = !!(opts && opts.compact);
     const bar = `<label class="fl-search">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="app-top-search-ico" aria-hidden="true">${EBIcons.search}</span>
         <input id="flSearch" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
           placeholder="Search food, e.g. 2 roti" value="${esc(st.raw)}" aria-label="Search food">
         <button type="button" class="fl-clear" data-fl-clear aria-label="Clear search">×</button>
-        <button type="button" class="fl-scan" data-fl-scan aria-label="Scan a barcode">${BARCODE}</button>
+        <button type="button" class="fl-scan" data-fl-scan aria-label="Scan a barcode">${EBIcons.scan}</button>
       </label>`;
     // Closable (Plan days): an × beside the bar folds search back into its row.
     const close = opts && opts.closable ? `<button type="button" class="fl-close-search" data-tools-close aria-label="Close search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : '';

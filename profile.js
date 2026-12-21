@@ -124,16 +124,17 @@
           const on = EBDayMode.currentMode() === m.v;
           return `<button type="button" class="pf-track-opt${on ? ' on' : ''}" data-track-mode="${m.v}" role="radio" aria-checked="${on}">
             <span><b>${m.t}</b><small>${m.line}</small></span><i class="eb-radio" aria-hidden="true"></i></button>`;
-        }).join('')}</div></section>` : ''}
+        }).join('')}</div>
+        ${EBDayMode.currentMode() === 'plan' ? `<div class="eb-list"><button type="button" class="eb-list-row" data-pf="mealPlan"><span class="eb-row-text"><span class="eb-list-label">Change plan</span>
+          <span class="eb-list-value">The meals in your plan</span></span>${ICONS.chevron}</button></div>` : ''}</section>` : ''}
 
         ${window.EBHealth && EBHealth.native ? `
         <section class="eb-group"><p class="eb-group-label">Apple Health</p>
         <div class="eb-list">
           ${EBHealth.isConnected()
-            ? `<button type="button" class="eb-list-row" data-pf="healthSync"><span class="eb-row-text"><span class="eb-list-label">Sync now</span>
-                 <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span></button>
-               <button type="button" class="eb-list-row" data-pf="healthOff"><span class="eb-list-label">Stop syncing</span></button>`
-            : `<button type="button" class="eb-list-row" data-pf="healthOn"><span class="eb-row-text"><span class="eb-list-label">Connect Apple Health</span>
+            ? `<div class="eb-list-row"><span class="eb-row-text"><span class="eb-list-label">Your data is syncing</span>
+                 <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span><button type="button" class="app-link-btn" data-pf="healthOff">Stop</button></div>`
+            : `<button type="button" class="eb-list-row" data-pf="healthOn"><span class="eb-row-text"><span class="eb-list-label">Sync your data</span>
                  <span class="eb-list-value">Weight, periods and workouts in · meals out</span></span>${ICONS.chevron}</button>`}
         </div></section>` : ''}
 
@@ -258,6 +259,7 @@
         .catch(() => EB.toast('Couldn’t delete the account. Check your connection and try again.')));
     }
     if (a.dataset.pf === 'healthOn') connectHealth();
+    if (a.dataset.pf === 'mealPlan') { close(); return window.EBDayMode && EBDayMode.openMealPlan(); }
     if (a.dataset.pf === 'healthSync') EBHealth.syncIn().then(() => EBHealth.syncOut()).then(() => { EB.toast('Synced with Apple Health'); render(); });
     if (a.dataset.pf === 'healthOff') { EBHealth.disconnect(); render(); }
     if (a.dataset.pf === 'redo') { close(); EBOnboarding.open(); }
@@ -345,7 +347,8 @@
   // ── Header buttons (assistant + avatar) ──
   function renderHeaderAvatar() {
     const btn = document.getElementById('ebAvatarBtn');
-    if (btn) btn.innerHTML = avatarHTML(EB.getProfile(), 36);
+    // Home's avatar: her photo, or the person icon (no initials).
+    if (btn) { const p = EB.getProfile(); btn.innerHTML = p.photo ? avatarHTML(p, 36) : ICONS.person; }
   }
   function mountHeader() {
     const header = document.querySelector('.container > header');
@@ -362,9 +365,9 @@
       <button type="button" class="eb-avatar-btn" id="ebAvatarBtn" aria-label="Profile"></button>`;
     header.appendChild(actions);
     renderHeaderAvatar();
-    // The avatar lives at the top right of Home (the old header stays hidden).
-    const tools = document.querySelector('#pageHome .app-head-tools');
-    if (tools) tools.appendChild(document.getElementById('ebAvatarBtn'));
+    // The avatar lives at the top left of Home, before "Hey Ash" (the old header stays hidden).
+    const me = document.querySelector('#pageHome .app-head-me');
+    if (me) me.prepend(document.getElementById('ebAvatarBtn'));
     document.getElementById('ebAvatarBtn').addEventListener('click', open);
     document.getElementById('ebAssistantBtn').addEventListener('click', () => window.EBAssistant && EBAssistant.open());
   }

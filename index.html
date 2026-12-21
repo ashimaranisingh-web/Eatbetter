@@ -628,7 +628,7 @@
   @layer l0_0_1_0 { :where(.week-card) { background: var(--c-card); border: 0.5px solid var(--c-line-strong); border-radius: var(--r-inner); padding: var(--s-4) var(--s-4); margin-bottom: var(--s-4); } }
   @layer l0_0_1_0 { :where(.week-card-row) { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-1) 0 var(--s-3); } }
   @layer l0_0_1_0 { :where(.week-bar) { height: 6px; background: var(--c-raised); border-radius: var(--r-small); overflow: hidden; margin-bottom: var(--s-3); } }
-  @layer l0_0_1_0 { :where(.week-bar-fill) { height: 100%; background: var(--c-ink); border-radius: var(--r-small); transition: width 0.25s ease; } }
+  @layer l0_0_1_0 { :where(.week-bar-fill) { height: 100%; background: var(--ph-now-bright); border-radius: var(--r-small); transition: width 0.25s ease; } }
   @layer l0_0_2_0 { :where(.week-bar-fill.over) { background: var(--c-ink); } }
   @layer l0_0_1_0 { :where(.week-rows) { display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-3); border-top: 0.5px solid var(--c-line); } }
   @layer l0_0_1_0 { :where(.week-row) { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); font-size: var(--t-small); } }
@@ -685,7 +685,6 @@
 <div class="tracker" id="tracker">
 
   <div class="cal-equation" id="calEquation"></div>
-  <p class="tracker-stat tracker-goal-row" id="planGapLabel"></p>   <!-- "Eat in a 250 cal deficit…": under the numbers -->
 
   <div class="tracker-grid" id="trackerGrid"></div>
 </div>
@@ -2294,17 +2293,15 @@ function renderTracker() {
   const eq = document.getElementById('calEquation');
   eq.dataset.left = fmt(Math.abs(C.left)); eq.dataset.over = C.over ? '1' : '';
   const chev = window.EBIcons ? EBIcons.chevron : '';
-  // Number card: what's left today, then a hairline and three facts. Burned opens Fitness; ⋯ holds "Clear day".
+  // The day as one sum: Target − Eaten + Burned = Left. Burned opens Fitness; ⋯ ("Clear day") sits in the row under it (app.js).
   eq.innerHTML = `
-    <div class="cal-top">
-      <div class="app-numblock"><p class="app-num-label">${C.over ? 'Over' : 'Left'}${selectedDateStr() === dateToStr(new Date()) ? ' today' : ''}</p><p class="app-num"><b>${fmt(Math.abs(C.left))}</b><span class="app-unit">cal</span></p></div>
-      <button type="button" class="eb-icon-btn cal-more" data-day-more aria-haspopup="dialog" aria-label="More for this day">${window.EBIcons ? EBIcons.more : '⋯'}</button>
-    </div>
-    <div class="app-stats3 cal-facts">
-      <div class="cal-term"><span>Target</span><b>${fmt(C.target)}</b></div>
-      <div class="cal-term"><span>Eaten</span><b>${fmt(C.eaten)}</b></div>
-      <button type="button" class="cal-term cal-burned" aria-label="Burned ${fmt(C.burned)} cal, open Fitness"><span>Burned${chev}</span><b class="burned">${fmt(C.burned)}</b></button>
-    </div>
+    <div class="cal-term"><b>${fmt(C.target)}</b><span>Target</span></div>
+    <i class="cal-op" aria-hidden="true">−</i>
+    <div class="cal-term"><b>${fmt(C.eaten)}</b><span>Eaten</span></div>
+    <i class="cal-op" aria-hidden="true">+</i>
+    <button type="button" class="cal-term cal-burned" aria-label="Burned ${fmt(C.burned)} cal, open Fitness"><b class="burned">${fmt(C.burned)}</b><span>Burned${chev}</span></button>
+    <i class="cal-op" aria-hidden="true">=</i>
+    <div class="cal-term cal-left"><b>${fmt(Math.abs(C.left))}</b><span>${C.over ? 'Over' : 'Left'}</span></div>
   `;
 
 
@@ -2317,15 +2314,15 @@ function renderTracker() {
     { key:'fib', label:'Fiber',   cls:'fib', value:consumed.fib, target:T.fib }
   ];
 
+  // Macro rings: the ring fills toward the target; past it, a second grey lap shows how far over.
   document.getElementById('trackerGrid').innerHTML = macros.map(m => {
-    const pct = Math.min(100, Math.round((m.value / m.target) * 100));
-    const over = m.value > m.target;
-    const overBy = over ? r2(m.value - m.target) : 0;
-    return `<div class="metric">
-      <p class="metric-label">${m.label}</p>
-      <div class="metric-val">${r2(m.value)}g<span class="target"> / ${m.target}g</span></div>
-      <div class="bar"><div class="bar-fill ${m.cls}${over ? ' over' : ''}" style="width:${over ? 100 : pct}%"></div></div>
-      ${over ? `<div class="over-note">+${overBy}g over</div>` : ''}
+    const pct = m.target ? (m.value / m.target) * 100 : 0;
+    const over = m.value > m.target, overBy = over ? r2(m.value - m.target) : 0;
+    const arc = (cls, p) => p > 0 ? `<circle class="${cls}" cx="28" cy="28" r="26" pathLength="100" stroke-dasharray="${Math.min(100, p).toFixed(1)} 100"/>` : '';
+    return `<div class="macro-ring${over ? ' over' : ''}" role="img" aria-label="${m.label} ${r2(m.value)} of ${m.target} grams${over ? `, ${overBy} over` : ''}">
+      <div class="macro-ring-dial"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring-track" cx="28" cy="28" r="26"/>${arc('ring-fill', pct)}${arc('ring-over', pct - 100)}</svg><b>${r2(m.value)}g</b></div>
+      <span>${m.label}</span>
+      <small>${over ? `+${overBy}g over` : `of ${m.target}g`}</small>
     </div>`;
   }).join('');
 }
@@ -3014,6 +3011,8 @@ function renderInsight(cycleStart, todayStrArg) {
 // Says why the mode is what it is, so the toggle never feels like a chore.
 function updateModeNote() {
   const el = document.getElementById('modeNote'); if (!el) return;
+  // No phase line under the calendar. The line stays only as the "Add your period date" prompt.
+  el.hidden = !!getCycleStart(); if (el.hidden) { el.innerHTML = ''; return; }
   const ds = viewedPlanDate(), pmsDay = isPMSDay(ds), previewing = !!(pmsPreview && pmsPreview.ds === ds);
   const next = !pmsDay && typeof firstPMSDay === 'function' ? firstPMSDay(ds) : null;
   const nice = d => new Date(d + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -3026,7 +3025,7 @@ function updateModeNote() {
     : previewing ? 'Preview of your usual plan. Today follows the PMS plan.'
     : pmsDay ? WHY.luteal : (WHY[ph] || 'Your usual plan.');
   const pms = isPMSMode();
-  const link = previewing ? 'Back to today’s plan' : '';   // "Show PMS plan" (Nutrition day card) replaced the preview link
+  const link = '';   // no "Back to today’s plan" link: the PMS switch beside the search bar turns the preview off
   const addDate = !getCycleStart() ? ' <button type="button" class="app-link-btn app-add-date" data-add-period aria-haspopup="dialog">Add date</button>' : '';
   el.innerHTML = `<span>${line}${addDate}</span>${link ? ` <button type="button" class="eb-link mode-preview" onclick="choosePMS(${!pms})">${link}</button>` : ''}`;
 }
@@ -4819,6 +4818,8 @@ function syncModeUI() {
   if (pmsPreview && pmsPreview.ds !== viewedPlanDate()) pmsPreview = null;   // leaving the date ends the preview
   const pms = isPMSMode();
   document.body.classList.toggle('pms-mode', pms);
+  // Previewing the PMS plan: the meals are to look at, not to tick, so their checkboxes hide.
+  document.body.classList.toggle('pms-preview', !!(pmsPreview && pmsPreview.on && pmsPreview.ds === viewedPlanDate()));
   document.getElementById('btnNormal')?.classList.toggle('active', !pms);
   document.getElementById('btnPMS')?.classList.toggle('active', pms);
   const sub = document.getElementById('modeSubtitle'); if (sub) sub.textContent = modeSubtitle(pms);
