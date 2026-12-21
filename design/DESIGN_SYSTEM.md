@@ -15,6 +15,8 @@ Secondary text is always plain grey. Never tint it with a phase colour.
 **Phase colours (signals only):** `--ph-period`, `--ph-follicular`, `--ph-ovulation`, `--ph-pms` (each with `-rgb` and a lighter `-core`). `design/cycle-theme.js` points `--ph-now` at today's phase (or the picked day's).
 Use them only for: the week-strip dots and the dot next to a phase name; the phase status pill outline (`--pill-line-alpha`) and fill (`--pill-fill-alpha`); the glowing bottom edge of a card; the glow at the top of the four main tabs (`--glow`). Never for body text, card fills, buttons, large areas or icons. A phase colour always sits next to the phase's name. One message, one colour.
 
+Full phase colour (--ph-*) only for signals under 8px: dots, status pill outline, glow. Anything bigger (bars, progress, rings, icons) uses --ph-now-bright (90% saturation). Never text, never card fills, never checkboxes.
+
 **Buttons:** exactly three styles, all rounded rectangles (never pills or circles):
 | Type | Look | Size |
 |---|---|---|
@@ -36,6 +38,18 @@ One font: the system font (`--font-text`). Weights: `--w-light` (big numbers onl
 | `--t-small` | 14px | Secondary lines, labels, chips, buttons |
 | `--t-tiny` | 12px | Labels above stat values |
 
+**Text roles.** Every piece of text is one of these, set with its `--type-*` token. Same role, same size, on every page.
+
+| Role | Token | Size | Where |
+|---|---|---|---|
+| Page heading | `--type-page` | 20, regular | "Hey Ash", "Menstruation", "Fitness" |
+| Section heading | `--type-section` | 16, medium | Outside a card: "Today", "Now", "Today's workout", "Kitchen" |
+| Card heading | `--type-card-title` | 16, medium | First line inside a card: "Period · Day 4", heads-up title, "Breakfast", "Groceries" |
+| Subheading | `--type-item` | 16, regular | List row titles: "25 min yoga", "Roasted chana + buttermilk" |
+| Body | `--type-body` | 16, regular | Paragraphs and advice |
+| Secondary | `--type-secondary` | 14, regular | Grey line under a title, buttons, chips |
+| Label | `--type-label` | 12, regular | Labels above values ("Target", "Burned") |
+
 No text above 20px unless it is a number. Importance comes from size, space and white vs grey, never weight. Sentence case everywhere.
 
 **Outlines are borders, never shadows:** a box that needs an outline gets `border: var(--line) solid var(--c-line)`. A selected state changes the border colour (to `--c-ink`), never its width, so nothing inside shifts. Round things (the chart dot) use a border too, so they stay round on every iOS version.
@@ -47,13 +61,13 @@ No text above 20px unless it is a number. Importance comes from size, space and 
 - Exception: the food detail sheet (star · food name · ×) centres the food's name, because it's the item, not a screen.
 
 ## 4. Shape and spacing
-**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, the avatar `--r-small`, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), switches (track `--r-pill`, knob `--r-dot`, the iOS standard), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines (Weekly goals: one panel, goals split by hairlines). Inside a card, a value is plain text in its row (Profile Name), a stepper is just its − and + buttons, and on a sheet a field's label sits above it with no panel around the pair. **Pick one** is always `.eb-radio` on the right of the row: round, `--check` size, selected = `--c-btn-primary` fill with a `--c-btn-primary-text` dot; the row itself doesn't fill. Borders, not shadows. Spacing rules are in §12.
+**Shapes.** Rounded rectangles for cards `--r-card`, a card inside a card `--r-inset` (outer corner minus the padding between them: 20 − 8 = 12), the selected day `--r-inner`, buttons `--r-btn`/`--r-btn-2`, segmented controls, and checkboxes and weekly-goal boxes (`--check` squares, `--r-check` corners). Fully round only for chips and status pills (`--r-pill`), the tab bar and its active tab (`--r-tabbar`, the one navigation exception), the tiny phase dots (`--r-dot`), the avatar (`--r-avatar`: her photo, or on Home the person icon), switches (track `--r-pill`, knob `--r-dot`, the iOS standard), Nutrition's macro rings (a chart, not a box), and radio buttons, which stay circles because that's the standard for "pick one" (checkboxes are squares: "tick any"). No other circles. **One box, never a box inside a box:** a list sits straight in its card, rows divided by hairlines (Weekly goals: one panel, goals split by hairlines). Inside a card, a value is plain text in its row (Profile Name), a stepper is just its − and + buttons, and on a sheet a field's label sits above it with no panel around the pair. **Pick one** is always `.eb-radio` on the right of the row: round, `--check` size, selected = `--c-btn-primary` fill with a `--c-btn-primary-text` dot; the row itself doesn't fill. Borders, not shadows. Spacing rules are in §12.
 
 ## 5. Components (design/system.css)
 - **Phase card:** dot + phase name, status pill on the right; advice sentence; one hairline; three facts (label `--t-tiny` `--c-ink-3` above value `--t-small` white, no column lines); glowing bottom edge (`.app-glow-edge`, `--edge-*`).
-- **List card:** title outside the card with a grey detail on the right; outer card (`--c-card`, `--s-2` padding) around an inset list (`--c-inset`, `--r-inset`); rows = bare icon, title with a grey line under it, checkbox; a "Full day ›" text link in the title row; progress text in the footer.
+- **List card:** title outside the card with a grey detail on the right; outer card (`--c-card`, `--s-2` padding) around an inset list (`--c-inset`, `--r-inset`); rows = bare icon, no tile; meal and workout icons are `--ph-now-bright`, meal icons at a 1px line (mealBreakfast, mealLunch, mealSnack, mealDinner, mealCoffee); the same meal icon sits left of the meal name in each Nutrition meal card, title with a grey line under it, checkbox; a thin progress bar (`--prog-h`, `--ph-now-bright` fill on a `--c-raised` track) beside "2 of 5 done today"; a "Full day ›" text link in the title row; progress text in the footer.
 - **Number card:** grey label 4 above the big number (`.app-numblock`), the big number (`--t-number`, light) with a unit chip; the daily bar chart (kept by decision: `--wk-bar-w` pills on a `--c-line` track, fully rounded; an empty day is just the track; today's letter white, the rest grey; no outline on days ahead); one hairline; three facts.
-- **Day card (Nutrition):** a Number card. "Left today" (or "Over today") and the big number, a ⋯ button on the right (its sheet holds "Clear day", which always asks to confirm); one hairline; Target, Eaten, Burned as three facts (Burned has a small chevron and opens Fitness). Under it, one hairline and a row: Macros on the left, "Show PMS plan ›" on the right.
+- **Day card (Nutrition):** a Number card. "Left today" (or "Over today") and the big number, a ⋯ button on the right (its sheet holds "Clear day", which always asks to confirm); one hairline; Target, Eaten, Burned as three facts (Burned has a small chevron and opens Fitness). Under it, one hairline and the Macros button; open, it shows four macro rings (Protein, Carbs, Fat, Fiber): `--ring-size` ring on a `--c-line` track, white fill toward the target, a second `--c-ink-3` lap when over; grams inside, name and "of 96g" (or "+12g over") under it. Above the meal cards, the section heading "Today's meals".
 - **Heads-up card:** dot in the next phase's colour + short title, grey text, glowing edge in that colour. No fill or coloured border.
 - **Week strip:** letters `--t-small` `--c-ink-3`, `--dot-strip` phase dot. Selected day is glass: `--c-glass` fill, `--c-glass-edge` inside border, slight blur, `--r-inner`.
 - **Tab bar:** floating, `--tabbar-h` tall, `--r-tabbar` corners, `--c-tabbar-bg` with blur and a `--c-line` border. Active tab: white, fully round, black icon and label. Inactive: icon only, `--c-ink-3`.
@@ -73,7 +87,7 @@ No text above 20px unless it is a number. Importance comes from size, space and 
 The four main tabs get `--glow` at the top, in today's phase colour (or the picked day's). It fades to black before the first card's middle. Sheets, forms, onboarding and Profile have no glow.
 
 ## 7. Icons
-`design/icons.js` (`EBIcons`): 24px grid, 1.5px stroke, round ends, a soft inner fill (`--c-icon-fill`). The tab bar uses `EBIcons.tab.*`, outline only. Icons are never placed inside a circle or box.
+`design/icons.js` (`EBIcons`): 24px grid, 1.25px stroke (meal icons: `--icon-stroke-meal`, also 1.25), round ends, line only: no fill inside any icon. The tab bar uses `EBIcons.tab.*`, the same outlines. Icons are never placed inside a circle or box.
 
 ## 8. Motion
 Selecting a day fades the content in over `--fade`; ticking fills over `--tick`. With Reduce Motion, changes are instant.

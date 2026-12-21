@@ -1,8 +1,8 @@
 // Menufi icon set (Phase 2): 24px grid, 1.5px stroke, round ends, a soft inner fill for depth.
 // Every screen takes its icons from here. EBIcons.tab.* are outline-only (tab bar).
-// Colours come from tokens: stroke = currentColor, inner fill = --c-icon-fill.
+// Line icons only: stroke = currentColor, no fill inside.
 (function () {
-  const svg = (body, fill) => `<svg class="eb-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fill ? body.replace(/data-f/g, 'style="fill:var(--c-icon-fill)"') : body.replace(/ data-f/g, '')}</svg>`;
+  const svg = (body, fill) => `<svg class="eb-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fill ? body.replace(/data-f/g, 'style="fill:var(--c-icon-fill)"') : body.replace(/ data-f/g, '')}</svg>`;
   const D = {
     // House with a little window
     home: '<path data-f d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/><path d="M15.5 6.8V4.5h2v3.9"/>',
@@ -19,6 +19,8 @@
     // Barcode in a frame
     scan: '<path d="M3.5 8V6a2.5 2.5 0 0 1 2.5-2.5h2M16 3.5h2A2.5 2.5 0 0 1 20.5 6v2M20.5 16v2a2.5 2.5 0 0 1-2.5 2.5h-2M8 20.5H6A2.5 2.5 0 0 1 3.5 18v-2"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    // Cross: remove a logged food
+    close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     more: '<path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.5"/>',
     info: '<circle data-f cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.6v.1"/>',
     chevron: '<path d="M9.5 6l6 6-6 6"/>',
@@ -33,9 +35,15 @@
     jar: '<rect x="8" y="3" width="8" height="3" rx="1"/><path data-f d="M7 6h10a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M6 11h12"/>',
     // Profile
     person: '<circle data-f cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5"/>',
+    // Meal types (Home plan rows): no data-f parts, so no inner fill. Drawn for a 1px stroke (design/system.css).
+    mealBreakfast: '<path d="M10.2 4.3c2.4-.2 4 1.2 5.3 2.5 2.5.3 4.5 2.3 4.5 4.9 0 2-1.2 3.4-2.3 4.3-.8 2.3-3 3.6-5.4 3.6-1.9 0-3.3-.7-4.4-1.7C5.6 17.4 3.9 15.6 4 13c0-1.9.9-3.1 1.9-4 .5-2.5 2-4.5 4.3-4.7z"/><circle cx="11.6" cy="11.8" r="2.5" fill="currentColor"/>',
+    mealCoffee: '<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3"/><path d="M12 3.5c-.8 1 .8 2 0 3"/>',
+    mealLunch: '<circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="2.9"/><path d="M2.8 5v4.2a1.1 1.1 0 0 0 2.2 0V5M3.9 9.4V19"/><ellipse cx="20.3" cy="7.4" rx="1.5" ry="2.4"/><path d="M20.3 9.8V19"/>',
+    mealSnack: '<path d="M12 7.6c-2.2-1.4-6.5-.9-6.5 4 0 4.6 3.3 8.7 6.5 7.2 3.2 1.5 6.5-2.6 6.5-7.2 0-4.9-4.3-5.4-6.5-4z"/><path d="M12 7.6c0-1.8.7-3.2 1.8-4"/><path d="M13.7 5.4c1.1-1.3 2.8-1.6 3.9-1.3-.4 1.5-1.9 2.4-3.4 2.2"/>',
+    mealDinner: '<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 20.5h6"/><path d="M14.5 12 19 4.5"/><path d="M7.5 4.5c-.8 1 .8 2 0 3"/><path d="M11 4.5c-.8 1 .8 2 0 3"/>',
   };
   const out = {}, tab = {};
-  for (const k in D) { out[k] = svg(D[k], true); tab[k] = svg(D[k], false); }
+  for (const k in D) { out[k] = svg(D[k], false); tab[k] = svg(D[k], false); }   // line icons only: no inner fill
   out.tab = tab;
   // The checkbox tick: one thin stroke, about 11px wide, centred in the 20px box.
   // pathLength=1 lets CSS draw it in with stroke-dashoffset 1 → 0 (design/system.css).

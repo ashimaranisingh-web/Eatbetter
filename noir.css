@@ -97,7 +97,7 @@
 
 /* ── Setup screens ── */
 @layer l1_3_2_2 { :where(html.noir body .ob-progress) { background: var(--c-raised); } }
-@layer l1_3_2_3 { :where(html.noir body .ob-progress > span) { background: var(--c-ink); } }
+@layer l1_3_2_3 { :where(html.noir body .ob-progress > span) { background: var(--ph-now-bright); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-row, .ob-picked, .ob-section, .ob-num, .ob-why, .ob-targets-big, .eb-stepper, .ob-voice, .eb-cal-grid)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
 @layer l1_3_3_3 { :where(html.noir body :is(.eb-row.on, .eb-row[aria-pressed="true"], .eb-row[aria-checked="true"], .eb-row:has(input:checked))) { box-shadow: 0 0 0 1.5px var(--c-ink); background: var(--c-glass); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-row-title)) { color: var(--c-ink); } }
@@ -128,7 +128,7 @@
 @layer l1_3_2_3 { :where(html.noir body .ch-days span) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_3_2_3 { :where(html.noir body .ch-days small) { color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .ch-bar) { background: var(--c-raised); } }
-@layer l1_3_2_3 { :where(html.noir body .ch-bar i) { background: var(--c-ink); } }
+@layer l1_3_2_3 { :where(html.noir body .ch-bar i) { background: var(--ph-now-bright); } }
 /* "Craving something?" between Coffee and Protein: same 16px rhythm as the cards */
 @layer l0_4_2_2 { :where(html.noir body #slotSection .app-crave-link) { min-height: 32px; text-align: left; } }
 @layer l1_4_2_2 { :where(html.noir body #slotSection .app-crave-link) { margin: var(--s-3) var(--s-4) 0; padding: 0; } }
@@ -1453,14 +1453,14 @@
 
 /* Bars (§3, Part B5): track, past days tinted at 55%, today white, over target = white cap */
 @layer l1_5_2_2 { :where(html.noir body :is(.wkm-bar, .wk-bar, .app-sum-bar, .app-budget-bar, .bar)) { background: var(--c-raised); } }
-@layer l0_5_3_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li :is(.wkm-ok, .wk-bar > i)) { opacity: .55; } }
-@layer l1_5_3_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li :is(.wkm-ok, .wk-bar > i)) { background: var(--c-ink-2); } }
+@layer l0_5_3_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li :is(.wkm-ok, .wk-bar > i)) { opacity: 1; } }
+@layer l1_5_3_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li :is(.wkm-ok, .wk-bar > i)) { background: var(--ph-now-bright); } }
 @layer l0_5_4_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li.today :is(.wkm-ok, .wk-bar > i)) { opacity: 1; } }
-@layer l1_5_4_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li.today :is(.wkm-ok, .wk-bar > i)) { background: var(--c-ink); } }
+@layer l1_5_4_4 { :where(html.noir body :is(.app-wkmini, .app-weekdays) li.today :is(.wkm-ok, .wk-bar > i)) { background: var(--ph-now-bright); } }
 @layer l0_5_4_4 { :where(html.noir body :is(.wkm-x, .app-weekdays li .wk-bar > i.over)) { opacity: 1; } }
 @layer l1_5_4_4 { :where(html.noir body :is(.wkm-x, .app-weekdays li .wk-bar > i.over)) { background: var(--c-ink); } }
 @layer l0_5_2_3 { :where(html.noir body :is(.app-sum-bar > i, .app-budget-bar > i, .bar-fill)) { opacity: 1; } }
-@layer l1_5_2_3 { :where(html.noir body :is(.app-sum-bar > i, .app-budget-bar > i, .bar-fill)) { background: var(--c-ink); } }
+@layer l1_5_2_3 { :where(html.noir body :is(.app-sum-bar > i, .app-budget-bar > i, .bar-fill)) { background: var(--c-ink); } :where(html.noir body .bar-fill:not(.over)) { background: var(--ph-now-bright); } }
 @layer l1_5_4_3 { :where(html.noir body .app-wkmini li.today .wkm-d) { color: var(--c-ink); } }
 
 /* §3 Dots: each day's own accent (set per dot by cycleAccentFor) */

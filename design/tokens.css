@@ -33,8 +33,14 @@
   --ph-follicular: #40C8FF; --ph-follicular-rgb: 64,200,255; --ph-follicular-core: 150,225,255;
   --ph-ovulation:  #B8FF3C; --ph-ovulation-rgb: 184,255,60;  --ph-ovulation-core: 214,255,120;
   --ph-pms:        #A77BFF; --ph-pms-rgb: 167,123,255;       --ph-pms-core: 200,175,255;
+  /* Brighter phase colours (90% saturation) for anything bigger than 8px: bars, progress, rings, icons. Never text, card fills or checkboxes. */
+  --ph-period-bright:     oklch(0.664 0.208 28);
+  --ph-follicular-bright: oklch(0.775 0.129 229);
+  --ph-ovulation-bright:  oklch(0.90 0.205 128);
+  --ph-pms-bright:        oklch(0.687 0.177 296);
   /* Today's phase (set by design/cycle-theme.js); purple until it runs */
   --ph-now: var(--ph-pms); --ph-now-rgb: var(--ph-pms-rgb); --ph-now-core: var(--ph-pms-core);
+  --ph-now-bright: var(--ph-pms-bright);   /* purple until cycle-theme.js runs, same as --ph-now */
   --glow: radial-gradient(circle at 50% 34%, rgba(var(--ph-now-core),0.62) 0%, rgba(var(--ph-now-rgb),0.32) 14%, rgba(var(--ph-now-rgb),0.08) 30%, transparent 46%);
   --pill-fill-alpha: 0.08; --pill-line-alpha: 0.45; /* status pill */
   --edge-alpha: 0.9; --edge-glow-alpha: 0.35; --edge-from: 22%; --edge-to: 6%; /* glowing bottom edge: 22% → 94% of the card */
@@ -51,6 +57,17 @@
   --w-light: 300; /* big numbers only */ --w-regular: 400; --w-medium: 500; /* small titles, button labels */
   --t-number: 40px; --t-headline: 20px; --t-title: 16px; --t-body: 16px; --t-small: 14px; --t-tiny: 12px;
   --lh-tight: 1.2; --lh-body: 1.4;
+  --ring-size: 56px; --ring-stroke: 4px;   /* Nutrition's macro rings */
+  --prog-h: 4px; --r-prog: 2px; --prog-move: 300ms;   /* Home plan footer progress bar */
+  --ico-tile: 44px; --icon-tile: 24px; --icon-stroke-meal: 1.25;   /* Home plan row icon tile and its icon */
+  /* Text roles: every piece of text is one of these (DESIGN_SYSTEM.md §3) */
+  --type-page: var(--t-headline);       /* page heading: "Hey Ash", "Fitness" (regular) */
+  --type-section: var(--t-title);       /* section heading, outside a card: "Today", "This week" (medium) */
+  --type-card-title: var(--t-title);    /* card heading, first line inside a card: "Period · Day 4" (medium) */
+  --type-item: var(--t-body);           /* subheading: list row titles: "25 min yoga" (regular) */
+  --type-body: var(--t-body);           /* body: paragraphs and advice (regular) */
+  --type-secondary: var(--t-small);     /* grey lines under titles, buttons, chips */
+  --type-label: var(--t-tiny);          /* labels above values */
 
   /* Spacing */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px;
@@ -61,8 +78,15 @@
   /* Buttons: rounded rectangles, never pills or circles */
   --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 16px; --r-btn: 12px; --r-btn-2: 10px;
   /* Shape rule: rounded rectangles for cards, buttons, checkboxes, segmented controls and the avatar, with modest corners.
-     Fully round only for chips and status pills (--r-pill), the tab bar and its active tab (--r-tabbar), and the tiny phase dots (--r-dot). */
-  --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%;
+     Fully round only for chips and status pills (--r-pill), the tab bar and its active tab (--r-tabbar), the tiny phase dots (--r-dot), and the avatar (--r-avatar). */
+  --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%; --r-avatar: 50%;
+  /* The picked day's box in the calendar strip: a fixed width, centred in its day's column. */
+  --cal-pick-w: 51px;
+  /* Nutrition: space between meal cards, and the search bar's height. */
+  --gap-card: 20px;   /* Nutrition: space between every card on the page */
+  --ml-card-gap: var(--gap-card); --search-h: 40px;
+  /* The small switch beside the search bar (Profile keeps the full-size one). */
+  --switch-sm-w: 40px; --switch-sm-h: 24px; --switch-sm-knob: 20px;
   --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --icon-inline: 16px; --dot-strip: 6px; --wk-bar-w: 6px; --wk-bar-h: 64px; --menu-w: 260px; --check: 20px; --tick-w: 7px; --tick-h: 12px; --tick-line: 2px; --avatar: 44px; --icon: 24px;
   --line: 1px; --check-line: 1.5px;
   --splash-mark-top: 330px; --splash-logo: 112px; --splash-gap: calc(var(--s-7) * 2); --splash-side: 24px; --splash-bottom: 40px;
@@ -74,6 +98,7 @@
   --mark-in: 700ms; --mark-from: 0.86; --splash-text-delay: 500ms;
   /* Tick sequence (a ticked row leaving a list): tick 150 → pause to 600 → leave 250 → close the gap 250. Ease out, no bounce. */
   --ease-out: cubic-bezier(.22,1,.36,1); --row-leave: 250ms; --row-enter: 250ms; --row-shift: 40px; --row-rise: 12px;
+  --float: 2400ms; --float-rise: 3px; --float-step: 200ms;   /* empty state: meal icons drift up and down, one after another */
   --phone-w: 430px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
 
 } }

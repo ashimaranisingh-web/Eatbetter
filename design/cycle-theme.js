@@ -16,9 +16,10 @@ function cycleTheme(day, cycleLen, ovuDay) {
     '--ph-now': `var(--ph-${ph})`,
     '--ph-now-rgb': `var(--ph-${ph}-rgb)`,
     '--ph-now-core': `var(--ph-${ph}-core)`,
+    '--ph-now-bright': `var(--ph-${ph}-bright)`,
   };
 }
 function applyCycleTheme(el, day, cycleLen, ovuDay) {
   const t = cycleTheme(day, cycleLen, ovuDay);
-  ['--ph-now', '--ph-now-rgb', '--ph-now-core'].forEach(k => el.style.setProperty(k, t[k]));
+  ['--ph-now', '--ph-now-rgb', '--ph-now-core', '--ph-now-bright'].forEach(k => el.style.setProperty(k, t[k]));
 }

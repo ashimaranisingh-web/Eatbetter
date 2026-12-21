@@ -60,7 +60,7 @@
       <div class="gr-item${it.stocked ? ' stocked' : ''}">
         <span class="gr-name">${esc(it.n)}${it.note ? `<small>${esc(it.note)}</small>` : ''}</span>
         ${it.stocked ? '<em class="gr-badge">Stocked</em>' : ''}
-        <button type="button" class="gr-check${it.stocked ? ' on' : ''}" data-gr-toggle="${esc(it.id)}" role="checkbox" aria-checked="${!!it.stocked}" aria-label="${esc(it.n)}: stocked">${it.stocked ? TICK : ''}</button>
+        <button type="button" class="app-tick${it.stocked ? ' on' : ''}" data-gr-toggle="${esc(it.id)}" role="checkbox" aria-checked="${!!it.stocked}" aria-label="${esc(it.n)}: stocked">${window.EBIcons ? EBIcons.tick : TICK}</button>
       </div></li>`;
   }
   function bodyHTML() {
@@ -152,13 +152,19 @@
     const g = load();
     if ((n = at('[data-gr-toggle]'))) {
       const it = g.items.find(x => x.id === n.dataset.grToggle); if (!it) return;
+      if (n.dataset.busy) return;
       it.stocked = !it.stocked; it.at = Date.now();
       if (it.stocked) it.note = '';
-      // Freshly ticked goes to the top of Stocked; un-ticked to the top of To buy.
+      // Freshly ticked goes to the top of Stocked (below everything to buy); un-ticked to the top of To buy.
       g.items = [it, ...g.items.filter(x => x !== it)];
       save(g); if (it.stocked) track('grocery_bought');
       try { window.EBNative && EBNative.haptic && EBNative.haptic('light'); } catch {}
-      return paint();
+      if (!it.stocked) return paint();
+      // Same as Home: the tick draws, the row slides out to the left, then the list redraws with it lower down.
+      n.dataset.busy = '1'; n.classList.add('on'); n.setAttribute('aria-checked', 'true');
+      const row = n.closest('.gr-swipe-wrap');
+      setTimeout(() => { if (row) row.classList.add('row-leaving'); setTimeout(paint, 250); }, 600);
+      return;
     }
     if ((n = at('[data-gr-del]'))) { g.items = g.items.filter(x => x.id !== n.dataset.grDel); save(g); return paint(); }
     if ((n = at('[data-gr-plan]'))) { add(g, n.dataset.grPlan, n.dataset.grNote); save(g); track('grocery_added'); return paint(); }

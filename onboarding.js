@@ -108,9 +108,9 @@
     { v: 'prep', t: 'Meal prep', syn: ['meal prep', 'prep', 'batch'] }
   ];
   const TRACK_MODES = [
-    { v: 'plan', t: 'Follow a meal plan', d: 'A week of meals built for you. Tick each one as you eat it.' },
-    { v: 'log', t: 'Log what I eat', d: 'Search any food or scan a pack, and add it.' },
-    { v: 'guide', t: 'Just give me targets', d: 'Calories and protein for each meal. Nothing to log.' }
+    { v: 'plan', t: 'Plan', d: 'A week of meals built for you. Tick each one as you eat it.' },
+    { v: 'log', t: 'Log', d: 'Search any food or scan a pack, and add it.' },
+    { v: 'guide', t: 'Guide', d: 'Calories and protein for each meal. Nothing to log.' }
   ];
   const YESNO = [
     { v: 'yes', t: 'Yes', syn: ['yes', 'yeah', 'yep', 'i do', 'sure'] },
@@ -185,7 +185,7 @@
   // Content screens: a short list with a marker (number or colour dot).
   function infoList(items) {
     return `<ul class="ob-info">${items.map(it => `<li>
-      <span class="ob-info-mark"${it.color ? ` style="background:${it.color}"` : ''}>${it.n || ''}</span>
+      ${it.ico ? `<span class="ob-info-ico" aria-hidden="true">${it.ico}</span>` : `<span class="ob-info-mark"${it.color ? ` style="background:${it.color}"` : ''}>${it.n || ''}</span>`}
       <span><b>${titleCase(it.t)}</b>${it.d ? `<span>${it.d}</span>` : ''}</span></li>`).join('')}</ul>`;
   }
   function datePicker(path, value) {
@@ -520,8 +520,9 @@
     },
     {
       // Everyone (test and public): what's recorded, why, and what never is.
-      // Now a card on Home after she has seen her plan (app.js consentCardHTML); kept here for reference.
-      id: 'tester', info: true, profile: false, ob: false, cta: 'Got it',
+      // Asked of everyone, right after her plan. "Not now" leaves the switch in Profile → Account;
+      // Home asks once more later, after some use (app.js maybeReaskStats).
+      id: 'tester', info: true, profile: false, cta: 'Got it',
       footLink: { label: 'Not now', action: 'declineStats' },
       eyebrow: 'Before you start',
       title: p => firstName(p) ? `Thanks for trying Menufi, ${esc(firstName(p))}` : 'Thanks for trying Menufi',
@@ -931,7 +932,8 @@
         ${themeBtn()}
       </div>
       <div class="ob-body">
-        <h1 class="ob-title" id="obTitle" tabindex="-1">Look Right?</h1>
+        <h1 class="ob-title" id="obTitle" tabindex="-1">${firstName(draft) ? `Thank you, ${esc(firstName(draft))}` : 'Thank you'}</h1>
+        <p class="ob-lead">Thanks for sharing all of this with me. It’s what lets Menufi build a plan around your body, your food and your cycle, not a generic one. Have a quick look, and tap anything you’d like to change.</p>
         <div class="eb-list">${steps.map((s, i) => {
           if (s.info) return '';
           const sum = s.summary(draft);
@@ -1068,12 +1070,12 @@
     el.querySelector('#obPrepOut').innerHTML = `
       <h1 class="ob-title">Your meal chart is ready</h1>
       ${infoList([
-        { n: 1, t: plan ? `7 days, 4 meals a day` : 'Using the starter plan',
+        { ico: EBIcons.bowl, t: plan ? `7 days, 4 meals a day` : 'Using the starter plan',
           d: plan ? `${n ? fmt(n.target) + ' cal and ' + plan.targets.normal.p + ' g protein a day.' : ''} Portions are sized to hit your target.` : 'Add your weight and diet in Profile and I’ll build one around you.' },
-        used.length && { n: 2, t: 'Built around food you like', d: used.map(cap).join(', ') + '.' },
-        p.cycle.tracks !== false && { n: used.length ? 3 : 2, t: 'Changes with your cycle',
+        used.length && { ico: EBIcons.cookie, t: 'Built around food you like', d: used.map(cap).join(', ') + '.' },
+        p.cycle.tracks !== false && { ico: EBIcons.cycle, t: 'Changes with your cycle',
           d: 'Iron-rich meals on your period, more protein around ovulation, and warmer, comforting food with about 150 extra cal on PMS days.' },
-        missing.length && { n: '+', t: 'Not in this week yet', d: missing.map(cap).join(', ') + '. Log them when you eat them and I’ll fit them in.' }
+        missing.length && { ico: EBIcons.plus, t: 'Not in this week yet', d: missing.map(cap).join(', ') + '. Log them when you eat them and I’ll fit them in.' }
       ].filter(Boolean))}`;
     el.onclick = (e) => {
       if (!e.target.closest('[data-ob="done"]')) return;
