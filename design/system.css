@@ -135,15 +135,14 @@
 :where(.app-unit) { padding: var(--s-1) var(--s-2); border-radius: var(--r-pill); background: var(--c-raised); font-size: var(--t-small); color: var(--c-ink-2); }
 :where(.app-sum-big b, .app-big) { font-weight: var(--w-light); }
 
-/* ── Tab bar: floating, white pill for the active tab ── */
+/* ── Tab bar: the active tab is a raised grey pill (one "selected" style for every kind of tab) ── */
 :where(html body .eb-tabbar) { left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + var(--safe-bottom)); max-width: var(--phone-w); margin: 0 auto; padding: 0 0 var(--safe-bottom);
   border: 0; border-top: var(--line) solid var(--c-line); border-radius: 0; background: var(--c-tabbar-bg); backdrop-filter: blur(var(--s-5)); -webkit-backdrop-filter: blur(var(--s-5)); box-shadow: none; }
 :where(html body .eb-tabbar-pill) { display: flex; align-items: center; justify-content: space-between; height: var(--tabbar-h); padding: 0 var(--s-2); background: none; }
-:where(html body .eb-tabbar-pill button) { color: var(--c-ink-3); background: transparent; }
-:where(html body .eb-tabbar-pill button.on) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); }
-:where(html body .eb-tabbar-pill button span) { font-weight: var(--w-medium); }
-:where(html body .eb-tabbar-pill button.on span) { color: var(--c-btn-primary-text); }
-:where(html body .eb-tabbar-pill button svg :is(path, circle, rect)) { fill: none; }
+:where(html body .eb-tabbar-pill button) { color: var(--c-ink-2); background: transparent; }
+:where(html body .eb-tabbar-pill button:is(.on, .active, [aria-current="page"])) { background: var(--c-raised); color: var(--c-ink); }
+:where(html body .eb-tabbar-pill button span) { font-size: var(--t-tiny); font-weight: var(--w-regular); color: inherit; }
+:where(html body .eb-tabbar-pill button svg :is(path, circle, rect, line, polyline, polygon, ellipse)) { fill: none; stroke: currentColor; }   /* outlines in both states */
 :where(html body.has-tabs) { padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--s-5) + var(--s-5)); }
 
 /* The old fade above the full-width tab bar: the floating bar doesn't need it */
@@ -180,9 +179,14 @@
 :where(.fit-why .cycle-dot) { flex: none; translate: 0 -2px; }
 
 /* ── Segmented switches (kg/lb, Normal/PMS, energy…) everywhere, onboarding included ── */
-:where(.eb-seg) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--s-1); gap: 0; border: 0; border-radius: var(--r-btn-2); background: var(--c-raised); }
-:where(.eb-seg .eb-seg-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border: 0; border-radius: var(--r-small); background: none; color: var(--c-ink-2); }
-:where(.eb-seg :is(.on, [aria-checked="true"], [aria-pressed="true"])) { background: var(--c-select-2); color: var(--c-ink); box-shadow: none; }   /* secondary selection: white stays for the one primary action */
+:where(.eb-seg) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--s-1); gap: 0; border: 0; border-radius: var(--r-inset); background: var(--c-inset); }
+:where(.eb-seg .eb-seg-btn, .mode-toggle-bar .mode-btn) { min-height: var(--tap-min); padding: 0 var(--s-3); border: 0; border-radius: var(--r-small); background: none; color: var(--c-ink-2); font-weight: var(--w-regular); }
+/* One "selected" style for every toggle: raised grey, never white, never a phase colour. */
+:where(.eb-seg :is(.on, .active, [aria-checked="true"], [aria-pressed="true"]), .mode-toggle-bar .mode-btn:is(.on, .active)) { background: var(--c-raised); color: var(--c-ink); font-weight: var(--w-regular); box-shadow: none; }
+:where(.mode-toggle-bar .mode-btn.active)::before { display: none; }
+/* Day strip: picked day raised grey; other days grey. Phase dots keep their colours. */
+:where(.day-tab) { color: var(--c-ink-2); background: none; }
+:where(.day-tab.active) { background: var(--c-raised); color: var(--c-ink); }
 :where(.ob-fields > .eb-seg:first-child) { width: fit-content; min-width: var(--menu-w); }
 
 /* Menstruation: Now card (feel facts, eat/move links), Coming up, Log row */
@@ -693,6 +697,108 @@
 @keyframes mlFloat { from { translate: 0 0; } to { translate: 0 calc(-1 * var(--float-rise)); } }
 @media (prefers-reduced-motion: reduce) { :where(.ml-empty-icons i) { animation: none; } }
 
+/* Period calendar: months stacked top to bottom. Dots are the signal: filled = period, outlined = predicted. */
+:where(.pcal) { display: grid; gap: var(--s-5); }
+:where(.pcal-legend) { display: flex; gap: var(--s-4); font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.pcal-legend span) { display: inline-flex; align-items: center; gap: var(--s-2); }
+:where(.pcal-month) { display: grid; gap: var(--s-3); }
+:where(.pcal-title) { font-size: var(--type-section); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.pcal-grid) { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s-1); }
+:where(.pcal-wd) { text-align: center; font-size: var(--type-label); color: var(--c-ink-3); }
+:where(.pcal-day) { display: grid; justify-items: center; align-content: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: var(--line) solid transparent; border-radius: var(--r-small); background: none; font: inherit; color: var(--c-ink); cursor: pointer; }
+:where(.pcal-day b) { font-size: var(--type-body); font-weight: var(--w-regular); }
+:where(.pcal-day.is-today) { background: var(--c-raised); }   /* today: the same raised grey as any selected tab, no outline */
+:where(.pcal-day i, .pcal-dot) { box-sizing: border-box; width: var(--dot); height: var(--dot); border-radius: var(--r-dot); }
+:where(.pcal-day.is-period i, .pcal-dot.is-period) { background: var(--ph-period); }
+:where(.pcal-day.is-due i, .pcal-dot.is-due) { border: var(--check-line) solid var(--ph-period); }
+/* Cycle length suggestion on Menstruation. */
+:where(.cyc-suggest) { display: grid; gap: var(--s-3); }
+:where(.cyc-suggest-title) { font-size: var(--type-card-title); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.cyc-suggest-body) { font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.cyc-suggest .app-link-btn) { justify-self: center; }
+
+/* Search page: the foods added on this visit, then save them separately or as one meal. */
+:where(.fl-tray) { display: grid; gap: var(--s-3); }   /* no card: the switch and name field sit on the page, never a box in a box */
+:where(.fl-tray-head) { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+:where(.fl-tray-head b) { font-size: var(--type-card-title); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.fl-tray-head span) { font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.fl-tray-list) { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+:where(.fl-tray-list li) { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s-3); }
+:where(.fl-tray-list li > span) { display: grid; min-width: 0; }
+:where(.fl-tray-list b) { font-size: var(--type-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.fl-tray-list small, .fl-tray-list em) { font-size: var(--type-secondary); font-style: normal; color: var(--c-ink-2); }
+/* Why: the cycle reason under a symptom, mood or craving. */
+:where(.cl-why, .craving-why) { margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.craving-why) { display: grid; gap: var(--s-1); }
+:where(.craving-why b) { font-weight: var(--w-medium); color: var(--c-ink); }
+
+/* Every page that opens (sub-pages, sheets, search, calendar) is phone width, like the tab bar. */
+:where(.ob, .fl-page, .eb-cal-overlay) { left: 0; right: 0; width: auto; max-width: var(--phone-w); margin-inline: auto; }
+/* Bottom sheets sit on a see-through scrim, so the screen they came from stays visible. */
+:where(.eb-cal-overlay, .app-sheet-overlay) { background: var(--c-scrim); }
+/* Toasts and undo bars hug their text instead of spanning the screen. */
+:where(.eb-toast) { max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); width: max-content; }
+:where(.app-undo) { left: 0; right: 0; width: max-content; max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); margin-inline: auto; gap: var(--s-3); }
+/* A very subtle tile behind row and meal icons. */
+:where(.app-plan-ico, .ml-head-ico) { place-items: center; width: var(--ico-tile); height: var(--ico-tile); border-radius: var(--r-small); background: var(--c-ico-tile); }
+/* The month name on Menstruation is a button that opens the period calendar. */
+:where(button.cycle-month) { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+/* The phase line above the first card on every tab. */
+:where(.app-phase-line) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.app-phase-line .cycle-dot) { translate: 0 -1px; }
+/* Icons on calls to action, left of the label. */
+:where(:is(.eb-btn, .app-opt-btn, .app-link-btn):has(> .cta-ico)) { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); }
+:where(.cta-ico) { flex: none; width: var(--icon-inline); height: var(--icon-inline); }
+
+/* Energy and time: its own card with the phase's glowing edge; two labelled switches and a note. */
+:where(.en-card) { display: grid; gap: var(--s-4); }
+:where(.en-group) { display: grid; gap: var(--s-2); }
+:where(.en-label) { margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.en-note) { margin: 0; font-size: var(--type-secondary); color: var(--c-ink-3); }
+
+
+/* "How are we feeling" ideas: rows like Home's Today list, icons in the phase colour, never boxes in the card. */
+:where(.en-list) { display: grid; }
+:where(.en-row) { padding-inline: var(--s-2); border-radius: var(--r-small); }
+:where(.en-row + .en-row) { border-top: var(--line) solid var(--c-line); }
+:where(.en-row.is-picked) { background: var(--c-glass); }
+:where(.en-row .app-plan-ico) { color: var(--ph-card, var(--ph-now-bright)); }
+:where(.en-row .app-plan-text small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* two lines at most */
+:where(.en-done) { flex: none; display: grid; color: var(--c-ink-2); }
+:where(.en-done .eb-ico) { width: var(--icon-inline); height: var(--icon-inline); }
+
+
+/* Meal cards: the meal icon has no tile behind it (the one exception). */
+:where(.ml-head-ico) { width: auto; height: auto; background: none; border-radius: 0; }
+
+/* Added foods: two choices side by side, keep them separate or add them as one meal. */
+:where(.fl-tray-btns) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+
+/* Goals and challenges are one idea: both start from the "This week" card. */
+:where(.fit-goal-btns) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+
+/* Colour on every icon: row icons, the selected tab's icon and the chart's play button take the phase colour. */
+:where(.app-plan-ico, .ml-head-ico) { color: var(--ph-card, var(--ph-now-bright)); }
+:where(html body .eb-tabbar-pill button:is(.on, .active, [aria-current="page"]) svg) { color: var(--ph-now-bright); }
+:where(.hz-card .hc-play) { color: var(--ph-now-bright); }
+/* Open and close: the arrow shows what a tap will do. Closed points down (open it), open points up (close it). */
+:where(details > summary .cyc-chev) { display: grid; color: var(--c-ink-2); transition: rotate .2s ease; }
+:where(details[open] > summary .cyc-chev) { rotate: 180deg; }
+:where(.cyc-history > summary)::after { content: none; }
+:where(.cyc-history > summary span) { margin-left: auto; margin-right: var(--s-2); }
+/* Past periods: date, then "31-day cycle · 5-day period" under it. */
+:where(.app-period-list .app-hist-top > span) { display: grid; }
+:where(.app-period-list .app-hist-top small) { font-size: var(--type-secondary); color: var(--c-ink-2); }
+/* Your periods page: "Log period" sits top right, where the empty spacer was. */
+:where(.ob-top .pcal-log) { justify-self: end; white-space: nowrap; }
+
+/* Home: this week's calories so far, a slim line and a thin bar under the phase card. No card around it. */
+:where(.app-wk-sofar) { display: grid; gap: var(--s-2); }
+:where(.app-wk-sofar p) { display: flex; justify-content: space-between; gap: var(--s-3); margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.app-wk-sofar b) { font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-wk-sofar-bar) { display: block; height: var(--prog-h); border-radius: var(--r-prog); background: var(--c-raised); overflow: hidden; }
+:where(.app-wk-sofar-bar i) { display: block; height: 100%; border-radius: inherit; background: var(--ph-now-bright); }
+
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
@@ -706,8 +812,8 @@
 :where(.cyc-phases > li > *:first-child) { padding: var(--s-4); }
 :where(.cyc-phase > details > summary) { min-height: 0; padding: 0; }
 :where(.cyc-phase .cyc-next-body) { padding: var(--s-3) 0 0; }
-:where(#slotSection .ml-sec[data-slot]) { padding-top: var(--s-4); }   /* meal name 16px from the card top, like every card */
-:where(#slotSection .ml-sec[data-slot] .ml-head) { margin-bottom: var(--s-4); }   /* the same 16px below the meal name, down to the list */
+:where(#slotSection .ml-sec[data-slot]) { padding-top: var(--s-2); }   /* meal name 8px from the card top: a short header */
+:where(#slotSection .ml-sec[data-slot] .ml-head) { margin-bottom: var(--s-2); }   /* the same 8px below the meal name, down to the list */
 
 /* Text roles (tokens.css --type-*). Card headings are all the same size, and so is the phase line under the calendar. */
 :where(.app-headsup-title, .app-kitchen-row .app-tile b) { font-size: var(--type-card-title); font-weight: var(--w-medium); }

@@ -200,7 +200,7 @@
     if (!q) return [];
     const ws = q.split(' ').filter(Boolean), favs = get(FAV, []), rec = get(RECENT, []).map(r => r.id);
     const rank = { own: 0, off: 0, label: 0, shared: 0, mf: 1, plan: 2, usda: 3, ifct: 3 };
-    return catalog().map(f => {
+    const hits = catalog().map(f => {
       // Very short words ("gi" from ghee) must match a whole word, or "gin" turns up.
       const hit = ws.every(w => f.words.some(t => w.length < 3 ? t === w : t.startsWith(w) || (w.length > 3 && t.startsWith(w.replace(/s$/, '')))));
       if (!hit) return null;
@@ -208,13 +208,16 @@
       let s = f.nn === q ? 0 : ws.every(w => f.words.includes(w)) ? 1 : f.nn.startsWith(q) ? 2 : 3;
       if (favs.includes(f.id)) s -= 1.5; else if (rec.includes(f.id)) s -= 1;
       return [f, s * 10 + (f.bundled ? 3.5 : rank[f.src]) + (/\braw\b|\bdry\b/.test(f.nn) ? 2 : 0) + f.n.length / 100];
-    }).filter(Boolean).sort((a, b) => a[1] - b[1])
-      .filter((x, i, arr) => !x[0].bundled || arr.slice(0, i).filter(y => y[0].bundled).length < 8)
+    }).filter(Boolean).sort((a, b) => a[1] - b[1]);
+    // Packaged foods are capped at 8 so they don't crowd out home foods. When nothing but packaged
+    // foods match (a brand name like "veeba"), show them all, up to the list's 30.
+    const onlyPacked = hits.every(x => x[0].bundled), cap = onlyPacked ? 30 : 8;
+    return hits.filter((x, i, arr) => !x[0].bundled || arr.slice(0, i).filter(y => y[0].bundled).length < cap)
       .slice(0, 30).map(x => x[0]);
   }
 
   // ── State (kept between repaints so typing is never lost) ─────────
-  const st = { d: '', slot: null, raw: '', open: null, amt: 1, unit: 'g', fix: null, create: null, edit: null, scan: null, label: null, online: null };
+  const st = { d: '', slot: null, raw: '', open: null, amt: 1, unit: 'g', fix: null, create: null, edit: null, scan: null, label: null, online: null, tray: [], trayAs: 'split', trayName: '' };
   function defaultSlot() {
     const h = new Date().getHours();
     return h < 11 ? 'breakfast' : h < 15 ? 'lunch' : h < 18 ? 'snack' : 'dinner';
@@ -402,20 +405,18 @@
     const { q } = parse(st.raw);
     if (!q) {
       const favs = get(FAV, []).map(byId).filter(Boolean);
-      // Frequent: what she has most (2+ times). Recent: the rest, newest first.
-      const all = get(RECENT, []).map(r => [byId(r.id), r]).filter(x => x[0] && !get(FAV, []).includes(x[0].id));
-      const freq = all.filter(([, r]) => (r.n || 1) >= 2).sort((a, b) => (b[1].n || 1) - (a[1].n || 1)).slice(0, 5);
-      const rec = all.filter(x => !freq.includes(x)).slice(0, 8);
-      const shown = new Set([...favs.map(f => f.id), ...freq.map(([f]) => f.id), ...rec.map(([f]) => f.id)]);
+      // One list: Recent, newest first (favourites are starred, not a separate list).
+      // Starred foods she hasn't had lately still show, at the top, so a favourite never disappears.
+      const recent = get(RECENT, []).map(r => [byId(r.id), r]).filter(x => x[0]);
+      const rec = [...favs.filter(f => !recent.some(([g]) => g.id === f.id)).map(f => [f, null]), ...recent].slice(0, 12);
+      const shown = new Set(rec.map(([f]) => f.id));
       const packs = [];
       Object.entries(get(SCANNED, {})).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).forEach(([k, v]) => {
         const f = v && byId(v.ref || 'b:' + k);
         if (f && !shown.has(f.id) && packs.length < 6) { shown.add(f.id); packs.push(f); }
       });
-      if (!favs.length && !freq.length && !rec.length && !packs.length) return `<p class="fl-hint">Type what you ate, like “2 roti”, “1 katori dal”, “aloo” or “100 g paneer”, or scan a pack. Foods you add show up here next time.</p>`;
-      return (favs.length ? `<p class="fl-label">Favourites</p><ul class="fl-list">${favs.map(f => rowHTML(f)).join('')}</ul>` : '')
-        + (freq.length ? `<p class="fl-label">Frequent</p><ul class="fl-list">${freq.map(([f, r]) => rowHTML(f, `${qtyLabel(f, r.amt, r.unit)} · ${totals(f, r.amt, r.unit).cal} cal · had ${r.n} times`)).join('')}</ul>` : '')
-        + (rec.length ? `<p class="fl-label">Recent</p><ul class="fl-list">${rec.map(([f, r]) => rowHTML(f, `${qtyLabel(f, r.amt, r.unit)} · ${totals(f, r.amt, r.unit).cal} cal`)).join('')}</ul>` : '')
+      if (!rec.length && !packs.length) return `<p class="fl-hint">Type what you ate, like “2 roti”, “1 katori dal”, “aloo” or “100 g paneer”, or scan a pack. Foods you add show up here next time.</p>`;
+      return (rec.length ? `<p class="fl-label">Recent</p><ul class="fl-list">${rec.map(([f, r]) => r ? rowHTML(f, `${qtyLabel(f, r.amt, r.unit)} · ${totals(f, r.amt, r.unit).cal} cal`) : rowHTML(f)).join('')}</ul>` : '')
         + (packs.length ? `<p class="fl-label">Packs you’ve scanned</p><ul class="fl-list">${packs.map(f => rowHTML(f)).join('')}</ul>` : '');
     }
     const list = search(q);
@@ -872,7 +873,7 @@
       </div>`;
   }
   function html(d, opts) {
-    if (st.d !== d) { Object.assign(st, { d, raw: '', open: null, fix: null, create: null, edit: null, scan: null }); }
+    if (st.d !== d) { Object.assign(st, { d, raw: '', open: null, fix: null, create: null, edit: null, scan: null, tray: [], trayAs: 'split', trayName: '' }); }
     if (!st.slot) st.slot = defaultSlot();
     compact = !!(opts && opts.compact);
     const bar = `<label class="fl-search">
@@ -884,9 +885,9 @@
       </label>`;
     // Closable (Plan days): an × beside the bar folds search back into its row.
     const close = opts && opts.closable ? `<button type="button" class="fl-close-search" data-tools-close aria-label="Close search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : '';
-    if (compact) return `<div class="fl fl-compact" id="foodLog">${replaceHTML()}${close ? `<div class="fl-bar-row">${bar}${close}</div>` : bar}<div id="flResults" class="fl-results">${resultsHTML()}</div></div>`;
+    if (compact) return `<div class="fl fl-compact" id="foodLog">${replaceHTML()}${close ? `<div class="fl-bar-row">${bar}${close}</div>` : bar}${trayHTML()}<div id="flResults" class="fl-results">${resultsHTML()}</div></div>`;
     return `<div class="fl" id="foodLog">
-      ${bar}
+      ${bar}${trayHTML()}
       <div id="flResults" class="fl-results">${resultsHTML()}</div>
     </div>`;
   }
@@ -911,12 +912,51 @@
   function addEntry(entry, slot) {
     const d = st.d, log = getSlotLog(d);
     if (!Array.isArray(log[slot])) log[slot] = log[slot] ? [log[slot]] : [];
-    log[slot].push({ ...entry, at: Date.now() });   // when she logged it (for the evening review)
+    const at = Date.now() + st.tray.length;   // unique per item, even when two land in the same millisecond
+    log[slot].push({ ...entry, at });   // when she logged it (for the evening review)
     setSlotLog(d, log);
     if (st.replace === slot) st.replace = null;   // the new meal now stands in for the plan
     // Lock the day in whatever mode it's in (searching on a Plan day keeps it Plan).
     const mode = window.EBDayMode ? EBDayMode.modeFor(d) : 'log';
     try { localStorage.setItem('dayMode_' + d, JSON.stringify(mode)); } catch {}
+    return at;
+  }
+  // ── "Added" list on the search page: keep adding foods, then save them as they are or as one meal ──
+  const trayItems = () => {
+    const log = getSlotLog(st.d);
+    return st.tray.map(t => { const arr = [].concat(log[t.slot] || []); const i = arr.findIndex(m => m && m.at === t.at); return i < 0 ? null : { ...t, i, m: arr[i] }; }).filter(Boolean);
+  };
+  function trayHTML() {
+    const items = trayItems(); if (!items.length) return '';
+    const slots = [...new Set(items.map(x => x.slot))], one = slots.length === 1;
+    const cal = Math.round(items.reduce((s, x) => s + (+x.m.cal || 0), 0));
+    const canMeal = one && items.length > 1;
+    return `<section class="fl-tray" aria-label="Added foods">
+      <div class="fl-tray-head"><b>${one ? `Added to ${SLOT_NAME[slots[0]] || slots[0]}` : 'Added'}</b><span>${items.length} item${items.length === 1 ? '' : 's'} · ${cal} cal</span></div>
+      <ul class="fl-tray-list">${items.map(x => `<li><span><b>${x.m.name}</b>${x.m.qty ? `<small>${esc(plain(x.m.qty))}</small>` : ''}</span>
+        <em>${Math.round(+x.m.cal || 0)} cal</em><button type="button" class="ml-x" data-fl-trayx="${x.at}" aria-label="Remove ${esc(plain(x.m.name))}">${EBIcons.close}</button></li>`).join('')}</ul>
+      ${canMeal ? `<div class="fl-tray-btns">
+          <button type="button" class="eb-btn secondary" data-fl-traydone="split">Keep separate</button>
+          <button type="button" class="eb-btn primary" data-fl-traydone="meal">One meal</button></div>`
+        : '<button type="button" class="eb-btn primary" data-fl-traydone="split">Done</button>'}
+    </section>`;
+  }
+  // Done: as one meal, the items become a single entry (their parts kept inside it).
+  function trayDone() {
+    const items = trayItems(), slot = items[0] && items[0].slot;
+    if (st.trayAs === 'meal' && items.length > 1 && items.every(x => x.slot === slot)) {
+      const log = getSlotLog(st.d), arr = [].concat(log[slot] || []), ats = new Set(items.map(x => x.at));
+      const parts = arr.filter(m => m && ats.has(m.at)), sum = k => Math.round(parts.reduce((s, m) => s + (+m[k] || 0), 0) * 10) / 10;
+      const name = String(st.trayName || '').trim() || parts.map(m => plain(m.name)).slice(0, 3).join(' + ');   // e.g. "Dal + Rice + Salad"
+      log[slot] = arr.filter(m => !(m && ats.has(m.at))).concat({ name: esc(name), qty: parts.map(m => plain(m.name)).join(', '),
+        cal: Math.round(sum('cal')), p: sum('p'), c: sum('c'), f: sum('f'), fib: sum('fib'), src: 'meal', est: true, at: Date.now(), parts });
+      setSlotLog(st.d, log);
+      window.EBAnalytics && EBAnalytics.track('meal_combined', { items: parts.length });
+      EB.toast && EB.toast(`${name} saved to ${SLOT_NAME[slot]}`);
+    }
+    Object.assign(st, { tray: [], trayAs: 'split', trayName: '' });
+    closePage();
+    return repaint();
   }
   function liveUpdate(box, f, amt, unit, fix) {
     const t = totals(f, amt, unit), live = box && box.querySelector('.fl-live');
@@ -1014,12 +1054,21 @@
       if (f.id.slice(0, 2) === 'o:') f = persistTemp(f, st.scan && st.scan.status === 'similar' ? st.scan.code : null);
       if (st.fix) { f = saveCorrected(f, st.fix, st.amt, st.unit) || f; st.fix = null; }
       const tot = st.fix ? { ...totals(f, st.amt, st.unit), ...st.fix } : totals(f, st.amt, st.unit);
-      addEntry({ name: esc(f.n), qty: qtyLabel(f, st.amt, st.unit), ...tot, src: f.src, est: true, ref: f.id, amt: st.amt, unit: st.unit }, st.slot);
+      st.tray.push({ slot: st.slot, at: addEntry({ name: esc(f.n), qty: qtyLabel(f, st.amt, st.unit), ...tot, src: f.src, est: true, ref: f.id, amt: st.amt, unit: st.unit }, st.slot) });
       remember(f.id, st.amt, st.unit);
       window.EBAnalytics && EBAnalytics.track('food_logged', { mode: 'log', source: f.src, corrected: !!st.fix });
       EB.toast && EB.toast(`${f.n} added to ${SLOT_NAME[st.slot]}`);
       Object.assign(st, { raw: '', open: null, fix: null, scan: null, online: null });
-      closePage();
+      return repaint();
+    }
+    if ((n = at('[data-fl-trayas]'))) { st.trayAs = n.dataset.flTrayas; repaint(); if (st.trayAs === 'meal') setTimeout(() => { const i = $('flTrayName'); if (i) i.focus(); }, 60); return; }
+    if ((n = at('[data-fl-traydone]'))) { st.trayAs = n.dataset.flTraydone || 'split'; return trayDone(); }
+    if ((n = at('[data-fl-trayx]'))) {
+      const x = trayItems().find(y => String(y.at) === n.dataset.flTrayx); if (!x) return;
+      const log = getSlotLog(st.d), arr = [].concat(log[x.slot] || []); arr.splice(x.i, 1);
+      if (arr.length) log[x.slot] = arr; else delete log[x.slot];
+      setSlotLog(st.d, log); st.tray = st.tray.filter(y => y.at !== x.at);
+      EB.toast && EB.toast(`${plain(x.m.name)} removed`);
       return repaint();
     }
     if (at('[data-fl-create]')) {
@@ -1038,12 +1087,11 @@
       if (c.code) remember_scan(c.code, { ref: 'c:' + item.id });   // next scan of this pack finds it
       cache = null;
       const f = byId('c:' + item.id);
-      addEntry({ name: esc(item.name), qty: item.unit, cal: item.cal, p: item.p, c: item.c, f: item.f, fib: 0, src: 'own', est: true, ref: f && f.id, amt: 1, unit: 'serving' }, st.slot);
+      st.tray.push({ slot: st.slot, at: addEntry({ name: esc(item.name), qty: item.unit, cal: item.cal, p: item.p, c: item.c, f: item.f, fib: 0, src: 'own', est: true, ref: f && f.id, amt: 1, unit: 'serving' }, st.slot) });
       if (f) remember(f.id, 1, 'serving');
       window.EBAnalytics && EBAnalytics.track('food_created', { mode: 'log' });
       EB.toast && EB.toast(`${item.name} saved and added`);
       Object.assign(st, { raw: '', open: null, create: null });
-      closePage();
       return repaint();
     }
     // Logged entries: edit, move meal, delete
@@ -1091,6 +1139,7 @@
 
   document.addEventListener('input', e => {
     const t = e.target; if (!t.closest || !t.closest('#foodLog, #flSheet')) return;
+    if (t.id === 'flTrayName') { st.trayName = t.value; return; }
     if (t.id === 'flSearch') {
       // Only the results change while typing, so the keyboard never closes.
       st.raw = t.value; st.open = null; st.create = null; st.scan = null; st.label = null;
@@ -1173,9 +1222,9 @@
   }
 
   // Is search doing something (a query, a replace, a scan, an open food)? Then it stays unfolded.
-  const isActive = () => !!(st.raw || st.replace || st.scan || st.label || st.open || st.create || st.edit);
+  const isActive = () => !!(st.raw || st.replace || st.scan || st.label || st.open || st.create || st.edit || st.tray.length);
   // Back to an empty, idle search.
-  function reset() { Object.assign(st, { raw: '', open: null, fix: null, create: null, edit: null, scan: null, label: null, online: null, replace: null }); }
+  function reset() { Object.assign(st, { raw: '', open: null, fix: null, create: null, edit: null, scan: null, label: null, online: null, replace: null, tray: [], trayAs: 'split', trayName: '' }); }
   // For the edit sheet on Nutrition's meal cards.
   const food = id => byId(id);
 

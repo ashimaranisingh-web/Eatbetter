@@ -260,8 +260,16 @@
   }
 
   // ── Sheets ──
-  function sheet(title, inner, onClick) {
+  function sheet(title, inner, onClick, page) {
     const ov = document.createElement('div');
+    if (page) {   // a full page with a back arrow (the challenge editor is too long for a sheet)
+      ov.className = 'ob pf app-subpage ch-page'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
+      ov.innerHTML = `<div class="ob-top"><button type="button" class="eb-icon-btn" data-ch-x aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1 class="pf-title">${esc(title)}</h1><span class="eb-icon-btn" aria-hidden="true"></span></div><div class="ob-body app-subpage-body ch-sheet-body">${inner}</div>`;
+      document.body.appendChild(ov);
+      const close = () => ov.remove();
+      ov.addEventListener('click', e => { if (e.target.closest('[data-ch-x]')) return close(); onClick && onClick(e, ov, close); });
+      return { ov, close };
+    }
     ov.className = 'eb-cal-overlay app-sheet-overlay';
     ov.innerHTML = `<div class="eb-cal app-lsheet ch-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
       <div class="ch-sheet-head"><b>${esc(title)}</b><button type="button" class="eb-icon-btn" data-ch-x aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
@@ -333,7 +341,7 @@
         save(s2);
         window.EB && EB.toast(i >= 0 ? 'Saved' : `${ch.name} starts ${ch.start === today(s2.settings.tz) ? 'today' : 'on ' + new Date(ch.start + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`);
       }
-    });
+    }, true);
     ov.addEventListener('input', e => {
       const k = e.target.dataset.chIn; if (!k) return;
       const v = e.target.value;
