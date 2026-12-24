@@ -29,7 +29,6 @@
 @layer l1_3_2_3 { :where(html.noir body :is(.eb-input, .pf-inline, .eb-textarea, .craving-input, .modal-input, .activity-input, .fl-search, .fl-search input, select, textarea, input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="date"])) { background: var(--c-raised); color: var(--c-ink); border-color: var(--c-line-strong); } }
 @layer l1_3_1_3 { :where(html.noir body)::placeholder { color: var(--c-ink-2); } }
 /* Segmented / Normal-PMS: filled accent, like the original */
-@layer l1_3_4_2 { :where(html.noir body :is(.eb-seg button.on, .eb-seg button[aria-pressed="true"], .eb-seg button[aria-checked="true"], .mode-toggle-bar .mode-btn.active)) { background: var(--c-btn-primary); color: var(--c-btn-primary-text);  } }
 /* Buttons */
 @layer l1_3_4_2 { :where(html.noir body .eb-btn.primary:disabled) { background: var(--c-raised); color: var(--c-ink-2); } }
 @layer l1_3_3_2 { :where(html.noir body :is(.eb-btn.secondary, .eb-btn.ghost)) { background: var(--c-raised); color: var(--c-ink); border: 0; } }
@@ -79,7 +78,6 @@
 @layer l1_3_2_2 { :where(html.noir body :is(.ml-row, .ml-add)) { background: transparent; color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body .ml-add) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.app-budget-bar, .wk-bar)) { background: var(--c-raised); } }
-@layer l1_3_3_2 { :where(html.noir body :is(.eb-seg-btn.on, .eb-seg-btn[aria-pressed="true"], .eb-seg-btn[aria-checked="true"], .eb-seg-btn.active)) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); } }
 @layer l0_2_3_2 { :where(html.noir body :is(.app-date, .app-budget-line, .fitness-name, .app-week-more, .app-link, .reset-btn, .fitness-tally, p, span, li, label, button):not(.hz-card *)) { color: inherit; } }
 @layer l1_3_2_2 { :where(html.noir body :is(.app-date, .app-budget-line, .fitness-name)) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.app-week-more, .reset-btn, .fitness-tally, .app-link)) { color: var(--c-ink-2); } }
@@ -294,7 +292,6 @@
 @layer l0_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; transition: background .2s, color .2s; } }
 @layer l1_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { padding: 0 var(--s-3); border-radius: var(--r-small); font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink-2); background: transparent; box-shadow: none; } }
 @layer l0_2_2_3 { :where(html.noir body #pageFood .mode-toggle-bar #btnPMS)::before { background: var(--c-ink); } }
-@layer l0_1_4_3 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn.active)::before { background: var(--c-btn-primary); } }
 /* No explanation line under the switch: the switch speaks for itself */
 
 /* Day numbers: no box, straight on the black page */
@@ -761,9 +758,7 @@
 @layer l0_3_2_4 { :where(html.noir body .eb-tabbar-pill button span) { display: inline-block; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; line-height: 1; transition: max-width .35s cubic-bezier(.2,.8,.2,1), opacity .2s ease .05s; } }
 @layer l1_3_2_4 { :where(html.noir body .eb-tabbar-pill button span) { font-size: var(--t-small); font-weight: var(--w-medium); } }
 @layer l0_3_3_3 { :where(html.noir body .eb-tabbar-pill button.on) { gap: var(--s-2); } }
-@layer l1_3_3_3 { :where(html.noir body .eb-tabbar-pill button.on) { padding: 0 var(--s-4) 0 var(--s-3); background: var(--c-glass); color: var(--c-ink); } }
 @layer l0_3_3_4 { :where(html.noir body .eb-tabbar-pill button.on span) { max-width: 120px; opacity: 1; } }
-@layer l0_0_3_4 { :where(html.noir body .eb-tabbar-pill button.on)::before, :where(html.noir body .eb-tabbar-pill button.on)::after { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   @layer l1_0_2_4 { :where(html.noir body :is(.eb-tabbar-pill button, .eb-tabbar-pill button span)) { transition: none; } }
 }
@@ -1208,7 +1203,6 @@
 @layer l1_4_2_2 { :where(html.noir body #pageHome .app-quick-sub) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
 @layer l0_0_3_2 { :where(html.noir body .app-energy .eb-seg-btn) { font-size: var(--t-small); font-weight: var(--w-medium); white-space: nowrap; padding-left: var(--s-1); padding-right: var(--s-1); } }
 @layer l0_0_2_3 { :where(html.noir body .app-rail-tile b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); } }
-@layer l1_5_3_4 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"]) span) { color: var(--c-ink); } }
 
 /* ── Shared across tabs ── */
 @layer l1_5_3_2 { :where(html.noir body .app-head :is(h1, .app-title)) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
@@ -1363,7 +1357,6 @@
 /* Destructive: plain text, no background (DESIGN_SYSTEM §3 status) */
 @layer l1_5_3_2 { :where(html.noir body :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger])) { background: transparent; color: var(--c-ink); box-shadow: none; } }
 /* Active tab pill (see tab bar below) */
-@layer l1_4_3_3 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"])) { background: var(--c-raised); box-shadow: none; } }
 /* ── Colour clean-up found by the audit ── */
 /* outlines and light-theme lines → one divider, or none */
 @layer l1_3_2_3 { :where(html.noir body :is(.cyc-now-label, .app-stats3 > div, .cyc-now li, .ml-acts, .fitness-row, .fitness-week-note)) { border-color: var(--c-line); } }
@@ -1447,9 +1440,7 @@
 @layer l0_5_2_2 { :where(html.noir body .eb-tabbar) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); } }
 @layer l1_5_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); box-shadow: none; } }
 /* one layer only: the row of tabs sits on the bar's background (two layers left a lighter strip below) */
-@layer l1_5_3_3 { :where(html.noir body .eb-tabbar-pill button:is(.active, .on, [aria-current="page"], [aria-selected="true"])) { background: var(--c-glass); color: var(--c-ink); } }
 @layer l1_5_2_5 { :where(html.noir body .eb-tabbar-pill button svg :is(path, circle, rect, line, polyline, polygon, ellipse)) { stroke: currentColor; } }
-@layer l1_5_4_4 { :where(html.noir body .eb-tabbar-pill button svg [fill]:not([fill="none"])) { fill: currentColor; } }
 
 /* Bars (§3, Part B5): track, past days tinted at 55%, today white, over target = white cap */
 @layer l1_5_2_2 { :where(html.noir body :is(.wkm-bar, .wk-bar, .app-sum-bar, .app-budget-bar, .bar)) { background: var(--c-raised); } }

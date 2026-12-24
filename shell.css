@@ -666,9 +666,7 @@
 
 /* Tab bar: selected = filled icon, medium label, 3px accent line below (no pill) */
 @layer l0_0_1_1 { :where(.eb-tabbar-pill button) { position: relative; } }
-@layer l0_0_2_3 { :where(.eb-tabbar-pill button.on svg path), :where(.eb-tabbar-pill button.on svg circle) { fill: currentColor; } }
 /* What to expect card: 40px tall when closed */
-@layer l0_0_2_2 { :where(.eb-tabbar-pill button.on)::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 24px; height: 3px; transform: translateX(-50%); border-radius: var(--r-small); background: var(--c-ink); bottom: 1px; left: var(--s-2); right: var(--s-2); width: auto; transform: none; left: 0; right: 0; } }
 
 /* ══ Radius scale: 12px containers · 8px controls · 4px small bits (circles stay round) ══ */
 /* 12 — cards, lists, sheets, bars that hold things */
@@ -717,11 +715,8 @@
 @layer l0_0_1_0 { :where(.app-hero) { display: flex; align-items: baseline; gap: var(--s-2); margin: var(--s-2) 0 var(--s-1); color: var(--c-ink); } }
 
 /* Day tabs on the gradient */
-@layer l1_0_3_0 { :where(.app-page .day-tab.active) { background: var(--c-btn-primary); color: var(--c-ink); } }
 @layer l0_0_5_0 { :where(.app-page .day-tab:not(.active) .day-dot.ontrack) { background: var(--c-btn-primary); } }
 @layer l0_0_5_0 { :where(.app-page .day-tab:not(.active) .day-dot.over) { background: var(--c-ink); } }
-@layer l0_0_5_0 { :where(.app-page .day-tab.active .day-dot.ontrack) { background: var(--c-ink); } }
-@layer l0_0_5_0 { :where(.app-page .day-tab.active .day-dot.over) { background: var(--c-ink, var(--c-ink)); } }
 @layer l0_0_2_0 { :where(.app-page .app-shared) { margin-bottom: var(--s-4); } }
 
 /* Cycle strip on the gradient (Menstruation) */
@@ -965,7 +960,6 @@
 @layer l1_1_1_0 { :where(#slotSection .slot-gutter) { left: auto; top: 14px; left: auto; right: -44px; top: var(--s-4); width: 44px; right: -51px; top: 7px; right: -52px; } }
 
 /* ══ Selection = accent again (green in Normal, pink in PMS); black stays for action buttons only ══ */
-@layer l1_0_2_1 { :where(body .day-tab.active) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); } }
 @layer l1_0_4_1 { :where(:root[data-theme="light"] body .eb-chip.on) { background: var(--c-glass); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); border-color: var(--c-ink); } }
 @layer l1_0_3_1 { :where(body .app-page .eb-chip.on) { background: var(--c-glass); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); border-color: var(--c-ink); } }
 @layer l1_0_4_1 { :where(:root[data-theme="light"] body .eb-card.on) { border-color: var(--c-ink); background: var(--c-glass); } }
@@ -1202,7 +1196,6 @@
 @layer l1_1_2_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .app-muted) { color: var(--c-ink-2); } }
 @layer l1_1_2_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .eb-seg) { background: var(--c-btn-primary); } }
 @layer l1_1_3_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .eb-seg-btn:not(.on)) { color: var(--c-ink-2); background: transparent; } }
-@layer l1_1_3_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .eb-seg-btn.on) { background: var(--c-glass); color: var(--c-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 35%, transparent); } }
 @layer l0_1_2_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .app-rail-tile) { border: 0; } }
 @layer l1_1_2_2 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .app-rail-tile) { background: var(--c-btn-primary); box-shadow: none; } }
 @layer l1_1_2_3 { :where(html body :is(#pageHome, #pageFitness, .app-page) .app-energy-card .app-rail-tile b) { color: var(--c-ink); } }
@@ -2096,7 +2089,6 @@
 @layer l0_1_2_2 { :where(html body :is(.eb-cal, .modal, #flSheet .fl-sheet) .eb-seg) { grid-auto-flow: column; grid-auto-columns: 1fr; } }
 @layer l1_1_2_2 { :where(html body :is(.eb-cal, .modal, #flSheet .fl-sheet) .eb-seg) { display: grid; padding: var(--s-1); gap: 0; border-radius: var(--r-small); background: var(--c-raised); border: 0; } }
 @layer l1_1_2_2 { :where(html body :is(.eb-cal, .modal, #flSheet .fl-sheet) .eb-seg-btn) { min-height: 32px; border-radius: var(--r-small); background: none; color: var(--c-btn-primary-text); font-size: var(--t-small); font-weight: var(--w-regular); border: 0; box-shadow: none; } }
-@layer l1_1_3_2 { :where(html body :is(.eb-cal, .modal, #flSheet .fl-sheet) .eb-seg-btn.on) { background: var(--c-btn-primary); font-weight: var(--w-medium); box-shadow: none; } }
 /* One button style */
 @layer l0_1_2_2 { :where(html body :is(.eb-cal, .modal, .phase-popup, #flSheet .fl-sheet) .eb-btn) { min-height: 52px; font-size: var(--t-body); } }
 @layer l1_1_2_2 { :where(html body :is(.eb-cal, .modal, .phase-popup, #flSheet .fl-sheet) .eb-btn) { border-radius: var(--r-inner); } }

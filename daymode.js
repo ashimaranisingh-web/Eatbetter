@@ -20,11 +20,14 @@
     { v: 'guide', t: 'Guide', line: 'Just targets for each meal. Nothing to log.' }
   ];
   const ds = () => { try { return selectedDateStr(); } catch { return ''; } };
-  // Days logged before this feature existed were Plan days.
+  // Today (and later) follows her usual mode. Today's mode is saved the first time it's read, so food
+  // she logs can never flip the day to Plan. Older days with food and no saved mode predate this feature: Plan.
   function modeFor(d) {
     const saved = get('dayMode_' + d, null); if (saved) return saved;
+    const last = get('eb_lastDayMode', 'plan'), today = typeof todayStr === 'function' ? todayStr() : '';
+    if (today && d >= today) { if (d === today) put('dayMode_' + d, last); return last; }
     let n = 0; try { n = rawCalories(d); } catch {}
-    return n > 0 ? 'plan' : get('eb_lastDayMode', 'plan');
+    return n > 0 ? 'plan' : last;
   }
 
   // ── Guide data: number of meals, split (% of the day), ticked meals ──
@@ -478,6 +481,13 @@
   // Switching mid-day keeps everything she's logged; it shows as meal cards in the new mode.
   function confirmSwitch(v) {
     const name = (MODES.find(x => x.v === v) || {}).t || v, d = todayStr();
+    // Plan builds meals from what she eats, so it can't start until we know that.
+    const pf = profile();
+    if (v === 'plan' && pf && pf.food && !String(pf.food.usual || '').trim() && window.EB && EB.ask) {
+      return EB.ask({ title: 'Tell us what you eat first', ok: 'Add my food', cancel: 'Not now',
+        body: 'Plan builds your meals around food you like. Add how you eat, the food you enjoy and a usual day, and we’ll plan your week from it.' })
+        .then(yes => { if (yes) openMealPlan(); return false; });
+    }
     if (!hasFood(d) || !window.EB || !EB.ask) return Promise.resolve(true);
     return EB.ask({ title: `Switch to ${name}?`, ok: `Switch to ${name}`, cancel: 'Keep as is',
       body: `What you’ve logged today stays and shows as meal cards.${get('dayMode_' + d, null) === 'guide' ? ' Meals you ticked in Guide become estimates in those meals.' : ''} Switching often makes your weeks harder to compare, so try to stick with one for a while.` });

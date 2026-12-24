@@ -21,6 +21,8 @@
   --c-check-on:    rgba(255,255,255,0.40); /* done checkbox outline */
   --c-check-fill:  rgba(255,255,255,0.12); /* done checkbox fill (never solid white) */
   --c-glass:       rgba(255,255,255,0.10); /* glass: selected day */
+  --c-ico-tile:    rgba(255,255,255,0.05); /* very subtle tile behind row and meal icons */
+  --c-scrim:       rgba(0,0,0,0.55); /* behind a bottom sheet: the screen it came from stays visible */
   --c-debug-pad:   rgba(0,200,255,0.35); /* dev only (?spacing=1): padding outline */
   --c-debug-gap:   rgba(255,80,200,0.35); /* dev only (?spacing=1): gap outline */
   --c-select-2:    #3A3A40; /* secondary selection: the picked option in a segmented control (white stays for the one primary action) */

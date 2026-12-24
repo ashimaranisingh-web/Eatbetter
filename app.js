@@ -40,7 +40,7 @@
   }
   // ── Time today: how long she has to cook / eat ──
   // Energy can be high while time is short, so meal ideas use both.
-  const TIME = [{ v: 1, t: 'Under 10 min' }, { v: 2, t: '10–30 min' }, { v: 3, t: '30+ min' }];
+  const TIME = [{ v: 1, t: '< 10 min' }, { v: 2, t: '10–30 min' }, { v: 3, t: '30+ min' }];
   const TKEY = 'eb_time';
   function timeLog() { try { return JSON.parse(localStorage.getItem(TKEY) || '{}'); } catch { return {}; } }
   function timeFor(ds) { return timeLog()[ds] || 0; }
@@ -53,14 +53,18 @@
   const NAMES = { walking: 'Walk', yoga: 'Yoga', pilates: 'Pilates', strength: 'Strength training', hiit: 'HIIT', running: 'Run',
     dance: 'Dance workout', sports: 'Sport', cycling: 'Cycling', swimming: 'Swim', stretching: 'Stretching' };
   const MINS = { hiit: 25, stretching: 15, running: 30 };
+  // The shortest session that's still worth doing, per workout.
+  const MIN_MINS = { strength: 30, sports: 30, running: 20, swimming: 20, cycling: 20, pilates: 20, dance: 15, yoga: 10, walking: 10, hiit: 10, stretching: 5 };
   function phaseOf(ds) {
     try { const cs = getCycleStart(); return cs ? getPhaseForDate(ds, cs) : null; } catch { return null; }
   }
   // Energy follows the phase (Low · Rising · High · Dipping); nothing to ask.
   const PHASE_ENERGY = { menstrual: [1, 'Low'], follicular: [3, 'Rising'], ovulation: [3, 'High'], luteal: [2, 'Dipping'] };
   function phaseEnergy(ds) { const i = phaseOf(ds); return i && PHASE_ENERGY[i.phase] ? PHASE_ENERGY[i.phase][0] : 0; }
-  function suggest(ds, assumed) {
-    const energy = energyFor(ds) || phaseEnergy(ds) || assumed;   // from the phase; days she rated before keep her answer
+  // phaseOnly: ignore the energy she picked (Home's Today list and Today's workout follow the phase,
+  // so picking energy only changes the ideas inside the "How are we feeling" card).
+  function suggest(ds, assumed, phaseOnly) {
+    const energy = (phaseOnly ? 0 : energyFor(ds)) || phaseEnergy(ds) || assumed;   // from the phase; days she rated before keep her answer
     if (!energy) return null;
     const info = phaseOf(ds), phase = info && info.phase;
     let kinds, mins, why;
@@ -73,7 +77,7 @@
       why = 'PMS phase: moderate effort, lighter weights, more rest.';
     } else if ((phase === 'follicular' || phase === 'ovulation') && energy >= 3) {
       kinds = ['strength', 'hiit', 'running', 'dance', 'sports']; mins = energy === 4 ? 50 : 45;
-      why = phase === 'ovulation' ? 'Peak-energy days. A good time to push harder.' : 'Energy is rising this phase. Build strength.';
+      why = phase === 'ovulation' ? 'Peak-energy days. A good time to push harder.' : 'Energy is rising in this phase. Build strength.';
     } else {
       kinds = energy >= 3 ? ['strength', 'dance', 'cycling', 'running', 'swimming'] : ['walking', 'pilates', 'yoga', 'cycling', 'dance'];
       mins = energy >= 3 ? 40 : 30;
@@ -82,10 +86,15 @@
     // Activities she picked in onboarding come first.
     const likes = EB.getProfile().activity.types || [];
     kinds = [...kinds.filter(k => likes.includes(k)), ...kinds.filter(k => !likes.includes(k))].slice(0, 5);
-    // Short on time: shorter sessions (10 min, or 30 at most).
-    const tm = timeFor(ds); if (tm === 1) mins = 10; else if (tm === 2) mins = Math.min(mins, 30);
-    const options = kinds.map(k => {
-      const m = MINS[k] && MINS[k] < mins ? MINS[k] : mins;
+    // Time she has: a cap on the session, and only workouts that make sense in that time
+    // (nobody does strength training in 10 minutes). The phase plan ignores it, like energy.
+    const tm = phaseOnly ? 0 : timeFor(ds), cap = tm === 1 ? 10 : tm === 2 ? 30 : 0;
+    const fit = k => !cap || (MIN_MINS[k] || 10) <= cap;
+    let ok = kinds.filter(fit);
+    if (!ok.length) ok = ['walking'];   // always one real option: a short walk fits any time
+    const options = ok.map(k => {
+      let m = MINS[k] && MINS[k] < mins ? MINS[k] : mins;
+      if (cap) m = Math.max(MIN_MINS[k] || 10, Math.min(m, cap));
       return { kind: k, name: NAMES[k], mins: m, kcal: Math.round(KCAL_PER_MIN[k] * m) };
     });
     return { why, options };
@@ -121,38 +130,56 @@
     });
   }
 
-  // Energy + Time: always open. The meal idea, workouts and foods update
-  // as soon as she taps a different option.
-  function energyHTML(ds) {
-    const cur = energyFor(ds);
-    const s = suggest(ds);
-    const foods = foodIdeas(ds);
-    const logged = getActivities(ds).filter(a => a.suggested === ds);
-    const lv = lvlOf(cur), tm = timeFor(ds);
-    // Both pickers stay on screen, so changing either is one tap.
-    return `<div class="app-card app-energy-card">
-      <p class="app-card-label">Energy and time today</p>
-      <div class="eb-seg app-energy" role="radiogroup" aria-label="Energy today">
-        ${ENERGY.map(e => `<button type="button" class="eb-seg-btn${lv === e.v ? ' on' : ''}" data-energy="${e.v}" role="radio" aria-checked="${lv === e.v}">${e.t}</button>`).join('')}
-      </div>
-      <div class="eb-seg app-energy app-time" role="radiogroup" aria-label="Time today">
-        ${TIME.map(x => `<button type="button" class="eb-seg-btn${tm === x.v ? ' on' : ''}" data-time="${x.v}" role="radio" aria-checked="${tm === x.v}">${x.t}</button>`).join('')}
-      </div>
-      ${s ? `<p class="app-rail-label">Workouts</p>
-      <div class="app-rail">${s.options.map(o => {
-        const done = logged.find(a => a.name === o.name);
-        return `<div class="app-rail-tile">
-          <div><b>${esc(o.name)}</b><span>${o.mins} min · about ${done ? done.cal : o.kcal} cal</span></div>
-          <button type="button" class="app-opt-btn${done ? ' done' : ''}" data-log-opt="${o.kind}" ${done ? 'disabled' : ''}>${done ? 'Logged' : 'Log'}</button>
-        </div>`;
-      }).join('')}</div>` : ''}
-      ${foods.length ? `<p class="app-rail-label">Foods for energy</p>
-      <div class="app-rail">${foods.map(f => `<div class="app-rail-tile">
-          <div><b>${esc(f.n)}</b><span>${esc(f.why)}${f.cal != null ? ` · ${f.cal} cal` : ''}</span></div>
-          <button type="button" class="app-opt-btn" data-food-idea="${esc(f.n)}">Add</button>
-        </div>`).join('')}</div>` : ''}
-    </div>`;
+  // A workout option by its kind, from the phase plan or from the energy she picked.
+  function optByKind(ds, kind) {
+    const all = [suggest(ds, 2, true), suggest(ds), suggest(ds, 2)].filter(Boolean).flatMap(x => x.options);
+    return all.find(x => x.kind === kind) || null;
   }
+  // "How are we feeling today?": energy and time, its own card with the phase's glowing edge.
+  // Once she picks either, the card opens up with workouts and meal ideas for that answer.
+  // Rows: one tap picks, a double tap logs (or unticks a logged workout). Tapping a picked option clears it.
+  let enPicked = '', enLast = { id: '', t: 0 };
+  const enRow = (id, ico, title, sub, done) => `<div class="app-plan-row en-row${enPicked === id ? ' is-picked' : ''}${done ? ' is-done' : ''}" data-en="${esc(id)}" role="button" tabindex="0" aria-pressed="${enPicked === id}" aria-label="${title}${done ? ', logged' : ''}. Double tap to ${done ? 'untick' : 'log'}">
+      <span class="app-plan-ico" aria-hidden="true">${ico}</span>
+      <span class="app-plan-text"><b>${title}</b><small>${sub}</small></span>${done ? `<span class="en-done" aria-hidden="true">${EBIcons.check}</span>` : ''}</div>`;
+  function energyHTML(ds) {
+    const lv = lvlOf(energyFor(ds)), tm = timeFor(ds), info = phaseOf(ds);
+    const seg = (label, list, cur, attr) => `<div class="en-group"><p class="en-label">${label}</p>
+      <div class="eb-seg" role="radiogroup" aria-label="${label}">${list.map(x => `<button type="button" class="eb-seg-btn${cur === x.v ? ' on' : ''}" ${attr}="${x.v}" role="radio" aria-checked="${cur === x.v}">${x.t}</button>`).join('')}</div></div>`;
+    const isToday = ds === dateToStr(new Date());
+    const title = isToday ? 'How are we feeling today?' : `How are we feeling on ${new Date(ds + 'T00:00').toLocaleDateString(undefined, { weekday: 'long' })}?`;
+    let ideas = '';
+    if (lv || tm) {
+      const s = suggest(ds), foods = foodIdeas(ds), logged = getActivities(ds).filter(a => a.suggested === ds);
+      ideas = `${s ? `<div class="en-group"><p class="en-label">Workouts for you</p><div class="en-list">${s.options.slice(0, 2).map(o => {
+          const done = logged.find(a => a.name === o.name);
+          return enRow(`w:${o.kind}`, EBIcons.move, esc(o.name), `${o.mins} min · about ${done ? done.cal : o.kcal} cal`, !!done); }).join('')}</div></div>` : ''}
+        ${foods.length ? `<div class="en-group"><p class="en-label">Meal ideas for you</p><div class="en-list">${foods.slice(0, 2).map(f =>
+          enRow(`f:${f.n}`, EBIcons.bowl, esc(f.n), `${esc(f.why)}${f.cal != null ? ` · ${f.cal} cal` : ''}`, false)).join('')}</div></div>` : ''}
+        ${s || foods.length ? '<p class="en-note">Tap to pick, double tap to log.</p>' : ''}`;
+    }
+    return `<section class="app-listcard en-sec">
+      <div class="app-list-head"><h2 class="app-list-title">${title}</h2></div>
+      <div class="app-card app-glow-edge en-card"${info ? ` style="${phVars(info.phase)}"` : ''}>
+        ${seg('Energy', ENERGY, lv, 'data-energy')}
+        ${seg('Time to cook and eat', TIME, tm, 'data-time')}
+        ${ideas || '<p class="en-note">Pick one and we’ll suggest workouts and meals that fit.</p>'}
+      </div>
+    </section>`;
+  }
+  document.addEventListener('click', e => {
+    const r = e.target.closest('[data-en]'); if (!r) return;
+    e.stopPropagation();
+    const id = r.dataset.en, now = Date.now(), twice = enLast.id === id && now - enLast.t < 400;
+    enLast = { id, t: twice ? 0 : now };
+    if (!twice) { enPicked = id; document.querySelectorAll('[data-en]').forEach(x => { const on = x.dataset.en === id; x.classList.toggle('is-picked', on); x.setAttribute('aria-pressed', on); }); return; }
+    enPicked = '';
+    const ds = selectedDateStr(), kind = id.slice(0, 1), val = id.slice(2);
+    if (kind === 'f') { if (window.EBFoodLog) { go('food'); EBFoodLog.focusSearch(null, val); } return; }
+    const o = optByKind(ds, val); if (!o) return;
+    if (getActivities(ds).some(a => a.suggested === ds && a.name === o.name)) return unlogWorkout(ds, o);
+    logWorkout(ds, o); repaint();
+  });
 
   // Coloured rounded-square icons (Fuse style)
   const GLYPH = {
@@ -445,8 +472,10 @@
   const planRow = ({ ico, title, sub, tick, go: to, key = '' }) => `<div class="app-plan-row${/ on"/.test(tick) ? ' is-done' : ''}" data-go="${to}" data-key="${key || to}" role="button" tabindex="0">
       <span class="app-plan-ico" aria-hidden="true">${ico}</span>
       <span class="app-plan-text"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${tick}</div>`;
-  const tickBtn = (attr, label, on) => `<button type="button" class="app-tick${on ? ' on' : ''}" ${attr} role="checkbox" aria-checked="${!!on}" aria-label="${label}">${EBIcons.tick}</button>`;
+  let tickToday = true;   // ticks only on the active day: past and future rows are read-only
+  const tickBtn = (attr, label, on) => !tickToday ? '' : `<button type="button" class="app-tick${on ? ' on' : ''}" ${attr} role="checkbox" aria-checked="${!!on}" aria-label="${label}">${EBIcons.tick}</button>`;
   function todayPlanHTML(ds, isToday, target) {
+    tickToday = isToday;
     const d = new Date(ds + 'T00:00');
     const label = isToday ? 'Today' : `What your ${d.toLocaleDateString(undefined, { weekday: 'long' })} looks like`;
     const acts = getActivities(ds), past = ds < dateToStr(new Date());
@@ -454,11 +483,11 @@
     // Move
     if (acts.length) {
       const cal = acts.reduce((a, x) => a + (parseInt(x.cal) || 0), 0);
-      rows += planRow({ ico: EBIcons.move, title: esc(acts.map(a => String(a.name || '').replace(/<[^>]*>/g, '')).join(', ')), sub: `Move · ${cal.toLocaleString()} cal burned`, tick: tickBtn('data-go="fitness"', 'Workout done', true), go: 'fitness' });
+      rows += planRow({ ico: EBIcons.move, title: esc(acts.map(a => String(a.name || '').replace(/<[^>]*>/g, '')).join(', ')), sub: `Move · ${cal.toLocaleString()} cal burned`, tick: acts.some(a => a.suggested === ds) ? tickBtn(`data-unlog-day="${ds}"`, 'Untick workout', true) : tickBtn('data-go="fitness"', 'Workout done', true), go: 'fitness' });
     } else if (past) {
       rows += planRow({ ico: EBIcons.move, title: 'No workout logged', sub: 'Move', tick: '', go: 'fitness' });
     } else {
-      const sg = suggest(ds, 2), o = sg && sg.options[0];
+      const sg = suggest(ds, 2, true), o = sg && sg.options[0];
       if (o) rows += planRow({ ico: EBIcons.move, title: `${o.mins} min ${esc(o.name.toLowerCase())}`, sub: `Move · about ${o.kcal} cal`, tick: tickBtn(`data-log-opt="${o.kind}"`, `Log ${o.mins} min ${esc(o.name.toLowerCase())}`), go: 'fitness' });
     }
     // Meals: the next two still to eat (today), or the day's food (other days)
@@ -481,7 +510,6 @@
         <div class="app-list-head"><p class="app-list-title">${label}</p></div>
         <div class="app-list-outer">
           <div class="app-list-inner">${rows}</div>
-          ${isToday ? `<div class="app-plan-foot"><span>${done} of ${total} done today</span><span class="app-plan-prog" aria-hidden="true"><i style="width:${total ? Math.round(done/total*100) : 0}%"></i></span></div>` : ''}
         </div>
       </section>`;
   }
@@ -540,6 +568,7 @@
       ${exploreCardHTML()}
       ${info ? phaseCardHTML(ds, info) : cycleSetupHTML()}
       ${todayPlanHTML(ds, isToday, target)}
+      ${energyHTML(ds)}
       ${weekCardHTML(eaten, target)}
       ${info && !past ? headsUpHTML(ds) : ''}
 `;
@@ -578,6 +607,71 @@
     acne: [['Eat', 'Zinc-rich food: pumpkin seeds, chana, cashews; plenty of veg'], ['Do', 'Gentle cleanser; don’t pick'], ['Ease off', 'Sugary and deep-fried food']],
     back: [['Do', 'Heat on the lower back; knees-to-chest and cat-cow stretches'], ['Ease off', 'Heavy lifting today'], ['Eat', 'Anti-inflammatory food: turmeric milk, ginger, leafy greens']],
     tender: [['Ease off', 'Salt and caffeine for a few days'], ['Do', 'A supportive, comfortable bra; gentle movement'], ['Eat', 'Flax seeds and leafy greens']]
+  };
+  // Why she might feel this, matched to where she is in her cycle. 'late' = the last 5 days
+  // before her period; 'any' = days when the cycle isn't the likely cause. General guidance only.
+  const LOW_MOOD = { late: 'Oestrogen and progesterone fall before your period, and serotonin, which steadies mood, drops with them.',
+    luteal: 'Progesterone is high now, and as it starts to fall it can leave you more sensitive.',
+    menstrual: 'Your hormones are at their lowest, and pain or tiredness can weigh on your mood.',
+    any: 'Your hormones usually lift mood around now, so sleep, stress or what’s going on around you is a more likely cause.' };
+  const QUICK_FUEL = { luteal: 'Your body burns a little more energy after ovulation, and falling serotonin pulls you towards quick carbs, which raise it.',
+    menstrual: 'Low hormones and blood loss leave you tired, so your body asks for quick fuel.',
+    any: 'Cravings aren’t usually hormonal at this point, so a skipped meal, short sleep or stress is the more likely cause.' };
+  const CYCLE_WHY = {
+    cramps: { menstrual: 'Prostaglandins make your uterus contract to shed its lining. More of them means stronger cramps.',
+      late: 'Prostaglandins start rising in the days before your period.',
+      ovulation: 'Some people feel a twinge on one side when an egg is released.',
+      any: 'Cramps aren’t usually linked to this part of your cycle. If they keep coming back, check with a doctor.' },
+    bloating: { luteal: 'Progesterone slows digestion, and changing hormones make your body hold on to more water and salt.',
+      menstrual: 'Prostaglandins affect your gut as well as your uterus.',
+      ovulation: 'Peaking oestrogen can make your body hold a little extra water.',
+      any: 'At this point it’s more often food, salt or stress than your cycle.' },
+    acne: { luteal: 'Progesterone and testosterone make your skin produce more oil, which can block pores.',
+      menstrual: 'Breakouts from the days before your period can still be healing.',
+      any: 'Rising oestrogen usually calms skin around now, so food, stress or sleep is a more likely cause.' },
+    fatigue: { menstrual: 'Your hormones are at their lowest and you’re losing iron with blood. Both can drain energy.',
+      luteal: 'Progesterone has a calming, sleepy effect, and your body runs slightly warmer.',
+      any: 'Energy usually rises around now, so sleep, food or stress is a more likely cause.' },
+    headache: { menstrual: 'The drop in oestrogen around your period is one of the most common headache triggers.',
+      late: 'The drop in oestrogen before your period is one of the most common headache triggers.',
+      ovulation: 'Oestrogen peaks and then falls quickly, which can set off a headache.',
+      any: 'More often water, sleep, screens or a skipped meal than your cycle.' },
+    back: { menstrual: 'The same prostaglandins behind cramps can spread the ache to your lower back.',
+      late: 'Prostaglandins start rising before your period and can ache in your lower back.',
+      any: 'Not usually linked to this part of your cycle; posture or a workout is more likely.' },
+    tender: { luteal: 'Progesterone makes breast tissue swell and hold fluid.',
+      ovulation: 'Peaking oestrogen can make your breasts feel tender.',
+      any: 'Not usually linked to this part of your cycle. If it’s new or one-sided, check with a doctor.' },
+    mood: { ...LOW_MOOD, any: 'Your hormones are fairly steady around now, so sleep or stress is a more likely cause of swings.' },
+    sensitive: LOW_MOOD, irritable: LOW_MOOD, anxious: LOW_MOOD, low: LOW_MOOD,
+    calm: { follicular: 'Rising oestrogen boosts serotonin and dopamine, which lift and steady your mood.', ovulation: 'Oestrogen is at its peak, which tends to bring your most confident days.',
+      luteal: 'Progesterone has a calming effect for many people early in this phase.', any: '' },
+    cravings: QUICK_FUEL, sweet: QUICK_FUEL, carbs: QUICK_FUEL,
+    chocolate: { luteal: 'Your body burns a little more energy after ovulation and falling serotonin pulls you towards sweet food. Chocolate also has magnesium, which tends to run low before your period.',
+      menstrual: 'Low hormones and blood loss leave you tired, and chocolate is quick energy with magnesium, which can ease cramps.',
+      any: QUICK_FUEL.any },
+    salty: { luteal: 'Changing hormones shift how your body handles water and salt, and stress hormones push salty cravings too.',
+      menstrual: 'Your body is losing fluid with your period, and salt helps hold on to it.', any: QUICK_FUEL.any },
+    spicy: { luteal: 'Appetite goes up after ovulation and falling serotonin pulls you towards rich, comforting food.', any: QUICK_FUEL.any },
+    fried: { luteal: 'Appetite goes up after ovulation and falling serotonin pulls you towards rich, comforting food.', menstrual: QUICK_FUEL.menstrual, any: QUICK_FUEL.any }
+  };
+  CYCLE_WHY.happy = CYCLE_WHY.calm;
+  // The reason for this key on this day, or '' (no cycle yet, or nothing to say).
+  function whyFor(key, ds) {
+    const m = CYCLE_WHY[key], info = phaseOf(ds); if (!m || !info) return '';
+    const late = info.phase === 'luteal' && info.cycleLength - info.dayNum < 5;
+    return (late && m.late) || m[info.phase] || (info.phase === 'luteal' && m.late) || m.any || '';
+  }
+  const whyLine = (key, ds) => { const w = whyFor(key, ds); return w ? `<p class="cl-why"><span class="app-tag">Why</span>${w}</p>` : ''; };
+  // The craving finder on Nutrition: match what she typed to a craving, and say why on this day.
+  window.EBCycleWhy = function (query) {
+    const q = String(query || '').toLowerCase();
+    const key = /choc|cocoa|brownie|nutella/.test(q) ? 'chocolate' : /salt|chip|crisp|namkeen|bhujia|fries/.test(q) ? 'salty'
+      : /spic|chilli|chili|masala|hot/.test(q) ? 'spicy' : /fried|pakora|samosa|oily|greasy|vada/.test(q) ? 'fried'
+      : /bread|pasta|carb|rice|noodle|pizza|comfort|maggi|paratha/.test(q) ? 'carbs' : 'sweet';
+    const ds = (typeof window.sharedViewDate === 'function' && window.sharedViewDate()) || dateToStr(new Date());
+    const info = phaseOf(ds), w = whyFor(key, ds); if (!info || !w) return '';
+    return `<p class="craving-why"><b>Why now · Day ${info.dayNum}, ${({ menstrual: 'your period', follicular: 'follicular phase', ovulation: 'ovulation', luteal: 'luteal phase' })[info.phase]}</b>${w}</p>`;
   };
   // What's happening, what to eat (diet-aware), how to move.
   function phaseGuide(diet) {
@@ -667,9 +761,47 @@
     if (currentDay !== key || selectedDateStr() !== ds) { currentDay = key; try { renderTabs(); } catch {} }
   }
   window.sharedViewDate = () => sharedDs || dateToStr(new Date());
+  // Every call to action gets a small icon on the left that matches what it does.
+  const CTA_ICO = [[/^(save|done|update|keep|confirm|yes|got it|ok\b|mark)/i, 'check'], [/^(\+\s*)?(add|log\b|new|start|create|prepare|build)/i, 'plus'],
+    [/^(search|find)/i, 'search'], [/^scan/i, 'scan'], [/^(edit|change|fix)/i, 'pencil'], [/^(cancel|close|not now|skip|no\b)/i, 'close'],
+    [/^(delete|remove|reset|clear)/i, 'trash'], [/^(sync|connect|refresh|try again|retry)/i, 'refresh'], [/^(next|continue|get started|go\b|open|see|view|show|switch)/i, 'arrow']];
+  function ctaIcons(root) {
+    root.querySelectorAll('.eb-btn:not(.eb-icon-btn), .app-opt-btn, .app-link-btn').forEach(b => {
+      if (b.dataset.ctaIco != null || b.querySelector('svg')) return;
+      const txt = b.textContent.trim(), hit = CTA_ICO.find(([re]) => re.test(txt));
+      b.dataset.ctaIco = hit ? hit[1] : '';
+      if (!hit || !EBIcons[hit[1]]) return;
+      const first = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (first) first.textContent = first.textContent.replace(/^\s*\+\s*/, '');   // "+ New" → icon + "New"
+      b.insertAdjacentHTML('afterbegin', EBIcons[hit[1]].replace('class="eb-ico"', 'class="eb-ico cta-ico"'));
+    });
+  }
+  let ctaQueued = false;
+  new MutationObserver(() => { if (ctaQueued) return; ctaQueued = true; requestAnimationFrame(() => { ctaQueued = false; ctaIcons(document.body); }); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  // One line above the first card on every tab: which phase the picked day is in, and what it brings.
+  // The dot uses that phase's colour, so the colours on the strip explain themselves.
+  const PH_LINE = { menstrual: ['your period', 'energy is lower, so rest counts and warm food helps'],
+    follicular: ['your follicular phase', 'energy and mood usually lift'],
+    ovulation: ['ovulation', 'energy is at its highest, a good time to push'],
+    luteal: ['your luteal (PMS) phase', 'energy dips and cravings go up'] };
+  function paintPhaseLine() {
+    document.querySelectorAll('.app-phase-line, .app-wk-sofar').forEach(x => x.remove());
+    const page = pageEl(active), band = page && page.querySelector(':scope > .app-band'); if (!band) return;
+    // Home: this week's calories sit right under the calendar, then the phase line.
+    let anchor = band;
+    if (active === 'home') { const t = document.createElement('div'); t.innerHTML = weekSoFarHTML(sharedDs || dateToStr(new Date())); if (t.firstElementChild) band.after(t.firstElementChild); return; }   // Home: the week's bar, no phase line
+    const ds = sharedDs || dateToStr(new Date()), info = phaseOf(ds); if (!info || !PH_LINE[info.phase]) return;
+    const today = dateToStr(new Date()), [name, feel] = PH_LINE[info.phase];
+    const lead = ds === today ? 'You’re in' : ds > today ? 'You’ll be in' : 'You were in';
+    const p = document.createElement('p'); p.className = 'app-phase-line'; p.setAttribute('style', phVars(info.phase));
+    p.innerHTML = `<span class="cycle-dot" aria-hidden="true"></span><span>${lead} ${name}: ${feel}.</span>`;
+    anchor.after(p);
+  }
   function setSharedDate(ds) {
     sharedDs = !ds || ds === dateToStr(new Date()) ? null : ds;
     applySharedDate();
+    setTimeout(() => { try { paintPhaseLine(); } catch {} }, 0);
     setTimeout(() => { try { updateCycleMonth(); } catch {} }, 0);   // show or hide "Jump to today"
   }
   const viewDs = () => cycleDate || dateToStr(new Date());
@@ -760,10 +892,13 @@
         <div class="app-daylog-sec"><p>Symptoms</p>${row(SYMPTOMS.filter(([v]) => v !== 'cravings'), d.syms, 'data-sym', pr.sym)}
           ${tips.length ? `<div class="app-tips">${tips.map((v, i) => `<details class="app-tip"${i === 0 ? ' open' : ''}>
               <summary>For ${symName(v).toLowerCase()}</summary>
+              ${whyLine(v, ds)}
               ${SYM_TIPS[v].map(([tag, t]) => `<p><span class="app-tag ${tag === 'Ease off' || tag === 'Note' ? 'off' : ''}">${tag}</span>${t}</p>`).join('')}
             </details>`).join('')}</div>` : ''}</div>
-        <div class="app-daylog-sec"><p>Mood</p>${row(MOODS, d.mood, 'data-mood', pr.mood)}</div>
+        <div class="app-daylog-sec"><p>Mood</p>${row(MOODS, d.mood, 'data-mood', pr.mood)}
+          ${[].concat(d.mood || []).map(v => whyLine(v, ds)).join('')}</div>
         <div class="app-daylog-sec"><p>Cravings</p>${row(CRAVINGS, d.cravings, 'data-crave', pr.crave)}
+          ${[].concat(d.cravings || []).map(v => whyLine(v, ds)).join('')}
           ${crave.length ? `<div class="app-swaps">${crave.map(c => `<div class="app-swap"><span>Craving ${c}? Try</span>
             ${CRAVE_SWAP[c].map(f => `<button type="button" class="app-opt-btn" data-food-idea="${esc(f)}">${f}</button>`).join('')}
             <button type="button" class="app-swap-more" data-crave-more="${c}">More ideas</button></div>`).join('')}</div>` : ''}</div>
@@ -960,17 +1095,15 @@
       const per = flowDays(d) || +p.cycle.periodLength || 5;
       const missed = len > 60;
       return `<li>
-        <div class="app-hist-top"><span>${fmtDay(new Date(d + 'T00:00'))}${nextStart ? '' : ' · now'}</span>
-          <em>${nextStart ? (missed ? `${len} days · long gap` : `${len} days`) : `Day ${len}`}</em>
-          <button type="button" class="app-x" data-period-remove="${d}" aria-label="Remove ${d}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 7L7 17M7 7l10 10"/></svg></button></div>
-        <div class="app-hist-bar${nextStart ? '' : ' now'}"><i style="width:${Math.min(100, per / Math.max(len, per) * 100)}%"></i></div>
+        <div class="app-hist-top"><span><b>${fmtDay(new Date(d + 'T00:00'))}</b><small>${nextStart ? `${missed ? `${len}-day gap` : `${len}-day cycle`} · ${per}-day period` : `This cycle · day ${len}`}</small></span>
+          <button type="button" class="app-x" data-period-remove="${d}" aria-label="Remove the period that started ${fmtDay(new Date(d + 'T00:00'))}">${EBIcons.close}</button></div>
       </li>`;
     }).join('');
     // Part of the one "Your cycle" card: averages, then past periods folded away.
     return `${patterns || ''}
       ${avg ? `<p class="app-muted">${verdict}${spread}</p>` : ''}
       ${rows ? `<details class="cyc-history"${historyOpen ? ' open' : ''} data-cyc-history>
-        <summary>History <span>${hist.length} period${hist.length === 1 ? '' : 's'}</span></summary>
+        <summary>Past periods <span>${hist.length} logged</span>${CHEV_DOWN}</summary>
         <div class="cyc-history-body"><ul class="app-period-list">${rows}</ul></div>
       </details>` : ''}`;
   }
@@ -1071,8 +1204,7 @@
           <summary><i class="cycle-dot"></i><span><b>${PHASE_NAME[r.phase]}</b><small>${span(r)} · ${COMING[r.phase]}</small></span>${CHEV_DOWN}</summary>
           <div class="cyc-next-body">${phaseDetail(r.phase, diet, false)}</div></details></li>`).join('')}</ul></div>
       </section>` : '';
-    const logRow = `<button type="button" class="cyc-logrow" data-cyclog-open aria-haspopup="dialog">
-        <span><b>${isToday ? 'Log today' : `Log ${short(ds)}`}</b><small>Period, mood, symptoms</small></span>${CHEV}</button>`;
+    const logRow = `<button type="button" class="eb-btn primary cyc-logbtn" data-cyclog-open aria-haspopup="dialog">${isToday ? 'Log period, mood or symptoms' : `Log ${short(ds)}`}</button>`;
     const pat = patternsHTML(p);
     const avgCycle = pat.stats[0][1], rest = pat.stats.slice(1);
     const cycles = `<section class="app-listcard cyc-yours">
@@ -1085,7 +1217,7 @@
           ${periodLogHTML(p, '')}
         </div>
       </section>`;
-    body.innerHTML = `${nowCard}${coming}${logRow}${cycles}${hz}
+    body.innerHTML = `${suggestHTML()}${nowCard}${coming}${logRow}${cycles}${hz}
       <p class="app-muted small cyc-note">General guidance, not medical advice.</p>`;
     syncLogSheet();
     // The strip shows which day this page is about.
@@ -1105,14 +1237,14 @@
   // ── Fitness ──
   function healthHTML() {
     const H = window.EBHealth;
-    const row = (sub, btn) => `<div class="app-card app-health"><div class="app-health-row">${icon('heart', 'pink')}
+    const row = (sub, btn) => `<div class="app-card app-health"><div class="app-health-row"><span class="app-plan-ico" aria-hidden="true">${EBIcons.heart}</span>
       <div class="app-health-text"><b>Sync Apple Health</b>${sub ? `<span>${sub}</span>` : ''}</div>${btn}</div></div>`;
     if (H && H.native) {
       return H.isConnected()
         ? row('Connected · workouts, weight and periods sync in', '<button type="button" class="app-opt-btn" data-health="sync">Sync</button>')
         : row('Bring in workouts, weight and period days', '<button type="button" class="app-opt-btn" data-health="connect">Connect</button>');
     }
-    return '';   // Apple Health only exists in the iPhone app: no card without its button
+    return row('Bring in workouts, weight and period days', '<button type="button" class="app-opt-btn" data-health="web">Connect</button>');
   }
   // Fitness opens with guidance: the phase as advice, then one workout for today.
   const FIT_HEAD = { menstrual: 'Period: rest counts. Gentle movement helps cramps.', follicular: 'Follicular: energy is building. A good week to lift heavier.',
@@ -1120,10 +1252,19 @@
   const FIT_NEXT = { luteal: 'The next few days shift to pilates and walks. Do your heavy session today.', menstrual: 'Plan lighter sessions and a rest day or two.',
     follicular: 'Energy comes back. Start building strength again.', ovulation: 'Your strongest days are close. Save a heavy session for them.' };
   const GOAL_WORD = { strength: 'strength', cardio: 'cardio', steps10k: '10k steps', pilates: 'pilates' };
+  // "Today’s workout", "Tomorrow’s workout", "Wednesday’s workout", or "Workout on 18 Nov" further out.
+  function dayTitle(ds, what) {
+    const n = daysBetween(dateToStr(new Date()), ds), d = new Date(ds + 'T00:00');
+    if (n === 0) return `Today’s ${what}`;
+    if (n === 1) return `Tomorrow’s ${what}`;
+    if (n === -1) return `Yesterday’s ${what}`;
+    if (Math.abs(n) < 7) return `${d.toLocaleDateString(undefined, { weekday: 'long' })}’s ${what}`;
+    return `${what.replace(/^./, c => c.toUpperCase())} on ${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
+  }
   let fitPick = { ds: '', i: 0 };   // "Lighter option" / "Different workout" for the shown day
   function fitTodayHTML() {
     let ds = ''; try { ds = selectedDateStr(); } catch { return ''; }
-    const info = phaseOf(ds), sg = suggest(ds, 2); if (!sg || !sg.options.length) return '';
+    const info = phaseOf(ds), sg = suggest(ds, 2, true); if (!sg || !sg.options.length) return '';
     if (fitPick.ds !== ds) fitPick = { ds, i: 0 };
     const opts = sg.options.slice(0, 3), o = opts[fitPick.i % opts.length];
     const acts = getActivities(ds), done = acts.find(a => a.name === o.name);
@@ -1133,24 +1274,22 @@
     const goal = key && typeof FITNESS_GOALS !== 'undefined' ? FITNESS_GOALS.find(g => g.key === key) : null;
     const count = goal && typeof getFitnessCounts === 'function' ? (getFitnessCounts()[key] || 0) : 0;
     const isToday = ds === dateToStr(new Date());
-    const lighter = opts.length > 1 && opts.some(x => x.mins < o.mins || x.kcal < o.kcal);
     const next = phaseRuns(ds)[1], inN = next ? daysBetween(ds, next.start) : 0;
     const heads = next && inN >= 1 && inN <= 3 ? `<div class="app-card app-headsup app-glow-edge" role="note" style="${phVars(next.phase)}">
         <p class="app-headsup-title"><span class="cycle-dot" aria-hidden="true"></span>${esc(HEADS_UP[next.phase].title)} starts ${inN === 1 ? 'tomorrow' : `in ${inN} days`}</p>
         <p class="app-headsup-body">${esc(FIT_NEXT[next.phase])}</p></div>` : '';
     return `<section class="app-listcard fit-today">
-      <div class="app-list-head"><h2 class="app-list-title">${isToday ? 'Today’s workout' : `Workout · ${fmtDay(new Date(ds + 'T00:00'))}`}</h2></div>
+      <div class="app-list-head"><h2 class="app-list-title">${dayTitle(ds, 'workout')}</h2></div>
       <div class="app-card app-glow-edge fit-card"${info ? ` style="${phVars(info.phase)}"` : ''}>
         <div class="fit-main${done ? ' is-done' : ''}"><span class="app-plan-ico" aria-hidden="true">${EBIcons.move}</span>
           <span class="app-plan-text"><b>${esc(o.name)}, ${o.mins} min</b><small>About ${done ? done.cal : o.kcal} cal</small></span>
-          <button type="button" class="app-tick${done ? ' on' : ''}" data-log-opt="${o.kind}" role="checkbox" aria-checked="${!!done}" aria-label="${done ? 'Done' : `Mark ${esc(o.name.toLowerCase())} done`}" ${done ? 'disabled' : ''}>${EBIcons.tick}</button></div>
-        <p class="app-phase-advice">${esc(sg.why)}${isToday && !done && !getActivities(addDays(ds, -1)).some(x => x.hk !== 'daily') && getActivities(addDays(ds, -2)).length ? ' Yesterday’s session moved to today.' : ''}</p>
+          ${isToday ? `<button type="button" class="app-tick${done ? ' on' : ''}" data-log-opt="${o.kind}" role="checkbox" aria-checked="${!!done}" aria-label="${done ? `Untick ${esc(o.name.toLowerCase())}` : `Mark ${esc(o.name.toLowerCase())} done`}">${EBIcons.tick}</button>` : ''}</div>
+        <p class="app-phase-advice">${esc(sg.why)}</p>
         <div class="app-stats3">
           <div><span>Burned</span><b>${burned.toLocaleString()}</b></div>
           <div><span>Steps</span><b>${steps}</b></div>
           <div><span>Goal this week</span><b>${goal ? (lo => `${count} of ${lo === goal.max ? lo : `${lo}–${goal.max}`} ${GOAL_WORD[key] || goal.name.toLowerCase()}`)(goalMin(goal, ds)) : '–'}</b></div>
         </div>
-        ${done ? '' : `<div class="fit-alt">${lighter ? '<button type="button" class="app-link-btn" data-fit-alt="lighter">Lighter option</button>' : ''}${opts.length > 1 ? '<button type="button" class="app-link-btn" data-fit-alt="different">Different workout</button>' : ''}</div>`}
       </div>
     </section>${heads}`;
   }
@@ -1163,7 +1302,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-fit-alt]'); if (!b) return;
     let ds = ''; try { ds = selectedDateStr(); } catch { return; }
-    const sg = suggest(ds, 2); if (!sg) return;
+    const sg = suggest(ds, 2, true); if (!sg) return;
     const opts = sg.options.slice(0, 3), cur = opts[fitPick.i % opts.length];
     if (b.dataset.fitAlt === 'lighter') {
       const lighter = opts.map((x, i) => ({ x, i })).filter(({ x }) => x.mins < cur.mins || x.kcal < cur.kcal).sort((a, z) => a.x.kcal - z.x.kcal)[0];
@@ -1185,6 +1324,7 @@
     const info = ds && phaseOf(ds);
     if (info) hl.textContent = FIT_HEAD[info.phase]; else hl.innerHTML = 'Add your last period date and workouts follow your cycle.' + ADD_DATE;
     const td = page.querySelector('.app-fit-today'); if (td) td.innerHTML = fitTodayHTML();
+    const en = page.querySelector('.app-fit-energy'); if (en) en.innerHTML = ds ? energyHTML(ds) : '';
     // A challenge shows only while one is running; starting one lives under "Did something else?".
     const chs = page.querySelector('.app-fit-challenges');
     if (chs && window.EBChallenges) { const h = EBChallenges.cardHTML(); chs.innerHTML = /ch-empty/.test(h) ? '' : h; }
@@ -1457,23 +1597,108 @@
     hist = [...new Set(hist.filter(Boolean))].sort().slice(-24);
     if (c.claimedLength == null) c.claimedLength = +c.cycleLength || 28;
     const gaps = periodGaps(hist).filter(g => g >= 15 && g <= 60).slice(-6);
-    const before = +c.cycleLength || 28;
-    c.cycleLength = gaps.length ? Math.round(gaps.reduce((x, y) => x + y, 0) / gaps.length) : c.claimedLength;
+    // Her cycle length stays what she set; if her logs say otherwise, the Menstruation tab suggests an update.
     Object.assign(c, { history: hist, lastStart: hist[hist.length - 1] || '', tracks: hist.length ? true : c.tracks });
     EB.saveProfile(pr);
     if (c.lastStart) setCycleStart(c.lastStart); else clearCycleStart();
     try { renderCycleCalendar(); } catch {}
-    if (toast) EB.toast(c.cycleLength !== before ? `${toast}. Your cycle is now ${c.cycleLength} days on average.` : toast);
+    try { renderCyclePage(); } catch {}
+    if (toast) EB.toast(toast);
   }
   // Her last full cycle against the length she gave at sign-up. mismatchOnly: '' unless it's off by 3+ days.
   function cycleCheck(mismatchOnly) {
     const gaps = periodGaps(periodHistory()).filter(g => g >= 15 && g <= 60);
     if (!gaps.length) return '';
-    const c = EB.getProfile().cycle, claimed = c.claimedLength != null ? +c.claimedLength : +c.cycleLength || 28;
-    const last = gaps[gaps.length - 1], off = Math.abs(last - claimed) >= 3;
-    if (!off) return mismatchOnly ? '' : `Your last cycle was ${last} days, in line with the ${claimed} you told us.`;
-    return `Your last cycle was ${last} days, but you told us ${claimed}. Predictions now follow your logs (${+c.cycleLength} days on average).`;
+    const set = +EB.getProfile().cycle.cycleLength || 28;
+    const last = gaps[gaps.length - 1], off = Math.abs(last - set) >= 3;
+    if (!off) return mismatchOnly ? '' : `Your last cycle was ${last} days, in line with your ${set}-day setting.`;
+    return `Your last cycle was ${last} days, but your cycle is set to ${set}.`;
   }
+  // Two or more logged cycles whose average is 2+ days off her setting: suggest the average.
+  // "Keep" remembers the average she turned down, so it only asks again when the average moves.
+  function cycleSuggestion() {
+    const gaps = periodGaps(periodHistory()).filter(g => g >= 15 && g <= 60).slice(-6);
+    if (gaps.length < 2) return null;
+    const c = EB.getProfile().cycle, set = +c.cycleLength || 28;
+    const avg = Math.round(gaps.reduce((x, y) => x + y, 0) / gaps.length);
+    if (Math.abs(avg - set) < 2 || +c.lengthKept === avg) return null;
+    return { avg, set, n: gaps.length };
+  }
+  function suggestHTML() {
+    const s = cycleSuggestion(); if (!s) return '';
+    return `<div class="app-card cyc-suggest" role="note">
+        <p class="cyc-suggest-title">Your cycle looks like ${s.avg} days</p>
+        <p class="cyc-suggest-body">Your last ${s.n} cycles averaged ${s.avg} days, but your cycle is set to ${s.set}. Update it so your predictions follow your real cycle.</p>
+        <button type="button" class="eb-btn primary" data-cyc-len="${s.avg}">Update to ${s.avg} days</button>
+        <button type="button" class="app-link-btn" data-cyc-keep="${s.avg}">Keep ${s.set} days</button>
+      </div>`;
+  }
+  document.addEventListener('click', e => {
+    const up = e.target.closest('[data-cyc-len]'), keep = e.target.closest('[data-cyc-keep]');
+    if (!up && !keep) return;
+    const pr = EB.getProfile(), c = pr.cycle;
+    if (up) { c.cycleLength = +up.dataset.cycLen; c.lengthSet = true; delete c.lengthKept; }
+    else c.lengthKept = +keep.dataset.cycKeep;
+    EB.saveProfile(pr);
+    try { renderCycleCalendar(); } catch {}
+    renderCyclePage();
+    if (up) EB.toast(`Cycle set to ${c.cycleLength} days`);
+  });
+
+  // ── Period calendar: every month stacked, scrolling up and down ──
+  // Logged period days get a filled dot; predicted ones an outlined dot. Tap a day to open it.
+  window.openPeriodCalendar = function () {
+    if (!window.EBDayMode || !EBDayMode.subpage) return;
+    const s = cycleSettings(), hist = periodHistory(), today = dateToStr(new Date());
+    const add = (d, n) => { const x = new Date(d + 'T00:00'); x.setDate(x.getDate() + n); return dateToStr(x); };
+    const logged = new Set(), due = new Set();
+    hist.forEach(st => { for (let i = 0; i < s.period; i++) { const d = add(st, i); (d <= today ? logged : due).add(d); } });
+    // Predicted: the next three periods from the latest start, at her cycle length.
+    const lastStart = hist[hist.length - 1];
+    if (lastStart) for (let k = 1; k <= 3; k++) { const st = add(lastStart, k * s.len); for (let i = 0; i < s.period; i++) { const d = add(st, i); if (d > today) due.add(d); } }
+    const first = new Date((hist[0] || today) + 'T00:00'), now = new Date();
+    // From her first logged period (at most 12 months back) to 3 months ahead.
+    const from = Math.max(first.getFullYear() * 12 + first.getMonth(), now.getFullYear() * 12 + now.getMonth() - 12);
+    let m = new Date(Math.floor(from / 12), from % 12, 1);
+    const end = new Date(now.getFullYear(), now.getMonth() + 3, 1);
+    const WD = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    let months = '';
+    for (; m <= end; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+      const key = `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, '0')}`, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      const lead = (m.getDay() + 6) % 7;
+      let cells = WD.map(w => `<span class="pcal-wd" aria-hidden="true">${w}</span>`).join('') + '<span></span>'.repeat(lead);
+      for (let d = 1; d <= days; d++) {
+        const ds = `${key}-${String(d).padStart(2, '0')}`, on = logged.has(ds), soon = !on && due.has(ds);
+        const label = new Date(ds + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) + (on ? ', period' : soon ? ', predicted period' : '');
+        cells += `<button type="button" class="pcal-day${on ? ' is-period' : ''}${soon ? ' is-due' : ''}${ds === today ? ' is-today' : ''}" data-pcal-day="${ds}" aria-label="${label}"><b>${d}</b><i aria-hidden="true"></i></button>`;
+      }
+      const title = m.toLocaleDateString(undefined, m.getFullYear() === now.getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
+      months += `<section class="pcal-month" data-pcal-month="${key}"><h2 class="pcal-title">${title}</h2><div class="pcal-grid">${cells}</div></section>`;
+    }
+    const body = EBDayMode.subpage('Your periods');
+    // Top right: "Log period" (any date, any month) in place of the empty spacer.
+    const spacer = body.closest('.app-subpage') && body.closest('.app-subpage').querySelector('.ob-top > span.eb-icon-btn');
+    if (spacer) spacer.outerHTML = '<button type="button" class="app-link-btn pcal-log" data-pcal-log>Log period</button>';
+    body.innerHTML = `<div class="pcal">
+        <p class="pcal-legend"><span><i class="pcal-dot is-period"></i>Period</span><span><i class="pcal-dot is-due"></i>Predicted</span></p>
+        ${months}</div>`;
+    const cur = body.querySelector(`[data-pcal-month="${today.slice(0, 7)}"]`);
+    if (cur) requestAnimationFrame(() => cur.scrollIntoView({ block: 'start' }));
+    const pg = body.closest('.app-subpage');
+    if (pg) pg.addEventListener('click', e => {
+      if (!e.target.closest('[data-pcal-log]')) return;
+      if (!window.EBOnboarding || !EBOnboarding.openCalendar) return;
+      EBDayMode.closeSubpages();   // the date picker opens over the page, then this page comes back with the new period
+      EBOnboarding.openCalendar(today, iso => { logPeriodStart(iso); renderCyclePage(); openPeriodCalendar(); });
+    });
+    body.addEventListener('click', e => {
+      const b = e.target.closest('[data-pcal-day]'); if (!b) return;
+      const ds = b.dataset.pcalDay;
+      EBDayMode.closeSubpages();
+      const cell = document.querySelector(`#cycleSection .cycle-day-cell[data-date="${ds}"]`);
+      if (cell) { try { scrollCycleTo(cell); } catch {} cell.click(); }
+    });
+  };
   const periodHistory = () => { const c = EB.getProfile().cycle; return [...new Set([...(c.history || []), c.lastStart].filter(Boolean))].sort(); };
   // The link under the calendar used to wipe the cycle; now it adds a start date
   // (a wrong one can be removed from "Your periods").
@@ -1628,10 +1853,10 @@
         const td = document.createElement('div'); td.className = 'app-fit-today';
         // Today's workout (+ heads-up) → this week's goals → challenge (if running) → "Did something else?" → burned → Apple Health.
         const other = document.createElement('div'); other.className = 'app-food-rows fit-other';
-        other.innerHTML = `<button type="button" class="app-food-row" data-fit-other aria-expanded="false"><span><b>Did something else?</b><small>Log a workout Apple Health didn’t catch</small></span><span class="cyc-chev">${EBIcons.chevronDown}</span></button>
-          <button type="button" class="app-food-row" data-ch-new><span><b>Start a challenge</b><small>A small daily goal, like push-ups</small></span><span class="cyc-chev">${EBIcons.chevron}</span></button>`;
-        activityGroup.before(td); td.after(goalsSec); goalsSec.after(ch); ch.after(other); other.after(activityGroup);
-        activityGroup.classList.add('fit-log'); activityGroup.hidden = true;
+        other.hidden = true;   // "Start a challenge" now lives in the goals card, next to "Add a goal"
+        const en = document.createElement('div'); en.className = 'app-fit-energy';
+        activityGroup.before(td); td.after(en); en.after(goalsSec); goalsSec.after(ch); ch.after(activityGroup); activityGroup.after(other);
+        activityGroup.classList.add('fit-log');
         activityGroup.after(bn); bn.after(hl);
       }
     }
@@ -1834,16 +2059,18 @@
         <button type="button" class="ml-open" ${open}><span class="app-plan-ico" aria-hidden="true">${slotIco(slot)}</span>
           <span class="app-plan-text"><b>${title}</b><small>${esc(slot.name)}${slotWhen(slot)}${calTxt}</small></span></button>${tick}</div>${extra}`;
   }
-  const mlTick = (attr, on, label) => `<button type="button" class="app-tick${on ? ' on' : ''}" ${attr} role="checkbox" aria-checked="${!!on}" aria-label="${label}">${EBIcons.tick}</button>`;
+  let mlToday = true;   // Nutrition: ticks only on today
+  const mlTick = (attr, on, label) => !mlToday ? '' : `<button type="button" class="app-tick${on ? ' on' : ''}" ${attr} role="checkbox" aria-checked="${!!on}" aria-label="${label}">${EBIcons.tick}</button>`;
   const mlChev = (attr, label) => `<button type="button" class="eb-icon-btn ml-go" ${attr} aria-label="${label}">${EBIcons.chevron}</button>`;
   function mealList() {
     const el = $('slotSection'); if (!el) return;
     let ds; try { ds = selectedDateStr(); } catch { return; }
+    mlToday = ds === dateToStr(new Date());
     // Section heading above the meal cards ("Meals" on any day that isn't today).
     let mh = $('mealsHead');
     if (!mh) { mh = document.createElement('div'); mh.id = 'mealsHead'; mh.className = 'app-list-head'; mh.innerHTML = '<h2 class="app-list-title"></h2>'; }
     if (el.previousElementSibling !== mh) el.before(mh);
-    mh.firstChild.textContent = ds === todayStr() ? 'Today\u2019s meals' : 'Meals';
+    mh.hidden = true;   // no heading above the meal cards (Ash, 24 Dec)
     const log = getSlotLog(ds), pms = isPMSMode(), all = pms ? PMS_MEAL_SLOTS : MEAL_SLOTS;
     const hidden = hiddenSlots();
     // Log and Guide days: only the meals she's logged something in, as the same cards (no planned meals).
@@ -1946,7 +2173,8 @@
         <span class="ml-empty-icons" aria-hidden="true">${['Breakfast', 'Lunch', 'Snack', 'Dinner'].map(k => `<i>${EBIcons['meal' + k]}</i>`).join('')}</span>
         <span class="ml-empty-link">${EBIcons.plus}Start logging your meals now.</span></button>` : '';
     const pf = $('pageFood'); if (pf) pf.toggleAttribute('data-log-empty', !!empty);
-    el.innerHTML = `<div class="ml">${lead}${lead ? '' : empty}${html}${onlyLogged ? '' : hiddenRow}${reviewHTML(ds)}</div>`;
+    // The "Add + Pre-brekkie / + Coffee / + Protein" row sits above the first meal.
+    el.innerHTML = `<div class="ml">${onlyLogged ? '' : hiddenRow}${lead}${lead ? '' : empty}${html}${reviewHTML(ds)}</div>`;
   }
   // A meal's sheet: each food (tap to edit), and what she can do with the meal.
   let openSheetSlot = null;
@@ -2362,6 +2590,29 @@
     document.querySelectorAll('#cycleSection .cycle-day-cell').forEach(c => c.classList.toggle('picked', c.dataset.date === ds));
   }
 
+  // Home, under the calendar: the picked day's week (Mon–Sun) as one slim line and a thin bar.
+  // This week: eaten vs where she'd be by now. A past week: eaten vs the whole week. A week ahead: what's planned.
+  function weekSoFarHTML(ds) {
+    try {
+      const T = (isPMSMode() ? PMS_TARGETS : TARGETS).cal, today = dateToStr(new Date()), now = new Date();
+      const pick = new Date((ds || today) + 'T00:00'), mon = new Date(pick); mon.setDate(pick.getDate() - (pick.getDay() + 6) % 7);
+      const days = Array.from({ length: 7 }, (_, k) => { const x = new Date(mon); x.setDate(mon.getDate() + k); return dateToStr(x); });
+      const burnedWk = days.reduce((a, d) => a + getActivities(d).reduce((b, x) => b + (parseInt(x.cal) || 0), 0), 0);
+      const ate = Math.round(days.reduce((a, d) => a + (dayTotals(d).cal || 0), 0));
+      const a = new Date(days[0] + 'T00:00'), z = new Date(days[6] + 'T00:00'), mo = x => x.toLocaleDateString(undefined, { month: 'short' });
+      const range = a.getMonth() === z.getMonth() ? `${a.getDate()}–${z.getDate()} ${mo(z)}` : `${a.getDate()} ${mo(a)} – ${z.getDate()} ${mo(z)}`;
+      let goal, tail;
+      if (today > days[6]) { goal = Math.round(T * 7 + burnedWk); tail = 'cal'; }
+      else if (today < days[0]) { goal = Math.round(T * 7); tail = 'cal planned'; }
+      else { const idx = days.indexOf(today); goal = Math.round(T * (idx + (now.getHours() + now.getMinutes() / 60) / 24) + burnedWk); tail = 'cal by now'; }
+      if (!goal) return '';
+      const pct = Math.min(100, Math.round(ate / goal * 100));
+      return `<div class="app-wk-sofar" role="group" aria-label="Calories, week of ${range}">
+        <p><span>${range}</span><span><b>${ate.toLocaleString()}</b> of ${goal.toLocaleString()} ${tail}</span></p>
+        <span class="app-wk-sofar-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${ate}" aria-label="${ate} of ${goal} calories"><i style="width:${pct}%"></i></span>
+      </div>`;
+    } catch { return ''; }
+  }
   function weekCardHTML(eaten, target) {
     const d = weekData(), S = weekSummary(d);
     const lose = /DEFICIT/.test(S.label);
@@ -2404,7 +2655,7 @@
     const paceLine = !fin.length ? 'Your pace shows here after your first full day.'
       : lose ? (avg > 0 ? `You’re on pace to lose about ${kg1(avg * 7 / CAL_PER_KG)} kg this week.` : 'You’re eating more than you burn this week, so you’re not losing yet.')
       : diffWk >= 0 ? 'You’re on track this week.' : `You’re ${(-diffWk).toLocaleString()} cal over where you’d be by now.`;
-    return `<section class="app-listcard"><div class="app-list-head"><p class="app-list-title">This week</p><span>${range}</span></div><div class="app-card app-weekcard">
+    return `<section class="app-listcard"><div class="app-list-head"><p class="app-list-title">Daily breakdown</p><span>${range}</span></div><div class="app-card app-weekcard">
       <p class="app-week-pace">${paceLine}</p>
       <ul class="app-wkmini" aria-label="Calories each day this week, against your ${T.toLocaleString()} target">${minis}</ul>
       <div class="app-stats3">
@@ -2442,6 +2693,8 @@
     infoSheet(wkDay(ds), rows || infoRow(`Nothing logged on ${wkDay(ds)}`, ''));
   }
   document.addEventListener('click', e => {
+    const wf = e.target.closest('[data-wk-food]');
+    if (wf) { wf.closest('.app-sheet-overlay')?.remove(); setSharedDate(wf.dataset.wkFood); return go('food'); }
     const b = e.target.closest('[data-wkm]'); if (b && b.dataset.ds) return dayFoodSheet(b.dataset.ds);
     const day = e.target.closest('[data-wkr-day]'); if (day) return dayFoodSheet(day.dataset.wkrDay);
     const r = e.target.closest('[data-wkr]'); if (!r) return;
@@ -2453,7 +2706,7 @@
     }
     if (r.dataset.wkr === 'protein') {
       const rows = d.filter(x => x.ds < today && x.eat.cal > 0 && (x.eat.p || 0) < TARGETS.p * 0.8)
-        .map(x => infoRow(wkDay(x.ds), `${Math.round(x.eat.p || 0)} g of ${TARGETS.p} g protein`));
+        .map(x => `<button type="button" class="app-food-row" data-wk-food="${x.ds}"><span><b>${wkDay(x.ds)}</b><small>${Math.round(x.eat.p || 0)} g of ${TARGETS.p} g protein</small></span><span class="cyc-chev">${EBIcons.chevron}</span></button>`);
       return infoSheet('Protein was short', rows.join(''));
     }
   });
@@ -2486,7 +2739,7 @@
       updateMini();
       paintFoodHead(); paintWrapBtn(); markPicked(); markHomePicked(); presetToggle(); trackerFold(); try { const bn = document.querySelector('#pageFitness .app-fit-burned'); if (bn) bn.innerHTML = burnedHTML(); } catch {} updateWeekMini(); paintHomeWeek(); applyTint(); pushWidget();
       if (active === 'food') { paintWords(); window.EBDayMode && EBDayMode.paint(); }
-      if (active === 'home') renderHome();
+      if (active === 'home') { renderHome(); try { paintPhaseLine(); } catch {} }
       if (active === 'fitness') renderFitnessPage();
       if (active === 'cycle') renderCyclePage();
     } finally { painting = false; }
@@ -2560,6 +2813,7 @@
     const mini = $('trackerMini'); if (mini && tab !== 'food') mini.classList.remove('show');
     const wm = $('weekMini'); if (wm && tab !== 'home') wm.classList.remove('show');
     history.replaceState(null, '', '#' + tab);
+    try { paintPhaseLine(); } catch {}
     if (!initial) window.scrollTo(0, 0);
     markActive();
   }
@@ -2639,6 +2893,17 @@
     }, 600));
   }
 
+  // Undo a suggested workout: remove it from the day and take back its goal tick.
+  function unlogWorkout(ds, o) {
+    const list = getActivities(ds), i = list.map(a => a.name).lastIndexOf(o.name); if (i < 0) return;
+    list.splice(i, 1); setActivities(ds, list);
+    const key = typeof fitnessKeyForActivity === 'function' ? fitnessKeyForActivity(o.name) : null, counts = getFitnessCounts();
+    if (key && counts[key]) { counts[key] -= 1; if (counts[key] <= 0) delete counts[key]; setFitnessCounts(counts); }
+    window.EBAnalytics && EBAnalytics.track('workout_removed', { source: 'suggested' });
+    try { renderFitness(); renderActivity(); renderTracker(); renderWeeklyTracker(); } catch {}
+    EB.toast(`${o.name} unticked`);
+    repaint();
+  }
   function logWorkout(ds, o, quiet) {
     window.EBAnalytics && EBAnalytics.track('workout_logged', { source: 'suggested', kind: o.kind || '' });
     const list = getActivities(ds);
@@ -2655,16 +2920,25 @@
     if (t.closest('[data-coach-next]')) { coachTap++; coachSaid = true; try { window.EBNative && EBNative.haptic('light'); } catch {} return renderHome(); }
     const ln = t.closest('[data-log-next]');
     if (ln) {
-      e.stopPropagation(); if (ln.classList.contains('on')) return;
+      e.stopPropagation();
       const ds = selectedDateStr(), sid = ln.dataset.logNext, sl = mealSlots().find(x => x.id === sid);
+      if (ln.classList.contains('on')) { restoreDefault(sid, ds); return repaint(); }
       return tickSequence(ln, { leaves: true, label: `${sl ? sl.name : 'Meal'} marked eaten`,
         commit: () => acceptDefault(sid, ds), undo: () => restoreDefault(sid, ds) });
     }
+    // Home: a ticked workout row unticks the workouts logged from a suggestion (Apple Health ones stay).
+    const ud = t.closest('[data-unlog-day]');
+    if (ud) {
+      e.stopPropagation();
+      const ds = ud.dataset.unlogDay, mine = getActivities(ds).filter(a => a.suggested === ds);
+      mine.forEach(a => unlogWorkout(ds, { name: a.name }));
+      return;
+    }
     const lo = t.closest('[data-log-opt]');
     if (lo && !lo.disabled) {
-      e.stopPropagation(); if (lo.classList.contains('on')) return;
-      const ds = selectedDateStr(), s = suggest(ds) || suggest(ds, 2); if (!s) return;
-      const o = s.options.find(x => x.kind === lo.dataset.logOpt); if (!o) return;
+      e.stopPropagation();
+      const ds = selectedDateStr(), o = optByKind(ds, lo.dataset.logOpt); if (!o) return;
+      if (lo.classList.contains('on')) return unlogWorkout(ds, o);   // tapping a ticked workout unticks it
       // Undo puts back exactly what was there: the day's workouts and this week's goal counts.
       const acts = JSON.stringify(getActivities(ds)), counts = JSON.stringify(getFitnessCounts());
       return tickSequence(lo, { leaves: false, label: `${o.name} logged`, quiet: true,
@@ -2675,9 +2949,9 @@
     if (cm) { e.preventDefault(); return openCraving(cm.dataset.craveMore); }
     const g = t.closest('[data-go]'); if (g) { e.preventDefault(); return go(g.dataset.go); }
     const en = t.closest('[data-energy]');
-    if (en) { setEnergy(selectedDateStr(), +en.dataset.energy); window.EBAnalytics && EBAnalytics.track('energy_logged'); return repaint(); }
+    if (en) { const ds0 = selectedDateStr(), v0 = +en.dataset.energy; setEnergy(ds0, lvlOf(energyFor(ds0)) === v0 ? 0 : v0); window.EBAnalytics && EBAnalytics.track('energy_logged'); return repaint(); }
     const tb = t.closest('[data-time]');
-    if (tb) { setTime(selectedDateStr(), +tb.dataset.time); window.EBAnalytics && EBAnalytics.track('time_logged'); return repaint(); }
+    if (tb) { const ds0 = selectedDateStr(), v0 = +tb.dataset.time; setTime(ds0, timeFor(ds0) === v0 ? 0 : v0); window.EBAnalytics && EBAnalytics.track('time_logged'); return repaint(); }
     const fi = t.closest('[data-food-idea]');
     if (fi) { if (window.EBFoodLog) { go('food'); EBFoodLog.focusSearch(fi.dataset.ideaSlot || null, fi.dataset.foodIdea, { cal: +fi.dataset.ideaCal || null }); } return; }
     if (t.closest('[data-cyclog-open]')) { logDraft = draftFor(viewDs()); return renderCyclePage(); }
@@ -2699,6 +2973,7 @@
     const rm = t.closest('[data-period-remove]');
     if (rm) { if (confirm('Remove this period date?')) { removePeriodStart(rm.dataset.periodRemove); renderCyclePage(); } return; }
     const hb = t.closest('[data-health]');
+    if (hb && hb.dataset.health === 'web') { EB.toast('Apple Health connects in the iPhone app'); return; }
     if (hb && window.EBHealth) {
       (hb.dataset.health === 'connect' ? EBHealth.connect() : EBHealth.syncIn().then(() => EBHealth.syncOut()))
         .then(() => { EB.toast('Apple Health synced'); repaint(); })
@@ -3133,7 +3408,7 @@
       const a = acts[0], more = acts.length > 1 ? ` +${acts.length - 1} more` : '';
       workout = { name: `${plain(a.name || 'Workout')}${a.mins ? ` · ${a.mins} min` : ''}${more}`, detail: burned ? `${burned} cal burned` : null, done: true };
     } else {
-      const sg = suggest(ds, 2), o = sg && sg.options[0];
+      const sg = suggest(ds, 2, true), o = sg && sg.options[0];
       if (o) workout = { name: `${o.mins} min ${o.name.toLowerCase()}`, detail: `About ${o.kcal} cal`, done: false, guess: !energyFor(ds) };
     }
     let challenge = null; try { challenge = window.EBChallenges && EBChallenges.widgetLine ? EBChallenges.widgetLine() : null; } catch {}
