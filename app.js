@@ -608,67 +608,51 @@
     back: [['Do', 'Heat on the lower back; knees-to-chest and cat-cow stretches'], ['Ease off', 'Heavy lifting today'], ['Eat', 'Anti-inflammatory food: turmeric milk, ginger, leafy greens']],
     tender: [['Ease off', 'Salt and caffeine for a few days'], ['Do', 'A supportive, comfortable bra; gentle movement'], ['Eat', 'Flax seeds and leafy greens']]
   };
-  // Why she might feel this, matched to where she is in her cycle. 'late' = the last 5 days
-  // before her period; 'any' = days when the cycle isn't the likely cause. General guidance only.
-  const LOW_MOOD = { late: 'Oestrogen and progesterone fall before your period, and serotonin, which steadies mood, drops with them.',
-    luteal: 'Progesterone is high now, and as it starts to fall it can leave you more sensitive.',
-    menstrual: 'Your hormones are at their lowest, and pain or tiredness can weigh on your mood.',
-    any: 'Your hormones usually lift mood around now, so sleep, stress or what’s going on around you is a more likely cause.' };
-  const QUICK_FUEL = { luteal: 'Your body burns a little more energy after ovulation, and falling serotonin pulls you towards quick carbs, which raise it.',
-    menstrual: 'Low hormones and blood loss leave you tired, so your body asks for quick fuel.',
-    any: 'Cravings aren’t usually hormonal at this point, so a skipped meal, short sleep or stress is the more likely cause.' };
-  const CYCLE_WHY = {
-    cramps: { menstrual: 'Prostaglandins make your uterus contract to shed its lining. More of them means stronger cramps.',
-      late: 'Prostaglandins start rising in the days before your period.',
-      ovulation: 'Some people feel a twinge on one side when an egg is released.',
-      any: 'Cramps aren’t usually linked to this part of your cycle. If they keep coming back, check with a doctor.' },
-    bloating: { luteal: 'Progesterone slows digestion, and changing hormones make your body hold on to more water and salt.',
-      menstrual: 'Prostaglandins affect your gut as well as your uterus.',
-      ovulation: 'Peaking oestrogen can make your body hold a little extra water.',
-      any: 'At this point it’s more often food, salt or stress than your cycle.' },
-    acne: { luteal: 'Progesterone and testosterone make your skin produce more oil, which can block pores.',
-      menstrual: 'Breakouts from the days before your period can still be healing.',
-      any: 'Rising oestrogen usually calms skin around now, so food, stress or sleep is a more likely cause.' },
-    fatigue: { menstrual: 'Your hormones are at their lowest and you’re losing iron with blood. Both can drain energy.',
-      luteal: 'Progesterone has a calming, sleepy effect, and your body runs slightly warmer.',
-      any: 'Energy usually rises around now, so sleep, food or stress is a more likely cause.' },
-    headache: { menstrual: 'The drop in oestrogen around your period is one of the most common headache triggers.',
-      late: 'The drop in oestrogen before your period is one of the most common headache triggers.',
-      ovulation: 'Oestrogen peaks and then falls quickly, which can set off a headache.',
-      any: 'More often water, sleep, screens or a skipped meal than your cycle.' },
-    back: { menstrual: 'The same prostaglandins behind cramps can spread the ache to your lower back.',
-      late: 'Prostaglandins start rising before your period and can ache in your lower back.',
-      any: 'Not usually linked to this part of your cycle; posture or a workout is more likely.' },
-    tender: { luteal: 'Progesterone makes breast tissue swell and hold fluid.',
-      ovulation: 'Peaking oestrogen can make your breasts feel tender.',
-      any: 'Not usually linked to this part of your cycle. If it’s new or one-sided, check with a doctor.' },
-    mood: { ...LOW_MOOD, any: 'Your hormones are fairly steady around now, so sleep or stress is a more likely cause of swings.' },
-    sensitive: LOW_MOOD, irritable: LOW_MOOD, anxious: LOW_MOOD, low: LOW_MOOD,
-    calm: { follicular: 'Rising oestrogen boosts serotonin and dopamine, which lift and steady your mood.', ovulation: 'Oestrogen is at its peak, which tends to bring your most confident days.',
-      luteal: 'Progesterone has a calming effect for many people early in this phase.', any: '' },
-    cravings: QUICK_FUEL, sweet: QUICK_FUEL, carbs: QUICK_FUEL,
-    chocolate: { luteal: 'Your body burns a little more energy after ovulation and falling serotonin pulls you towards sweet food. Chocolate also has magnesium, which tends to run low before your period.',
-      menstrual: 'Low hormones and blood loss leave you tired, and chocolate is quick energy with magnesium, which can ease cramps.',
-      any: QUICK_FUEL.any },
-    salty: { luteal: 'Changing hormones shift how your body handles water and salt, and stress hormones push salty cravings too.',
-      menstrual: 'Your body is losing fluid with your period, and salt helps hold on to it.', any: QUICK_FUEL.any },
-    spicy: { luteal: 'Appetite goes up after ovulation and falling serotonin pulls you towards rich, comforting food.', any: QUICK_FUEL.any },
-    fried: { luteal: 'Appetite goes up after ovulation and falling serotonin pulls you towards rich, comforting food.', menstrual: QUICK_FUEL.menstrual, any: QUICK_FUEL.any }
-  };
-  CYCLE_WHY.happy = CYCLE_WHY.calm;
-  // The reason for this key on this day, or '' (no cycle yet, or nothing to say).
-  function whyFor(key, ds) {
-    const m = CYCLE_WHY[key], info = phaseOf(ds); if (!m || !info) return '';
-    const late = info.phase === 'luteal' && info.cycleLength - info.dayNum < 5;
-    return (late && m.late) || m[info.phase] || (info.phase === 'luteal' && m.late) || m.any || '';
+  // Why she might feel this. Every sentence (and its source) lives in reasons.js; this only
+  // gathers what the lines need: the day (hormones.js mapping, same as the chart), today's food,
+  // and her own past logs.
+  function reasonStage(ds) {
+    const info = phaseOf(ds); if (!info || !window.EBHormones || !EBHormones.stage) return null;
+    const cyc = (EB.getProfile() || {}).cycle || {}, per = +cyc.periodLength || 5, len = info.cycleLength || cycleSettings().len;
+    return { day: info.dayNum, ...EBHormones.stage(Math.min(info.dayNum, len), len, per), likely: window.EBReasons ? EBReasons.isLikely(cyc) : false };
   }
-  const whyLine = (key, ds) => { const w = whyFor(key, ds); return w ? `<p class="cl-why"><span class="app-tag">Why</span>${w}</p>` : ''; };
+  // Today only: eaten well under what she'd usually have had by this hour (8 a.m. to 9 p.m.).
+  function foodSoFar(ds) {
+    if (ds !== dateToStr(new Date())) return null;
+    const info = phaseOf(ds), target = Math.round(info && info.phase === 'luteal' ? PMS_TARGETS.cal : TARGETS.cal);
+    const now = new Date(), h = now.getHours() + now.getMinutes() / 60, byNow = target * Math.min(1, Math.max(0, (h - 8) / 13));
+    let eaten = 0; try { eaten = Math.round(dayTotals(ds).cal); } catch { return null; }
+    return byNow >= 400 && eaten < byNow * 0.6 ? { eaten, target } : null;
+  }
+  // "Days 22–25 in your last two cycles": the same craving in her two most recent past cycles.
+  function cravePattern(key, ds) {
+    const me = cyclePos(ds), log = dayLog(), byCycle = {};
+    Object.keys(log).forEach(x => {
+      if (!(log[x].cravings || []).includes(key)) return;
+      const p = cyclePos(x); if (!p || (me && p.start >= me.start)) return;
+      (byCycle[p.start] = byCycle[p.start] || []).push(p.day);
+    });
+    const last = Object.keys(byCycle).sort().slice(-2); if (last.length < 2) return null;
+    const days = last.flatMap(k => byCycle[k]);
+    return { label: (CRAVINGS.find(c => c[0] === key) || [, key])[1].toLowerCase(), from: Math.min(...days), to: Math.max(...days) };
+  }
+  // The reason block: "Day 24 · PMS days", then one to three plain sentences. Not a box: it sits on the page.
+  function reasonHTML(key, ds) {
+    const R = window.EBReasons, st = reasonStage(ds); if (!R || !st) return '';
+    const crave = CRAVINGS.some(c => c[0] === key);
+    const lines = R.lines(key, { day: st.day, phase: st.phase, late: st.late, food: foodSoFar(ds), pattern: crave ? cravePattern(key, ds) : null });
+    if (!lines.length) return '';
+    const head = R.DAY_LINE(st.day, st.name, st.likely);
+    return `<div class="cl-reason" role="group" aria-label="Why: ${esc(head)}"><p class="cl-reason-day">${esc(head)}</p>${lines.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+  }
+  // The cycle sentence alone (the craving finder on Nutrition).
+  function whyFor(key, ds) {
+    const st = reasonStage(ds); return st && window.EBReasons ? EBReasons.cycleLine(key, st.phase, st.late) || (EBReasons.CYCLE[key] || {}).any || '' : '';
+  }
   // The craving finder on Nutrition: match what she typed to a craving, and say why on this day.
   window.EBCycleWhy = function (query) {
     const q = String(query || '').toLowerCase();
-    const key = /choc|cocoa|brownie|nutella/.test(q) ? 'chocolate' : /salt|chip|crisp|namkeen|bhujia|fries/.test(q) ? 'salty'
-      : /spic|chilli|chili|masala|hot/.test(q) ? 'spicy' : /fried|pakora|samosa|oily|greasy|vada/.test(q) ? 'fried'
-      : /bread|pasta|carb|rice|noodle|pizza|comfort|maggi|paratha/.test(q) ? 'carbs' : 'sweet';
+    const m = window.EBReasons ? EBReasons.matchCraving(q) : 'sweet', key = m === 'other' ? 'sweet' : m;
     const ds = (typeof window.sharedViewDate === 'function' && window.sharedViewDate()) || dateToStr(new Date());
     const info = phaseOf(ds), w = whyFor(key, ds); if (!info || !w) return '';
     return `<p class="craving-why"><b>Why now · Day ${info.dayNum}, ${({ menstrual: 'your period', follicular: 'follicular phase', ovulation: 'ovulation', luteal: 'luteal phase' })[info.phase]}</b>${w}</p>`;
@@ -695,7 +679,8 @@
   // Flow, mood, cravings and water per date; symptoms stay in eb_symptoms.
   const FLOW = [['spotting', 'Spotting'], ['light', 'Light'], ['medium', 'Medium'], ['heavy', 'Heavy']];
   const MOODS = [['calm', 'Calm'], ['happy', 'Happy'], ['sensitive', 'Sensitive'], ['irritable', 'Irritable'], ['anxious', 'Anxious'], ['low', 'Low']];
-  const CRAVINGS = [['sweet', 'Sweet'], ['salty', 'Salty'], ['carbs', 'Carbs'], ['chocolate', 'Chocolate'], ['spicy', 'Spicy'], ['fried', 'Fried']];
+  // Same ids as before (saved logs keep working); 'other' comes with her own words (craveNote).
+  const CRAVINGS = [['chocolate', 'Chocolate'], ['sweet', 'Sweets'], ['salty', 'Salty'], ['fried', 'Chips or fried'], ['carbs', 'Bread or rice'], ['spicy', 'Spicy'], ['other', 'Something else']];
   const CRAVE_SWAP = {
     sweet: ['Dates with peanut butter', 'Banana with curd'], salty: ['Roasted chana', 'Makhana with chaat masala'],
     carbs: ['Poha', 'Sweet potato chaat'], chocolate: ['Dark chocolate 70%', 'Almonds'],
@@ -807,7 +792,7 @@
   const viewDs = () => cycleDate || dateToStr(new Date());
   function draftFor(ds) {
     const d = dayLog()[ds] || {};
-    return { ds, start: periodHistory().includes(ds), flow: d.flow || null, syms: (symLog()[ds] || []).slice(), mood: (d.mood || []).slice(), cravings: (d.cravings || []).slice(), water: +d.water || 0 };
+    return { ds, start: periodHistory().includes(ds), flow: d.flow || null, syms: (symLog()[ds] || []).slice(), mood: (d.mood || []).slice(), cravings: (d.cravings || []).slice(), craveNote: d.craveNote || '', water: +d.water || 0 };
   }
   function logSummary(ds) {
     const d = dayLog()[ds] || {}, syms = (symLog()[ds] || []).filter(v => v !== 'none');
@@ -892,14 +877,15 @@
         <div class="app-daylog-sec"><p>Symptoms</p>${row(SYMPTOMS.filter(([v]) => v !== 'cravings'), d.syms, 'data-sym', pr.sym)}
           ${tips.length ? `<div class="app-tips">${tips.map((v, i) => `<details class="app-tip"${i === 0 ? ' open' : ''}>
               <summary>For ${symName(v).toLowerCase()}</summary>
-              ${whyLine(v, ds)}
+              ${reasonHTML(v, ds)}
               ${SYM_TIPS[v].map(([tag, t]) => `<p><span class="app-tag ${tag === 'Ease off' || tag === 'Note' ? 'off' : ''}">${tag}</span>${t}</p>`).join('')}
             </details>`).join('')}</div>` : ''}</div>
         <div class="app-daylog-sec"><p>Mood</p>${row(MOODS, d.mood, 'data-mood', pr.mood)}
-          ${[].concat(d.mood || []).map(v => whyLine(v, ds)).join('')}</div>
-        <div class="app-daylog-sec"><p>Cravings</p>${row(CRAVINGS, d.cravings, 'data-crave', pr.crave)}
-          ${[].concat(d.cravings || []).map(v => whyLine(v, ds)).join('')}
-          ${crave.length ? `<div class="app-swaps">${crave.map(c => `<div class="app-swap"><span>Craving ${c}? Try</span>
+          ${[].concat(d.mood || []).map(v => reasonHTML(v, ds)).join('')}</div>
+        <div class="app-daylog-sec"><p>Craving what?</p>${row(CRAVINGS, d.cravings, 'data-crave', pr.crave)}
+          ${d.cravings.includes('other') ? `<input class="eb-input cl-crave-note" type="text" data-crave-note value="${esc(d.craveNote || '')}" placeholder="What are you craving?" aria-label="What are you craving?" autocomplete="off" enterkeyhint="done">` : ''}
+          ${[].concat(d.cravings || []).map(v => reasonHTML(v === 'other' && window.EBReasons ? EBReasons.matchCraving(d.craveNote) : v, ds)).join('')}
+          ${crave.length ? `<div class="app-swaps">${crave.map(c => `<div class="app-swap"><span>Craving ${(CRAVINGS.find(x => x[0] === c) || [, c])[1].toLowerCase()}? Try</span>
             ${CRAVE_SWAP[c].map(f => `<button type="button" class="app-opt-btn" data-food-idea="${esc(f)}">${f}</button>`).join('')}
             <button type="button" class="app-swap-more" data-crave-more="${c}">More ideas</button></div>`).join('')}</div>` : ''}</div>
         ${hist}
@@ -915,6 +901,9 @@
     if (fresh) {
       ov = document.createElement('div'); ov.id = 'cycLogSheet'; ov.className = 'eb-cal-overlay app-sheet-overlay';
       ov.addEventListener('click', e => { if (e.target === ov) { logDraft = null; renderCyclePage(); } });
+      // "Something else": keep her words as she types; the reason updates when she's done.
+      ov.addEventListener('input', e => { if (logDraft && e.target.matches('[data-crave-note]')) logDraft.craveNote = e.target.value; });
+      ov.addEventListener('change', e => { if (logDraft && e.target.matches('[data-crave-note]')) syncLogSheet(); });
       document.body.appendChild(ov);
     }
     if (fresh) { ov.innerHTML = logSheetHTML(); return; }
@@ -936,7 +925,7 @@
     const started = d.start && !was;
     const sl = symLog(); if (d.syms.length) sl[d.ds] = d.syms; else delete sl[d.ds];
     try { localStorage.setItem(SKEY, JSON.stringify(sl)); } catch {}
-    setDayField(d.ds, 'mood', d.mood); setDayField(d.ds, 'cravings', d.cravings); setDayField(d.ds, 'water', d.water || null);
+    setDayField(d.ds, 'mood', d.mood); setDayField(d.ds, 'cravings', d.cravings); setDayField(d.ds, 'craveNote', d.cravings.includes('other') ? String(d.craveNote || '').trim() : null); setDayField(d.ds, 'water', d.water || null);
     const when = d.ds === dateToStr(new Date()) ? 'today' : fmtDay(new Date(d.ds + 'T00:00'));
     logDraft = null;
     EB.toast(started ? (cycleCheck(true) || `Period logged for ${when}`) : `Saved for ${when}`);
@@ -1951,7 +1940,7 @@
   // calories and protein. Tap a row for details and actions; swipe left for quick ones.
   const r1n = v => Math.round((+v || 0) * 10) / 10;
   const plainName = t => String(t || '').replace(/<[^>]*>/g, '');
-  const ML_SHOW = 2, mlOpen = new Set();   // meals she's opened with "Show N more"
+  const GROUP_AT = 4;   // 4 or more separate foods in a meal: offer "Group these into a meal"
   const TAGS = { worth: 'Worth it', skip: 'Skip' };
   const WHYS = { hungry: 'Hungry', craving: 'Craving', bored: 'Bored', stressed: 'Stressed', social: 'Social', notime: 'No time' };
   function mlRow({ done, name, cal, p, sub, tick, open, swipe, x }) {
@@ -2119,15 +2108,17 @@
         }
       }
       const plannedOnly = items.length && slot.defaultMeal && isPlannedOnly(slot, ds);
-      // Long meals show the first 2 foods; "Show N more" opens the rest.
-      const more = items.length - ML_SHOW, folded = more > 0 && !mlOpen.has(slot.id);
+      // A saved meal is one row (its foods open in a sheet); long lists of separate foods offer to group.
+      const isMeal = m => !!(m && Array.isArray(m.parts) && m.parts.length);
       // Coffee / Protein: the chip already says what it is, so what's in it becomes the name (wraps to 2 lines).
       const built = m => BUILDERS[slot.id] && m.qty;
-      items.forEach((m, i) => (folded && i >= ML_SHOW) || rows.push(mlRow({ done: true, x: view === 'log' && !plannedOnly, name: plainName(built(m) ? m.qty : m.name), cal: m.cal, p: m.p,
-        sub: plannedOnly ? '' : `${m.qty && !built(m) ? esc(plainName(m.qty)) : ''}${m.tag && TAGS[m.tag] ? ` <em class="ml-tag ml-tag-${m.tag}">${TAGS[m.tag]}</em>` : ''}`,
+      items.forEach((m, i) => rows.push(mlRow({ done: true, x: view === 'log' && !plannedOnly, name: plainName(built(m) ? m.qty : m.name), cal: m.cal, p: m.p,
+        sub: plannedOnly ? '' : isMeal(m) ? `${m.parts.length} foods · ${Math.round(+m.p || 0)} g protein`
+          : `${m.qty && !built(m) ? esc(plainName(m.qty)) : ''}${m.tag && TAGS[m.tag] ? ` <em class="ml-tag ml-tag-${m.tag}">${TAGS[m.tag]}</em>` : ''}`,
         tick: plannedOnly ? `data-ml-unplan="${slot.id}"` : `data-ml-del="${slot.id}:${i}"`,
-        open: `data-ml-edit="${slot.id}:${i}" aria-haspopup="dialog"`, swipe: `<button type="button" class="alt" data-ml-replace="${slot.id}">Replace</button><button type="button" class="del" ${plannedOnly ? `data-ml-unplan="${slot.id}"` : `data-ml-del="${slot.id}:${i}"`}>${plannedOnly ? 'Undo' : 'Delete'}</button>` })));
-      if (more > 0) rows.push(`<button type="button" class="ml-more" data-ml-more="${slot.id}" aria-expanded="${!folded}">${folded ? `Show ${more} more` : 'Show less'}</button>`);
+        open: isMeal(m) && !plannedOnly ? `data-ml-meal="${slot.id}:${i}" aria-haspopup="dialog"` : `data-ml-edit="${slot.id}:${i}" aria-haspopup="dialog"`, swipe: `<button type="button" class="alt" data-ml-replace="${slot.id}">Replace</button><button type="button" class="del" ${plannedOnly ? `data-ml-unplan="${slot.id}"` : `data-ml-del="${slot.id}:${i}"`}>${plannedOnly ? 'Undo' : 'Delete'}</button>` })));
+      if (!plannedOnly && !BUILDERS[slot.id] && items.filter(m => !isMeal(m)).length >= GROUP_AT)
+        rows.push(`<button type="button" class="ml-group-btn" data-ml-group="${slot.id}">Group these into a meal</button>`);
       // Coffee / protein: build from parts
       if (BUILDERS[slot.id]) {
         const lastT = typeof lastBuildCal === 'function' ? lastBuildCal(slot.id) : 0;
@@ -2361,6 +2352,73 @@
     setTimeout(() => { const b = ov.querySelector('[data-sheet-close]'); if (b) b.focus(); }, 50);
   }
 
+  // ── A saved meal's foods (bottom sheet) ──
+  // Name, live totals, and each food with − / + and remove. The meal's totals are always the
+  // sum of its foods (EBMealMath), so grouping never changes the day's numbers.
+  function stepPart(m, dir) {
+    const FL = window.EBFoodLog, f = FL && FL.food && m.ref && m.amt != null ? FL.food(m.ref) : null;
+    if (f && f.units && f.units[m.unit]) {
+      const amt = FL.stepOf(m.unit, +m.amt || 0, dir); if (!(amt > 0)) return;
+      Object.assign(m, FL.totals(f, amt, m.unit), { amt, qty: FL.qtyLabel(f, amt, m.unit) });
+    } else {
+      const base = m.base || { cal: +m.cal || 0, p: +m.p || 0, c: +m.c || 0, f: +m.f || 0, fib: +m.fib || 0 };
+      const mult = Math.max(0.5, Math.round(((+m.mult || 1) + dir * 0.5) * 2) / 2);
+      Object.assign(m, { base, mult, cal: Math.round(base.cal * mult), p: r1n(base.p * mult), c: r1n(base.c * mult), f: r1n(base.f * mult), fib: r1n(base.fib * mult) });
+    }
+  }
+  function mealSheet(slotId, i) {
+    let ds; try { ds = selectedDateStr(); } catch { return; }
+    const log = getSlotLog(ds), arr = Array.isArray(log[slotId]) ? log[slotId] : log[slotId] ? [log[slotId]] : [];
+    const m = arr[i]; if (!m || !Array.isArray(m.parts)) return editSheet(slotId, i);
+    const draft = { name: plainName(m.name), parts: m.parts.map(x => ({ ...x })) };
+    const ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay';
+    const paint = () => {
+      const t = EBMealMath.sum(draft.parts);
+      ov.innerHTML = `<div class="eb-cal app-sheet ml-edit ml-meal-sheet" role="dialog" aria-modal="true" aria-labelledby="mlMealT">
+        <div class="app-sheet-head"><b class="sr-only" id="mlMealT">Edit ${esc(draft.name)}</b><input class="ml-edit-name" type="text" value="${esc(draft.name)}" data-mm-name aria-label="Meal name" autocomplete="off" enterkeyhint="done"><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Close">${ICONS.close}</button></div>
+        <div class="ml-edit-live" aria-live="polite"><b>${Math.round(t.cal)}</b><span>kcal</span><ul class="ml-edit-macros"><li><b>${r1n(t.p)} g</b>protein</li><li><b>${r1n(t.c)} g</b>carbs</li><li><b>${r1n(t.f)} g</b>fat</li><li><b>${r1n(t.fib)} g</b>fibre</li></ul></div>
+        <p class="ml-edit-label">${draft.parts.length} food${draft.parts.length === 1 ? '' : 's'}</p>
+        <ul class="fl-tray-list ml-meal-parts">${draft.parts.map((x, k) => `<li><span><b>${esc(plainName(x.name))}</b>${x.qty ? `<small>${esc(plainName(x.qty))}</small>` : ''}<small>${Math.round(+x.cal || 0)} cal · ${Math.round(+x.p || 0)} g protein</small></span>
+          <span class="fl-tray-step"><button type="button" class="ml-step" data-mm-step="${k}:-1" aria-label="Less ${esc(plainName(x.name))}">−</button><button type="button" class="ml-step" data-mm-step="${k}:1" aria-label="More ${esc(plainName(x.name))}">+</button></span>
+          <button type="button" class="ml-x" data-mm-x="${k}" aria-label="Remove ${esc(plainName(x.name))}">${EBIcons.close}</button></li>`).join('')}</ul>
+        <div class="ml-edit-acts">
+          <button type="button" class="eb-btn primary" data-mm-save>Save</button>
+          <button type="button" class="eb-link del" data-mm-del>Remove meal</button>
+        </div></div>`;
+    };
+    paint(); document.body.appendChild(ov);
+    const close = () => ov.remove();
+    ov.addEventListener('input', ev => { if (ev.target.matches('[data-mm-name]')) draft.name = ev.target.value; });
+    ov.addEventListener('click', ev => {
+      const at = sel => ev.target.closest(sel); let n;
+      if (ev.target === ov || at('[data-sheet-close]')) return close();
+      if ((n = at('[data-mm-step]'))) { const [k, dir] = n.dataset.mmStep.split(':'); stepPart(draft.parts[+k], +dir); return paint(); }
+      if ((n = at('[data-mm-x]'))) { draft.parts.splice(+n.dataset.mmX, 1); if (draft.parts.length) return paint(); close(); return delItem(slotId, i, ds); }
+      if (at('[data-mm-del]')) { close(); return delItem(slotId, i, ds); }
+      if (at('[data-mm-save]')) {
+        const l = getSlotLog(ds), list = Array.isArray(l[slotId]) ? l[slotId] : l[slotId] ? [l[slotId]] : [], cur = list[i]; if (!cur) return close();
+        cur.parts = draft.parts; EBMealMath.refresh(cur);
+        if (draft.name.trim()) cur.name = esc(draft.name.trim());
+        l[slotId] = list; setSlotLog(ds, l);
+        close(); repaintMeals(); EB.toast && EB.toast('Saved');
+      }
+    });
+    setTimeout(() => { const b = ov.querySelector('[data-sheet-close]'); if (b) b.focus(); }, 50);
+  }
+  // "Group these into a meal": the slot's separate foods become one meal (saved for next time), then it opens to rename.
+  function groupLater(slotId, ds) {
+    const l = getSlotLog(ds), list = Array.isArray(l[slotId]) ? l[slotId] : l[slotId] ? [l[slotId]] : [];
+    const sep = list.filter(m => m && !(Array.isArray(m.parts) && m.parts.length)); if (sep.length < 2) return;
+    const name = EBMealMath.suggestName(sep);
+    const saved = window.EBFoodLog && EBFoodLog.saveMeal ? EBFoodLog.saveMeal(name, sep) : null;
+    const meal = EBMealMath.combine(sep, esc(name), { at: Date.now(), ...(saved ? { mealId: saved.id } : {}) });
+    const first = list.indexOf(sep[0]), out = list.filter(m => !sep.includes(m)); out.splice(Math.min(first, out.length), 0, meal);
+    l[slotId] = out; setSlotLog(ds, l);
+    window.EBAnalytics && EBAnalytics.track('meal_grouped_later');
+    repaintMeals();
+    mealSheet(slotId, out.indexOf(meal));
+  }
+
   // ── End-of-day review (under the meals) ──
   // Built from the tags: could-skip foods and their kcal, what to have more of
   // tomorrow, and one pattern from the last 7 days.
@@ -2408,7 +2466,7 @@
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest(':is(#slotSection, .ml-sheet) :is([data-ml-wake], [data-ml-wakeall], [data-ml-accept], [data-ml-unplan], [data-ml-del], [data-ml-info], [data-ml-add], [data-ml-replace], [data-ml-part], [data-ml-restore], [data-ml-edit], [data-ml-more], [data-ml-slotedit], [data-ml-unhide], [data-ml-sheet], [data-ml-addslot], [data-ml-repeat], [data-ml-build])');
+    const t = e.target.closest(':is(#slotSection, .ml-sheet) :is([data-ml-wake], [data-ml-wakeall], [data-ml-accept], [data-ml-unplan], [data-ml-del], [data-ml-info], [data-ml-add], [data-ml-replace], [data-ml-part], [data-ml-restore], [data-ml-edit], [data-ml-meal], [data-ml-group], [data-ml-slotedit], [data-ml-unhide], [data-ml-sheet], [data-ml-addslot], [data-ml-repeat], [data-ml-build])');
     if (!t) return;
     let ds; try { ds = selectedDateStr(); } catch { return; }
     const d = t.dataset;
@@ -2437,7 +2495,8 @@
       if (ds2) openPersonal[ds2] = [...new Set([...(openPersonal[ds2] || []), d.mlUnhide])];   // this day only, not saved
       return mealList();
     }
-    if (d.mlMore) { mlOpen.has(d.mlMore) ? mlOpen.delete(d.mlMore) : mlOpen.add(d.mlMore); return mealList(); }
+    if (d.mlMeal) { const [sid, i] = d.mlMeal.split(':'); return mealSheet(sid, +i); }
+    if (d.mlGroup) return groupLater(d.mlGroup, ds);
     if (d.mlRestore) return restoreDefault(d.mlRestore, ds);
     if (d.mlAdd) return window.EBFoodLog ? EBFoodLog.focusSearch(d.mlAdd) : null;
     if (d.mlReplace) return window.enterReplaceMode(d.mlReplace);

@@ -320,5 +320,8 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
 
-  window.EBHormones = { html };
+  // Where a day sits, by the same mapping as the chart: its phase, whether it's one of the
+  // last 5 days (PMS days), and the chart's short name for it ("PMS days", "Estrogen rising"…).
+  const stage = (d, len, per) => { const phase = phaseFor(d, len, per); return { phase, late: phase === 'luteal' && len - d < 5, name: noteFor(d, len, per).name }; };
+  window.EBHormones = { html, stage };
 })();

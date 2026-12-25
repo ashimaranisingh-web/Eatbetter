@@ -27,6 +27,8 @@ Nothing leaves this computer: the app is served locally and every request to ano
 Home, Menstruation, Nutrition and Fitness for one day in each phase (period day 2, follicular day 8,
 ovulation day 14, PMS day 22), then on the PMS day: Profile, PMS plan, its Why drawer, Craving,
 food search, Hormones explained, Log today, Weekly goals, Start a challenge, the Plan/Log/Guide picker.
+In every phase too: the food tray (list open, One meal), a saved meal row, a saved meal's foods, and the cycle log
+with a reason for every craving chip.
 Then the splash and every setup step up to "Look right?".
 
 To add a sheet or page, add a line to `EXTRAS` in `run.mjs`.
