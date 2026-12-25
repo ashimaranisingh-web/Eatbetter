@@ -718,7 +718,7 @@
 :where(.cyc-suggest .app-link-btn) { justify-self: center; }
 
 /* Search page: the foods added on this visit, then save them separately or as one meal. */
-:where(.fl-tray) { display: grid; gap: var(--s-3); }   /* no card: the switch and name field sit on the page, never a box in a box */
+:where(.fl-tray) { display: grid; gap: var(--s-3); position: sticky; bottom: calc(var(--tabbar-h) + var(--safe-bottom)); padding: var(--s-3) 0; border-top: var(--line) solid var(--c-line); background: var(--c-page); }   /* pinned just above the tab bar (and the keyboard); no card, never a box in a box */
 :where(.fl-tray-head) { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
 :where(.fl-tray-head b) { font-size: var(--type-card-title); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(.fl-tray-head span) { font-size: var(--type-secondary); color: var(--c-ink-2); }
@@ -798,6 +798,41 @@
 :where(.app-wk-sofar b) { font-weight: var(--w-regular); color: var(--c-ink); }
 :where(.app-wk-sofar-bar) { display: block; height: var(--prog-h); border-radius: var(--r-prog); background: var(--c-raised); overflow: hidden; }
 :where(.app-wk-sofar-bar i) { display: block; height: 100%; border-radius: inherit; background: var(--ph-now-bright); }
+
+/* Food tray: "3 foods · 420 cal · 18 g protein", tap to open the list; separate or one meal; "Add to lunch". */
+:where(.fl-tray-sum) { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--type-body); font-weight: var(--w-medium); color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.fl-tray-chev) { display: grid; place-items: center; color: var(--c-ink-2); transition: transform var(--row-enter) var(--ease-out); }
+:where(.fl-tray-chev .eb-ico) { width: var(--icon-row); height: var(--icon-row); }
+:where(.fl-tray-chev.open) { transform: rotate(180deg); }
+:where(.fl-tray .fl-tray-list) { gap: 0; max-height: 40vh; overflow-y: auto; }
+:where(.fl-tray-list li) { padding: var(--s-2) 0; border-top: var(--line) solid var(--c-line); }
+:where(.fl-tray-list li:first-child) { border-top: 0; }
+:where(.fl-tray-step) { display: flex; gap: var(--s-1); }
+:where(.fl-tray-step .ml-step) { width: var(--tap-min); min-height: var(--tap-min); padding: 0; font-size: var(--type-body); }
+:where(.fl-tray-as) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+:where(.fl-tray-as .fl-radio-opt) { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--type-secondary); color: var(--c-ink); gap: var(--s-2); }
+:where(.fl-tray-as .fl-radio-opt i) { border-radius: var(--r-pill); border-color: var(--c-ink-2); background: none; }
+:where(.fl-tray-as .fl-radio-opt.on) { font-weight: var(--w-medium); }
+:where(.fl-tray-as .fl-radio-opt.on i) { border-color: var(--c-ink); background: radial-gradient(circle, var(--c-ink) 0 40%, transparent 45%); }
+
+/* A meal slot with 4+ separate foods: one quiet line instead of "Show more". */
+:where(.ml-group-btn) { display: block; width: 100%; min-height: var(--tap-min); padding: 0; border: 0; border-top: var(--line) solid var(--c-line); background: none; font: inherit; font-size: var(--type-secondary); color: var(--c-ink-2); cursor: pointer; }
+/* A saved meal's foods in its sheet. */
+:where(.ml-meal-parts) { gap: 0; }
+:where(.ml-meal-sheet .ml-edit-macros, .ml-meal-sheet .ml-edit-label) { margin: 0; }   /* the sheet's own gap spaces them */
+:where(.ml-meal-sheet .ml-edit-name) { min-height: var(--tap-min); }
+
+/* The reason under a symptom, mood or craving: the day line, then the sentences. On the page, not a box. */
+:where(.cl-reason) { display: grid; gap: var(--s-1); padding-top: var(--s-2); border-top: var(--line) solid var(--c-line); }
+:where(.cl-reason p) { margin: 0; font-size: var(--type-secondary); line-height: var(--lh-body); color: var(--c-ink-2); }
+:where(.cl-reason .cl-reason-day) { color: var(--c-ink); font-weight: var(--w-medium); }
+:where(.app-tip .cl-reason) { display: grid; grid-template-columns: none; }
+:where(.app-tip .cl-reason p) { display: block; }
+
+/* Profile → Your Meals: rename in place, delete on the right. */
+:where(.pf-meal) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-3); }
+:where(.pf-meal .eb-row-text) { display: grid; min-width: 0; }
+:where(.pf-meal .pf-inline) { width: 100%; padding: 0; text-align: left; font-size: var(--type-body); color: var(--c-ink); }
 
 /* ── end of l9_system: add new rules above this line ── */
 }
