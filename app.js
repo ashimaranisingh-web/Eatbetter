@@ -1949,7 +1949,7 @@
     return `<div class="ml-row-wrap">${swipe ? `<div class="ml-swipe">${swipe}</div>` : ''}
       <div class="ml-row${done && !x ? ' done' : ''}">
         <button type="button" class="ml-main" ${open || ''}><span class="ml-name">${esc(name)}</span>${sub && sub.trim() ? `<span class="ml-sub">${sub}</span>` : ''}</button>
-        <span class="ml-cal">${Math.round(+cal || 0)} cal</span>
+        ${cal === null ? '' : `<span class="ml-cal">${Math.round(+cal || 0)} cal</span>`}
         ${x ? `<button type="button" class="ml-x" ${tick} aria-label="Remove ${esc(name)}">${EBIcons.close}</button>`
           : `<button type="button" class="ml-tick${done ? ' on' : ''}" ${tick} role="checkbox" aria-checked="${!!done}" aria-label="${done ? 'Eaten. Tap to undo' : 'Mark eaten'}">${EBIcons.tick}</button>`}
       </div></div>`;
@@ -2091,12 +2091,16 @@
             swipe: `<button type="button" class="del" data-ml-del="${slot.id}:${i}">Delete</button>` })).join('')}</div></section>`;
       }
       let items = log[slot.id]; items = !items ? [] : Array.isArray(items) ? items : [items];
-      const target = slot.targetCal ? `~${Math.round(slot.targetCal)} cal${slot.targetP ? ` · ${Math.round(slot.targetP)} g protein` : ''}` : '';
+      // Ash's own plan (myplan.js): the header shows that meal's own calories and protein, not the app's per-meal target.
+      const own = window.EBOwnPlan && EBOwnPlan.isOn() && slot.defaultMeal ? getEffectiveDefaultMeal(slot, currentDay, pms) : null;
+      const target = own && own.ownPlan ? `~${Math.round(own.cal)} cal · ${Math.round(own.p)} g protein`
+        : slot.targetCal ? `~${Math.round(slot.targetCal)} cal${slot.targetP ? ` · ${Math.round(slot.targetP)} g protein` : ''}` : '';
       const rows = [];
       const planned = !onlyLogged && !items.length && slot.defaultMeal && !replaceModeSlots.has(slot.id);
       if (planned) {
         const d = getEffectiveDefaultMeal(slot, currentDay, pms);
-        if (d) rows.push(mlRow({ done: false, name: plainName(d.name), cal: d.cal, p: d.p, tick: `data-ml-accept="${slot.id}"`, open: `data-ml-info="${slot.id}:plan"`,
+        // Ash's own plan: the card heading already shows this meal's calories, so the row shows the portions instead.
+        if (d) rows.push(mlRow({ done: false, name: plainName(d.name), cal: d.ownPlan ? null : d.cal, p: d.p, sub: d.ownPlan && d.qty ? esc(d.qty) : '', tick: `data-ml-accept="${slot.id}"`, open: `data-ml-info="${slot.id}:plan"`,
           swipe: `${d.items ? `<button type="button" data-ml-part="${slot.id}">Ate part</button>` : ''}<button type="button" class="alt" data-ml-replace="${slot.id}">Replace</button>` }));
         // Same placement as the original cards: quiet actions along the bottom
         if (d) rows.push(`<div class="ml-acts">${d.items ? `<button type="button" data-ml-part="${slot.id}">${partialMode.has(slot.id) ? 'Cancel' : 'Ate part of this'}</button>` : ''}<button type="button" data-ml-replace="${slot.id}">Replace / Add</button></div>`);

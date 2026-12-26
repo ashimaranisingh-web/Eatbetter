@@ -311,6 +311,12 @@
 @keyframes splDot { to { opacity: 1; } }
 :where(.spl-text) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-logo) / 2 + var(--splash-gap)); display: grid; gap: var(--s-2); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
 :where(.spl-name) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-word) / 2 + var(--splash-name-gap)); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
+/* Welcome: one thing at a time, each fading in and rising a little (launch splash keeps the rule above) */
+:where(.ob-splash .spl-name, .ob-splash .spl-text, .ob-splash .spl-foot) { opacity: 0; translate: 0 var(--spl-rise); animation: splRise var(--spl-in) var(--ease-out) forwards; }
+:where(.ob-splash .spl-name) { animation-delay: var(--spl-name-at); }
+:where(.ob-splash .spl-text) { animation-delay: var(--spl-line-at); }
+:where(.ob-splash .spl-foot) { animation-delay: var(--spl-cta-at); }
+@keyframes splRise { to { opacity: 1; translate: 0 0; } }
 :where(.spl-name b) { font-weight: var(--w-medium); color: var(--c-ink); }   /* Men · Nu · Fi spell the name */
 :where(.spl-line) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
 :where(.spl-sub) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-3); }
@@ -319,16 +325,28 @@
 :where(.mf-wordmark) { display: inline-block; font-family: var(--font-display); font-weight: var(--w-regular); font-size: var(--wm-size); letter-spacing: var(--wm-track); line-height: 1; color: var(--c-ink); white-space: nowrap; }
 :where(.mf-i) { display: inline-block; position: relative; }
 :where(.mf-dot) { position: absolute; left: 50%; top: var(--wm-dot-top); width: var(--wm-dot); height: var(--wm-dot); transform: translateX(-50%); border-radius: var(--r-dot); background: var(--ph-now-bright); box-shadow: 0 0 calc(var(--wm-size) * var(--wm-glow-size)) rgba(var(--ph-now-rgb), var(--wm-glow-a)); }
-/* Welcome: the word comes in like the M did (fade and settle), the dot 150ms after it. */
+/* Welcome: the word comes in like the M did (fade and settle), then the dot drops onto the ı and bounces. */
 :where(.spl-mark .mf-wordmark) { position: absolute; translate: -50% -50%; left: 0; top: 0; opacity: 0; scale: var(--mark-from); animation: mkIn var(--mark-in) var(--ease-out) forwards; }
-:where(.spl-mark .mf-dot) { scale: var(--wm-dot-from); opacity: 0; animation: mkIn var(--wm-dot-in) var(--ease-out) forwards, wmFloat var(--wm-float-time) ease-in-out infinite; animation-delay: var(--wm-dot-delay), calc(var(--wm-dot-delay) + var(--wm-dot-in)); }
+:where(.spl-mark .mf-dot) { opacity: 0; translate: 0 var(--wm-dot-drop); animation: wmDrop var(--wm-dot-in) linear forwards, wmFloat var(--wm-float-time) ease-in-out infinite; animation-delay: var(--wm-dot-delay), calc(var(--wm-dot-delay) + var(--wm-dot-in)); }
+/* Falls onto the ı (speeding up), then two small hops that each slow at the top */
+@keyframes wmDrop {
+  0%   { opacity: 0; translate: 0 var(--wm-dot-drop); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  15%  { opacity: 1; }
+  45%  { translate: 0 0; animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  65%  { translate: 0 var(--wm-dot-hop); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  82%  { translate: 0 0; animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  91%  { translate: 0 calc(var(--wm-dot-hop) / 3); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  100% { opacity: 1; translate: 0 0; }
+}
 @keyframes wmFloat { 50% { translate: 0 var(--wm-float); } }
 @media (prefers-reduced-motion: reduce) {
   :where(.mk-anim, .spl-text) { animation: none; opacity: 1; scale: 1; }
   /* No movement or scaling: the word and its dot fade in together. */
   :where(.spl-mark .mf-wordmark) { scale: 1; animation: splDot var(--fade) var(--eb-ease) forwards; }
-  :where(.spl-mark .mf-dot) { scale: 1; opacity: 1; animation: none; }
+  :where(.spl-mark .mf-dot) { scale: 1; opacity: 1; translate: none; animation: none; }
   :where(.spl-name) { animation: none; opacity: 1; }
+  /* Still one at a time, but only fading: no rise, no bounce. */
+  :where(.ob-splash .spl-name, .ob-splash .spl-text, .ob-splash .spl-foot) { opacity: 0; translate: none; animation-name: splDot; }
 }
 
 /* Plan / Log / Guide: a quiet line at the bottom of Nutrition */

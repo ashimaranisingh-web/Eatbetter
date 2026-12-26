@@ -105,7 +105,9 @@
   --wm-track: -0.02em; --wm-dot: 0.26em; --wm-dot-top: 0.02em; --wm-glow-size: 0.3; --wm-glow-a: 0.45;
   --splash-word: 44px; --splash-name-gap: var(--s-2);   /* welcome: "Menstruation, Nutrition and Fitness" sits just under the wordmark */
   --wm-float: -0.05em; --wm-float-time: 2400ms;   /* the dot drifts up and back, slowly, so it gets noticed */
-  --wm-dot-delay: 150ms; --wm-dot-in: 300ms; --wm-dot-from: 0.6;
+  --wm-dot-delay: 700ms; --wm-dot-in: 800ms; --wm-dot-from: 0.6; --wm-dot-drop: -0.6em; --wm-dot-hop: -0.14em;   /* the dot drops onto the ı and bounces twice */
+  /* Welcome sequence, one thing at a time: word 0 → dot 700 → name 1600 → line 2200 → buttons 2800. Each fades and rises a little. */
+  --spl-in: 600ms; --spl-rise: 10px; --spl-name-at: 1600ms; --spl-line-at: 2200ms; --spl-cta-at: 2800ms;
   /* Tick sequence (a ticked row leaving a list): tick 150 → pause to 600 → leave 250 → close the gap 250. Ease out, no bounce. */
   --ease-out: cubic-bezier(.22,1,.36,1); --row-leave: 250ms; --row-enter: 250ms; --row-shift: 40px; --row-rise: 12px;
   --float: 2400ms; --float-rise: 3px; --float-step: 200ms;   /* empty state: meal icons drift up and down, one after another */

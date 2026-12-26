@@ -110,7 +110,17 @@
       </div>`;
   }
 
+  // Re-drawing replaces the scrolling box, so keep its place when the same page is drawn again
+  // (a switch flipped, a row saved). Opening another page starts at its top.
+  let lastView = '';
   function render() {
+    const view = foodsOpen ? 'foods' : detailsOpen ? 'details' : 'main';
+    const old = el.querySelector('.ob-body'), y = old && view === lastView ? old.scrollTop : 0;
+    draw();
+    lastView = view;
+    const body = el.querySelector('.ob-body'); if (body && y) body.scrollTop = y;
+  }
+  function draw() {
     const p = EB.getProfile();
     if (foodsOpen) return renderFoods();
     const pref = EB.getThemePref();
