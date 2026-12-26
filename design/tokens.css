@@ -122,7 +122,7 @@
   --logo-ink: #FFFFFF; --logo-w: 230px; --logo-h: 92px;     /* 300 × 120 drawing, shown at 230 × 92 */
   --logo-glow-far: 10px; --logo-glow-near: 3px;              /* dot glow at full size (dark mode only) */
   --spl-page: #000000;            /* both splashes and the launch screen */
-  --spl-top: 300px; --spl-logo-gap: 28px; --spl-foot-bottom: 48px; --spl-glow-h: 420px;
+  --spl-top: 300px; --spl-logo-gap: var(--s-5); --spl-foot-bottom: 48px; --spl-glow-h: 420px;
   --spl-sub: #8E8E93; --spl-sub-strong: #FFFFFF;             /* "Me·Nu·Fi" line: grey with white initials */
   --spl-glow-strong: 0.42; --spl-glow-soft: 0.10;            /* Glow A at the top */
   --spl-btn-h: 52px; --spl-btn-r: 14px; --spl-btn2-h: 44px; --spl-btn2-r: 12px; --spl-btn2-line: rgba(255,255,255,0.14);
