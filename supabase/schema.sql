@@ -1,4 +1,4 @@
--- Menu-fi accounts + sync. Run once in Supabase → SQL Editor.
+-- Menufi accounts + sync. Run once in Supabase → SQL Editor.
 -- One row per person holding their app snapshot. Row-level security means
 -- the public anon key can only ever read or write the signed-in person's row.
 

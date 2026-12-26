@@ -10,6 +10,11 @@
 - No `!important` and no `:not(#_x)` hacks. Rules live in cascade layers (DESIGN_SYSTEM.md §11).
 - If something isn't covered by the design system, ask. Don't invent a value.
 
+## Brand
+- The app's name is **Menufi**: capital M, one word. Never Menufy, Menu-fi, Menify, MenuFi or Menufi.app.
+- The logo is always lowercase "menufi" (`img/logo/`, `brand.js`). Its accessibility label is "Menufi".
+- The logo's dot uses only the `--dot-*` tokens, picked by `brandDotColor()` in `brand.js`. The app icon and the first-launch splash are always brand pink.
+
 ## Audit
 - Only run `npm run audit` when Ash asks for it. See `scripts/audit/README.md`.
 

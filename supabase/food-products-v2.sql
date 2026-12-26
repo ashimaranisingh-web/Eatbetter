@@ -1,4 +1,4 @@
--- Menu-fi shared pack database, update 2. Run once in Supabase → SQL Editor,
+-- Menufi shared pack database, update 2. Run once in Supabase → SQL Editor,
 -- after food-products.sql. Safe to run more than once.
 --
 -- Adds:

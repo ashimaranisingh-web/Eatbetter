@@ -2,7 +2,7 @@
 // straight from the repo root (GitHub / file://), so nothing moves.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-const FILES = ['index.html', 'shell.css', 'noir.css', 'explore.js', 'config.js', 'analytics.js', 'sync.js', 'native.js', 'store.js', 'mood.js', 'health.js', 'reminders.js', 'planner.js', 'myplan.js', 'challenges.js', 'app.js', 'onboarding.js', 'profile.js', 'assistant.js', 'meals.js', 'daymode.js', 'fooddb.js', 'foodlog.js', 'offindia.js', 'grocery.js', 'mark.js', 'hormones.js', 'mealmath.js', 'reasons.js'];
+const FILES = ['index.html', 'shell.css', 'noir.css', 'explore.js', 'config.js', 'analytics.js', 'sync.js', 'native.js', 'store.js', 'mood.js', 'health.js', 'reminders.js', 'planner.js', 'myplan.js', 'challenges.js', 'app.js', 'onboarding.js', 'profile.js', 'assistant.js', 'meals.js', 'daymode.js', 'fooddb.js', 'foodlog.js', 'offindia.js', 'grocery.js', 'mark.js', 'brand.js', 'hormones.js', 'mealmath.js', 'reasons.js'];
 
 // Browser builds of PostHog and Supabase, refreshed from node_modules into
 // vendor/ (committed, so the website works without a build) and www/.
@@ -27,3 +27,6 @@ if (!html.includes('<script src="store.js">')) throw new Error('store.js tag not
 writeFileSync('www/index.html', html.replace('<script src="store.js">', '<script src="capacitor.js"></script>\n<script src="store.js">'));
 
 console.log(`Copied ${FILES.length + 1} files and vendor/ to www/`);
+
+// The widget's logo dot colours come from design/tokens.css too.
+await import('./gen-dot-colors.mjs');

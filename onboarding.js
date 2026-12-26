@@ -800,20 +800,20 @@
     return `<button type="button" class="eb-icon-btn" data-ob="theme" aria-label="Switch to ${light ? 'dark' : 'light'} mode">${light ? ICONS.moon : ICONS.sun}</button>`;
   }
 
-  // Splash → welcome: just the glossy M (mark.js) settling in on black, the line and
-  // subline centred under it, then the buttons at the bottom.
-  const MARK = () => window.EBMark ? EBMark.wordmark(44) : '';   // 44 = --splash-word in tokens.css   // the lowercase wordmark; the launch splash keeps the M
+  // Splash · first launch (brand.js logo, system.css): the i from the app icon opens up into
+  // "menufi" while the dot runs through the four phases back to brand pink; then Glow A, the
+  // Me·Nu·Fi line and the two buttons. It waits for a tap. Always brand pink, never her phase.
   function renderWelcome() {
     el.classList.add('ob-splash');
+    const logo = window.EBBrand ? EBBrand.logo({ dot: EBBrand.brandDotColor(undefined, undefined, true) }).replace('<svg ', '<svg data-dot="brand" ') : '';
     el.innerHTML = `
-      <div class="spl-mark">${MARK()}</div>
-      <p class="spl-sub spl-name"><b>Men</b>struation, <b>Nu</b>trition and <b>Fi</b>tness</p>
-      <div class="spl-text">
-        <h1 class="spl-line" id="obTitle">Eat and move with your cycle.</h1>
+      <div class="spl-glow" aria-hidden="true" style="--logo-dot:${window.EBBrand ? EBBrand.brandDotColor(undefined, undefined, true) : ''}"></div>
+      <div class="spl-stack">${logo}
+        <p class="spl-name" id="obTitle"><b>Me</b>nstruation · <b>Nu</b>trition · <b>Fi</b>tness</p>
       </div>
       <div class="ob-foot spl-foot">
         <button type="button" class="eb-btn primary" data-ob="start">Get started</button>
-        ${window.EBSync && EBSync.enabled() ? '<button type="button" class="eb-link spl-signin" data-ob="signin">I already have an account</button>' : ''}
+        ${window.EBSync && EBSync.enabled() ? '<button type="button" class="eb-btn spl-alt" data-ob="signin">I already have an account</button>' : ''}
       </div>`;
     el.onclick = (e) => {
       const a = e.target.closest('[data-ob]'); if (!a) return;
@@ -1290,17 +1290,11 @@
   // ── Public ──
   window.EBOnboarding = { open, STEPS, titleOf, bindStep, openCalendar, DIETS, CUISINES, isDone: () => !!EB.getProfile().completedAt };
 
-  // Launch: onboarding has its own splash; everyone else sees the M once per launch.
+  // Launch: onboarding has its own splash; everyone else sees Splash · returning (brand.js)
+  // once per cold launch. Coming back from the background doesn't reload the page.
   function launchSplash() {
     try { if (sessionStorage.getItem('eb_launch_seen')) return; sessionStorage.setItem('eb_launch_seen', '1'); } catch {}
-    const s = document.createElement('div');
-    s.className = 'launch-splash'; s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = `<div class="spl-mark">${MARK()}</div>`;
-    document.body.appendChild(s);
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const done = () => { if (!s.isConnected) return; s.classList.add('out'); setTimeout(() => s.remove(), 400); };
-    s.addEventListener('click', done);   // tap to skip
-    setTimeout(done, calm ? 700 : 2900);
+    if (window.EBBrand) EBBrand.returning();
   }
   function boot() { if (!EBOnboarding.isDone() && !(window.EBExplore && EBExplore.isOn())) open(); else launchSplash(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

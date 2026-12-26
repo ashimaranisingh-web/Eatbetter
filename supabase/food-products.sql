@@ -1,4 +1,4 @@
--- Menu-fi shared pack database. Run once in Supabase → SQL Editor.
+-- Menufi shared pack database. Run once in Supabase → SQL Editor.
 --
 -- When someone reads a pack's nutrition label in the app, the barcode and its
 -- numbers are shared so the next person who scans that pack gets it instantly.

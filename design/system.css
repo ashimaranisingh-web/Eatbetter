@@ -301,52 +301,53 @@
 :where(.app-home-body, .app-cycle-body) { animation: ebSysFade var(--fade) ease; }
 
 
-/* ── Splash (onboarding welcome + launch): plain black, the glossy M, the line centred under it ── */
-:where(.ob.ob-splash, .launch-splash) { background: var(--c-page); }
-:where(.spl-mark) { position: absolute; left: 50%; top: var(--splash-mark-top); width: 0; height: 0; display: grid; place-items: center; }
-:where(.mk) { filter: var(--mk-filter); }   /* dark glass in light mode */
-:where(.spl-mark .mk) { position: absolute; width: var(--splash-logo); height: var(--splash-logo); translate: -50% -50%; left: 0; top: 0; margin: 0; display: block; user-select: none; -webkit-user-drag: none; }
-:where(.mk-anim) { opacity: 0; scale: var(--mark-from); animation: mkIn var(--mark-in) var(--ease-out) forwards; }
-@keyframes mkIn { to { opacity: 1; scale: 1; } }
-@keyframes splDot { to { opacity: 1; } }
-:where(.spl-text) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-logo) / 2 + var(--splash-gap)); display: grid; gap: var(--s-2); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
-:where(.spl-name) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-word) / 2 + var(--splash-name-gap)); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
-/* Welcome: one thing at a time, each fading in and rising a little (launch splash keeps the rule above) */
-:where(.ob-splash .spl-name, .ob-splash .spl-text, .ob-splash .spl-foot) { opacity: 0; translate: 0 var(--spl-rise); animation: splRise var(--spl-in) var(--ease-out) forwards; }
-:where(.ob-splash .spl-name) { animation-delay: var(--spl-name-at); }
-:where(.ob-splash .spl-text) { animation-delay: var(--spl-line-at); }
-:where(.ob-splash .spl-foot) { animation-delay: var(--spl-cta-at); }
-@keyframes splRise { to { opacity: 1; translate: 0 0; } }
-:where(.spl-name b) { font-weight: var(--w-medium); color: var(--c-ink); }   /* Men · Nu · Fi spell the name */
-:where(.spl-line) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
-:where(.spl-sub) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-3); }
-:where(.ob-splash .spl-foot) { position: absolute; left: var(--page-margin); right: var(--page-margin); width: auto; max-width: none; transform: none; margin: 0; bottom: calc(var(--splash-bottom) + var(--safe-bottom)); display: grid; gap: var(--s-2); padding: 0; background: none; }
-:where(.spl-signin) { justify-self: center; }
-:where(.mf-wordmark) { display: inline-block; font-family: var(--font-display); font-weight: var(--w-regular); font-size: var(--wm-size); letter-spacing: var(--wm-track); line-height: 1; color: var(--c-ink); white-space: nowrap; }
-:where(.mf-i) { display: inline-block; position: relative; }
-:where(.mf-dot) { position: absolute; left: 50%; top: var(--wm-dot-top); width: var(--wm-dot); height: var(--wm-dot); transform: translateX(-50%); border-radius: var(--r-dot); background: var(--ph-now-bright); box-shadow: 0 0 calc(var(--wm-size) * var(--wm-glow-size)) rgba(var(--ph-now-rgb), var(--wm-glow-a)); }
-/* Welcome: the word comes in like the M did (fade and settle), then the dot drops onto the ı and bounces. */
-:where(.spl-mark .mf-wordmark) { position: absolute; translate: -50% -50%; left: 0; top: 0; opacity: 0; scale: var(--mark-from); animation: mkIn var(--mark-in) var(--ease-out) forwards; }
-:where(.spl-mark .mf-dot) { opacity: 0; translate: 0 var(--wm-dot-drop); animation: wmDrop var(--wm-dot-in) linear forwards, wmFloat var(--wm-float-time) ease-in-out infinite; animation-delay: var(--wm-dot-delay), calc(var(--wm-dot-delay) + var(--wm-dot-in)); }
-/* Falls onto the ı (speeding up), then two small hops that each slow at the top */
-@keyframes wmDrop {
-  0%   { opacity: 0; translate: 0 var(--wm-dot-drop); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  15%  { opacity: 1; }
-  45%  { translate: 0 0; animation-timing-function: cubic-bezier(0,.55,.45,1); }
-  65%  { translate: 0 var(--wm-dot-hop); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  82%  { translate: 0 0; animation-timing-function: cubic-bezier(0,.55,.45,1); }
-  91%  { translate: 0 calc(var(--wm-dot-hop) / 3); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  100% { opacity: 1; translate: 0 0; }
-}
-@keyframes wmFloat { 50% { translate: 0 var(--wm-float); } }
+/* ── Logo and splashes (Menufi home canvas: Logo, Splash · first launch, Splash · returning) ──
+   brand.js draws the logo. Both splashes sit on --spl-page: black, white in light mode. */
+:where(.mf-logo) { display: block; width: var(--logo-w); height: var(--logo-h); overflow: visible;
+  --k-brand: var(--dot-brand-dark); --k-period: var(--dot-period-dark); --k-follicular: var(--dot-follicular-dark); --k-ovulation: var(--dot-ovulation-dark); --k-pms: var(--dot-pms-dark); }
+:where(.mf-word, .mf-stem) { fill: var(--logo-ink); }
+/* The dot glows in its own colour (dark mode only); the blur is in drawing units, so it scales with the logo */
+:where(.mf-logo-dot) { fill: var(--logo-dot); filter: drop-shadow(0 0 var(--logo-glow-far) var(--logo-dot)) drop-shadow(0 0 var(--logo-glow-near) var(--logo-dot)); }
+:where(.ob.ob-splash, .ret-splash) { background: var(--spl-page); }
+:where(.ob.ob-splash) { animation: none; }   /* no fade-in over Home: it follows the plain launch screen directly */
+:where(.ret-splash) { position: fixed; inset: 0; z-index: 5000; transition: opacity var(--ret-out) ease; }
+:where(.ret-splash.out) { opacity: 0; pointer-events: none; }
+/* Glow A: the dot's colour, soft, at the top of the screen (none in light mode) */
+:where(.spl-glow) { position: absolute; left: 0; right: 0; top: 0; height: var(--spl-glow-h); pointer-events: none;
+  background: radial-gradient(ellipse 75% 60% at 50% 0%, color-mix(in srgb, var(--logo-dot) calc(var(--spl-glow-strong) * 100%), transparent), color-mix(in srgb, var(--logo-dot) calc(var(--spl-glow-soft) * 100%), transparent) 45%, transparent 72%); }
+:where(.spl-stack) { position: absolute; left: 0; right: 0; top: var(--spl-top); display: flex; flex-direction: column; align-items: center; gap: var(--spl-logo-gap); }
+:where(.spl-name, .ret-line) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--spl-sub); text-align: center; }
+:where(.spl-name b) { font-weight: var(--w-regular); color: var(--spl-sub-strong); }   /* Me · Nu · Fi spell the name */
+:where(.ob-splash .spl-foot) { position: absolute; left: var(--page-margin); right: var(--page-margin); bottom: calc(var(--spl-foot-bottom) + var(--safe-bottom)); width: auto; max-width: none; transform: none; margin: 0; display: flex; flex-direction: column; gap: var(--s-3); padding: 0; background: none; }
+:where(.ob-splash .spl-foot .eb-btn.primary) { min-height: var(--spl-btn-h); border-radius: var(--spl-btn-r); font-size: var(--spl-btn-text); font-weight: var(--w-medium); }
+:where(.ob-splash .spl-foot .spl-alt) { min-height: var(--spl-btn2-h); border-radius: var(--spl-btn2-r); border: var(--line) solid var(--spl-btn2-line); background: transparent; color: var(--c-ink); font-size: var(--spl-btn2-text); font-weight: var(--w-regular); }
+
+/* First launch: the i pops in, then slides to its place while "menuf" comes out from behind it
+   (clipped at the stem's left edge) and the dot runs once through the four phases back to pink. */
+:where(.ob-splash .mf-logo) { transform-origin: 50% 50%; animation: splPop var(--spl-pop) var(--ease-pop) both; }
+:where(.ob-splash .mf-settle) { animation: splSettle var(--spl-open) var(--ease-open) var(--spl-open-at) both; }
+:where(.ob-splash .mf-word) { animation: splUnfold var(--spl-open) var(--ease-open) var(--spl-open-at) both; }
+:where(.ob-splash .mf-logo-dot) { animation: splPhases var(--spl-open) linear var(--spl-open-at) both; }
+:where(.ob-splash .spl-glow) { animation: splFade var(--spl-glow-in) ease-out var(--spl-glow-at) both; }
+:where(.ob-splash .spl-name) { animation: splFade var(--spl-sub-in) ease-out var(--spl-sub-at) both; }
+:where(.ob-splash .spl-foot) { animation: splRise var(--spl-btn-in) ease-out var(--spl-btn-at) both; }
+@keyframes splPop { from { opacity: 0; transform: scale(var(--spl-pop-from)); } }
+@keyframes splSettle { from { transform: translateX(calc(-1 * var(--spl-open-x))); } }
+@keyframes splUnfold { from { transform: translateX(var(--spl-open-word)); } }
+@keyframes splPhases { 0% { fill: var(--k-brand); } 20% { fill: var(--k-period); } 40% { fill: var(--k-follicular); } 60% { fill: var(--k-ovulation); } 80% { fill: var(--k-pms); } 100% { fill: var(--k-brand); } }
+@keyframes splFade { from { opacity: 0; } }
+@keyframes splRise { from { opacity: 0; transform: translateY(var(--spl-rise)); } }
+
+/* Returning: the wordmark with an unlit dot, which lights up in today's colour with one pulse */
+:where(.ret-splash .mf-logo) { animation: splFade var(--ret-in) ease-out both; }
+:where(.ret-splash .mf-logo-dot) { transform-box: fill-box; transform-origin: 50% 50%; animation: retWake var(--ret-wake) var(--ease-wake) var(--ret-wake-at) both; }
+:where(.ret-splash .spl-glow) { animation: splFade var(--ret-glow-in) ease-out var(--ret-glow-at) both; }
+:where(.ret-line) { animation: splFade var(--ret-line-in) ease-out var(--ret-line-at) both; }
+@keyframes retWake { 0% { fill: var(--dot-unlit); transform: scale(1); filter: none; } 45% { transform: scale(var(--ret-pulse)); } 100% { transform: scale(1); } }
+
+/* Reduce Motion: each splash shows its last frame at once; only the fade to the next screen stays */
 @media (prefers-reduced-motion: reduce) {
-  :where(.mk-anim, .spl-text) { animation: none; opacity: 1; scale: 1; }
-  /* No movement or scaling: the word and its dot fade in together. */
-  :where(.spl-mark .mf-wordmark) { scale: 1; animation: splDot var(--fade) var(--eb-ease) forwards; }
-  :where(.spl-mark .mf-dot) { scale: 1; opacity: 1; translate: none; animation: none; }
-  :where(.spl-name) { animation: none; opacity: 1; }
-  /* Still one at a time, but only fading: no rise, no bounce. */
-  :where(.ob-splash .spl-name, .ob-splash .spl-text, .ob-splash .spl-foot) { opacity: 0; translate: none; animation-name: splDot; }
+  :where(.ob-splash, .ret-splash) :where(.mf-logo, .mf-settle, .mf-word, .mf-logo-dot, .spl-glow, .spl-name, .spl-foot, .ret-line) { animation: none; }
 }
 
 /* Plan / Log / Guide: a quiet line at the bottom of Nutrition */
@@ -923,7 +924,8 @@
 /* Mood faces in the day strip: their colours, no halo */
 :where(:root[data-mode="light"] .cycle-face) { filter: none; }
 /* Splash and welcome: the wordmark dot in the deep phase colour, no glow */
-:where(:root[data-mode="light"] .mf-dot) { background: var(--ph-now); box-shadow: none; }
+:where(:root[data-mode="light"] .mf-logo) { --k-brand: var(--dot-brand-light); --k-period: var(--dot-period-light); --k-follicular: var(--dot-follicular-light); --k-ovulation: var(--dot-ovulation-light); --k-pms: var(--dot-pms-light); }
+:where(:root[data-mode="light"] .mf-logo-dot) { filter: none; }   /* no glow in light mode */
 /* Bottom nav: white bar, hairline top edge; selected = raised, deep icon, ink label */
 :where(:root[data-mode="light"] body .eb-tabbar) { box-shadow: none; }
 :where(:root[data-mode="light"] body .eb-tabbar-pill button) { color: var(--c-ink-2); }
