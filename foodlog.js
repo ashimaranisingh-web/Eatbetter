@@ -686,6 +686,21 @@
     st.scan = null; st.create = null; st.open = null;
     paintResults();
   }
+  // Error state for a missing field: the message sits under that field (not at the bottom,
+  // where the keyboard hides it), the field is outlined and focused, and both clear as she types.
+  function fieldError(input, msg) {
+    if (!input) return;
+    const root = input.closest('.fl-create, .nf-form') || document;
+    root.querySelectorAll('.fl-field-err').forEach(e => e.remove());
+    root.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+    const p = document.createElement('span');
+    p.className = 'fl-field-err'; p.id = 'flFieldErr'; p.setAttribute('role', 'alert'); p.textContent = msg;
+    input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', p.id);
+    (input.closest('label') || input.parentNode).appendChild(p);
+    input.focus({ preventScroll: true });
+    input.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    input.addEventListener('input', function clear() { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); p.remove(); input.removeEventListener('input', clear); });
+  }
   function labelHTML() {
     const L = st.label, u = L.liquid ? 'ml' : 'g';
     const msg = L.read >= 4 ? 'Read from your photo. Check each number against the pack before saving.'
@@ -715,9 +730,10 @@
   }
   function saveLabel() {
     const L = st.label, err = $('flErr'), n = k => (L[k] === '' || L[k] == null || isNaN(+L[k])) ? null : +L[k];
-    if (!String(L.name).trim()) { err.textContent = 'Give it a name first.'; return; }
-    if (n('cal') == null) { err.textContent = 'Add the calories from the label.'; return; }
-    if (L.basis === 'serve' && !(n('serving') > 0)) { err.textContent = 'Add the serving size, so the numbers can be worked out per 100.'; return; }
+    const lb = k => document.querySelector(`[data-fl-lb="${k}"]`);
+    if (!String(L.name).trim()) return fieldError(lb('name'), 'Give it a name first.');
+    if (n('cal') == null) return fieldError(lb('cal'), 'Add the calories from the label.');
+    if (L.basis === 'serve' && !(n('serving') > 0)) return fieldError(lb('serving'), 'Add the serving size, so the numbers can be worked out per 100.');
     // Everything is stored per 100 g/ml; per-serving labels are converted here.
     const k = L.basis === 'serve' ? 100 / n('serving') : 1, sc = key => n(key) == null ? null : n(key) * k;
     const u = L.liquid ? 'ml' : 'g', units = { [u]: 1 };
@@ -1139,8 +1155,9 @@
     if (at('[data-fl-cancel]')) { st.create = null; return paintResults(); }
     if (at('[data-fl-save-own]')) {
       const c = st.create, err = $('flErr');
-      if (!String(c.name).trim()) { err.textContent = 'Give it a name first.'; return; }
-      if (c.cal === '' || !(+c.cal >= 0)) { err.textContent = 'Add the calories for one serving.'; return; }
+      const cr = k => document.querySelector(`[data-fl-cr="${k}"]`);
+      if (!String(c.name).trim()) return fieldError(cr('name'), 'Give it a name first.');
+      if (c.cal === '' || !(+c.cal >= 0)) return fieldError(cr('cal'), 'Add the calories for one serving.');
       const item = { id: 'custom-ing-' + Date.now(), name: String(c.name).trim(), unit: String(c.unit).trim() || '1 serving',
         cal: Math.round(+c.cal), p: r1(c.p), c: r1(c.c), f: r1(c.f), fib: 0 };
       try { const list = getCustomIngredients(); list.push(item); setCustomIngredients(list); } catch {}
@@ -1329,8 +1346,9 @@
       const b = e.target.closest('[data-nf]'); if (!b) return;
       if (b.dataset.nf === 'back') return close();
       const v = k => (pg.querySelector(`[data-nf-f="${k}"]`).value || '').trim(), err = pg.querySelector('.fl-err');
-      if (!v('name')) { err.textContent = 'Give it a name first.'; return; }
-      if (v('cal') === '' || !(+v('cal') >= 0)) { err.textContent = 'Add the calories for one serving.'; return; }
+      const nf = k => pg.querySelector(`[data-nf-f="${k}"]`);
+      if (!v('name')) return fieldError(nf('name'), 'Give it a name first.');
+      if (v('cal') === '' || !(+v('cal') >= 0)) return fieldError(nf('cal'), 'Add the calories for one serving.');
       const item = { id: 'custom-ing-' + Date.now(), name: v('name'), unit: v('unit') || '1 serving',
         cal: Math.round(+v('cal')), p: r1(v('p')), c: r1(v('c')), f: r1(v('f')), fib: r1(v('fib')) };
       try { const list = getCustomIngredients(); list.push(item); setCustomIngredients(list); } catch {}

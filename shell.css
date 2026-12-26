@@ -2,18 +2,6 @@
 /* ── Light theme ─────────────────────────────────────────────────────
    The meal plan was built dark-only on CSS variables, so light mode is
    mostly a token swap. The few hard-coded dark tints are overridden below. */
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .tracker.is-stuck) { box-shadow: none; } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .insight-card.menstrual), :where(:root[data-theme="light"] .daily-msg-card.menstrual) { background: var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .insight-card.follicular), :where(:root[data-theme="light"] .daily-msg-card.follicular) { background: var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .insight-card.ovulation), :where(:root[data-theme="light"] .daily-msg-card.ovulation) { background: var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .insight-card.luteal), :where(:root[data-theme="light"] .daily-msg-card.luteal) { background: var(--c-btn-primary); } }
-@layer l0_0_3_0 { :where(:root[data-theme="light"] .slot-card) { background: var(--c-card); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .slot-card[data-slot="coffee"]), :where(:root[data-theme="light"] .slot-card[data-slot="protein"]), :where(:root[data-theme="light"] .slot-card[data-slot="snack"]) { --slot-accent:var(--c-ink); --slot-chip-bg:var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .slot-card[data-slot="breakfast"]) { --slot-accent:var(--c-ink); --slot-chip-bg:var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .slot-card[data-slot="lunch"]) { --slot-accent:var(--c-ink); --slot-chip-bg:var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .slot-card[data-slot="dinner"]) { --slot-accent:var(--c-ink); --slot-chip-bg:var(--c-btn-primary); } }
-@layer l0_0_4_0 { :where(:root[data-theme="light"] .slot-card[data-slot="wakeup"]) { --slot-accent:var(--c-ink); --slot-chip-bg:var(--c-btn-primary); } }
-@layer l0_0_3_0 { :where(:root[data-theme="light"] .insight-pill) { background: var(--c-raised); } }
 
 /* ── Shared tokens for the new screens ── */
 @layer l0_0_1_1 { :where(html.eb-locked) { overflow: hidden; } }
@@ -229,7 +217,6 @@
    renders as one centred phone-width column instead of stretching. */
 @media (min-width: 480px) {
   @layer l0_0_0_1 { :where(html) { background: var(--c-card); } }
-  @layer l0_0_2_0 { :where(:root[data-theme="light"]) { background: var(--c-btn-primary); } }
   @layer l0_0_0_1 { :where(body) { max-width: var(--phone-w); margin: 0 auto; min-height: 100vh; box-shadow: none; } }
   @layer l0_0_1_0 { :where(.container) { max-width: none; } }
   /* Fixed layers would otherwise span the whole window. */
@@ -486,9 +473,6 @@
 @layer l1_0_2_0 { :where(.drawer-group .activity) { border-width: 1px; border-radius: var(--r-pill); } }
 @layer l1_1_1_0 { :where(.app-shared #cycleSection) { border-width: 1px; border-radius: var(--r-pill); } }
 /* Inside grey cards, inner fills go white for contrast */
-@layer l1_0_4_1 { :where(:root[data-theme="light"] .app-card .app-cycle-stats > div) { background: var(--c-btn-primary); } }
-@layer l1_0_4_0 { :where(:root[data-theme="light"] .app-card .eb-seg), :where(:root[data-theme="light"] .tracker .bar) { background: var(--c-btn-primary); } }
-@layer l1_0_5_0 { :where(:root[data-theme="light"] .app-card .eb-chip:not(.on)), :where(:root[data-theme="light"] .app-actions .eb-btn.secondary), :where(:root[data-theme="light"] .app-card .app-phase-row.now), :where(:root[data-theme="light"] .app-card .eb-btn.secondary) { background: var(--c-btn-primary); } }
 
 /* Big numbers: bold digits, dimmed decimals/units */
 @layer l0_0_1_0 { :where(.app-big) { font-size: var(--t-headline); font-weight: var(--w-medium); letter-spacing: -0.02em; line-height: 1.1; color: var(--c-ink); } }
@@ -620,7 +604,6 @@
 @layer l0_1_1_0 { :where(.app-shared #cycleSection) { background: var(--c-card); border: 0.5px solid var(--c-line-strong); border-radius: var(--r-inner, var(--r-inner)); padding: var(--s-3) var(--s-2) var(--s-2); margin-bottom: var(--s-3); } }
 @layer l1_1_1_0 { :where(.app-shared #cycleSection) { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; } }
 @layer l1_0_2_0 { :where(.day-tab:not(.active)) { background: none; box-shadow: none; border: 0; } }
-@layer l1_0_4_0 { :where(:root[data-theme="light"] .day-tab:not(.active)) { background: none; box-shadow: none; border: 0; } }
 
 /* Not-yet-eaten: a dashed box that fills with the accent once ticked */
 @layer l0_0_2_0 { :where(.slot-check:focus-visible) { outline: 2px solid var(--c-ink); outline-offset: 2px; } }
@@ -725,9 +708,6 @@
 @layer l1_0_3_0 { :where(.app-page .app-card:not(.app-energy-card)) { background: var(--c-btn-primary); border: 1px solid var(--c-line); box-shadow: none; } }
 @layer l1_0_2_0 { :where(.app-page .tracker), :where(.app-page .slot-card), :where(.app-page .drawer-group), :where(.app-page .app-goals), :where(.app-page .app-tile), :where(.app-page .insight-card), :where(.app-page .daily-msg-card), :where(.app-page .craving-result) { background: var(--c-btn-primary); border: 1px solid var(--c-line); box-shadow: none; } }
 /* …so fills inside them go light grey instead of white */
-@layer l1_0_5_1 { :where(:root[data-theme="light"] .app-page .app-card .app-cycle-stats > div) { background: var(--c-btn-primary); } }
-@layer l1_0_6_0 { :where(:root[data-theme="light"] .app-page .app-card:not(.app-energy-card) .eb-seg), :where(:root[data-theme="light"] .app-page .app-card .eb-chip:not(.on)), :where(:root[data-theme="light"] .app-page .app-card .eb-btn.secondary) { background: var(--c-btn-primary); } }
-@layer l1_0_5_0 { :where(:root[data-theme="light"] .app-page .tracker .bar) { background: var(--c-btn-primary); } }
 @layer l1_0_2_0 { :where(.app-page .app-tip) { background: var(--c-btn-primary); } }
 @layer l1_0_3_0 { :where(.app-page .app-phase-row[open]) { background: var(--c-btn-primary); } }
 
@@ -960,9 +940,7 @@
 @layer l1_1_1_0 { :where(#slotSection .slot-gutter) { left: auto; top: 14px; left: auto; right: -44px; top: var(--s-4); width: 44px; right: -51px; top: 7px; right: -52px; } }
 
 /* ══ Selection = accent again (green in Normal, pink in PMS); black stays for action buttons only ══ */
-@layer l1_0_4_1 { :where(:root[data-theme="light"] body .eb-chip.on) { background: var(--c-glass); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); border-color: var(--c-ink); } }
 @layer l1_0_3_1 { :where(body .app-page .eb-chip.on) { background: var(--c-glass); color: var(--c-ink); box-shadow: inset 0 0 0 1.5px var(--c-ink); border-color: var(--c-ink); } }
-@layer l1_0_4_1 { :where(:root[data-theme="light"] body .eb-card.on) { border-color: var(--c-ink); background: var(--c-glass); } }
 
 /* ── Cycle strip on Home: first thing on the light sheet, above the cards ── */
 @layer l0_1_1_1 { :where(body #pageHome .app-home-cal) { margin: 0 0 var(--s-4); } }
@@ -1066,8 +1044,6 @@
 /* Menstruation hero: one line */
 @layer l0_0_1_1 { :where(body .app-hero-line) { display: block; font-size: var(--t-small); line-height: 1.4; color: var(--c-ink-2); } }
 /* Tips: white with a grey border, tighter spacing */
-@layer l0_0_4_1 { :where(:root[data-theme="light"] body .app-page .app-tip) { border: 1px solid var(--c-line); padding: var(--s-3) var(--s-4); gap: var(--s-2); } }
-@layer l1_0_4_1 { :where(:root[data-theme="light"] body .app-page .app-tip) { background: var(--c-btn-primary); box-shadow: none; } }
 @layer l0_0_2_2 { :where(body .app-tip[open] summary) { margin-bottom: 0; } }
 @layer l0_0_1_2 { :where(body .app-tip p) { padding: 0; } }
 /* Daily log: sections 12 apart (divider in the middle) */

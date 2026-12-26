@@ -97,17 +97,20 @@
     if (pref === 'light' || pref === 'dark') return pref;
     return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
-  // One palette for the whole app (white, black, green / pink accent):
-  // there is no dark mode any more, so the theme is always "light".
+  // The app's layout and components are the "noir" design language in both
+  // looks. data-theme stays "light" and the noir class stays on, exactly as
+  // before, so the dark look can't change. Light vs dark is only data-mode,
+  // which swaps the colour tokens (design/tokens.css). Dark unless the person
+  // picks Light in Profile.
   function applyTheme() {
-    // Dark design language ("noir") is the app's look for now; the light
-    // version comes later. data-theme stays "light" so old dark rules don't mix in.
     const t = 'light', NOIR = true;
+    const mode = getThemePref() === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.mode = mode;
     document.documentElement.classList.toggle('noir', NOIR);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = '#000000';   // status bar colour: browsers need a literal here (matches --c-page)
-    document.dispatchEvent(new CustomEvent('eb:theme', { detail: t }));
+    if (meta) meta.content = mode === 'light' ? '#FFFFFF' : '#000000';   // status bar colour: browsers need a literal here (matches --c-page)
+    document.dispatchEvent(new CustomEvent('eb:theme', { detail: mode }));
   }
   function setThemePref(pref) {
     try { localStorage.setItem(THEME_KEY, pref); } catch {}

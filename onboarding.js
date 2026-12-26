@@ -802,14 +802,14 @@
 
   // Splash → welcome: just the glossy M (mark.js) settling in on black, the line and
   // subline centred under it, then the buttons at the bottom.
-  const MARK = () => window.EBMark ? EBMark.html({ animate: true, size: 112 }) : '';
+  const MARK = () => window.EBMark ? EBMark.wordmark(44) : '';   // 44 = --splash-word in tokens.css   // the lowercase wordmark; the launch splash keeps the M
   function renderWelcome() {
     el.classList.add('ob-splash');
     el.innerHTML = `
       <div class="spl-mark">${MARK()}</div>
+      <p class="spl-sub spl-name"><b>Men</b>struation, <b>Nu</b>trition and <b>Fi</b>tness</p>
       <div class="spl-text">
-        <h1 class="spl-line" id="obTitle"><span class="eb-sr">Menufi. </span>Eat and move with your cycle.</h1>
-        <p class="spl-sub">Menstruation, nutrition and fitness</p>
+        <h1 class="spl-line" id="obTitle">Eat and move with your cycle.</h1>
       </div>
       <div class="ob-foot spl-foot">
         <button type="button" class="eb-btn primary" data-ob="start">Get started</button>

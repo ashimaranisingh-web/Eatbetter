@@ -1,5 +1,6 @@
-// Mood faces: double-tap a day on the cycle strip, draw a face inside a ready-made
-// circle in that day's phase colour, and it replaces the dot under the date. There is one strip,
+// Mood faces: double-tap a day on the cycle strip, draw anything you like in that
+// day's phase colour (no ready-made circle; a roughly drawn circle snaps to a perfect one),
+// and it replaces the dot under the date. There is one strip,
 // moved between Home, Cycle, Nutrition and Fitness, so a face saved anywhere
 // shows everywhere. Faces are kept per date in eb_moodfaces (backed up with
 // the rest of the cycle log by sync.js).
@@ -38,11 +39,36 @@
     return s.c ? `<circle cx="${s.c[0]}" cy="${s.c[1]}" r="${s.c[2]}"/>`
       : `<path d="${pathD(s.p)}${s.f ? 'Z" fill="currentColor' : ''}"/>`;
   }
-  // Every face sits in the same circle; people only draw the features.
-  const OUTLINE = '<circle cx="50" cy="50" r="42"/>';
+  // No ready-made circle: people draw whatever they want.
   const features = strokes => (strokes || []).filter(s => s.p);       // older saves had their own circle
   function faceSVG(strokes, color, cls, width) {
-    return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" fill="none" style="color:${color};stroke:${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${OUTLINE}${features(strokes).map(strokeSVG).join('')}</svg>`;
+    return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" fill="none" style="color:${color};stroke:${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${features(strokes).map(strokeSVG).join('')}</svg>`;
+  }
+
+  // ── Circle snap: a closed stroke that is round enough becomes a perfect circle ──
+  // Roundness = 4π·area / perimeter² (1 for a circle, 0.79 for a square, about 0.88 for a soft-cornered one), so squares and
+  // triangles stay as drawn; the box must also be about as wide as it is tall (not an oval).
+  function snapCircle(pts) {
+    if (pts.length < 8 || !closed(pts)) return null;
+    // Cut any overshoot: end where the stroke comes back closest to where it started
+    let k = pts.length - 1, best = Infinity;
+    for (let i = Math.floor(pts.length / 2); i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[0][0], pts[i][1] - pts[0][1]); if (d < best) { best = d; k = i; } }
+    pts = pts.slice(0, k + 1);
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+    if (Math.min(w, h) < 8 || Math.min(w, h) / Math.max(w, h) < 0.75) return null;
+    let area = 0, per = 0;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      area += pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1];
+      per += Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+    }
+    if (4 * Math.PI * Math.abs(area / 2) / (per * per) < 0.92) return null;
+    const cx = xs.reduce((a, v) => a + v, 0) / xs.length, cy = ys.reduce((a, v) => a + v, 0) / ys.length;
+    const r = pts.reduce((a, p) => a + Math.hypot(p[0] - cx, p[1] - cy), 0) / pts.length;
+    const out = [];
+    for (let i = 0; i < 64; i++) { const t = i / 64 * Math.PI * 2; out.push([r1(cx + r * Math.cos(t)), r1(cy + r * Math.sin(t))]); }
+    out.push(out[0]);   // closed, so a double tap still fills it
+    return out;
   }
 
   // What the strip shows under a date: the face if there is one, else the phase dot.
@@ -101,7 +127,7 @@
     ov.innerHTML = `<div class="eb-cal app-sheet mood-sheet" role="dialog" aria-modal="true" aria-label="Your mood on ${when}">
       <div class="mood-head"><div><b>How are you feeling?</b><span>${when}</span></div><button type="button" class="eb-icon-btn" data-mood-x aria-label="Close">${X}</button></div>
       ${logged.length ? `<div class="mood-logged" aria-label="Logged this day">${logged.map(t => `<span class="eb-chip on">${t}</span>`).join('')}</div>` : ''}
-      <div class="mood-pad"><svg viewBox="0 0 100 100" fill="none" style="color:${color};stroke:${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${OUTLINE}<g class="mood-done"></g><path class="mood-live"/></svg><span class="mood-empty">Draw your face<small>Double tap inside a shape to fill it</small></span></div>
+      <div class="mood-pad"><svg viewBox="0 0 100 100" fill="none" style="color:${color};stroke:${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g class="mood-done"></g><path class="mood-live"/></svg><span class="mood-empty">Draw your face<small>Double tap inside a shape to fill it</small></span></div>
       <div class="mood-tools"><button type="button" class="eb-link" data-mood-undo>Undo</button><button type="button" class="eb-link" data-mood-clear>Clear face</button></div>
       <div class="eb-cta-row">
         <button type="button" class="eb-btn secondary" data-mood-x>Cancel</button>
@@ -141,7 +167,8 @@
         }
         lastTap = { at: now, p };
       } else lastTap = null;
-      strokes.push({ p: smooth(pts) });
+      const sm = smooth(pts);
+      strokes.push({ p: snapCircle(sm) || sm });
       pts = null; live.removeAttribute('d'); paint();
     };
     pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);

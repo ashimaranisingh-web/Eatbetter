@@ -19,9 +19,9 @@
   };
   TAB_ICONS.cycle = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 01-12 0c0-3.4 2.5-6.8 6-11z"/></svg>';
   // Tab bar icons come from the shared set (design/icons.js), outline only.
-  if (window.EBIcons) Object.assign(TAB_ICONS, { home: EBIcons.tab.home, cycle: EBIcons.tab.cycle, food: EBIcons.tab.bowl, fitness: EBIcons.tab.move });
+  if (window.EBIcons) Object.assign(TAB_ICONS, { home: EBIcons.tab.home, cycle: EBIcons.tab.cycle, food: EBIcons.tab.bowl, fitness: EBIcons.tab.move, profile: EBIcons.tab.person });
   // Plain labels: the Me·Nu·Fi letter play lives on the splash screen only.
-  const TABS = [['home', 'Home'], ['food', 'Nutrition'], ['fitness', 'Fitness'], ['cycle', 'Menstruation']];   // Profile opens from the avatar on Home
+  const TABS = [['home', 'Home'], ['food', 'Nutrition'], ['fitness', 'Fitness'], ['cycle', 'Menstruation'], ['profile', 'Profile']];   // Profile opens on top of the page you're on
   const PAGES = ['home', 'cycle', 'food', 'fitness'];
   const pageEl = t => $('page' + t[0].toUpperCase() + t.slice(1));
   // Luna (chat) sits apart from the tabs as a round button, like an assistant key.
@@ -546,15 +546,11 @@
     const first = firstName();
     const st = info && PHASE_STYLE[info.phase];
     const homeHead = page.querySelector('.app-home-head');
-    // Her avatar (opens Profile) then "Hey Ash" on the left; month and today on the right.
+    // "Hey Ash" on the left; month and today on the right. Profile is in the tab bar.
     if (!homeHead.querySelector('h1')) {
       homeHead.innerHTML = '<div class="app-head-row"><div class="app-head-me"><h1></h1></div><span class="app-head-tools"></span></div>';
-      // Avatar + "Hey Ash" are one target: a tap anywhere on them opens Profile (the avatar button handles keyboard and VoiceOver).
-      homeHead.querySelector('.app-head-me').addEventListener('click', e => { const b = $('ebAvatarBtn'); if (b && !b.contains(e.target)) b.click(); });
       try { hoistCycleControls(); } catch {}
     }
-    const av = $('ebAvatarBtn'), me = homeHead.querySelector('.app-head-me');
-    if (av && me && av.parentElement !== me) me.prepend(av);
     homeHead.querySelector('h1').textContent = first ? `Hey ${first}` : 'Hey there';
     // No headline line under "Hey Ash": the phase card below already says where she is.
     const past = ds < todayDs;
@@ -746,7 +742,8 @@
     if (currentDay !== key || selectedDateStr() !== ds) { currentDay = key; try { renderTabs(); } catch {} }
   }
   window.sharedViewDate = () => sharedDs || dateToStr(new Date());
-  // Every call to action gets a small icon on the left that matches what it does.
+  // Every call to action gets a small icon that matches what it does: on the left,
+  // except an arrow pointing right, which goes after the words (it points where you're going).
   const CTA_ICO = [[/^(save|done|update|keep|confirm|yes|got it|ok\b|mark)/i, 'check'], [/^(\+\s*)?(add|log\b|new|start|create|prepare|build)/i, 'plus'],
     [/^(search|find)/i, 'search'], [/^scan/i, 'scan'], [/^(edit|change|fix)/i, 'pencil'], [/^(cancel|close|not now|skip|no\b)/i, 'close'],
     [/^(delete|remove|reset|clear)/i, 'trash'], [/^(sync|connect|refresh|try again|retry)/i, 'refresh'], [/^(next|continue|get started|go\b|open|see|view|show|switch)/i, 'arrow']];
@@ -758,7 +755,7 @@
       if (!hit || !EBIcons[hit[1]]) return;
       const first = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
       if (first) first.textContent = first.textContent.replace(/^\s*\+\s*/, '');   // "+ New" → icon + "New"
-      b.insertAdjacentHTML('afterbegin', EBIcons[hit[1]].replace('class="eb-ico"', 'class="eb-ico cta-ico"'));
+      b.insertAdjacentHTML(hit[1] === 'arrow' ? 'beforeend' : 'afterbegin', EBIcons[hit[1]].replace('class="eb-ico"', 'class="eb-ico cta-ico"'));
     });
   }
   let ctaQueued = false;
@@ -849,7 +846,11 @@
     const pos = cyclePos(ds), pr = predictFor(ds) || { n: 0, sym: [], mood: [], crave: [], flow: [] };
     const tips = d.syms.filter(v => SYM_TIPS[v]);
     const symName = v => (SYMPTOMS.find(x => x[0] === v) || [, v])[1];
-    const crave = d.cravings.filter(c => CRAVE_SWAP[c]);
+    const moodName = v => (MOODS.find(x => x[0] === v) || [, v])[1].toLowerCase();
+    const craveName = v => (CRAVINGS.find(x => x[0] === v) || [, v])[1].toLowerCase();
+    // One card per mood or craving she picked, like the symptom cards: "For calm", its reason, then any swaps.
+    const cards = list => { list = list.filter(([, why, more]) => why || more);
+      return list.length ? `<div class="app-tips">${list.map(([name, why, more]) => `<details class="app-tip" open><summary>For ${esc(name)}</summary>${why}${more}</details>`).join('')}</div>` : ''; };
     const row = (list, sel, attr, likely) => `<div class="app-syms">${list.map(([v, t]) => {
       const on = Array.isArray(sel) ? sel.includes(v) : sel === v;
       return `<button type="button" class="eb-chip${on ? ' on' : likely.includes(v) ? ' likely' : ''}" ${attr}="${v}">${t}</button>`; }).join('')}</div>`;
@@ -878,16 +879,16 @@
           ${tips.length ? `<div class="app-tips">${tips.map((v, i) => `<details class="app-tip"${i === 0 ? ' open' : ''}>
               <summary>For ${symName(v).toLowerCase()}</summary>
               ${reasonHTML(v, ds)}
-              ${SYM_TIPS[v].map(([tag, t]) => `<p><span class="app-tag ${tag === 'Ease off' || tag === 'Note' ? 'off' : ''}">${tag}</span>${t}</p>`).join('')}
+              <div class="app-tip-rows">${SYM_TIPS[v].map(([tag, t]) => `<p><span class="app-tag ${tag === 'Ease off' || tag === 'Note' ? 'off' : ''}">${tag}</span><span>${t}</span></p>`).join('')}</div>
             </details>`).join('')}</div>` : ''}</div>
         <div class="app-daylog-sec"><p>Mood</p>${row(MOODS, d.mood, 'data-mood', pr.mood)}
-          ${[].concat(d.mood || []).map(v => reasonHTML(v, ds)).join('')}</div>
+          ${cards([].concat(d.mood || []).map(v => [moodName(v), reasonHTML(v, ds), '']))}</div>
         <div class="app-daylog-sec"><p>Craving what?</p>${row(CRAVINGS, d.cravings, 'data-crave', pr.crave)}
           ${d.cravings.includes('other') ? `<input class="eb-input cl-crave-note" type="text" data-crave-note value="${esc(d.craveNote || '')}" placeholder="What are you craving?" aria-label="What are you craving?" autocomplete="off" enterkeyhint="done">` : ''}
-          ${[].concat(d.cravings || []).map(v => reasonHTML(v === 'other' && window.EBReasons ? EBReasons.matchCraving(d.craveNote) : v, ds)).join('')}
-          ${crave.length ? `<div class="app-swaps">${crave.map(c => `<div class="app-swap"><span>Craving ${(CRAVINGS.find(x => x[0] === c) || [, c])[1].toLowerCase()}? Try</span>
-            ${CRAVE_SWAP[c].map(f => `<button type="button" class="app-opt-btn" data-food-idea="${esc(f)}">${f}</button>`).join('')}
-            <button type="button" class="app-swap-more" data-crave-more="${c}">More ideas</button></div>`).join('')}</div>` : ''}</div>
+          ${cards([].concat(d.cravings || []).map(c => [
+            c === 'other' ? (String(d.craveNote || '').trim() || 'something else') : craveName(c),
+            reasonHTML(c === 'other' && window.EBReasons ? EBReasons.matchCraving(d.craveNote) : c, ds),
+            CRAVE_SWAP[c] ? `<div class="app-swap"><span>Try</span>${CRAVE_SWAP[c].map(f => `<button type="button" class="app-opt-btn" data-food-idea="${esc(f)}">${f}</button>`).join('')}<button type="button" class="app-swap-more" data-crave-more="${c}">More ideas</button></div>` : '']))}</div>
         ${hist}
       </div>
       <div class="cl-actions"><button type="button" class="eb-btn secondary" data-cyclog-cancel>Cancel</button><button type="button" class="eb-btn primary" data-cyclog-save>Save</button></div>
@@ -912,6 +913,7 @@
     const histOpen = !!ov.querySelector('.cl-history[open]');
     const tmp = document.createElement('div'); tmp.innerHTML = logSheetHTML();
     body.innerHTML = tmp.querySelector('.cl-body').innerHTML;
+    ov.querySelector('.ch-sheet-head b').innerHTML = tmp.querySelector('.ch-sheet-head b').innerHTML;   // a past day picked from "Your logs" gets its own title
     if (histOpen) body.querySelector('.cl-history')?.setAttribute('open', '');
     body.scrollTop = top;
   }
@@ -1864,7 +1866,7 @@
     const bar = document.createElement('nav');
     bar.className = 'eb-tabbar';
     bar.setAttribute('aria-label', 'Main');
-    // Four tabs only: adding food, workouts and periods happens on each page.
+    // Four pages and Profile: adding food, workouts and periods happens on each page.
     bar.innerHTML = `<div class="eb-tabbar-pill">${TABS.map(([id, t]) => `<button type="button" data-tab="${id}">${TAB_ICONS[id]}<span>${t}</span></button>`).join('')}</div>`;
     document.body.appendChild(bar);
     bar.addEventListener('click', e => {

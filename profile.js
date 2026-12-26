@@ -172,6 +172,8 @@
             <span class="eb-list-value">A small line under the dates on every page</span></span><span class="pf-switch${p.showWeight ? ' on' : ''}" aria-hidden="true"></span></button>
           <button type="button" class="eb-list-row" data-pf="showLibido" role="switch" aria-checked="${p.showLibido !== false}"><span class="eb-row-text"><span class="eb-list-label">Show Libido</span>
             <span class="eb-list-value">One word on the Menstruation page, with energy and mood</span></span><span class="pf-switch${p.showLibido !== false ? ' on' : ''}" aria-hidden="true"></span></button>
+          <button type="button" class="eb-list-row" data-theme-pref="${pref === 'light' ? 'dark' : 'light'}" role="switch" aria-checked="${pref === 'light'}"><span class="eb-row-text"><span class="eb-list-label">Light Mode</span>
+            <span class="eb-list-value">A white background instead of black</span></span><span class="pf-switch${pref === 'light' ? ' on' : ''}" aria-hidden="true"></span></button>
           <button type="button" class="eb-list-row" data-pf="redo"><span class="eb-row-text"><span class="eb-list-label">See the Intro Again</span>
             <span class="eb-list-value">The welcome and setup questions, with your answers filled in</span></span>${ICONS.chevron}</button>
         </div></section>
@@ -400,9 +402,7 @@
       <button type="button" class="eb-avatar-btn" id="ebAvatarBtn" aria-label="Profile"></button>`;
     header.appendChild(actions);
     renderHeaderAvatar();
-    // The avatar lives at the top left of Home, before "Hey Ash" (the old header stays hidden).
-    const me = document.querySelector('#pageHome .app-head-me');
-    if (me) me.prepend(document.getElementById('ebAvatarBtn'));
+    // The avatar stays in the old (hidden) header: Profile now opens from the tab bar.
     document.getElementById('ebAvatarBtn').addEventListener('click', open);
     document.getElementById('ebAssistantBtn').addEventListener('click', () => window.EBAssistant && EBAssistant.open());
   }
