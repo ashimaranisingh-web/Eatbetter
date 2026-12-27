@@ -35,10 +35,10 @@
   font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); text-decoration: none; cursor: pointer; }
 /* Primary: one per screen. White, black 16/500, full width, 52 tall, 14px corners */
 :where(.eb-btn.primary, .app-opt-btn.primary) { display: flex; box-sizing: border-box; width: 100%; min-height: var(--btn-h); border-color: var(--c-btn-primary); border-radius: var(--r-btn); background: var(--c-btn-primary); font-size: var(--t-body); color: var(--c-btn-primary-text); }
-/* Text link: no fill or border, grey 14, 44 tap area */
+/* Tertiary (text link): no fill or border, the phase colour, 14, 44 tap area */
 :where(.eb-link, .app-link-btn, .ch-manage, .ch-text-btn, .eb-text-btn, .app-macros-toggle, .ml-acts button) {
   display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
-  font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-decoration: none; cursor: pointer; }
+  font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--ph-now-bright); text-decoration: none; cursor: pointer; }
 :where(.eb-btn:disabled, .app-opt-btn:disabled) { opacity: .4; cursor: default; }
 /* Icon buttons sit bare: no box or circle behind the icon */
 :where(.hc-play, .eb-icon-btn) { display: inline-grid; place-items: center; min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-ink-2); }
@@ -89,8 +89,17 @@
 :where(.app-stats3 > div) { padding: 0; }
 :where(.app-stats3 span) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(.app-stats3 b) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-mp-form, .app-mp-dishes) { display: grid; gap: var(--s-3); }   /* My meal plan: what I eat, then the dishes */
+:where(.app-subpage-body:has(> .app-mp-form)) { display: grid; gap: var(--s-6); }
+:where(.pf-body .eb-list-row:has(> .pf-ico)) { gap: var(--s-3); }   /* Profile rows: bare icon, then the text */
+:where(.pf-ico) { display: grid; flex: none; color: var(--c-ink-2); }
+:where(.ob-section[data-live-html="plan"]) { gap: var(--s-5); }   /* numbers, pace, target: room between each */
+:where(.ob-pace) { display: grid; gap: var(--s-4); }   /* Main Goal: pace buttons, then the target they set */
+:where(.ob-pace-out) { display: grid; gap: var(--s-1); }
+:where(.ob-pace-out > span, .ob-pace-out > p) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.ob-pace-out > b) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(.app-stats4) { grid-template-columns: repeat(4, 1fr); }   /* Daily breakdown: protein, carbs, fat, fibre */
-:where(.app-stats4 b small) { font-size: var(--t-tiny); color: var(--c-ink-3); }
+:where(.app-stats3 b small) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(.app-phasecard .app-stats3, .app-weekcard .app-stats3) { padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
 
 /* ── List card: title outside, inset list inside ── */
@@ -122,7 +131,7 @@
 :where(.app-plan-text) { flex: 1; min-width: 0; display: grid; gap: var(--s-1); }
 :where(.app-plan-text b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }   /* long meal names wrap, never cut off */
 :where(.app-plan-text small) { font-size: var(--t-small); color: var(--c-ink-3); }
-:where(.app-plan-foot) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-top: var(--line) solid var(--c-line); }
+:where(.app-plan-foot) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--card-padding); border-top: var(--line) solid var(--c-line); }
 :where(.app-plan-foot span) { font-size: var(--t-small); color: var(--c-ink-2); }
 :where(.app-plan-prog) { flex: 1; height: var(--prog-h); border-radius: var(--r-prog); background: var(--c-raised); overflow: hidden; }
 :where(.app-plan-prog i) { display: block; height: 100%; border-radius: var(--r-prog); background: var(--ph-now-bright); transition: width var(--prog-move) ease; }
@@ -172,7 +181,7 @@
 :where(#dayModeBox .app-dm-btn svg) { color: var(--c-ink-2); }
 :where(#dayModeBox .app-dm-menu) { position: absolute; right: 0; top: calc(100% + var(--s-2)); z-index: 30; min-width: var(--menu-w); margin: 0; padding: var(--s-2); list-style: none; border: var(--line) solid var(--c-line); border-radius: var(--r-inset); background: var(--c-raised); }
 :where(.app-kitchen-row) { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
-:where(.app-kitchen-row .app-tile) { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: var(--s-1); padding: var(--s-4); margin: 0; text-align: left; }   /* subtitle on the bottom line, so a two-line title doesn't push it out of step */
+:where(.app-kitchen-row .app-tile) { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: var(--s-1); padding: var(--card-padding); margin: 0; text-align: left; }   /* subtitle on the bottom line, so a two-line title doesn't push it out of step */
 :where(.app-kitchen-row .app-tile b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(.app-kitchen-row .app-tile span:not(.app-tile-ico)) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 
@@ -199,7 +208,7 @@
 :where(.cyc-go span) { flex: none; width: var(--s-7); font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(.cyc-coming) { padding-block: 0; }
 :where(.cyc-coming .cyc-phase:first-child) { border-top: 0; }
-:where(.cyc-logrow) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--s-4); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.cyc-logrow) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--card-padding); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
 :where(.cyc-logrow span) { display: grid; gap: var(--s-1); }
 :where(.cyc-logrow b) { font-size: var(--t-body); font-weight: var(--w-regular); }
 :where(.cyc-logrow small) { font-size: var(--t-small); color: var(--c-ink-3); }
@@ -250,15 +259,15 @@
 /* ── Nutrition: Eat next, the rest of the day, the two quiet rows ── */
 :where(.ml-next .ml-name) { font-size: var(--t-body); }
 :where(.ml-sec.done .ml-name, .ml-sec.done .ml-cal) { color: var(--c-ink-2); }
-:where(.ml-target) { padding: var(--s-3) var(--s-4); font-size: var(--t-body); }
+:where(.ml-target) { padding: var(--s-3) var(--card-padding); font-size: var(--t-body); }
 :where(.ml-target b) { font-weight: var(--w-regular); color: var(--c-ink); }
 /* Guide: what the meal is for, above the foods she adds to it */
-:where(.ml-guide) { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); }
+:where(.ml-guide) { display: grid; gap: var(--s-2); padding: var(--s-3) var(--card-padding); }
 :where(.ml-guide b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(.ml-guide p) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
 :where(#pageFood[data-dayview="log"] #slotSection) { display: block; }
 :where(.app-food-rows) { display: grid; grid-template-columns: 1fr; justify-content: stretch; align-items: stretch; gap: 0; min-height: 0; margin-top: var(--s-4); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
-:where(.app-food-row) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--s-4); border: 0; background: none; font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.app-food-row) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--card-padding); border: 0; background: none; font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
 :where(.app-food-rows[hidden]) { display: none; }
 :where(.app-food-row + .app-food-row) { border-top: var(--line) solid var(--c-line); }
 :where(.app-food-row span) { display: grid; gap: var(--s-1); }
@@ -406,7 +415,7 @@
 :where(.app-list-head .eb-icon-btn) { color: var(--c-ink-2); }
 
 /* Cards: 16 padding, 12 between parts */
-:where(.app-card:not([hidden])) { display: grid; gap: var(--s-3); padding: var(--s-4); margin: 0; }
+:where(.app-card:not([hidden])) { display: grid; gap: var(--s-3); padding: var(--card-padding); margin: 0; }
 :where(.app-card) > :where(*) { margin-block: 0; }
 :where(.app-numblock) { display: grid; gap: var(--s-1); }
 :where(.app-numblock > *) { margin: 0; }
@@ -414,18 +423,19 @@
 :where(.app-stats3 > *) { display: grid; gap: var(--s-1); align-content: start; margin: 0; }
 
 /* Lists: rows 12 top and bottom, 16 at the sides when the list has no padding of its own; title to its grey line 4 */
-:where(.app-plan-row) { min-height: var(--tap-min); padding: var(--s-3) var(--s-4); }
+:where(.app-plan-row) { min-height: var(--tap-min); padding: var(--s-3) var(--card-padding); }
 :where(span:has(> b:first-child + small)) { display: grid; gap: var(--s-1); }
 :where(b + small) { margin: 0; }
 :where(.app-card.cyc-coming) { padding: 0; }
-:where(.cyc-phases > li > *:first-child) { padding: var(--s-3) var(--s-4); }
+:where(.cyc-phases > li > *:first-child) { padding: var(--s-3) var(--card-padding); }
 
 /* Nutrition: the day card */
 :where(.app-modecard) { padding: var(--s-3); margin: 0; }
+:where(#pageFood .app-modecard) { padding: 0; border: 0; border-radius: 0; background: transparent; }   /* Nutrition: bars, phase line and Macros sit on the page, like Home */
 :where(.app-modecard .tracker) { padding: 0; gap: var(--s-3); }
 /* Nutrition day card = Number card: "Left today" and the big number, a ⋯ menu, one hairline, three facts (Burned opens Fitness). */
 /* Nutrition's sum card and each meal card: a hairline all round, a lighter one along the top. */
-:where(#pageFood .app-modecard, #slotSection .ml-sec[data-slot]) { border: var(--line) solid var(--c-line); border-top-color: var(--c-glass-edge); }
+:where(#slotSection .ml-sec[data-slot]) { border: var(--line) solid var(--c-line); border-top-color: var(--c-glass-edge); }
 /* Nutrition: one inset and one gap. 16px side margins (the page), 20px between cards, 16px inside each card. */
 :where(#pageFood) { gap: var(--gap-card); }
 /* The checkbox's 44px tap box is wider than the box drawn, so the row's right padding is smaller to land the box 16px in. */
@@ -437,9 +447,12 @@
 /* The page's one-line phase note sits under the calendar on every page. */
 :where(.app-band > :is(#modeNote, .app-home-headline)) { order: 1; }
 /* Bottom of Nutrition: Change Plan | Reset Day, two text links in equal halves; Reset Day alone takes the full width. */
-:where(.app-day-ctas) { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
+:where(.app-day-ctas) { display: flex; align-items: center; }
+:where(.app-day-ctas > *) { flex: 1; min-width: 0; }
+/* Ghost buttons: like a text link but white, no fill or border; a small divider between the two */
+:where(.app-day-ctas .app-link-btn) { justify-content: center; color: var(--c-ink); }
+:where(.app-day-ctas .app-link-btn:not([hidden]) + .app-link-btn)::before { content: ''; position: absolute; left: 0; top: 50%; height: var(--s-5); translate: 0 -50%; border-left: var(--line) solid var(--c-line-strong); }   /* Wrap up my day | Reset Day, side by side; Reset Day goes full width when Wrap up is hidden */
 :where(.app-day-ctas [hidden]) { display: none; }
-:where(.app-day-ctas .app-link-btn) { justify-self: center; }
 /* PMS plan preview: no checkboxes on the meal cards (body.pms-preview, set in index.html syncModeUI). */
 :where(body.pms-preview #slotSection .ml-tick) { display: none; }
 /* Meal cards: 36px apart. Active = not finished yet (lighter top hairline). Inactive = finished: no top highlight, quieter header. */
@@ -448,9 +461,12 @@
 :where(#slotSection .ml-sec.is-finished .ml-head em, #slotSection .ml-sec.is-finished .ml-head em b) { color: var(--c-ink-3); }
 /* "Ate part of this" and "Replace / Add": each centred in its half of the card. */
 :where(#slotSection .ml-acts button) { display: flex; justify-content: center; align-items: center; }
-:where(#calEquation) { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: start; column-gap: var(--s-1); margin: 0; padding: 0; border: 0; }
+:where(#calEquation) { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; column-gap: var(--s-1); margin: 0; padding: 0; border: 0; }
 :where(#calEquation .cal-term) { display: grid; justify-items: center; align-content: start; gap: var(--s-1); min-width: 0; min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; color: var(--c-ink); text-align: center; }
 :where(#calEquation .cal-burned) { cursor: pointer; }
+:where(#calEquation:empty) { display: none; }
+:where(.cal-burn-note) { margin: 0; font-size: var(--t-small); color: var(--c-ink-3); }   /* Nutrition: "You burned 300 cal…" under the phase line */
+:where(.cal-burn-note:empty) { display: none; }   /* the bars replaced the sum; its data stays for the mini bar */
 :where(#calEquation .cal-term span) { display: inline-flex; align-items: center; font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(#calEquation .cal-term span svg) { width: var(--icon-inline); height: var(--icon-inline); }
 :where(#calEquation .cal-op) { font-style: normal; font-size: var(--t-body); line-height: var(--lh-tight); color: var(--c-ink-3); padding-top: var(--s-1); }
@@ -458,7 +474,7 @@
 /* Nutrition's sum card: 16px between each part. */
 :where(#pageFood #tracker) { gap: var(--s-3); }   /* numbers · 12 · divider · 12 · Macros */
 :where(#pageFood #trackerGrid) { margin-top: 0; }
-:where(.cal-foot) { display: flex; align-items: center; justify-content: center; gap: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+:where(.cal-foot) { display: flex; align-items: center; justify-content: center; gap: var(--s-3); padding-top: var(--s-3); }
 :where(.cal-foot > *) { flex: none; white-space: nowrap; }
 :where(.cal-foot .app-macros-toggle) { order: 0; width: auto; margin: 0; padding: 0; min-height: var(--tap-min); }
 :where(.cal-foot .app-link-btn svg) { width: var(--icon-inline); height: var(--icon-inline); }
@@ -513,13 +529,13 @@
 :where(.on > .eb-radio, [aria-checked="true"] > .eb-radio, [aria-selected="true"] > .eb-radio) { background: var(--c-btn-primary); border-color: var(--c-btn-primary); }
 :where(.on > .eb-radio, [aria-checked="true"] > .eb-radio, [aria-selected="true"] > .eb-radio)::after { background: var(--c-btn-primary-text); }
 :where(#dayModeBox .app-dm-opt.on) { background: none; }
-:where(.pf-track-opt) { align-items: center; }
+:where(.pf-track-opt) { align-items: center; border: var(--line) solid var(--c-line); }   /* same edge as the list cards under it */
 :where(.pf-track-opt > span, .app-dm-opt > span) { flex: 1; }   /* the radio shows the choice; no filled row */
 
 /* ── One box, never a box inside a box (audit #4) ── */
 :where(.ob.pf .pf-inline) { background: none; border: 0; box-shadow: none; padding: 0; min-height: var(--tap-min); }   /* a settings value: plain text in its row */
 :where(.goals-list) { display: grid; gap: 0; margin: 0; padding: 0; background: var(--c-card); border-radius: var(--r-card); overflow: hidden; }
-:where(.goal-edit) { background: none; border-radius: 0; padding: var(--s-3) var(--s-4); border-top: var(--line) solid var(--c-line); }
+:where(.goal-edit) { background: none; border-radius: 0; padding: var(--s-3) var(--card-padding); border-top: var(--line) solid var(--c-line); }
 :where(.goal-edit:first-child) { border-top: 0; }
 :where(.ch-sheet-body .ch-field) { padding: 0; background: none; border-radius: 0; }   /* label above its field, straight on the sheet */
 :where(.ob-num .eb-stepper) { background: none; border: 0; box-shadow: none; }   /* the number card is the box; − and + are the controls */
@@ -642,8 +658,8 @@
 /* Weekly goals are her own: an empty state on Fitness, and Add / Remove in the sheet. */
 :where(.fitness-empty) { display: grid; gap: var(--s-3); justify-items: start; }   /* the card gives the padding */
 :where(.app-list-head [data-goals-manage][hidden]) { display: none; }
-:where(.fitness-empty-text, .goal-none) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
-:where(.goal-none) { padding: var(--s-3) var(--s-4); }
+:where(.fitness-empty-text, .goal-none, .fit-log-empty) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
+:where(.goal-none) { padding: var(--s-3) var(--card-padding); }
 :where(.goal-add) { display: grid; gap: var(--s-3); padding: var(--s-5) 0 0; background: none; border-radius: 0; }   /* plain on the sheet, so the field isn't a box in a box */
 :where(.goal-add > .eb-group-label) { margin: 0; }
 :where(.goal-add-chips) { display: flex; flex-wrap: wrap; gap: var(--s-2); }
@@ -656,7 +672,7 @@
 :where(.craving-result-label) { padding: 0; text-transform: none; letter-spacing: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
 :where(.craving-result .craving-logic) { margin: 0; padding: 0; }
 /* each swap is one card; the recommended one gets a white border, and its tag is plain text, not a box */
-:where(.craving-option) { margin: 0; padding: var(--s-4); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); box-shadow: none; }
+:where(.craving-option) { margin: 0; padding: var(--card-padding); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-card); box-shadow: none; }
 :where(.craving-option.rec) { border-color: var(--c-ink); }
 :where(.craving-rec) { padding: 0; background: none; border-radius: 0; text-transform: none; letter-spacing: 0; font-size: var(--t-tiny); font-weight: var(--w-regular); color: var(--c-ink-2); }
 /* Home week bars: thin pills on an 8% white track. An empty day is just the track; today's letter is white. */
@@ -669,7 +685,7 @@
 :where(.app-wkmini li.today .wkm-d, .app-wkmini .wkm[aria-pressed="true"] .wkm-n) { color: var(--c-ink); }
 
 /* Cycle set-up (Home only, no period date yet): title, a date row that opens the app's date sheet, Start. Left-aligned. */
-:where(.app-cycle-setup) { display: grid; gap: var(--s-4); padding: var(--s-4); text-align: left; }
+:where(.app-cycle-setup) { display: grid; gap: var(--s-4); padding: var(--card-padding); text-align: left; }
 :where(.app-cycle-setup-title) { margin: 0; font-size: var(--t-title); font-weight: var(--w-medium); line-height: var(--lh-body); color: var(--c-ink); }
 :where(.app-date-row) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--tap-min); padding: 0; margin: 0;
   border: 0; border-block: var(--line) solid var(--c-line); border-radius: 0; background: none; font: inherit; font-size: var(--t-body); color: var(--c-ink); text-align: left; cursor: pointer; }
@@ -689,7 +705,7 @@
 :where(.ml-open) { flex: 1; min-width: 0; min-height: var(--tap-min); display: flex; align-items: center; gap: var(--s-3); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 :where(.ml-go) { flex: none; color: var(--c-ink-3); }
 :where(.ml-go svg) { width: var(--icon-inline); height: var(--icon-inline); }
-:where(.app-list-inner > .ml-partial) { display: grid; gap: var(--s-3); padding: var(--s-3) var(--s-4) var(--s-4); border-top: var(--line) solid var(--c-line); }
+:where(.app-list-inner > .ml-partial) { display: grid; gap: var(--s-3); padding: var(--s-3) var(--card-padding) var(--s-4); border-top: var(--line) solid var(--c-line); }
 :where(.app-list-inner > .ml-partial + .app-plan-row) { border-top: var(--line) solid var(--c-line); }
 :where(.ml-sheet) { display: grid; gap: var(--s-3); }
 :where(.ml-sheet .app-food-rows) { margin: 0; }
@@ -722,7 +738,7 @@
 :where(.ml-x) { display: grid; place-items: center; flex: none; width: var(--tap-min); height: var(--tap-min); padding: 0; border: 0; background: none; color: var(--c-ink-2); cursor: pointer; }
 :where(.ml-x .eb-ico) { width: var(--icon-row); height: var(--icon-row); }
 /* Log days with nothing logged: only the start button and Kitchen; craving and wrap-up wait. */
-:where(#pageFood[data-log-empty] :is(#dayModeTools, #wrapRow, #mealsHead)) { display: none; }
+:where(#pageFood[data-log-empty] :is(#dayModeTools, #wrapBtn, #mealsHead)) { display: none; }
 
 /* Log days with nothing logged: four meal icons on top and a link-style line, no card. */
 :where(.ml-empty) { display: grid; justify-items: center; gap: var(--s-2); width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: center; cursor: pointer; }
@@ -786,7 +802,12 @@
 /* The month name on Menstruation is a button that opens the period calendar. */
 :where(button.cycle-month) { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 /* The phase line above the first card on every tab. */
-:where(.app-phase-line) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.app-phase-line) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; font-size: var(--type-secondary); color: var(--c-advice); }   /* lighter grey than secondary text, for contrast */
+:where(.app-period-soon) { padding-bottom: var(--s-3); border-bottom: var(--line) solid var(--c-line); }   /* Home phase card: "Period in 4 days" on top, a divider under it */
+:where(.app-all-set) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }   /* Home Today: everything ticked */
+:where(.app-done-toggle .cta-ico) { transition: transform var(--fade) ease; }
+:where(.app-done-toggle[aria-expanded="true"] .cta-ico) { transform: rotate(180deg); }   /* Show completed points down, Hide completed points up */
+:where(.app-wk-rings) { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }   /* Daily breakdown: Nutrition's macro rings */
 :where(.app-phase-line > span:last-child) { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* always one line */
 :where(.app-phase-line .cycle-dot) { translate: 0 -1px; }
 /* Icons on calls to action, left of the label. */
@@ -836,9 +857,11 @@
 :where(.ob-top .pcal-log) { justify-self: end; white-space: nowrap; }
 
 /* Home: this week's calories so far, a slim line and a thin bar under the phase card. No card around it. */
-:where(.app-wk-sofar) { display: grid; gap: var(--s-2); }
-:where(.app-wk-sofar p) { display: flex; justify-content: space-between; gap: var(--s-3); margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
-:where(.app-wk-sofar b) { font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-wk-sofar, .cal-day-bars) { display: grid; gap: var(--s-2); }
+:where(.app-wk-sofar, .cal-day-bars) :where(p) { display: flex; justify-content: space-between; gap: var(--s-3); margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.app-wk-sofar, .cal-day-bars) :where(b) { font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-wk-sofar, .cal-day-bars) :where(.app-wk-note) { display: block; font-size: var(--t-small); color: var(--c-ink-3); }   /* burning more: a note, never a bigger target */
+:where(.app-wk-sofar-bar + p) { padding-top: var(--s-1); }   /* a little air between the eaten and burned bars */
 :where(.app-wk-sofar-bar) { display: block; height: var(--prog-h); border-radius: var(--r-prog); background: var(--c-raised); overflow: hidden; }
 :where(.app-wk-sofar-bar i) { display: block; height: 100%; border-radius: inherit; background: var(--ph-now-bright); }
 
@@ -941,6 +964,54 @@
 :where(:root[data-mode="light"] body .eb-tabbar-pill button svg :is(path, circle, rect, line, polyline, polygon, ellipse)) { stroke-width: var(--lt-stroke); }
 @media (prefers-reduced-motion: reduce) { :where(:root[data-mode="light"] :is(.app-plan-row, .fit-main, .ml-row, .app-plan-ico, .ml-head-ico), :root[data-mode="light"] .fit-main::before) { transition: none; } }
 
+/* Log a workout page: the log card sits straight on the page (one box, not a box inside a box) */
+:where(.fit-log-page .drawer-group) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+:where(.fit-log-page #activityBlock) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+:where(.fit-log-page .activity-custom) { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; gap: var(--s-2); }
+:where(.fit-log-page .activity-custom .activity-input) { min-width: 0; width: 100%; box-sizing: border-box; }
+:where(.fit-log-page .activity-add-btn) { display: grid; place-items: center; width: var(--tap-min); min-width: 0; min-height: var(--tap-min); padding: 0; border: 0; border-radius: var(--r-btn); background: none; color: var(--c-ink); cursor: pointer; }   /* just the plus icon, no fill */
+:where(.fit-log-page .activity-add-btn svg) { width: var(--icon-row); height: var(--icon-row); }
+/* Activity chips: slim outlined chips, the same as + Pre-brekkie / + Coffee on Nutrition */
+:where(.fit-log-page #activityPresets) { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+:where(.fit-log-page .activity-check) { display: inline-flex; align-items: center; min-height: var(--s-6); padding: 0 var(--s-3); border: var(--line) solid var(--c-line-strong); border-radius: var(--r-pill); background: none; box-shadow: none; font-size: var(--t-small); color: var(--c-ink); }
+:where(.fit-log-page .activity-check.on) { border-color: var(--c-select-2); background: var(--c-select-2); }
+:where(.fit-log-page .activity-check input) { display: none; }
+:where(.fit-log-page .activity-check .activity-check-name) { background: none; color: inherit; }
+/* Fitness phase line: a full sentence, so it wraps instead of cutting off */
+:where(.app-phase-line.is-wrap > span:last-child) { white-space: normal; overflow: visible; }
+/* Icons inside filled and outlined buttons: big enough to read (e.g. the tick on Done) */
+:where(.eb-btn .cta-ico, .app-day-ctas .cta-ico, .fit-card [data-health] .cta-ico) { width: var(--icon-row); height: var(--icon-row); }
+/* Nutrition: the day's numbers share one left edge, so Macros sits on the left like the bar and the phase line */
+:where(.cal-foot) { justify-content: flex-start; }
+:where(.app-macros-toggle > *) { color: inherit; }
+/* Nutrition: search floats just above the tab bar, so it's always in reach */
+/* Nutrition: search sits in the page, between the Eaten bar and Today's meals (no longer floating) */
+:where(#pageFood .app-head-row .app-pms-toggle) { font-size: var(--t-small); color: var(--c-ink-2); }
+:where(.app-search-main) { color: var(--c-ink); }   /* "Search food to log" in white */
+/* Nutrition: the Eaten row opens the macro bars; a small chevron turns up when open */
+:where(.cal-eaten-row) { display: flex; justify-content: space-between; gap: var(--s-3); width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: var(--type-secondary); color: var(--c-ink-2); text-align: left; cursor: pointer; }
+:where(.cal-eaten-row > span:last-child) { display: inline-flex; align-items: center; gap: var(--s-1); }
+:where(.cal-eaten-row .cta-ico) { transition: transform var(--fade) ease; }
+:where(.cal-eaten-row[aria-expanded="true"] .cta-ico) { transform: rotate(180deg); }
+:where(#trackerGrid) :where(p) { display: flex; justify-content: space-between; gap: var(--s-3); margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(#trackerGrid) :where(b) { font-weight: var(--w-regular); color: var(--c-ink); }
+/* Fitness: the energy tabs sit straight under the heading, no card; the title may wrap beside Log a workout */
+:where(.fit-today) { display: grid; gap: var(--s-2); }
+:where(.fit-today .app-list-head) { align-items: flex-start; }
+:where(.fit-today .app-list-title) { min-width: 0; }
+:where(.fit-today .app-list-head .app-link-btn) { flex: none; }
+:where(.fit-card) { gap: var(--s-3); }
+/* Nutrition header: the PMS plan switch sits beside the title */
+:where(#pageFood .app-head-row) { display: flex; align-items: center; gap: var(--s-3); }
+/* PMS switch: centred on the title, a divider before it, the label close to the switch */
+:where(#pageFood .app-head-row .app-pms-toggle) { position: relative; align-self: center; gap: var(--s-2); padding-inline-start: var(--s-3); }
+:where(#pageFood .app-head-row .app-pms-toggle)::before { content: ''; position: absolute; left: 0; top: 50%; height: var(--s-5); translate: 0 -50%; border-left: var(--line) solid var(--c-line-strong); }
+:where(#pageFood .app-head-row .app-pms-toggle .pf-switch) { margin: 0; }
+:where(#pageFood .app-head-row .app-head-tools) { margin-inline-start: auto; }
+/* Log a workout: three sections; the logged list uses the Fitness rows */
+:where(.fit-log-page .app-listcard) { display: grid; gap: var(--s-2); }
+:where(.fit-log-page #activityList) { display: none; }   /* Logged today replaces it */
+:where(.fit-log-page .fit-card) { display: grid; gap: var(--s-3); }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
@@ -951,7 +1022,7 @@
 :where(.app-goals .fitness-list > .fitness-row:first-child) { padding-top: 0; border-top: 0; }
 :where(.app-card .app-link-btn, .app-card .app-week-more, #pageFood #macrosToggle) { min-height: 0; }
 /* "Coming up" is a list card (no card padding), so each row carries the 16px, once. */
-:where(.cyc-phases > li > *:first-child) { padding: var(--s-4); }
+:where(.cyc-phases > li > *:first-child) { padding: var(--card-padding); }
 :where(.cyc-phase > details > summary) { min-height: 0; padding: 0; }
 :where(.cyc-phase .cyc-next-body) { padding: var(--s-3) 0 0; }
 :where(#slotSection .ml-sec[data-slot]) { padding-top: var(--s-2); }   /* meal name 8px from the card top: a short header */
@@ -963,8 +1034,8 @@
 :where(#pageFood #modeNote) { font-size: var(--type-secondary); }
 :where(.cyc-headline, .fit-headline, #modeNote[hidden]) { display: none; }   /* no phase line under the calendar on any page */
 
-/* Macro rings, under the Macros button when it's open: four rings (Protein, Carbs, Fat, Fiber). */
-:where(#pageFood #tracker.macros-open #trackerGrid) { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); margin: 0; }
+/* Macro bars, under the Eaten bar when its row is open: Protein, Carbs, Fat, Fiber. */
+:where(#pageFood #tracker.macros-open #trackerGrid) { display: grid; grid-template-columns: 1fr; gap: var(--s-2); margin: 0; }
 :where(.macro-ring) { display: grid; justify-items: center; gap: var(--s-1); text-align: center; }
 :where(.macro-ring-dial) { position: relative; display: grid; place-items: center; width: var(--ring-size); height: var(--ring-size); margin-bottom: var(--s-1); }
 :where(.macro-ring-dial svg) { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }

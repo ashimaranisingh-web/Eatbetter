@@ -76,7 +76,7 @@
 
   /* Spacing */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px;
-  --page-margin: var(--s-4); --card-padding: var(--s-4); --card-gap: var(--s-4); --tap-min: 44px;
+  --page-margin: var(--s-4); --card-padding: var(--s-3);   /* every card: 12px inside (Ash, 27 Dec) */ --card-gap: var(--s-4); --tap-min: 44px;
   --tabbar-h: 64px; --tabbar-clearance: 112px; --tabbar-gap: 0px;
 
   /* Shape: soft rectangles; circles only for avatar, pills and dots */
@@ -84,7 +84,7 @@
   --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 16px; --r-btn: 12px; --r-btn-2: 10px;
   /* Shape rule: rounded rectangles for cards, buttons, checkboxes, segmented controls and the avatar, with modest corners.
      Fully round only for chips and status pills (--r-pill), the tab bar and its active tab (--r-tabbar), the tiny phase dots (--r-dot), and the avatar (--r-avatar). */
-  --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%; --r-avatar: 50%;
+  --r-card: 18px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%; --r-avatar: 50%;
   /* The picked day's box in the calendar strip: a fixed width, centred in its day's column. */
   --cal-pick-w: 51px;
   /* Nutrition: space between meal cards, and the search bar's height. */
@@ -181,7 +181,7 @@
   --wm-glow-a: 0;                          /* the wordmark dot has no glow */
   --ico-tile-phase: var(--c-inset); --ico-phase: var(--ph-now);   /* active rows: deep icon on an inset tile */
   --icon-stroke-meal: 1;                   /* 1px icon strokes */
-  --r-card: 14px;
+  --r-card: 12px;
   --line: 0.5px;                           /* hairlines: card edges, outlines, the tab bar's top edge */
   /* Values used only by the light rules in design/system.css */
   /* Logo and splash in light mode: dark letters, white page, no glow (the dot uses its -light colours) */

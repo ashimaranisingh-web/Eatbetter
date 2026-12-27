@@ -24,7 +24,7 @@ Full phase colour (--ph-*) only for signals under 8px: dots, status pill outline
 |---|---|---|
 | Primary (one per screen) | `--c-btn-primary` fill, `--c-btn-primary-text`, `--t-body` `--w-medium` | full width, `--btn-h` tall, `--r-btn` corners |
 | Secondary | `--c-inset` fill, `--line` `--c-line-strong` border, white `--t-small` `--w-medium` | `--btn-h-2` tall, `--r-btn-2` corners, `--btn-pad` sides |
-| Text link | no fill or border, `--c-ink-2` `--t-small` | `--tap-min` tap area |
+| Tertiary (text link) | no fill or border, `--ph-now-bright` `--t-small` (the phase colour is the app's accent) | `--tap-min` tap area |
 Icon buttons sit bare (no box or circle). Chips and status labels aren't buttons; they're fully round (`--r-pill`).
 **Selection:** in a segmented control (3 / 4 / 5 meals, any either/or picker) the picked option is the **secondary selection**: a `--c-select-2` grey block with white text. White fill stays for the one primary action on a screen.
 

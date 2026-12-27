@@ -15,9 +15,10 @@
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
   const MODES = [
-    { v: 'plan', t: 'Plan', line: 'Follow your meal plan, one meal at a time.' },
-    { v: 'log', t: 'Log', line: 'Search any food and add it as you eat.' },
-    { v: 'guide', t: 'Guide', line: 'Just targets for each meal. Nothing to log.' }
+    // t: the short name on Nutrition's small switch button. n: the full name, in her words (no subheading needed).
+    { v: 'plan', t: 'Plan', n: 'Follow my meal plan', line: 'Follow your meal plan, one meal at a time.' },
+    { v: 'log', t: 'Log', n: 'Log what I eat', line: 'Search any food and add it as you eat.' },
+    { v: 'guide', t: 'Guide', n: 'Just guide me', line: 'Just targets for each meal. Nothing to log.' }
   ];
   const ds = () => { try { return selectedDateStr(); } catch { return ''; } };
   // Today (and later) follows her usual mode. Today's mode is saved the first time it's read, so food
@@ -96,7 +97,7 @@
         <div class="app-sheet-head"><b>How you eat today</b><button type="button" class="eb-icon-btn" data-dm-close aria-label="Close">${EB.ICONS.close}</button></div>
         <div class="app-food-rows" role="listbox" aria-label="How you eat today">${MODES.map(x => `
           <button type="button" class="app-food-row app-dm-opt${x.v === mode ? ' on' : ''}" role="option" aria-selected="${x.v === mode}" data-dm-pick="${x.v}">
-            <span><b>${x.t}</b><small>${x.line}</small></span><i class="eb-radio" aria-hidden="true"></i></button>`).join('')}</div>
+            <span><b>${x.n}</b></span><i class="eb-radio" aria-hidden="true"></i></button>`).join('')}</div>
       </div>`;
   }
   function paintPicker(focus) {
@@ -117,7 +118,7 @@
   function guideSize(d) {
     const meals = guideMeals(d), order = meals.map((m, i) => [m.pct, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     return (m, i) => /snack|mid-morning/i.test(m.name) ? 'A small snack'
-      : i === order[0] ? 'Your heaviest meal' : i === order[1] ? 'Second heaviest' : 'Keep it light';
+      : i === order[0] ? 'My heaviest meal' : i === order[1] ? 'Second heaviest' : 'Keep it light';
   }
   // What each Guide meal is for, in plain words: why it matters, what to put on the plate, and a few ideas.
   // Ideas follow her diet (no eggs, fish or meat where she doesn't eat them).
@@ -218,7 +219,7 @@
     const p = profile(); if (!p) return;
     const draft = { diet: p.food.diet || '', cuisines: (p.food.cuisines || []).slice(), usual: p.food.usual || '' };
     const O = window.EBOnboarding || {};
-    const body = subpage('Your meal plan');
+    const body = subpage('My meal plan');
     const paintForm = () => {
       body.innerHTML = `
         <p class="app-mp-lead">We plan 7 days of meals at your daily calories, built around food you like, with warmer, comforting meals on PMS days.</p>
@@ -262,7 +263,7 @@
             <div class="app-mp-facts">
               ${t ? fact('Every day', `${t.normal.cal.toLocaleString()} cal`, `${t.normal.p} g protein`) : ''}
               ${t ? fact('PMS days', `${t.pms.cal.toLocaleString()} cal`, 'Warmer, more comforting meals') : ''}
-              ${fact('Your week', '7 days', '4 meals a day, from food you eat')}
+              ${fact('My week', '7 days', '4 meals a day, from food you eat')}
             </div>
             <button type="button" class="eb-btn primary" data-sub-close>See my plan</button></div>`;
           refresh();
@@ -313,8 +314,48 @@
       if (e.target.closest('[data-dish-done]')) { body.onclick = null; onDone(); }
     };
   }
+  // ── My meal plan, one page: what she eats at the top, the dishes in her plan below (cross out any).
+  // Opens on top of whatever page she came from, so Back returns there.
+  function openMyPlan() {
+    const p = profile(); if (!p) return;
+    if (!p.food.diet) return openMealPlan();   // no plan yet: the build flow
+    const draft = { diet: p.food.diet || '', cuisines: (p.food.cuisines || []).slice(), usual: p.food.usual || '' };
+    const O = window.EBOnboarding || {};
+    const body = subpage('My meal plan');
+    body.innerHTML = '<div class="app-mp-form"></div><div class="app-mp-dishes"></div>';
+    const form = body.firstElementChild, dishes = body.lastElementChild;
+    const paintForm = () => {
+      form.innerHTML = `
+        <p class="eb-label">How do you eat?</p>${chipRow('diet', O.DIETS || [], draft.diet, false)}
+        <p class="eb-label">Food you enjoy</p>${chipRow('cuisines', O.CUISINES || [], draft.cuisines, true)}
+        <p class="eb-label">What do you eat on a usual day?</p>
+        <textarea class="eb-input app-mp-usual" id="mpUsual" rows="4">${esc(draft.usual)}</textarea>
+        <button type="button" class="eb-btn secondary" data-mp-update>Update my plan</button>`;
+    };
+    paintForm();
+    form.addEventListener('input', e => { if (e.target.id === 'mpUsual') draft.usual = e.target.value; });
+    form.addEventListener('click', e => {
+      const c = e.target.closest('[data-mp]');
+      if (c) {
+        const k = c.dataset.mp, v = c.dataset.v;
+        if (k === 'diet') draft.diet = draft.diet === v ? draft.diet : v;
+        else draft.cuisines = draft.cuisines.includes(v) ? draft.cuisines.filter(x => x !== v) : draft.cuisines.concat(v);
+        draft.usual = ($('mpUsual') || {}).value || draft.usual;
+        return paintForm();
+      }
+      if (e.target.closest('[data-mp-update]')) {
+        const fresh = profile();
+        Object.assign(fresh.food, { diet: draft.diet, cuisines: draft.cuisines, usual: draft.usual.trim() });
+        EB.saveProfile(fresh);
+        if (window.EBPlanner) EBPlanner.rebuild ? EBPlanner.rebuild() : EBPlanner.refresh();
+        refresh(); showDishes(); EB.toast('Plan updated');
+      }
+    });
+    const showDishes = () => dishList(dishes, 'Done', () => { if (window.EBPlanner) EBPlanner.refresh(); refresh(); closeSubpages(); });
+    showDishes();
+  }
   function openDishes() {
-    const body = subpage('Dishes in your plan');
+    const body = subpage('Planned Meals');
     dishList(body, 'Done', () => { if (window.EBPlanner) EBPlanner.refresh(); closeSubpages(); });
   }
   document.addEventListener('click', e => {
@@ -358,10 +399,9 @@
     // Under the meals, every mode: two quiet rows. Craving swaps for the phase, then search and scan.
     let tools = $('dayModeTools');
     if (!tools) {
+      // A card row under Kitchen, like the old "Ready to wrap up?" row.
       tools = document.createElement('div'); tools.id = 'dayModeTools'; tools.className = 'app-tools app-food-rows';
-      const chev = `<span class="cyc-chev">${EBIcons.chevron}</span>`;
-      tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Craving something?</b><small>Swaps that suit this phase</small></span>${chev}</button>
-`;
+      tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Find healthy alternates for your cravings</b></span><span class="cyc-chev">${EBIcons.chevron}</span></button>`;
     }
     // Search sits at the top of the page, above the day's numbers, in every mode.
     let top = $('dayModeTop');
@@ -369,14 +409,19 @@
       top = document.createElement('div'); top.id = 'dayModeTop'; top.className = 'app-top-search';
       top.innerHTML = `<div class="app-search-bar"><button type="button" class="app-search-main" data-tools-search><span class="app-top-search-ico" aria-hidden="true">${EBIcons.search}</span><span>Search food to log</span></button>
           <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode">${EBIcons.scan}</button></div>
-        <button type="button" class="app-pms-toggle" data-pms-toggle role="switch" aria-checked="false"><span>PMS</span><span class="pf-switch" aria-hidden="true"></span></button>`;
+        <button type="button" class="app-pms-toggle" data-pms-toggle role="switch" aria-checked="false" aria-label="PMS plan"><span>PMS</span><span class="pf-switch" aria-hidden="true"></span></button>`;
       top.querySelector('[data-pms-toggle]').addEventListener('click', () => { if (typeof choosePMS === 'function') choosePMS(!isPMSMode()); paint(); });
     }
     // PMS switch: previews the PMS plan for the date on screen (choosePMS); hidden if she doesn't track her cycle.
-    const pt = top.querySelector('[data-pms-toggle]'), pmsOn = typeof isPMSMode === 'function' && isPMSMode();
+    const pt = top.querySelector('[data-pms-toggle]') || document.querySelector('#pageFood .app-head-row [data-pms-toggle]'), pmsOn = typeof isPMSMode === 'function' && isPMSMode();
     pt.setAttribute('aria-checked', pmsOn); pt.querySelector('.pf-switch').classList.toggle('on', pmsOn);
     pt.hidden = !!(window.EB && EB.getProfile && (EB.getProfile().cycle || {}).tracks === false);
-    if (tracker && tracker.nextElementSibling !== top) tracker.after(top);   // search row sits under the calories card
+    // The PMS switch sits beside the "Nutrition" title.
+    const headRow = document.querySelector('#pageFood .app-head-row');
+    if (headRow && pt.parentElement !== headRow) { const h = headRow.querySelector('h1'); h ? h.after(pt) : headRow.appendChild(pt); }
+    // Search sits just above "Today's meals" (or right after the numbers if the heading isn't there yet).
+    const mh = $('mealsHead');
+    if (mh) { if (mh.previousElementSibling !== top) mh.before(top); } else if (tracker && tracker.nextElementSibling !== top) tracker.after(top);
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.
     // Every mode searches on its own full-screen page (Log included); the day page keeps just a bar and the meal cards.
@@ -394,8 +439,17 @@
     if (!foot) { foot = document.createElement('div'); foot.id = 'mealPlanFoot'; }
     const slots = $('slotSection');
     if (slots && slots.nextElementSibling !== foot) slots.after(foot);
-    if (foot.nextElementSibling !== tools) foot.after(tools);
-    if (tools.nextElementSibling !== search) tools.after(search);
+    // The cravings row sits first in the Kitchen list, above Groceries, Snacks and Meal prep.
+    const kit = document.querySelector('#pageFood .app-kitchen');
+    if (kit) {
+      // The cravings row is the first row of the Kitchen list; its own holder stays empty and hidden.
+      const kr = kit.querySelector('.app-kitchen-row'), cr = tools.querySelector('[data-crave-open]');
+      if (kr && cr) kr.prepend(cr);
+      if (tools.parentElement !== kit) kit.appendChild(tools);
+      tools.hidden = !tools.querySelector('.app-food-row');
+    } else if (foot.nextElementSibling !== tools) foot.after(tools);
+    if (foot.nextElementSibling !== search && tools.parentElement === kit) foot.after(search);
+    else if (tools.parentElement !== kit && tools.nextElementSibling !== search) tools.after(search);
     const p = profile();
     // "Change Plan" sits in the bottom buttons (app.js), on Plan days that have a plan.
     foot.innerHTML = '';
@@ -523,5 +577,5 @@
   }
   const currentMode = () => modeFor(todayStr());
 
-  window.EBDayMode = { confirmSwitch, openSearch, closeSearch, subpage, closeSubpages, openMealPlan, openDishes, paint, refresh, modeFor, estimate, guideMeals, guideSize, guideNote, changeMode, currentMode, hasFood, MODES };
+  window.EBDayMode = { confirmSwitch, openSearch, closeSearch, subpage, closeSubpages, openMealPlan, openMyPlan, openDishes, paint, refresh, modeFor, estimate, guideMeals, guideSize, guideNote, changeMode, currentMode, hasFood, MODES };
 })();

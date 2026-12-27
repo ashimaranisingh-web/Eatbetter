@@ -347,12 +347,11 @@ try { if (localStorage.getItem('eb_theme') === 'light') { document.documentEleme
   @layer l0_0_1_0 { :where(.cycle-setup-row) { display: flex; gap: var(--s-2); align-items: center; justify-content: center; } }
   @layer l0_0_2_1 { :where(.cycle-setup input[type="date"]) { font-size: var(--t-small); padding: var(--s-2) var(--s-3); border: 1px solid var(--c-line-strong); border-radius: var(--r-small); background: var(--c-card); color: var(--c-ink); font-family: inherit; } }
   @layer l0_0_1_0 { :where(.cycle-setup-btn) { font-size: var(--t-small); font-weight: var(--w-regular); padding: var(--s-2) var(--s-4); border: none; border-radius: var(--r-small); background: var(--c-btn-primary); color: var(--c-btn-primary-text); cursor: pointer; font-family: inherit; } }
-  @layer l0_0_1_0 { :where(.cycle-calendar-wrap) { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: var(--r-inner); container-type: inline-size; scroll-snap-type: x mandatory; } }
+  @layer l0_0_1_0 { :where(.cycle-calendar-wrap) { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: var(--r-inner); container-type: inline-size; } }   /* free scroll; only the month arrows jump to a week */
   @layer l0_0_1_1 { :where(.cycle-calendar-wrap)::-webkit-scrollbar { display: none; } }
   @layer l0_0_1_0 { :where(.cycle-calendar) { display: flex; gap: 0; padding: var(--s-3) 0; min-width: max-content; } }
   /* Seven days fill the strip; a swipe moves exactly one week (Mon–Sun). */
   @layer l0_0_1_0 { :where(.cycle-day-cell) { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); flex: 0 0 calc(100cqw / 7); min-width: 0; box-sizing: border-box; cursor: pointer; padding: var(--s-2) var(--s-1); border-radius: var(--r-inner); transition: background 0.15s; } }
-  @layer l0_0_2_0 { :where(.cycle-day-cell:nth-child(7n+1)) { scroll-snap-align: start; scroll-snap-stop: always; } }
   /* The date only shows on the picked day; the space stays so the row never jumps. */
   @layer l0_0_1_0 { :where(.cycle-day-num) { visibility: hidden; } }
   @layer l0_0_2_0 { :where(.cycle-day-cell.picked .cycle-day-num) { visibility: visible; } }
@@ -685,6 +684,7 @@ try { if (localStorage.getItem('eb_theme') === 'light') { document.documentEleme
 <div class="tracker" id="tracker">
 
   <div class="cal-equation" id="calEquation"></div>
+  <div class="cal-day-bars" id="calDayBars"></div>
 
   <div class="tracker-grid" id="trackerGrid"></div>
 </div>
@@ -728,7 +728,7 @@ try { if (localStorage.getItem('eb_theme') === 'light') { document.documentEleme
     <div class="activity-custom">
       <input type="text" class="activity-input activity-input-name" id="activityName" placeholder="Activity name">
       <input type="number" class="activity-input activity-input-cal" id="activityCal" placeholder="Cal" min="0">
-      <button type="button" class="activity-add-btn" id="activityAddBtn">Add</button>
+      <button type="button" class="activity-add-btn" id="activityAddBtn" aria-label="Add workout"><svg class="eb-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
     <ul class="activity-list" id="activityList"></ul>
 
@@ -2279,7 +2279,7 @@ function calorieDay(day) {
   const consumed = computeConsumed(day || currentDay);
   const target = isPMSMode() ? PMS_TARGETS.cal : TARGETS.cal;   // PMS days carry the higher target
   const eaten = Math.round(consumed.cal), burned = Math.round(totalBurned(day || currentDay));
-  const left = target - eaten + burned;
+  const left = target - eaten;   // burning more never adds food: a note says she can eat a little extra
   return { consumed, target, eaten, burned, left, over: left < 0 };
 }
 
@@ -2293,16 +2293,21 @@ function renderTracker() {
   const eq = document.getElementById('calEquation');
   eq.dataset.left = fmt(Math.abs(C.left)); eq.dataset.over = C.over ? '1' : '';
   const chev = window.EBIcons ? EBIcons.chevron : '';
-  // The day as one sum: Target − Eaten + Burned = Left. Burned opens Fitness; ⋯ ("Clear day") sits in the row under it (app.js).
-  eq.innerHTML = `
-    <div class="cal-term"><b>${fmt(C.target)}</b><span>Target</span></div>
-    <i class="cal-op" aria-hidden="true">−</i>
-    <div class="cal-term"><b>${fmt(C.eaten)}</b><span>Eaten</span></div>
-    <i class="cal-op" aria-hidden="true">+</i>
-    <button type="button" class="cal-term cal-burned" aria-label="Burned ${fmt(C.burned)} cal, open Fitness"><b class="burned">${fmt(C.burned)}</b><span>Burned${chev}</span></button>
-    <i class="cal-op" aria-hidden="true">=</i>
-    <div class="cal-term cal-left"><b>${fmt(Math.abs(C.left))}</b><span>${C.over ? 'Over' : 'Left'}</span></div>
-  `;
+  // No sum any more: the Eaten and Burned bars below say it. The equation keeps only its data (left/over) for the sticky mini bar.
+  eq.innerHTML = '';
+  // Under the sum: the day as two bars, like Home's week. Eaten against the target; Burned against
+  // the day's suggested workout. Burned is shown, never added to Left.
+  const ds = selectedDateStr();
+  const bar = (label, v, of) => `<p><span>${label}</span><span><b>${fmt(v)}</b>${of ? ` of ${fmt(of)}` : ''} cal</span></p>
+    <span class="app-wk-sofar-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${of || v}" aria-valuenow="${Math.round(v)}" aria-label="${label} ${fmt(v)}${of ? ` of ${fmt(of)}` : ''} calories"><i style="width:${of ? Math.min(100, Math.round(v / of * 100)) : 0}%"></i></span>`;
+  const bars = document.getElementById('calDayBars');
+  // Eaten: the row is a button with a small chevron; it opens the macro bars right under it (app.js keeps it open/closed).
+  // Burned shows on Home and Fitness, not here (food never changes with it).
+  if (bars) {
+    const open = document.getElementById('tracker').classList.contains('macros-open');
+    bars.innerHTML = bar('Eaten', C.eaten, C.target).replace(/^<p>([\s\S]*?)<\/p>/, (m, inner) =>
+      `<button type="button" class="cal-eaten-row" data-macros-toggle aria-expanded="${open}" aria-controls="trackerGrid" aria-label="Eaten ${fmt(C.eaten)} of ${fmt(C.target)} calories. ${open ? 'Hide' : 'Show'} macros">${inner.replace(/ cal<\/span>$/, ` cal${window.EBIcons ? EBIcons.chevronDown.replace('class="eb-ico"', 'class="eb-ico cta-ico"') : ''}</span>`)}</button>`);
+  }
 
 
   // PMS days have their own macro targets (more carbs and fat, a little less protein).
@@ -2314,16 +2319,11 @@ function renderTracker() {
     { key:'fib', label:'Fiber',   cls:'fib', value:consumed.fib, target:T.fib }
   ];
 
-  // Macro rings: the ring fills toward the target; past it, a second grey lap shows how far over.
+  // Macros: small bars, the same style as Eaten, under it when open. Past the target the bar stays full and says how far over.
   document.getElementById('trackerGrid').innerHTML = macros.map(m => {
-    const pct = m.target ? (m.value / m.target) * 100 : 0;
-    const over = m.value > m.target, overBy = over ? r2(m.value - m.target) : 0;
-    const arc = (cls, p) => p > 0 ? `<circle class="${cls}" cx="28" cy="28" r="26" pathLength="100" stroke-dasharray="${Math.min(100, p).toFixed(1)} 100"/>` : '';
-    return `<div class="macro-ring${over ? ' over' : ''}" role="img" aria-label="${m.label} ${r2(m.value)} of ${m.target} grams${over ? `, ${overBy} over` : ''}">
-      <div class="macro-ring-dial"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring-track" cx="28" cy="28" r="26"/>${arc('ring-fill', pct)}${arc('ring-over', pct - 100)}</svg><b>${r2(m.value)}g</b></div>
-      <span>${m.label}</span>
-      <small>${over ? `+${overBy}g over` : `of ${m.target}g`}</small>
-    </div>`;
+    const over = m.value > m.target, pct = m.target ? Math.min(100, Math.round(m.value / m.target * 100)) : 0;
+    return `<p><span>${m.label}</span><span><b>${r2(m.value)}</b> ${over ? `g · ${r2(m.value - m.target)} g over` : `of ${m.target} g`}</span></p>
+      <span class="app-wk-sofar-bar cal-macro-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${m.target}" aria-valuenow="${Math.round(m.value)}" aria-label="${m.label} ${r2(m.value)} of ${m.target} grams"><i style="width:${pct}%"></i></span>`;
   }).join('');
 }
 
@@ -2364,6 +2364,7 @@ function renderActivity() {
       <span class="activity-item-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-3.8 2.5-5 .3 1.6 1.1 2.6 2 3 0-3-.2-5.2.5-8z"/></svg></span>
       <span class="activity-item-name">${escapeHtml(a.name)}${a.hk ? '<small class="activity-item-src">Synced from Apple Health</small>' : ''}</span>
       <span class="activity-item-cal">−${(parseInt(a.cal)||0).toLocaleString()} cal</span>
+      ${a.hk === 'daily' && window.EBHealth && EBHealth.native && EBHealth.isConnected() ? '<button type="button" class="app-opt-btn" data-health="sync">Resync</button>' : ''}
       <button type="button" class="activity-item-remove" data-remove-idx="${i}" aria-label="Remove">×</button>
     </li>`
   ).join('');
@@ -2509,8 +2510,8 @@ function renderFitness() {
   const shown = FITNESS_GOALS.filter(g => !g.hidden);
   document.querySelectorAll('.fit-goals .app-list-head [data-goals-manage]').forEach(b => { b.hidden = !shown.length; });
   if (!shown.length) {
-    listEl.innerHTML = `<div class="fitness-empty"><p class="fitness-empty-text">Set a weekly goal, like pilates twice a week, or a small daily challenge.</p>
-      <div class="fit-goal-btns"><button type="button" class="eb-btn secondary" data-goals-manage>Add goal</button><button type="button" class="eb-btn secondary" data-ch-new>Add challenge</button></div></div>`;
+    listEl.innerHTML = `<div class="fitness-empty"><p class="fitness-empty-text">Set a weekly goal, like pilates twice a week.</p>
+      <div class="fit-goal-btns"><button type="button" class="eb-btn secondary" data-goals-manage>Add goal</button></div></div>`;
     if (sumEl) { sumEl.textContent = 'No weekly goals yet'; sumEl.classList.remove('has-burn'); }
     return;
   }
@@ -2537,7 +2538,7 @@ function renderFitness() {
       </div>
       <div class="fitness-stubs">${stubsHtml}</div>
     </div>`;
-  }).join('') + `<p class="fitness-week-note">${easy ? `${ph === 'luteal' ? 'PMS' : 'Period'} week: strength and cardio targets are one lower, on purpose. ` : ''}Resets Monday.</p><button type="button" class="eb-btn secondary" data-ch-new>Add challenge</button>`;
+  }).join('') + `${easy ? `<p class="fitness-week-note">${ph === 'luteal' ? 'Luteal' : 'Period'} week: strength and cardio targets are one lower, on purpose.</p>` : ''}`;   // challenges are added from their own Manage
 
   listEl.querySelectorAll('[data-fitness-set]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2786,7 +2787,7 @@ const PHASE_META = {
   menstrual:  { dot: 'menstrual',  emoji: '🔴', label: 'Menstrual',  get color() { return phaseAccent('menstrual'); } },
   follicular: { dot: 'follicular', emoji: '💙', label: 'Follicular', get color() { return phaseAccent('follicular'); } },
   ovulation:  { dot: 'ovulation',  emoji: '🩷', label: 'Ovulation',  get color() { return phaseAccent('ovulation'); } },
-  luteal:     { dot: 'luteal',     emoji: '🌙', label: 'PMS',        get color() { return phaseAccent('luteal'); } },
+  luteal:     { dot: 'luteal',     emoji: '🌙', label: 'Luteal',     get color() { return phaseAccent('luteal'); } },
 };
 // A phase's colour = the cycle engine's accent on a typical day of that phase in her cycle
 function phaseDayOf(phase) {
@@ -3019,7 +3020,7 @@ function updateModeNote() {
   // One line on why today's plan is what it is, plus a quiet link to preview the PMS plan.
   const ph = window.EBApp && EBApp.phaseOf ? (EBApp.phaseOf(ds) || {}).phase : null;
   const WHY = { menstrual: 'Period: your usual plan, warm and iron-rich.', follicular: 'Follicular: your usual plan, fresh and lighter.',
-    ovulation: 'Ovulation: your usual plan, with extra protein.', luteal: 'PMS week: a little more food and more carbs, on purpose.' };
+    ovulation: 'Ovulation: your usual plan, with extra protein.', luteal: 'Luteal phase: a little more food and more carbs, on purpose.' };
   const line = !getCycleStart() ? 'Add your period date and the plan follows your cycle by itself.'
     : previewing && pmsPreview.on ? `Preview of the PMS plan.${next ? ` It starts by itself on ${nice(next)}.` : ''}`
     : previewing ? 'Preview of your usual plan. Today follows the PMS plan.'

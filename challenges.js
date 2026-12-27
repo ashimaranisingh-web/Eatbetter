@@ -37,7 +37,7 @@
   }
 
   // Where a challenge stands on a date. Past days decide the step:
-  //   done → next step · missed → same step again ("repeat") or next ("skip")
+  //   done → next step · missed → the same step again (always; older "skip" challenges repeat too)
   //   rest days and paused days don't count at all.
   // ctx.factor(ds) → 1, 0.8 (PMS) or 0.6 (period) when the challenge is cycle-aware.
   function state(ch, ds, ctx = {}) {
@@ -48,13 +48,13 @@
     for (let d = ch.start; d < ds && step < total; d = addDays(d, 1)) {
       if (isPaused(ch, d) || isRest(ch, d)) continue;
       if (done[d] != null) { step++; missedYesterday = false; }
-      else { missedYesterday = true; if (ch.missed === 'skip') step++; }
+      else missedYesterday = true;
     }
     const streak = streakOf(ch, ds);
     if (step >= total) return { status: 'finished', day: total, total, streak };
     const f = factor(ds), base = list[step];
     const out = { day: step + 1, total, base, target: adjust(base, f, ch.unit), factor: f, streak,
-      last: step === total - 1, repeat: missedYesterday && ch.missed !== 'skip' };
+      last: step === total - 1, repeat: missedYesterday };
     if (isPaused(ch, ds)) return { ...out, status: 'paused' };
     if (isRest(ch, ds)) return { ...out, status: 'rest' };
     return { ...out, status: done[ds] != null ? 'done' : 'active' };
@@ -197,41 +197,31 @@
     document.addEventListener('eb:profile', () => schedule());     // cycle changes move the lighter days
   }
 
-  // ── Today's challenges card (Fitness) ──
+  // ── Today's challenges (Fitness) ──
+  // Title and Manage sit above, like every section; each challenge is its own card.
+  // One line each: "Crunches · Day 1 of 30", then the reps. Lighter days are worked out quietly (no note);
+  // a missed day just says so. New challenges are added from Manage.
   function cardHTML() {
     const s = load(), ds = today(s.settings.tz);
     const live = s.list.filter(ch => !ch.archived);
-    const finished = s.list.filter(ch => ch.archived);
-    if (!live.length) return `<div class="app-card ch-card ch-empty">
-        <p class="app-card-label">Daily challenges</p>
-        <button type="button" class="eb-btn secondary sm" data-ch-new>Start a challenge</button>
-        ${finished.length ? `<p class="app-muted small">${finished.length} finished. Nicely done.</p>` : ''}
-      </div>`;
-    const rows = live.map(ch => {
+    const manageIco = window.EBIcons && EBIcons.sliders ? EBIcons.sliders.replace('class="eb-ico"', 'class="eb-ico cta-ico"') : '';
+    const head = `<div class="app-list-head"><h2 class="app-list-title">Today’s challenges</h2><button type="button" class="app-link-btn" data-ch-manage>${manageIco}Manage</button></div>`;
+    if (!live.length) return `<section class="app-listcard ch-sec">${head}<p class="app-all-set">No challenges yet. Add one from Manage.</p></section>`;
+    const cards = live.map(ch => {
       const st = state(ch, ds, ctx);
-      const pct = Math.round(((st.status === 'done' ? st.day : st.day - 1) / st.total) * 100);
-      const light = st.factor < 1 && (st.status === 'active' || st.status === 'done')
-        ? `<p class="ch-note">Lighter today: ${amount(ch, st.target)} instead of ${amount(ch, st.base)}. ${cyclePhase(ds) === 'period' ? 'Period days' : 'PMS days'} count just the same.</p>` : '';
-      const repeat = st.repeat && st.status === 'active' ? '<p class="ch-note">Yesterday’s target is back. No rush, it’s still yours.</p>' : '';
+      const unit = ch.unit === 'reps' ? ' reps' : '';
+      const sub = st.status === 'rest' ? 'Rest day' : st.status === 'paused' ? 'On pause'
+        : st.status === 'done' ? `${amount(ch, st.target)}${unit} done`
+        : `${amount(ch, st.target)}${unit}`;
       const right = st.status === 'done' ? `<button type="button" class="ch-done ch-tick on" data-ch-undo="${ch.id}" role="checkbox" aria-checked="true" aria-label="Done. Tap to undo">${EBIcons.tick}</button>`
         : st.status === 'active' ? `<button type="button" class="ch-done ch-tick" data-ch-done="${ch.id}" role="checkbox" aria-checked="false" aria-label="Mark done">${EBIcons.tick}</button>`
-        : `<span class="ch-tag">${st.status === 'rest' ? 'Rest day' : st.status === 'paused' ? 'Paused' : 'Starts ' + new Date(ch.start + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>`;
-      return `<li class="ch-row ${st.status}">
-        <div class="ch-main">
-          <div class="ch-top"><b>${esc(ch.name)}</b></div>
-          <div class="ch-target">${st.status === 'rest' ? 'Rest and recover' : st.status === 'paused' ? 'On pause' : `<b>${amount(ch, st.target)}</b> ${ch.unit === 'reps' ? 'reps' : ''}`}</div>
-          <div class="ch-bar"><i style="width:${pct}%"></i></div>
-          ${light}${repeat}
-        </div>
-        <div class="ch-side"><span class="ch-day">Day ${st.day} of ${st.total}${st.streak > 1 ? ` · ${st.streak}-day streak` : ''}</span>${right}</div>
-      </li>`;
+        : st.status === 'upcoming' ? `<span class="ch-tag">Starts ${new Date(ch.start + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>` : '';
+      return `<div class="app-card ch-card"><ul class="ch-list"><li class="ch-row ${st.status}">
+        <div class="ch-main"><div class="ch-top"><b>${esc(ch.name)} · Day ${st.day} of ${st.total}</b></div><div class="ch-target">${sub}</div></div>
+        <div class="ch-side">${right}</div>
+      </li></ul></div>`;
     }).join('');
-    // Card: the challenges, with Manage at the bottom. "+ New challenge" sits outside, under the card.
-    return `<div class="app-card ch-card">
-        <div class="ch-head"><p class="app-card-label">Today’s challenges</p><button type="button" class="ch-manage" data-ch-manage>Manage</button></div>
-        <ul class="ch-list">${rows}</ul>
-      </div>
-      <button type="button" class="ch-new-out eb-btn secondary" data-ch-new>+ New challenge</button>`;
+    return `<section class="app-listcard ch-sec">${head}${cards}</section>`;
   }
   // One line for Home: "Today: 20 push-ups, 15 crunches".
   function homeLine() {
@@ -307,8 +297,6 @@
         <label class="ch-field"><span>Start date</span><input type="date" class="eb-input" data-ch-in="start" value="${ch.start}"></label>
         <label class="ch-field"><span>Remind me at</span><input type="time" class="eb-input" data-ch-in="time" value="${ch.time}"></label></div>
       <div class="ch-field"><span>Rest days</span><div class="ch-wd">${WD.map((w, i) => `<button type="button" class="eb-chip${ch.rest.includes(i) ? ' on' : ''}" data-ch-rest="${i}" aria-label="${WDN[i]}">${w}</button>`).join('')}</div></div>
-      <div class="ch-field"><span>If I miss a day</span>${seg('missed', [['repeat', 'Repeat it'], ['skip', 'Move on']], ch.missed)}
-        <small>${ch.missed === 'skip' ? 'The plan follows the calendar. Day 5 is day 5, done or not.' : 'The missed target comes back the next day, so nothing is skipped.'}</small></div>
       <button type="button" class="ch-toggle${ch.cycle ? ' on' : ''}" data-ch-cycle role="switch" aria-checked="${ch.cycle}">
         <span><b>Lighter on period and PMS days</b><small>60% of the target on period days, 80% on PMS days. Still counts as a full day.</small></span><i></i></button>
       <div class="${old ? 'eb-cta-row' : ''}">
@@ -359,8 +347,9 @@
   function manageSheet() {
     const body = () => {
       const s = load(), ds = today(s.settings.tz);
-      return `${s.list.map(ch => { const st = state(ch, ds, ctx); return `<div class="ch-mrow">
-          <span><b>${esc(ch.name)}</b><small>${ch.archived ? 'Finished' : st.status === 'paused' ? `Paused · day ${st.day} of ${st.total}` : `Day ${st.day} of ${st.total} · ${ch.missed === 'skip' ? 'moves on' : 'repeats'} missed days`}</small></span>
+      return `<button type="button" class="eb-btn secondary" data-ch-new>New challenge</button>
+        ${s.list.map(ch => { const st = state(ch, ds, ctx); return `<div class="ch-mrow">
+          <span><b>${esc(ch.name)}</b><small>${ch.archived ? 'Finished' : st.status === 'paused' ? `Paused · day ${st.day} of ${st.total}` : `Day ${st.day} of ${st.total}`}</small></span>
           ${ch.archived ? '' : `<button type="button" class="ch-text-btn" data-ch-pause="${ch.id}">${st.status === 'paused' ? 'Resume' : 'Pause'}</button>`}
           <button type="button" class="ch-text-btn" data-ch-edit="${ch.id}">Edit</button></div>`; }).join('') || '<p class="app-muted">No challenges yet.</p>'}
         <p class="ch-sec">Reminders</p>
@@ -371,7 +360,8 @@
         ${s.settings.nudge ? `<label class="ch-field"><span>Nudge at</span><input type="time" class="eb-input" data-ch-nudge value="${s.settings.nudgeTime}"></label>` : ''}
         ${native ? '' : '<p class="app-muted small">Reminders arrive through the iPhone app. Here you can track and tick off your challenges.</p>'}`;
     };
-    const { ov } = sheet('Your challenges', body(), (e, ov, close) => {
+    const { ov } = sheet('My challenges', body(), (e, ov, close) => {
+      if (e.target.closest('[data-ch-new]')) { close(); return; }   // the document handler opens the editor
       const t = e.target, paint = () => { const b = ov.querySelector('.ch-sheet-body'), y = b.scrollTop; b.innerHTML = body(); b.scrollTop = y; };
       const ed = t.closest('[data-ch-edit]'); if (ed) { close(); return editSheet(ed.dataset.chEdit); }
       const pa = t.closest('[data-ch-pause]');
@@ -386,7 +376,7 @@
       }
       const op = t.closest('[data-ch-opt]');
       if (op) { const s = load(); s.settings[op.dataset.chOpt] = !s.settings[op.dataset.chOpt]; save(s); return paint(); }
-    });
+    }, true);   // a full page, like Goals this week
     ov.addEventListener('change', e => { if (e.target.matches('[data-ch-nudge]')) { const s = load(); s.settings.nudgeTime = e.target.value || '20:30'; save(s); } });
   }
 

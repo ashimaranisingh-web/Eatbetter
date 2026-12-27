@@ -2,7 +2,7 @@
 
 ## Design rules
 - Follow `design/DESIGN_SYSTEM.md` for every UI change. Read it before touching styles.
-- Never write a raw colour, font size or font weight outside `design/tokens.css`. A control filled white always pairs `--c-btn-primary` with `--c-btn-primary-text`. Phase colours are the `--ph-*` tokens and are signals only (dots, pill outline, glowing edge, top glow).
+- Never write a raw colour, font size or font weight outside `design/tokens.css`. A control filled white always pairs `--c-btn-primary` with `--c-btn-primary-text`. Phase colours are the `--ph-*` tokens and are signals only (dots, pill outline, glowing edge, top glow), plus tertiary text links (`--ph-now-bright`), the app's accent.
 - Component rules live in `design/system.css`; icons in `design/icons.js`.
 - No weight above 500, no text above 20px unless it's a number, no shadows, no tinted secondary text.
 - Rounded rectangles for cards, buttons, checkboxes and segmented controls, with modest corners. Fully round only for chips, status pills, the tab bar, the phase dots, radio buttons, switches and the avatar. No other circles, and never a box inside a box.
