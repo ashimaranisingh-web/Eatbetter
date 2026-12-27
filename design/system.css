@@ -111,7 +111,7 @@
 :where(.app-plan-ico .eb-ico) { width: var(--icon-row); height: var(--icon-row); }
 /* Meal rows on Home (data-key = the meal's slot): icon in a tile, phase colour, 1px line. Workout rows keep the plain icon. */
 /* Meal and workout icons take the phase colour (bright); meal icons are drawn with a 1px line. No tile behind them. */
-:where(.app-plan-row[data-go="food"]:not([data-key="food"]) .app-plan-ico, .app-plan-row[data-go="fitness"] .app-plan-ico, .fit-main .app-plan-ico, .ml-head-ico) { color: var(--ph-now-bright); }
+:where(.app-plan-row[data-go="food"]:not([data-key="food"]) .app-plan-ico, .app-plan-row[data-go="fitness"] .app-plan-ico, .fit-main .app-plan-ico, .ml-head-ico) { color: var(--ico-phase); }
 :where(.app-plan-row[data-go="food"]:not([data-key="food"]) .app-plan-ico .eb-ico, .ml-head-ico .eb-ico) { stroke-width: var(--icon-stroke-meal); }
 /* Nutrition meal cards: the meal icon sits left of the meal name. */
 :where(#slotSection .ml-head > span:first-child:has(.ml-head-ico)) { display: inline-flex; align-items: center; gap: var(--s-2); }
@@ -304,16 +304,50 @@
 /* ── Splash (onboarding welcome + launch): plain black, the glossy M, the line centred under it ── */
 :where(.ob.ob-splash, .launch-splash) { background: var(--c-page); }
 :where(.spl-mark) { position: absolute; left: 50%; top: var(--splash-mark-top); width: 0; height: 0; display: grid; place-items: center; }
+:where(.mk) { filter: var(--mk-filter); }   /* dark glass in light mode */
 :where(.spl-mark .mk) { position: absolute; width: var(--splash-logo); height: var(--splash-logo); translate: -50% -50%; left: 0; top: 0; margin: 0; display: block; user-select: none; -webkit-user-drag: none; }
 :where(.mk-anim) { opacity: 0; scale: var(--mark-from); animation: mkIn var(--mark-in) var(--ease-out) forwards; }
 @keyframes mkIn { to { opacity: 1; scale: 1; } }
 @keyframes splDot { to { opacity: 1; } }
 :where(.spl-text) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-logo) / 2 + var(--splash-gap)); display: grid; gap: var(--s-2); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
+:where(.spl-name) { position: absolute; left: var(--splash-side); right: var(--splash-side); top: calc(var(--splash-mark-top) + var(--splash-word) / 2 + var(--splash-name-gap)); text-align: center; opacity: 0; animation: splDot var(--fade) var(--eb-ease) forwards; animation-delay: var(--splash-text-delay); }
+/* Welcome: one thing at a time, each fading in and rising a little (launch splash keeps the rule above) */
+:where(.ob-splash .spl-name, .ob-splash .spl-text, .ob-splash .spl-foot) { opacity: 0; translate: 0 var(--spl-rise); animation: splRise var(--spl-in) var(--ease-out) forwards; }
+:where(.ob-splash .spl-name) { animation-delay: var(--spl-name-at); }
+:where(.ob-splash .spl-text) { animation-delay: var(--spl-line-at); }
+:where(.ob-splash .spl-foot) { animation-delay: var(--spl-cta-at); }
+@keyframes splRise { to { opacity: 1; translate: 0 0; } }
+:where(.spl-name b) { font-weight: var(--w-medium); color: var(--c-ink); }   /* Men · Nu · Fi spell the name */
 :where(.spl-line) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); }
 :where(.spl-sub) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-3); }
 :where(.ob-splash .spl-foot) { position: absolute; left: var(--page-margin); right: var(--page-margin); width: auto; max-width: none; transform: none; margin: 0; bottom: calc(var(--splash-bottom) + var(--safe-bottom)); display: grid; gap: var(--s-2); padding: 0; background: none; }
 :where(.spl-signin) { justify-self: center; }
-@media (prefers-reduced-motion: reduce) { :where(.mk-anim, .spl-text) { animation: none; opacity: 1; scale: 1; } }
+:where(.mf-wordmark) { display: inline-block; font-family: var(--font-display); font-weight: var(--w-regular); font-size: var(--wm-size); letter-spacing: var(--wm-track); line-height: 1; color: var(--c-ink); white-space: nowrap; }
+:where(.mf-i) { display: inline-block; position: relative; }
+:where(.mf-dot) { position: absolute; left: 50%; top: var(--wm-dot-top); width: var(--wm-dot); height: var(--wm-dot); transform: translateX(-50%); border-radius: var(--r-dot); background: var(--ph-now-bright); box-shadow: 0 0 calc(var(--wm-size) * var(--wm-glow-size)) rgba(var(--ph-now-rgb), var(--wm-glow-a)); }
+/* Welcome: the word comes in like the M did (fade and settle), then the dot drops onto the ı and bounces. */
+:where(.spl-mark .mf-wordmark) { position: absolute; translate: -50% -50%; left: 0; top: 0; opacity: 0; scale: var(--mark-from); animation: mkIn var(--mark-in) var(--ease-out) forwards; }
+:where(.spl-mark .mf-dot) { opacity: 0; translate: 0 var(--wm-dot-drop); animation: wmDrop var(--wm-dot-in) linear forwards, wmFloat var(--wm-float-time) ease-in-out infinite; animation-delay: var(--wm-dot-delay), calc(var(--wm-dot-delay) + var(--wm-dot-in)); }
+/* Falls onto the ı (speeding up), then two small hops that each slow at the top */
+@keyframes wmDrop {
+  0%   { opacity: 0; translate: 0 var(--wm-dot-drop); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  15%  { opacity: 1; }
+  45%  { translate: 0 0; animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  65%  { translate: 0 var(--wm-dot-hop); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  82%  { translate: 0 0; animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  91%  { translate: 0 calc(var(--wm-dot-hop) / 3); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes wmFloat { 50% { translate: 0 var(--wm-float); } }
+@media (prefers-reduced-motion: reduce) {
+  :where(.mk-anim, .spl-text) { animation: none; opacity: 1; scale: 1; }
+  /* No movement or scaling: the word and its dot fade in together. */
+  :where(.spl-mark .mf-wordmark) { scale: 1; animation: splDot var(--fade) var(--eb-ease) forwards; }
+  :where(.spl-mark .mf-dot) { scale: 1; opacity: 1; translate: none; animation: none; }
+  :where(.spl-name) { animation: none; opacity: 1; }
+  /* Still one at a time, but only fading: no rise, no bounce. */
+  :where(.ob-splash .spl-name, .ob-splash .spl-text, .ob-splash .spl-foot) { opacity: 0; translate: none; animation-name: splDot; }
+}
 
 /* Plan / Log / Guide: a quiet line at the bottom of Nutrition */
 :where(#pageFood > #dayModeBox) { padding-top: var(--s-4); border-top: var(--line) solid var(--c-line); }
@@ -325,9 +359,9 @@
    Not done: 20px rounded square, 1.5px outline at 28% white, no fill.
    Done: 12% white fill, outline at 40% white, a thin white tick (EBIcons.tick) that draws in over 150ms.
    Buttons keep a 44×44 tap area; the 20px box is their ::before. Boxes inside a tappable row are the element itself. ── */
-:where(.app-tick, .ml-tick, .ch-done.ch-tick) { width: var(--tap-min); height: var(--tap-min); flex: none; background: none; border: 0; box-shadow: none; display: grid; place-items: center; padding: 0; color: var(--c-ink); }
+:where(.app-tick, .ml-tick, .ch-done.ch-tick) { width: var(--tap-min); height: var(--tap-min); flex: none; background: none; border: 0; box-shadow: none; display: grid; place-items: center; padding: 0; color: var(--c-tick); }
 :where(.app-tick, .ml-tick, .ch-done.ch-tick)::before { content: ''; grid-area: 1 / 1; box-sizing: border-box; width: var(--check); height: var(--check); border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: none; transition: background var(--tick) var(--ease-out), border-color var(--tick) var(--ease-out); }
-:where(.eb-check, .app-guide-tick, html body .stub, .ch-home-dot) { position: relative; box-sizing: border-box; width: var(--check); height: var(--check); flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-ink); }
+:where(.eb-check, .app-guide-tick, html body .stub, .ch-home-dot) { position: relative; box-sizing: border-box; width: var(--check); height: var(--check); flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-tick); }
 /* Their box is a layer behind the tick (like the 44px buttons' ::before), so the tick never sits inside a bordered element. */
 :where(.eb-check, .app-guide-tick, html body .stub, .ch-home-dot)::after { content: ''; position: absolute; inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none; translate: none; box-sizing: border-box; border-radius: var(--r-check); border: var(--check-line) solid var(--c-check); background: none; transition: background var(--tick) var(--ease-out), border-color var(--tick) var(--ease-out); pointer-events: none; }
 :where(html body .stub)::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--tap-min); height: var(--tap-min); translate: -50% -50%; }
@@ -718,7 +752,7 @@
 :where(.cyc-suggest .app-link-btn) { justify-self: center; }
 
 /* Search page: the foods added on this visit, then save them separately or as one meal. */
-:where(.fl-tray) { display: grid; gap: var(--s-3); }   /* no card: the switch and name field sit on the page, never a box in a box */
+:where(.fl-tray) { display: grid; gap: var(--s-3); position: sticky; bottom: calc(var(--tabbar-h) + var(--safe-bottom)); padding: var(--s-3) 0; border-top: var(--line) solid var(--c-line); background: var(--c-page); }   /* pinned just above the tab bar (and the keyboard); no card, never a box in a box */
 :where(.fl-tray-head) { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
 :where(.fl-tray-head b) { font-size: var(--type-card-title); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(.fl-tray-head span) { font-size: var(--type-secondary); color: var(--c-ink-2); }
@@ -741,6 +775,7 @@
 :where(.app-undo) { left: 0; right: 0; width: max-content; max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); margin-inline: auto; gap: var(--s-3); }
 /* A very subtle tile behind row and meal icons. */
 :where(.app-plan-ico, .ml-head-ico) { place-items: center; width: var(--ico-tile); height: var(--ico-tile); border-radius: var(--r-small); background: var(--c-ico-tile); }
+:where(.app-plan-row[data-go="food"]:not([data-key="food"]) .app-plan-ico, .app-plan-row[data-go="fitness"] .app-plan-ico, .fit-main .app-plan-ico) { background: var(--ico-tile-phase); }   /* tinted in light mode; same as other tiles in dark */
 /* The month name on Menstruation is a button that opens the period calendar. */
 :where(button.cycle-month) { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 /* The phase line above the first card on every tab. */
@@ -762,7 +797,7 @@
 :where(.en-row) { padding-inline: var(--s-2); border-radius: var(--r-small); }
 :where(.en-row + .en-row) { border-top: var(--line) solid var(--c-line); }
 :where(.en-row.is-picked) { background: var(--c-glass); }
-:where(.en-row .app-plan-ico) { color: var(--ph-card, var(--ph-now-bright)); }
+:where(.en-row .app-plan-ico) { color: var(--ph-card, var(--ico-phase)); background: var(--ico-tile-phase); }
 :where(.en-row .app-plan-text small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }   /* two lines at most */
 :where(.en-done) { flex: none; display: grid; color: var(--c-ink-2); }
 :where(.en-done .eb-ico) { width: var(--icon-inline); height: var(--icon-inline); }
@@ -798,6 +833,104 @@
 :where(.app-wk-sofar b) { font-weight: var(--w-regular); color: var(--c-ink); }
 :where(.app-wk-sofar-bar) { display: block; height: var(--prog-h); border-radius: var(--r-prog); background: var(--c-raised); overflow: hidden; }
 :where(.app-wk-sofar-bar i) { display: block; height: 100%; border-radius: inherit; background: var(--ph-now-bright); }
+
+/* Food tray: "3 foods · 420 cal · 18 g protein", tap to open the list; separate or one meal; "Add to lunch". */
+:where(.fl-tray-sum) { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: none; font: inherit; font-size: var(--type-body); font-weight: var(--w-medium); color: var(--c-ink); text-align: left; cursor: pointer; }
+:where(.fl-tray-chev) { display: grid; place-items: center; color: var(--c-ink-2); transition: transform var(--row-enter) var(--ease-out); }
+:where(.fl-tray-chev .eb-ico) { width: var(--icon-row); height: var(--icon-row); }
+:where(.fl-tray-chev.open) { transform: rotate(180deg); }
+:where(.fl-tray .fl-tray-list) { gap: 0; max-height: 40vh; overflow-y: auto; }
+:where(.fl-tray-list li) { padding: var(--s-2) 0; border-top: var(--line) solid var(--c-line); }
+:where(.fl-tray-list li:first-child) { border-top: 0; }
+:where(.fl-tray-step) { display: flex; gap: var(--s-1); }
+:where(.fl-tray-step .ml-step) { width: var(--tap-min); min-height: var(--tap-min); padding: 0; font-size: var(--type-body); }
+:where(.fl-tray-as) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+:where(.fl-tray-as .fl-radio-opt) { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: none; font-size: var(--type-secondary); color: var(--c-ink); gap: var(--s-2); }
+:where(.fl-tray-as .fl-radio-opt i) { border-radius: var(--r-pill); border-color: var(--c-ink-2); background: none; }
+:where(.fl-tray-as .fl-radio-opt.on) { font-weight: var(--w-medium); }
+:where(.fl-tray-as .fl-radio-opt.on i) { border-color: var(--c-ink); background: radial-gradient(circle, var(--c-ink) 0 40%, transparent 45%); }
+
+/* A meal slot with 4+ separate foods: one quiet line instead of "Show more". */
+:where(.ml-group-btn) { display: block; width: 100%; min-height: var(--tap-min); padding: 0; border: 0; border-top: var(--line) solid var(--c-line); background: none; font: inherit; font-size: var(--type-secondary); color: var(--c-ink-2); cursor: pointer; }
+/* A saved meal's foods in its sheet. */
+:where(.ml-meal-parts) { gap: 0; }
+:where(.ml-meal-sheet .ml-edit-macros, .ml-meal-sheet .ml-edit-label) { margin: 0; }   /* the sheet's own gap spaces them */
+:where(.ml-meal-sheet .ml-edit-name) { min-height: var(--tap-min); }
+
+/* The reason under a symptom, mood or craving: the day line, then the sentences. On the page, not a box. */
+:where(.cl-reason) { display: grid; gap: var(--s-1); padding-top: var(--s-2); border-top: var(--line) solid var(--c-line); }
+:where(.cl-reason p) { margin: 0; font-size: var(--type-secondary); line-height: var(--lh-body); color: var(--c-ink-2); }
+:where(.cl-reason .cl-reason-day) { color: var(--c-ink); font-weight: var(--w-medium); }
+:where(.app-tip .cl-reason) { display: grid; grid-template-columns: none; }
+:where(.app-tip .cl-reason p) { display: block; }
+
+/* Profile → Your Meals: rename in place, delete on the right. */
+:where(.pf-meal) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-3); }
+:where(.pf-meal .eb-row-text) { display: grid; min-width: 0; }
+:where(.pf-meal .pf-inline) { width: 100%; padding: 0; text-align: left; font-size: var(--type-body); color: var(--c-ink); }
+
+/* Cycle log cards: tags in one column as wide as the longest ("Ease off"), each on one line. */
+:where(.app-tip-rows) { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-3); align-items: start; }
+:where(.app-tip .app-tip-rows p) { display: contents; }
+:where(.app-tip-rows .app-tag) { margin: 0; justify-self: stretch; white-space: nowrap; }
+:where(.app-tip .app-tip-rows), :where(.app-tip .app-swap) { padding-top: var(--s-3); }   /* the details box doesn't space its children, so each part spaces itself */
+:where(.app-swap-more) { min-height: var(--tap-min); }
+
+/* Form error state: the missing field gets a full-strength outline, its message sits right under it.
+   Ink, not red: the design system has no error colour yet. */
+:where(.eb-input[aria-invalid="true"]) { outline: var(--line) solid var(--c-ink); outline-offset: calc(var(--line) * -1); }
+:where(.nf-two, .fl-fix) { align-items: start; }   /* a message under one field doesn't stretch its neighbour */
+:where(.fl-field-err) { font-size: var(--type-secondary); line-height: var(--lh-body); color: var(--c-ink); }
+
+/* ── Light mode (html[data-mode="light"]; values in design/tokens.css). Dark never matches these. ──
+   White page, hairline edges, no glows or shadows. Brightness everywhere; only finished items step back. */
+/* Cards: white with a hairline, never a shadow */
+:where(:root[data-mode="light"] body :is(.app-card, .app-list-outer, .drawer-group, .app-goals, .app-tile, .ch-card, .eb-list, .ml-group, .ml-sec, .app-modecard, .eb-card, .app-lsheet, .dish-list, .app-tip)) { box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }   /* no blur: only the tab bar keeps its blur */
+:where(:root[data-mode="light"] body .app-glow-edge)::after { content: none; }
+:where(:root[data-mode="light"] .app-page)::before { content: none; }   /* no glow or wash behind the tabs */
+:where(:root[data-mode="light"] body :is(.eb-list-row, .app-opt-row)) { border-radius: var(--lt-r-row); }
+/* Phase status pill: a solid deep outline, no see-through fill */
+:where(:root[data-mode="light"] .app-status) { background: transparent; border-color: var(--ph-card, var(--ph-now)); }
+/* Icon tiles and row icons: 1px outline icons, deep on an inset tile */
+:where(:root[data-mode="light"] :is(.app-plan-ico, .ml-head-ico)) { border-radius: var(--lt-r-tile); color: var(--ph-card, var(--ph-now)); transition: background var(--fade) var(--ease-out); }
+:where(:root[data-mode="light"] .app-plan-ico:not(.ml-head-ico)) { background: var(--c-inset); }
+:where(:root[data-mode="light"] :is(.app-plan-ico, .ml-head-ico, .ml-empty-icons) .eb-ico) { stroke-width: var(--lt-stroke); }
+:where(:root[data-mode="light"] .ml-empty-icons) { color: var(--ph-now); }
+/* Done: finished meals and workouts become a grey tile; nothing moves */
+:where(:root[data-mode="light"] :is(.app-plan-row, .fit-main, .ml-row)) { transition: background var(--fade) var(--ease-out); }
+:where(:root[data-mode="light"] :is(.app-plan-row.is-done, .ml-row.done)) { background: var(--c-done); border-color: transparent; box-shadow: none; }
+/* The workout row has no padding of its own, so its grey tile is a layer reaching a little past it (no layout change) */
+:where(:root[data-mode="light"] .fit-main) { position: relative; isolation: isolate; }
+:where(:root[data-mode="light"] .fit-main)::before { content: ''; position: absolute; inset: calc(var(--s-2) * -1); z-index: -1; border-radius: var(--lt-r-row); background: transparent; transition: background var(--fade) var(--ease-out); pointer-events: none; }
+:where(:root[data-mode="light"] .fit-main.is-done)::before { background: var(--c-done); }
+:where(:root[data-mode="light"] :is(.app-plan-row.is-done, .fit-main.is-done) .app-plan-text b, :root[data-mode="light"] .ml-row.done .ml-name) { color: var(--c-ink-2); text-decoration: none; opacity: 1; }
+:where(:root[data-mode="light"] :is(.app-plan-row.is-done, .fit-main.is-done) .app-plan-text small, :root[data-mode="light"] .ml-row.done :is(.ml-sub, .ml-cal)) { color: var(--c-ink-3); opacity: 1; }
+:where(:root[data-mode="light"] :is(.app-plan-row.is-done, .fit-main.is-done) .app-plan-ico) { background: transparent; color: var(--lt-done-ico); }
+/* Day strip: days straight on the page; the picked day is a raised block */
+:where(:root[data-mode="light"] #cycleSection .cycle-day-cell.picked)::before { background: var(--c-raised); box-shadow: none; border-radius: var(--lt-r-day); backdrop-filter: none; -webkit-backdrop-filter: none; }
+:where(:root[data-mode="light"] #cycleSection .cycle-day-cell, :root[data-mode="light"] #cycleSection .cycle-day-cell .cycle-day-name) { color: var(--c-ink-2); }
+:where(:root[data-mode="light"] #cycleSection .cycle-day-cell.picked, :root[data-mode="light"] #cycleSection .cycle-day-cell.picked .cycle-day-name) { color: var(--c-ink); }
+/* Bars and rings: bright fill on a light track */
+:where(:root[data-mode="light"] body :is(.app-plan-prog, .app-wk-sofar-bar, .app-wkmini .wkm-bar, .wk-bar, .bar, .week-bar, .app-budget-bar, .ob-progress, .ch-bar)) { background: var(--lt-track); }
+:where(:root[data-mode="light"] .macro-ring .ring-track) { stroke: var(--lt-track); }
+/* Chips: outlined; the picked one is a raised pill with ink text (never black) */
+:where(:root[data-mode="light"] body :is(.eb-chip, .slot-chip, .wk-chip)) { background: transparent; color: var(--c-ink); outline: var(--line) solid var(--c-line-strong); outline-offset: calc(var(--line) * -1); }
+:where(:root[data-mode="light"] body :is(.eb-chip, .slot-chip, .wk-chip):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"])) { background: var(--c-raised); color: var(--c-ink); outline-color: transparent; }
+/* Toggles inside cards: raised track; the picked button is white with a hairline */
+:where(:root[data-mode="light"] body :is(.eb-seg, .mode-toggle-bar)) { background: var(--c-raised); border-radius: var(--lt-r-track); }
+:where(:root[data-mode="light"] body :is(.eb-seg .eb-seg-btn, .mode-toggle-bar .mode-btn)) { background: transparent; color: var(--c-ink-2); border-radius: var(--lt-r-btn); outline: 0; }
+:where(:root[data-mode="light"] body :is(.eb-seg .eb-seg-btn, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"])) { background: var(--c-card); color: var(--c-ink); outline: var(--line) solid var(--c-line); outline-offset: calc(var(--line) * -1); }
+/* Mood faces in the day strip: their colours, no halo */
+:where(:root[data-mode="light"] .cycle-face) { filter: none; }
+/* Splash and welcome: the wordmark dot in the deep phase colour, no glow */
+:where(:root[data-mode="light"] .mf-dot) { background: var(--ph-now); box-shadow: none; }
+/* Bottom nav: white bar, hairline top edge; selected = raised, deep icon, ink label */
+:where(:root[data-mode="light"] body .eb-tabbar) { box-shadow: none; }
+:where(:root[data-mode="light"] body .eb-tabbar-pill button) { color: var(--c-ink-2); }
+:where(:root[data-mode="light"] body .eb-tabbar-pill button:is(.on, .active, [aria-current="page"])) { background: var(--c-raised); color: var(--c-ink); }
+:where(:root[data-mode="light"] body .eb-tabbar-pill button:is(.on, .active, [aria-current="page"]) svg) { color: var(--ph-now); }
+:where(:root[data-mode="light"] body .eb-tabbar-pill button svg :is(path, circle, rect, line, polyline, polygon, ellipse)) { stroke-width: var(--lt-stroke); }
+@media (prefers-reduced-motion: reduce) { :where(:root[data-mode="light"] :is(.app-plan-row, .fit-main, .ml-row, .app-plan-ico, .ml-head-ico), :root[data-mode="light"] .fit-main::before) { transition: none; } }
 
 /* ── end of l9_system: add new rules above this line ── */
 }

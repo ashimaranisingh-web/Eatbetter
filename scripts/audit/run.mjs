@@ -100,6 +100,30 @@ const click = (page, sel) => page.evaluate(s => { const e = document.querySelect
 const TABS = ['home', 'cycle', 'food', 'fitness'];
 const TAB_NAME = { home: 'Home', cycle: 'Menstruation', food: 'Nutrition', fitness: 'Fitness' };
 // Sheets and pages opened from a button. Each returns false if it could not be opened.
+// Screens added with the food tray and the cycle reasons: checked in every phase, not just PMS.
+// Adds three foods from search (the tray keeps them until "Add to …").
+const trayUp = page => page.evaluate(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const tap = e => e && e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, view: window }));
+  tap(document.querySelector('[data-ml-add], [data-tools-search]')); await wait(700);
+  for (const q of ['dal', 'roti', 'curd']) {
+    const s = document.getElementById('flSearch'); if (!s) return false;
+    s.value = q; s.dispatchEvent(new Event('input', { bubbles: true })); await wait(400);
+    tap(document.querySelector('[data-fl-open]')); await wait(400);
+    tap(document.querySelector('[data-fl-add]')); await wait(500);
+  }
+  return !!document.querySelector('.fl-tray');
+});
+const NEW_SCREENS = [
+  { id: 'food-tray', name: 'Food tray · list open, One meal', tab: 'food', open: async p => (await trayUp(p)) && click(p, '[data-fl-traytoggle]') },
+  { id: 'saved-meal', name: 'Saved meal row', tab: 'food', full: true, open: async p => (await trayUp(p)) && click(p, '[data-fl-traydone]') },
+  { id: 'meal-sheet', name: 'Saved meal · its foods', tab: 'food', open: async p => (await trayUp(p)) && (await click(p, '[data-fl-traydone]')) && (await sleep(600), click(p, '[data-ml-meal]')) },
+  { id: 'reasons', name: 'Cycle log · reason for every craving chip', tab: 'cycle', open: async p => {
+    if (!(await click(p, '[data-cyclog-open]'))) return false; await sleep(600);
+    for (const sel of ['[data-sym="cramps"]', '[data-mood="low"]', '[data-crave="chocolate"]', '[data-crave="sweet"]', '[data-crave="salty"]', '[data-crave="fried"]', '[data-crave="carbs"]', '[data-crave="spicy"]', '[data-crave="other"]']) { await click(p, sel); await sleep(250); }
+    return p.evaluate(() => document.querySelectorAll('.cl-reason').length > 0);
+  } }
+];
 const EXTRAS = [
   { id: 'profile', name: 'Profile', open: p => click(p, '.eb-avatar-btn, [data-open-profile], #avatarBtn') },
   { id: 'pms-plan', name: 'PMS plan', tab: 'food', open: p => click(p, '#pmsPlanBtn') },
@@ -212,6 +236,13 @@ async function main() {
     for (const t of TABS) {
       await page.evaluate(t => EBApp.go(t), t); await sleep(700);
       shots.push(await checkScreen(page, ctx, t, TAB_NAME[t], ph.key, results));
+    }
+    for (const x of NEW_SCREENS) {
+      await page.goto(base + '#' + x.tab); await page.reload(); await sleep(1100); await prep(page);
+      await page.evaluate(t => EBApp.go(t), x.tab); await sleep(500);
+      const ok = await x.open(page); await sleep(700);
+      if (!ok) { skipped.push(`${x.name} (${ph.key})`); continue; }
+      shots.push(await checkScreen(page, ctx, x.id, x.name, ph.key, results, { scrollEl: !x.full }));
     }
     if (ph.key === 'pms') {
       widget = await page.evaluate(() => window.__widgetData || null);

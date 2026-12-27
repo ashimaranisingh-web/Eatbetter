@@ -29,6 +29,9 @@
   --c-glass-edge:  rgba(255,255,255,0.16); /* glass inside border */
   --c-tabbar-bg:   rgba(14,14,16,0.85); /* floating tab bar */
   --c-icon-fill:   rgba(255,255,255,0.14); /* soft fill inside icons */
+  --c-tick:        var(--c-ink); /* the tick inside a done checkbox */
+  --ico-tile-phase: var(--c-ico-tile); --ico-phase: var(--ph-now-bright); /* tile and colour of a phase-coloured icon (meal, workout) */
+  --mk-filter:     none; /* the splash M image as it is: white glass */
 
   /* Phase colours: signals only (dots, status pill outline, glowing edge, top glow). Never text or fills. */
   --ph-period:     #FF453A; --ph-period-rgb: 255,69,58;      --ph-period-core: 255,150,140;
@@ -98,9 +101,65 @@
   --eb-ease: cubic-bezier(.2,.8,.2,1); --fade: 200ms; --tick: 150ms;
   /* Splash: the M settles in (scale from --mark-from), then the words fade in under it. */
   --mark-in: 700ms; --mark-from: 0.86; --splash-text-delay: 500ms;
+  /* The lowercase "menufi" wordmark (welcome screen). Sizes are in em, so they follow --wm-size. */
+  --wm-track: -0.02em; --wm-dot: 0.26em; --wm-dot-top: 0.02em; --wm-glow-size: 0.3; --wm-glow-a: 0.45;
+  --splash-word: 44px; --splash-name-gap: var(--s-2);   /* welcome: "Menstruation, Nutrition and Fitness" sits just under the wordmark */
+  --wm-float: -0.05em; --wm-float-time: 2400ms;   /* the dot drifts up and back, slowly, so it gets noticed */
+  --wm-dot-delay: 700ms; --wm-dot-in: 800ms; --wm-dot-from: 0.6; --wm-dot-drop: -0.6em; --wm-dot-hop: -0.14em;   /* the dot drops onto the ı and bounces twice */
+  /* Welcome sequence, one thing at a time: word 0 → dot 700 → name 1600 → line 2200 → buttons 2800. Each fades and rises a little. */
+  --spl-in: 600ms; --spl-rise: 10px; --spl-name-at: 1600ms; --spl-line-at: 2200ms; --spl-cta-at: 2800ms;
   /* Tick sequence (a ticked row leaving a list): tick 150 → pause to 600 → leave 250 → close the gap 250. Ease out, no bounce. */
   --ease-out: cubic-bezier(.22,1,.36,1); --row-leave: 250ms; --row-enter: 250ms; --row-shift: 40px; --row-rise: 12px;
   --float: 2400ms; --float-rise: 3px; --float-step: 200ms;   /* empty state: meal icons drift up and down, one after another */
   --phone-w: 430px; --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
 
+} }
+
+/* Light mode (Profile > Light Mode; store.js sets data-mode="light" on <html>).
+   White page always, never white cards on grey. No glows, washes, shadows or see-through phase colour.
+   Light-only component rules are at the end of design/system.css. */
+@layer l0_0_1_0 { :root[data-mode="light"] {
+  --c-page:        #FFFFFF;
+  --c-card:        #FFFFFF;
+  --c-inset:       #F5F5F7; /* icon tiles, inner areas */
+  --c-raised:      #F2F2F4; /* selected pills, toggle tracks, the picked day, the selected tab */
+  --c-done:        #F5F5F7; /* finished meals and workouts */
+  --c-line:        rgba(0,0,0,0.10);
+  --c-line-strong: rgba(0,0,0,0.18);
+  --c-ink:         #0A0A0B;
+  --c-ink-2:       #6B6B73;
+  --c-ink-3:       #8A8A90;
+  --c-advice:      #3F3F46;
+  --c-glass:       rgba(0,0,0,0.04);
+  --c-icon-fill:   transparent; /* icons are outlines only */
+  --c-btn-primary: #0A0A0B; --c-btn-primary-text: #FFFFFF;
+  --c-brand:       #0A0A0B; /* the M and the wordmark are near-black */
+  --mk-filter:     invert(1); /* turns the white-glass M image near-black */
+  --c-check: var(--c-line-strong); --c-check-on: var(--c-ink); --c-check-fill: var(--c-ink); --c-tick: #FFFFFF;   /* done = filled ink, white tick */
+  --c-ico-tile:    var(--c-inset);
+  --c-glass-edge:  var(--c-line);
+  --c-tabbar-bg:   #FFFFFF;
+  --c-chart-line-dim: rgba(0,0,0,0.18); --c-chart-band: rgba(0,0,0,0.04); --c-chart-scrub: rgba(0,0,0,0.30);
+  /* Phase colours, deep: anything thin (1px icons, dots, small marks, the selected tab icon, the wordmark dot) */
+  --ph-period:     #D92D20; --ph-period-rgb: 217,45,32;
+  --ph-follicular: #0284C7; --ph-follicular-rgb: 2,132,199;
+  --ph-ovulation:  #4D8C00; --ph-ovulation-rgb: 77,140,0;
+  --ph-pms:        #6D3FE6; --ph-pms-rgb: 109,63,230;
+  /* Phase colours, bright: anything with area (progress bars, rings, filled segments) */
+  --ph-period-bright:     #FF3B30;
+  --ph-follicular-bright: #18AEF5;
+  --ph-ovulation-bright:  #6CB800;
+  --ph-pms-bright:        #8E5CFF;
+  --glow: none;                            /* no glow or wash at the top of the tabs */
+  --edge-alpha: 0; --edge-glow-alpha: 0;   /* no glowing line under cards */
+  --wm-glow-a: 0;                          /* the wordmark dot has no glow */
+  --ico-tile-phase: var(--c-inset); --ico-phase: var(--ph-now);   /* active rows: deep icon on an inset tile */
+  --icon-stroke-meal: 1;                   /* 1px icon strokes */
+  --r-card: 14px;
+  --line: 0.5px;                           /* hairlines: card edges, outlines, the tab bar's top edge */
+  /* Values used only by the light rules in design/system.css */
+  --lt-r-row: 12px; --lt-r-tile: 10px; --lt-r-track: 10px; --lt-r-btn: 8px; --lt-r-day: 10px;
+  --lt-stroke: 1px;                        /* nav and row icons */
+  --lt-done-ico: #9A9AA0;                  /* icon on a finished row */
+  --lt-track: #F0F0F2;                     /* track behind progress bars and rings */
 } }

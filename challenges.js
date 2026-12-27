@@ -372,7 +372,7 @@
         ${native ? '' : '<p class="app-muted small">Reminders arrive through the iPhone app. Here you can track and tick off your challenges.</p>'}`;
     };
     const { ov } = sheet('Your challenges', body(), (e, ov, close) => {
-      const t = e.target, paint = () => { ov.querySelector('.ch-sheet-body').innerHTML = body(); };
+      const t = e.target, paint = () => { const b = ov.querySelector('.ch-sheet-body'), y = b.scrollTop; b.innerHTML = body(); b.scrollTop = y; };
       const ed = t.closest('[data-ch-edit]'); if (ed) { close(); return editSheet(ed.dataset.chEdit); }
       const pa = t.closest('[data-ch-pause]');
       if (pa) {

@@ -26,7 +26,7 @@
     el.addEventListener('input', onInput);
   }
   function close() {
-    detailsOpen = false;
+    detailsOpen = false; foodsOpen = false;
     el.remove(); el = null;
     document.documentElement.classList.remove('eb-locked');
     renderHeaderAvatar();
@@ -89,8 +89,40 @@
       </div>`;
   }
 
+  // "Your meals": rename or delete the meals she saved from the food tray.
+  let foodsOpen = false;
+  function renderFoods() {
+    const list = EBFoodLog.savedMeals();
+    el.innerHTML = `
+      <div class="ob-top">
+        <button type="button" class="eb-icon-btn" data-pf="foodsBack" aria-label="Back">${ICONS.back}</button>
+        <h1 class="pf-title" id="pfTitle">Your Meals</h1>
+        <span class="eb-icon-btn" aria-hidden="true"></span>
+      </div>
+      <div class="ob-body pf-body">
+        <section class="eb-group">${list.length ? `<div class="eb-list">${list.map(m => {
+          const t = window.EBMealMath ? EBMealMath.sum(m.parts) : { cal: 0 };
+          return `<div class="eb-list-row is-input pf-meal"><span class="eb-row-text"><input class="pf-inline" data-pf-meal="${esc(m.id)}" value="${esc(m.name)}" aria-label="Meal name" autocomplete="off" enterkeyhint="done">
+            <span class="eb-list-value">${m.parts.length} foods · ${Math.round(t.cal)} cal</span></span>
+            <button type="button" class="app-link-btn" data-pf-meal-del="${esc(m.id)}" aria-label="Delete ${esc(m.name)}">Delete</button></div>`; }).join('')}</div>
+          <p class="eb-group-note">Tap a name to rename it. Meals you’ve already logged don’t change.</p>`
+          : `<p class="eb-group-note">When you add several foods at once and choose “One meal”, it’s saved here so you can add it again in one tap.</p>`}</section>
+      </div>`;
+  }
+
+  // Re-drawing replaces the scrolling box, so keep its place when the same page is drawn again
+  // (a switch flipped, a row saved). Opening another page starts at its top.
+  let lastView = '';
   function render() {
+    const view = foodsOpen ? 'foods' : detailsOpen ? 'details' : 'main';
+    const old = el.querySelector('.ob-body'), y = old && view === lastView ? old.scrollTop : 0;
+    draw();
+    lastView = view;
+    const body = el.querySelector('.ob-body'); if (body && y) body.scrollTop = y;
+  }
+  function draw() {
     const p = EB.getProfile();
+    if (foodsOpen) return renderFoods();
     const pref = EB.getThemePref();
     const steps = EBOnboarding.STEPS.filter(s => !s.info && s.profile !== false && (!s.when || s.when(p)));
     if (detailsOpen) return renderDetails(p, steps);
@@ -128,6 +160,10 @@
         ${EBDayMode.currentMode() === 'plan' ? `<div class="eb-list"><button type="button" class="eb-list-row" data-pf="mealPlan"><span class="eb-row-text"><span class="eb-list-label">Change plan</span>
           <span class="eb-list-value">The meals in your plan</span></span>${ICONS.chevron}</button></div>` : ''}</section>` : ''}
 
+        ${window.EBFoodLog && EBFoodLog.savedMeals ? `<section class="eb-group"><p class="eb-group-label">Your foods</p>
+        <div class="eb-list"><button type="button" class="eb-list-row" data-pf="foods"><span class="eb-row-text"><span class="eb-list-label">Your Meals</span>
+          <span class="eb-list-value${EBFoodLog.savedMeals().length ? '' : ' muted'}">${EBFoodLog.savedMeals().length ? `${EBFoodLog.savedMeals().length} saved` : 'None saved yet'}</span></span>${ICONS.chevron}</button></div></section>` : ''}
+
         ${window.EBHealth && EBHealth.native ? `
         <section class="eb-group"><p class="eb-group-label">Apple Health</p>
         <div class="eb-list">
@@ -146,6 +182,8 @@
             <span class="eb-list-value">A small line under the dates on every page</span></span><span class="pf-switch${p.showWeight ? ' on' : ''}" aria-hidden="true"></span></button>
           <button type="button" class="eb-list-row" data-pf="showLibido" role="switch" aria-checked="${p.showLibido !== false}"><span class="eb-row-text"><span class="eb-list-label">Show Libido</span>
             <span class="eb-list-value">One word on the Menstruation page, with energy and mood</span></span><span class="pf-switch${p.showLibido !== false ? ' on' : ''}" aria-hidden="true"></span></button>
+          <button type="button" class="eb-list-row" data-theme-pref="${pref === 'light' ? 'dark' : 'light'}" role="switch" aria-checked="${pref === 'light'}"><span class="eb-row-text"><span class="eb-list-label">Light Mode</span>
+            <span class="eb-list-value">A white background instead of black</span></span><span class="pf-switch${pref === 'light' ? ' on' : ''}" aria-hidden="true"></span></button>
           <button type="button" class="eb-list-row" data-pf="redo"><span class="eb-row-text"><span class="eb-list-label">See the Intro Again</span>
             <span class="eb-list-value">The welcome and setup questions, with your answers filled in</span></span>${ICONS.chevron}</button>
         </div></section>
@@ -193,6 +231,7 @@
     }
   }
   async function onChange(e) {
+    if (e.target.dataset.pfMeal) { EBFoodLog.renameSaved(e.target.dataset.pfMeal, e.target.value); return; }
     const k = e.target.dataset.pf;
     if (k === 'birthday') patch(p => { p.birthday = e.target.value; });
     if (k === 'photo' && e.target.files[0]) {
@@ -205,6 +244,12 @@
   }
   function onClick(e) {
     const t = e.target;
+    const del = t.closest('[data-pf-meal-del]');
+    if (del) {
+      const m = EBFoodLog.savedMeals().find(x => x.id === del.dataset.pfMealDel); if (!m) return;
+      if (!confirm(`Delete “${m.name}”? Meals you’ve already logged stay as they are.`)) return;
+      EBFoodLog.deleteSaved(m.id); EB.toast(`${m.name} deleted`); return render();
+    }
     if (t.closest('[data-pf="stats"]')) {
       const on = !EBAnalytics.statsOn(); EBAnalytics.setStats(on);
       EB.toast(on ? 'Usage stats and replays on. Thank you!' : 'Usage stats and replays off');
@@ -245,6 +290,8 @@
     if (a.dataset.pf === 'details') { detailsOpen = true; render(); el.querySelector('.ob-body').scrollTop = 0; return; }
     if (a.dataset.pf === 'dishes') { EBDayMode.openDishes(); return; }
     if (a.dataset.pf === 'detailsBack') { detailsOpen = false; return render(); }
+    if (a.dataset.pf === 'foods') { foodsOpen = true; render(); el.querySelector('.ob-body').scrollTop = 0; return; }
+    if (a.dataset.pf === 'foodsBack') { foodsOpen = false; return render(); }
     if (a.dataset.pf === 'close') close();
     if (a.dataset.pf === 'signIn') EBSync.openSignIn(() => el && (render(), checkOwner()));
     if (a.dataset.pf === 'syncNow') EBSync.syncNow().then(() => { EB.toast('Synced'); el && render(); });
@@ -365,9 +412,7 @@
       <button type="button" class="eb-avatar-btn" id="ebAvatarBtn" aria-label="Profile"></button>`;
     header.appendChild(actions);
     renderHeaderAvatar();
-    // The avatar lives at the top left of Home, before "Hey Ash" (the old header stays hidden).
-    const me = document.querySelector('#pageHome .app-head-me');
-    if (me) me.prepend(document.getElementById('ebAvatarBtn'));
+    // The avatar stays in the old (hidden) header: Profile now opens from the tab bar.
     document.getElementById('ebAvatarBtn').addEventListener('click', open);
     document.getElementById('ebAssistantBtn').addEventListener('click', () => window.EBAssistant && EBAssistant.open());
   }
