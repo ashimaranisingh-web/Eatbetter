@@ -32,6 +32,10 @@
   const toCanon = (d, len) => { const o = ovuDay(len); return d <= o ? 1 + (d - 1) * 13 / (o - 1) : 14 + (d - o) * 14 / (len - o); };
   const fromCanon = (c, len) => { const o = ovuDay(len); return c <= 14 ? 1 + (c - 1) * (o - 1) / 13 : o + (c - 14) * (len - o) / 14; };
   const female = (k, d, len) => lerp(KEY[k], toCanon(d, len));
+  // The Today chart reads follicular → ovulation → luteal → period: place 1 is the day after the
+  // period ends, the last place is the period's last day. per = 0 keeps the plain day-1 order.
+  const dayAt = (p, len, per = 0) => { const d = p + per; return d > len + .5 ? d - len : d; };
+  const posOf = (d, len, per = 0) => ((d - 1 - per) % len + len) % len + 1;
   // Men: no monthly peak (sperm is made every day). Four lines are flat; testosterone keeps a small
   // daily rhythm (highest each morning, lowest at night), the same every day.
   const MALE = { e2: .12, p4: .05, lh: .3, fsh: .24, t: .58 };
@@ -53,8 +57,8 @@
     }
     return s;
   }
-  const herLines = (len, sel) => H.map(([k]) => {
-    const pts = []; for (let d = 1; d <= len + 1e-9; d += .25) pts.push([xOf(d, len), yOf(female(k, d, len), PH_F)]);
+  const herLines = (len, sel, per = 0) => H.map(([k]) => {
+    const pts = []; for (let p = 1; p <= len + 1e-9; p += .25) pts.push([xOf(p, len), yOf(female(k, dayAt(p, len, per), len), PH_F)]);
     return `<path class="hc-line${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)}" d="${path(pts)}"/>`;
   }).join('');
   const hisLines = (len, sel) => H.map(([k]) => {
@@ -97,17 +101,20 @@
   const INFO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
 
   let played = false, uid = 0;   // plays by itself once per app session
-  function html(today, len, periodLen) {
+  function html(today, len, periodLen, opts = {}) {   // opts.label false: the page's heading names the cycle
     len = Math.max(20, Math.min(45, Math.round(len || 28)));
     periodLen = Math.max(2, Math.min(10, Math.round(periodLen || 5)));
     today = Math.max(1, Math.min(len, today || 1));
     const o = ovuDay(len), id = 'hz' + (++uid), sel = MAIN[phaseFor(today, len, periodLen)], n = noteFor(today, len, periodLen);
     if (!played) setTimeout(() => { const c = document.querySelector(`[data-hz="${id}"]`); if (c) play(c); }, 60);
     played = true;
-    const marks = [...new Set([1, 7, 14, 21, len].filter(d => d <= len))];
-    const perX = xOf(1, len), perW = xOf(periodLen, len) - perX, ovX = xOf(o - 1, len), ovW = xOf(o + 1, len) - ovX;
-    const scrub = ph => `<g class="hc-cursor" style="transform:translateX(${xOf(today, len).toFixed(1)}px)"><line class="hc-scrub" x1="0" x2="0" y1="0" y2="${ph}"/></g>`;
-    const dot = (fn, ph) => H.map(([k]) => `<i class="hc-dot${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)};left:${pct(xOf(today, len), W)};top:${pct(yOf(fn(k, today, len), ph), ph)}"></i>`).join('');
+    const tp = posOf(today, len, periodLen), at = d => posOf(d, len, periodLen);
+    // Day numbers under the chart: where follicular starts, ovulation, day 21, where the period starts, its last day.
+    const marks = []; [periodLen + 1, o, 21, 1, periodLen].filter(d => d >= 1 && d <= len).sort((a, b) => at(a) - at(b))
+      .forEach(d => { if (!marks.length || at(d) - at(marks[marks.length - 1]) >= 3) marks.push(d); });
+    const perX = xOf(len - periodLen + 1, len), perW = xOf(len, len) - perX, ovX = xOf(at(o) - 1, len), ovW = xOf(at(o) + 1, len) - ovX;
+    const scrub = ph => `<g class="hc-cursor" style="transform:translateX(${xOf(tp, len).toFixed(1)}px)"><line class="hc-scrub" x1="0" x2="0" y1="0" y2="${ph}"/></g>`;
+    const dot = (fn, ph) => H.map(([k]) => `<i class="hc-dot${k === sel ? ' on' : ''}" data-k="${k}" style="${hc(k)};left:${pct(xOf(tp, len), W)};top:${pct(yOf(fn(k, today, len), ph), ph)}"></i>`).join('');
     return `<div class="app-card hz-card" data-hz="${id}" data-len="${len}" data-per="${periodLen}" data-today="${today}" data-day="${today}" data-pin="" data-sel="${sel}" data-note="${n.id}">
       <div class="hc-head">
   <div class="hc-chips" role="group" aria-label="Highlight hormones (pick one or more)">${H.map(([k, name]) =>
@@ -115,20 +122,20 @@
         <button type="button" class="hc-play" data-hz-play aria-label="Play the hormone animation">${PLAY}</button>
       </div>
       <div class="hc-block">
-        <p class="hc-label">Women · ${len}-day cycle</p>
+        ${opts.label === false ? '' : `<p class="hc-label">Women · ${len}-day cycle</p>`}
         <div class="hc-plot" data-hz-scrub style="aspect-ratio:${W} / ${PH_F}">
           <svg viewBox="0 0 ${W} ${PH_F}" preserveAspectRatio="none" aria-hidden="true">
             <rect class="hc-band" x="${perX - 3}" y="0" width="${perW + 6}" height="${PH_F}"/><rect class="hc-band" x="${ovX}" y="0" width="${ovW}" height="${PH_F}"/>
-            ${herLines(len, sel)}${scrub(PH_F)}</svg>
+            ${herLines(len, sel, periodLen)}${scrub(PH_F)}</svg>
           <span class="hc-flag" style="left:${pct(perX - 3, W)}">Period</span><span class="hc-flag" style="left:${pct(ovX, W)}">Ovulation</span>
           ${dot(female, PH_F)}
         </div>
-        <div class="hc-days" aria-hidden="true">${marks.map(d => `<span data-d="${d}"${Math.abs(d - today) < 3.2 ? ' hidden' : ''} style="left:${pct(xOf(d, len), W)}">${d}</span>`).join('')}<b class="hc-today" style="left:${pct(xOf(today, len), W)}">Today</b></div>
-        <input type="range" class="hc-slider" min="1" max="${len}" step="1" value="${today}" aria-label="Day of the cycle" data-hz-slider>
+        <div class="hc-days" aria-hidden="true">${marks.map(d => `<span data-p="${at(d)}"${Math.abs(at(d) - tp) < 3.2 ? ' hidden' : ''} style="left:${pct(xOf(at(d), len), W)}">${d}</span>`).join('')}<b class="hc-today" style="left:${pct(xOf(tp, len), W)}">Today</b></div>
+        <input type="range" class="hc-slider" min="1" max="${len}" step="1" value="${tp}" aria-label="Day of the cycle" aria-valuetext="Day ${today}" data-hz-slider>
         <div class="hc-read"><p class="hc-dayline"><span class="hc-dnum">Day ${today}</span> · <span class="hc-swap hc-dname">${n.name}</span></p>
         <p class="hc-desc hc-swap" aria-live="polite">${n.text}</p></div>
       </div>
-      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels.</span><b>How your hormones work</b></button>
+      <button type="button" class="hc-disclaimer" data-hz-info>${INFO}<span>Typical patterns, not your own levels.</span></button>
     </div>`;
   }
 
@@ -158,8 +165,9 @@
     card._swap = setTimeout(() => { put(); els.forEach(e => e.classList.remove('out')); }, 200);
   }
   // Put the day (possibly fractional while playing): scrubber, dot on the lit line, axis, text.
-  function setDay(card, d) {
-    const len = +card.dataset.len, per = +card.dataset.per, x = xOf(d, len), day = Math.round(d);
+  const posIn = (card, d) => posOf(d, +card.dataset.len, +card.dataset.per);
+  function setDay(card, p) {
+    const len = +card.dataset.len, per = +card.dataset.per, d = dayAt(p, len, per), x = xOf(p, len), day = Math.max(1, Math.min(len, Math.round(d)));
     light(card, selFor(card, d));
     card.querySelectorAll('.hc-cursor').forEach(c => { c.style.transform = `translateX(${x.toFixed(1)}px)`; });
     card.querySelectorAll('.hc-plot').forEach(pl => {
@@ -172,9 +180,9 @@
     if (changed) {
       card.dataset.day = day; t.textContent = day === +card.dataset.today ? 'Today' : day;
       card.querySelector('.hc-dnum').textContent = `Day ${day}`;
-      card.querySelector('.hc-slider').value = day;
+      const sl = card.querySelector('.hc-slider'); sl.value = Math.round(p); sl.setAttribute('aria-valuetext', `Day ${day}`);
       const gap = day === +card.dataset.today ? 3.2 : 1.6;   // "Today" is wider than a number
-      card.querySelectorAll('.hc-days span').forEach(s => { s.hidden = Math.abs(+s.dataset.d - d) < gap; });
+      card.querySelectorAll('.hc-days span').forEach(s => { s.hidden = Math.abs(+s.dataset.p - p) < gap; });
       swapNote(card, noteFor(day, len, per));
     }
     return changed;
@@ -188,9 +196,9 @@
     const me = ++run, len = +card.dataset.len, alive = () => me === run && card.isConnected;
     card.classList.add('hc-playing');
     if (reduce()) {
-      const stops = [3, 10, 14, 22].map(c => Math.round(fromCanon(c, len)));
+      const stops = [10, 14, 22, 3].map(c => posIn(card, Math.round(fromCanon(c, len))));
       let i = 0;
-      const next = () => { if (!alive()) return; setDay(card, stops[i]); if (++i < stops.length) setTimeout(next, 1500); else setTimeout(() => { if (!alive()) return; card.classList.remove('hc-playing'); setDay(card, +card.dataset.today); }, 1500); };
+      const next = () => { if (!alive()) return; setDay(card, stops[i]); if (++i < stops.length) setTimeout(next, 1500); else setTimeout(() => { if (!alive()) return; card.classList.remove('hc-playing'); setDay(card, posIn(card, +card.dataset.today)); }, 1500); };
       return next();
     }
     const T = (len - 1) * 250, t0 = performance.now();
@@ -200,7 +208,7 @@
       setDay(card, 1 + k * (len - 1));
       if (k < 1) return setTimeout(step, 16);   // timers, not rAF, so it also runs while the page isn't painted
       card.classList.remove('hc-playing');
-      setTimeout(() => { if (alive()) setDay(card, +card.dataset.today); }, 700);   // back to "Today, you're here"
+      setTimeout(() => { if (alive()) setDay(card, posIn(card, +card.dataset.today)); }, 700);   // back to "Today, you're here"
     };
     step();
   }
@@ -213,7 +221,7 @@
     const card = c.closest('[data-hz]'), k = c.dataset.hzChip, p = pins(card);
     card.dataset.pin = (p.includes(k) ? p.filter(x => x !== k) : [...p, k]).join(',');
     card.dataset.sel = '';
-    setDay(card, +card.dataset.day);
+    setDay(card, posIn(card, +card.dataset.day));
   });
   // Slider and dragging across her chart read any day; both stop a running play.
   document.addEventListener('input', e => {
@@ -270,12 +278,13 @@
   function chartsHTML() {
     const len = 28;
     const plot = (lines, ph, label) => `<p class="hc-label">${label}</p>
-      <div class="hc-plot" style="aspect-ratio:${W} / ${ph}"><svg viewBox="0 0 ${W} ${ph}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg></div>`;
+      <div class="hc-plot" style="aspect-ratio:${W} / ${ph}"><svg viewBox="0 0 ${W} ${ph}" preserveAspectRatio="none" aria-hidden="true">${lines}<g class="hzi-cursor" style="transform:translateX(${xOf(1, len).toFixed(1)}px)"><line class="hc-scrub" x1="0" x2="0" y1="0" y2="${ph}"/></g></svg></div>`;
     return `<div class="app-card hzi-charts">
-      <div class="hzi-legend">${H.map(([k, n]) => `<span style="${hc(k)}"><i class="hc-chip-dot" aria-hidden="true"></i>${n}</span>`).join('')}</div>
+      <div class="hzi-top"><div class="hzi-legend">${H.map(([k, n]) => `<span style="${hc(k)}"><i class="hc-chip-dot" aria-hidden="true"></i>${n}</span>`).join('')}</div>
+        <button type="button" class="hc-play" data-hzi-play aria-label="Play the month">${PLAY}</button></div>
       ${plot(herLines(len, null), PH_F, 'Women · 28-day cycle')}
       ${plot(hisLines(len, null), PH_M, 'Men · the same 28 days')}
-      <div class="hzi-axis" aria-hidden="true"><span>Day 1</span><span>14</span><span>28</span></div>
+      <div class="hzi-axis" aria-hidden="true"><span>Day 1</span><span class="hzi-now">14</span><span>28</span></div>
     </div>`;
   }
   function infoHTML() {
@@ -319,6 +328,26 @@
     if (e.target.closest('[data-hz-info-close]')) return closeInfo();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
+  // Explainer play: a day line sweeps both charts from day 1 to 28 (250ms a day), so you can watch
+  // hers rise and fall while his stay flat. Reduce Motion: four steps, 1.5s each.
+  let hziRun = 0;
+  function playInfo(box) {
+    const me = ++hziRun, len = 28, alive = () => me === hziRun && box.isConnected;
+    const now = box.querySelector('.hzi-now');
+    const put = d => { box.querySelectorAll('.hzi-cursor').forEach(g => { g.style.transform = `translateX(${xOf(d, len).toFixed(1)}px)`; }); if (now) now.textContent = `Day ${Math.round(d)}`; };
+    const end = () => setTimeout(() => { if (!alive()) return; box.classList.remove('hzi-playing'); if (now) now.textContent = '14'; }, 700);
+    box.classList.add('hzi-playing');
+    if (reduce()) { const stops = [3, 10, 14, 22]; let i = 0;
+      const next = () => { if (!alive()) return; put(stops[i]); if (++i < stops.length) setTimeout(next, 1500); else end(); }; return next(); }
+    const T = (len - 1) * 250, t0 = performance.now();
+    const step = () => { if (!alive()) return; const k = Math.min(1, (performance.now() - t0) / T); put(1 + k * (len - 1)); if (k < 1) setTimeout(step, 16); else end(); };
+    step();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-hzi-play]'); if (!b) return;
+    if (window.EBNative && EBNative.haptic) EBNative.haptic('light');
+    playInfo(b.closest('.hzi-charts'));
+  });
 
   // Where a day sits, by the same mapping as the chart: its phase, whether it's one of the
   // last 5 days (PMS days), and the chart's short name for it ("PMS days", "Estrogen rising"…).

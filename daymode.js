@@ -15,9 +15,10 @@
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
   const MODES = [
-    { v: 'plan', t: 'Plan', line: 'Follow your meal plan, one meal at a time.' },
-    { v: 'log', t: 'Log', line: 'Search any food and add it as you eat.' },
-    { v: 'guide', t: 'Guide', line: 'Just targets for each meal. Nothing to log.' }
+    // t: the short name on Nutrition's small switch button. n: the full name, in her words (no subheading needed).
+    { v: 'plan', t: 'Plan', n: 'Follow my meal plan', line: 'Follow your meal plan, one meal at a time.' },
+    { v: 'log', t: 'Log', n: 'Log what I eat', line: 'Search any food and add it as you eat.' },
+    { v: 'guide', t: 'Guide', n: 'Just guide me', line: 'Just targets for each meal. Nothing to log.' }
   ];
   const ds = () => { try { return selectedDateStr(); } catch { return ''; } };
   // Today (and later) follows her usual mode. Today's mode is saved the first time it's read, so food
@@ -35,7 +36,7 @@
     // Lunch heaviest, breakfast second, a small snack, a lighter dinner.
     3: [['Breakfast', 35], ['Lunch', 40], ['Dinner', 25]],
     4: [['Breakfast', 30], ['Lunch', 35], ['Snack', 10], ['Dinner', 25]],
-    5: [['Breakfast', 25], ['Mid-morning', 10], ['Lunch', 35], ['Snack', 10], ['Dinner', 20]]
+    5: [['Breakfast', 25], ['Morning snack', 10], ['Lunch', 35], ['Evening snack', 10], ['Dinner', 20]]
   };
   function guideFor(d) {
     const g = get('guide_' + d, null);
@@ -96,7 +97,7 @@
         <div class="app-sheet-head"><b>How you eat today</b><button type="button" class="eb-icon-btn" data-dm-close aria-label="Close">${EB.ICONS.close}</button></div>
         <div class="app-food-rows" role="listbox" aria-label="How you eat today">${MODES.map(x => `
           <button type="button" class="app-food-row app-dm-opt${x.v === mode ? ' on' : ''}" role="option" aria-selected="${x.v === mode}" data-dm-pick="${x.v}">
-            <span><b>${x.t}</b><small>${x.line}</small></span><i class="eb-radio" aria-hidden="true"></i></button>`).join('')}</div>
+            <span><b>${x.n}</b></span><i class="eb-radio" aria-hidden="true"></i></button>`).join('')}</div>
       </div>`;
   }
   function paintPicker(focus) {
@@ -113,27 +114,48 @@
     if (focus === 'btn') { const b = box.querySelector('[data-dm-toggle]'); if (b) b.focus(); }
   }
 
+  // Plain words instead of percentages: which meal is big and which is light (used on each meal card, app.js).
+  function guideSize(d) {
+    const meals = guideMeals(d), order = meals.map((m, i) => [m.pct, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    return (m, i) => /snack|mid-morning/i.test(m.name) ? 'A small snack'
+      : i === order[0] ? 'My heaviest meal' : i === order[1] ? 'Second heaviest' : 'Keep it light';
+  }
+  // What each Guide meal is for, in plain words: why it matters, what to put on the plate, and a few ideas.
+  // Ideas follow her diet (no eggs, fish or meat where she doesn't eat them).
+  const NOTES = {
+    breakfast: { why: 'Protein and fibre in the morning keep you full and your focus steady until lunch. A sugary or very light breakfast often brings a mid-morning crash, cravings and brain fog.',
+      plate: 'Whole grains (oats, millets, whole-wheat) instead of white bread or sugary cereal, with a protein and some fruit or veg.',
+      ideas: { all: ['Oats with nuts and seeds', 'Moong dal or besan chilla', 'Poha or upma with peanuts and veg', 'Curd or Greek yoghurt with fruit'], egg: ['Eggs with whole-wheat toast'] } },
+    lunch: { why: 'Your main fuel for the afternoon. A balanced plate keeps energy even and helps you avoid the 3 pm slump and evening overeating.',
+      plate: 'Half the plate vegetables, a quarter protein (dal, paneer, tofu, curd), a quarter whole grains (roti, brown rice, millets).',
+      ideas: { all: ['Dal, roti and sabzi with salad', 'Rajma or chole with brown rice', 'Paneer or tofu bowl with veg and millets'], egg: ['Egg curry with roti'], fish: ['Fish curry with rice and veg'], meat: ['Chicken with roti and veg'] } },
+    snack: { why: 'Bridges the long gap so you don’t reach the next meal starving. Pair protein or healthy fat with fibre to keep blood sugar steady.',
+      plate: 'Something you can hold in one hand: fruit, nuts, roasted chana, curd.',
+      ideas: { all: ['Roasted chana or makhana', 'An apple or banana with a few nuts', 'Sprouts chaat', 'Buttermilk or a small bowl of curd'], egg: ['A boiled egg'] } },
+    dinner: { why: 'Lighter and earlier is easier on digestion and sleep. Protein helps your body repair overnight, and vegetable fibre keeps you regular.',
+      plate: 'Mostly vegetables and protein, with a smaller portion of whole grains. Go easy on fried food and sweets late at night.',
+      ideas: { all: ['Dal with sabzi and one roti', 'Vegetable khichdi with curd', 'Grilled paneer or tofu with sautéed veg'], egg: ['Egg bhurji with veg'], fish: ['Grilled fish with veg'], meat: ['Chicken soup or grilled chicken with veg'] } }
+  };
+  function guideNote(m) {
+    const k = /breakfast/i.test(m.name) ? 'breakfast' : /lunch/i.test(m.name) ? 'lunch' : /dinner/i.test(m.name) ? 'dinner' : 'snack';
+    const n = NOTES[k], diet = ((profile() || {}).food || {}).diet || '';
+    const extra = [].concat(['egg', 'nonveg', 'pescatarian'].includes(diet) ? n.ideas.egg || [] : [], ['nonveg', 'pescatarian'].includes(diet) ? n.ideas.fish || [] : [], diet === 'nonveg' ? n.ideas.meat || [] : []);
+    const ideas = n.ideas.all.slice(0, 3).concat(extra.slice(0, 1));
+    return { why: n.why, plate: n.plate, ideas,
+      aim: `About ${m.p} g protein, ${m.fib} g fibre and ${m.c} g carbs` };
+  }
+  // Guide's top card: how many meals today and the day's targets. Each meal is its own card below it (app.js mealList).
   function guideHTML(d) {
-    const g = guideFor(d), meals = guideMeals(d), T = dayTargets();
+    const g = guideFor(d), T = dayTargets();
     let deficit = 0;
     try { const n = window.EBPlanner && EBPlanner.numbers(EB.getProfile()); if (n) deficit = n.deficit; } catch {}
-    // Plain words instead of percentages: which meal is big and which is light.
-    const order = meals.map((m, i) => [m.pct, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-    const size = (m, i) => /snack|mid-morning/i.test(m.name) ? 'A small snack'
-      : i === order[0] ? 'Your heaviest meal' : i === order[1] ? 'Second heaviest' : 'Keep it light';
     const pms = typeof isPMSMode === 'function' && isPMSMode();
     return `<div class="app-card app-guide">
       <div class="app-row"><p class="app-card-label">Meals today</p>
         <div class="eb-seg app-guide-n" role="radiogroup" aria-label="Meals today">${[3, 4, 5].map(n =>
           `<button type="button" class="eb-seg-btn${g.n === n ? ' on' : ''}" data-guide-n="${n}" role="radio" aria-checked="${g.n === n}"${g.done.length && g.n !== n ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>
       <p class="app-guide-why">You have <b>${T.cal.toLocaleString()} cal</b> a day${deficit > 0 ? `, with a ${deficit.toLocaleString()} cal deficit included` : ''}${pms ? ' (plus about 150 for PMS days)' : ''}. Aim for <b>${T.p} g protein</b>, ${T.c} g carbs and ${T.f} g fat.</p>
-      <ul class="app-guide-list">${meals.map((m, i) => `<li class="${m.done ? 'done' : ''}">
-          <button type="button" class="app-guide-tick" data-guide-done="${i}" aria-pressed="${m.done}" aria-label="${esc(m.name)} done">${EBIcons.tick}</button>
-          <div class="app-guide-text">
-            <div class="app-guide-head"><b>${esc(m.name)}</b><span>${m.lo}–${m.hi} cal</span></div>
-            <p><span class="app-guide-size">${size(m, i)}</span> · about ${m.p} g protein</p>
-          </div></li>`).join('')}</ul>
-      <p class="app-muted small">Tick a meal when you’ve had it; it counts at the middle of its range. General guidance, not medical advice.</p>
+      <p class="app-muted small">Add what you eat to each meal. General guidance, not medical advice.</p>
     </div>`;
   }
 
@@ -197,7 +219,7 @@
     const p = profile(); if (!p) return;
     const draft = { diet: p.food.diet || '', cuisines: (p.food.cuisines || []).slice(), usual: p.food.usual || '' };
     const O = window.EBOnboarding || {};
-    const body = subpage('Your meal plan');
+    const body = subpage('My meal plan');
     const paintForm = () => {
       body.innerHTML = `
         <p class="app-mp-lead">We plan 7 days of meals at your daily calories, built around food you like, with warmer, comforting meals on PMS days.</p>
@@ -241,7 +263,7 @@
             <div class="app-mp-facts">
               ${t ? fact('Every day', `${t.normal.cal.toLocaleString()} cal`, `${t.normal.p} g protein`) : ''}
               ${t ? fact('PMS days', `${t.pms.cal.toLocaleString()} cal`, 'Warmer, more comforting meals') : ''}
-              ${fact('Your week', '7 days', '4 meals a day, from food you eat')}
+              ${fact('My week', '7 days', '4 meals a day, from food you eat')}
             </div>
             <button type="button" class="eb-btn primary" data-sub-close>See my plan</button></div>`;
           refresh();
@@ -292,8 +314,48 @@
       if (e.target.closest('[data-dish-done]')) { body.onclick = null; onDone(); }
     };
   }
+  // ── My meal plan, one page: what she eats at the top, the dishes in her plan below (cross out any).
+  // Opens on top of whatever page she came from, so Back returns there.
+  function openMyPlan() {
+    const p = profile(); if (!p) return;
+    if (!p.food.diet) return openMealPlan();   // no plan yet: the build flow
+    const draft = { diet: p.food.diet || '', cuisines: (p.food.cuisines || []).slice(), usual: p.food.usual || '' };
+    const O = window.EBOnboarding || {};
+    const body = subpage('My meal plan');
+    body.innerHTML = '<div class="app-mp-form"></div><div class="app-mp-dishes"></div>';
+    const form = body.firstElementChild, dishes = body.lastElementChild;
+    const paintForm = () => {
+      form.innerHTML = `
+        <p class="eb-label">How do you eat?</p>${chipRow('diet', O.DIETS || [], draft.diet, false)}
+        <p class="eb-label">Food you enjoy</p>${chipRow('cuisines', O.CUISINES || [], draft.cuisines, true)}
+        <p class="eb-label">What do you eat on a usual day?</p>
+        <textarea class="eb-input app-mp-usual" id="mpUsual" rows="4">${esc(draft.usual)}</textarea>
+        <button type="button" class="eb-btn secondary" data-mp-update>Update my plan</button>`;
+    };
+    paintForm();
+    form.addEventListener('input', e => { if (e.target.id === 'mpUsual') draft.usual = e.target.value; });
+    form.addEventListener('click', e => {
+      const c = e.target.closest('[data-mp]');
+      if (c) {
+        const k = c.dataset.mp, v = c.dataset.v;
+        if (k === 'diet') draft.diet = draft.diet === v ? draft.diet : v;
+        else draft.cuisines = draft.cuisines.includes(v) ? draft.cuisines.filter(x => x !== v) : draft.cuisines.concat(v);
+        draft.usual = ($('mpUsual') || {}).value || draft.usual;
+        return paintForm();
+      }
+      if (e.target.closest('[data-mp-update]')) {
+        const fresh = profile();
+        Object.assign(fresh.food, { diet: draft.diet, cuisines: draft.cuisines, usual: draft.usual.trim() });
+        EB.saveProfile(fresh);
+        if (window.EBPlanner) EBPlanner.rebuild ? EBPlanner.rebuild() : EBPlanner.refresh();
+        refresh(); showDishes(); EB.toast('Plan updated');
+      }
+    });
+    const showDishes = () => dishList(dishes, 'Done', () => { if (window.EBPlanner) EBPlanner.refresh(); refresh(); closeSubpages(); });
+    showDishes();
+  }
   function openDishes() {
-    const body = subpage('Dishes in your plan');
+    const body = subpage('Planned Meals');
     dishList(body, 'Done', () => { if (window.EBPlanner) EBPlanner.refresh(); closeSubpages(); });
   }
   document.addEventListener('click', e => {
@@ -337,10 +399,9 @@
     // Under the meals, every mode: two quiet rows. Craving swaps for the phase, then search and scan.
     let tools = $('dayModeTools');
     if (!tools) {
+      // A card row under Kitchen, like the old "Ready to wrap up?" row.
       tools = document.createElement('div'); tools.id = 'dayModeTools'; tools.className = 'app-tools app-food-rows';
-      const chev = `<span class="cyc-chev">${EBIcons.chevron}</span>`;
-      tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Craving something?</b><small>Swaps that suit this phase</small></span>${chev}</button>
-`;
+      tools.innerHTML = `<button type="button" class="app-food-row" data-crave-open><span><b>Find healthy alternates for your cravings</b></span><span class="cyc-chev">${EBIcons.chevron}</span></button>`;
     }
     // Search sits at the top of the page, above the day's numbers, in every mode.
     let top = $('dayModeTop');
@@ -348,14 +409,19 @@
       top = document.createElement('div'); top.id = 'dayModeTop'; top.className = 'app-top-search';
       top.innerHTML = `<div class="app-search-bar"><button type="button" class="app-search-main" data-tools-search><span class="app-top-search-ico" aria-hidden="true">${EBIcons.search}</span><span>Search food to log</span></button>
           <button type="button" class="app-tools-btn" data-tools-scan aria-label="Scan a barcode">${EBIcons.scan}</button></div>
-        <button type="button" class="app-pms-toggle" data-pms-toggle role="switch" aria-checked="false"><span>PMS</span><span class="pf-switch" aria-hidden="true"></span></button>`;
+        <button type="button" class="app-pms-toggle" data-pms-toggle role="switch" aria-checked="false" aria-label="PMS plan"><span>PMS</span><span class="pf-switch" aria-hidden="true"></span></button>`;
       top.querySelector('[data-pms-toggle]').addEventListener('click', () => { if (typeof choosePMS === 'function') choosePMS(!isPMSMode()); paint(); });
     }
     // PMS switch: previews the PMS plan for the date on screen (choosePMS); hidden if she doesn't track her cycle.
-    const pt = top.querySelector('[data-pms-toggle]'), pmsOn = typeof isPMSMode === 'function' && isPMSMode();
+    const pt = top.querySelector('[data-pms-toggle]') || document.querySelector('#pageFood .app-head-row [data-pms-toggle]'), pmsOn = typeof isPMSMode === 'function' && isPMSMode();
     pt.setAttribute('aria-checked', pmsOn); pt.querySelector('.pf-switch').classList.toggle('on', pmsOn);
     pt.hidden = !!(window.EB && EB.getProfile && (EB.getProfile().cycle || {}).tracks === false);
-    if (tracker && tracker.nextElementSibling !== top) tracker.after(top);   // search row sits under the calories card
+    // The PMS switch sits beside the "Nutrition" title.
+    const headRow = document.querySelector('#pageFood .app-head-row');
+    if (headRow && pt.parentElement !== headRow) { const h = headRow.querySelector('h1'); h ? h.after(pt) : headRow.appendChild(pt); }
+    // Search sits just above "Today's meals" (or right after the numbers if the heading isn't there yet).
+    const mh = $('mealsHead');
+    if (mh) { if (mh.previousElementSibling !== top) mh.before(top); } else if (tracker && tracker.nextElementSibling !== top) tracker.after(top);
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.
     // Every mode searches on its own full-screen page (Log included); the day page keeps just a bar and the meal cards.
@@ -373,8 +439,17 @@
     if (!foot) { foot = document.createElement('div'); foot.id = 'mealPlanFoot'; }
     const slots = $('slotSection');
     if (slots && slots.nextElementSibling !== foot) slots.after(foot);
-    if (foot.nextElementSibling !== tools) foot.after(tools);
-    if (tools.nextElementSibling !== search) tools.after(search);
+    // The cravings row sits first in the Kitchen list, above Groceries, Snacks and Meal prep.
+    const kit = document.querySelector('#pageFood .app-kitchen');
+    if (kit) {
+      // The cravings row is the first row of the Kitchen list; its own holder stays empty and hidden.
+      const kr = kit.querySelector('.app-kitchen-row'), cr = tools.querySelector('[data-crave-open]');
+      if (kr && cr) kr.prepend(cr);
+      if (tools.parentElement !== kit) kit.appendChild(tools);
+      tools.hidden = !tools.querySelector('.app-food-row');
+    } else if (foot.nextElementSibling !== tools) foot.after(tools);
+    if (foot.nextElementSibling !== search && tools.parentElement === kit) foot.after(search);
+    else if (tools.parentElement !== kit && tools.nextElementSibling !== search) tools.after(search);
     const p = profile();
     // "Change Plan" sits in the bottom buttons (app.js), on Plan days that have a plan.
     foot.innerHTML = '';
@@ -465,7 +540,7 @@
     try { Object.keys(localStorage).filter(k => k.startsWith('slotEaten_' + d + '_')).forEach(k => localStorage.removeItem(k)); } catch {}
   }
   // Leaving Guide: each ticked meal becomes a logged estimate in its meal, so it still counts.
-  const GUIDE_SLOT = { breakfast: 'breakfast', 'mid-morning': 'snack', lunch: 'lunch', snack: 'snack', dinner: 'dinner' };
+  const GUIDE_SLOT = { breakfast: 'breakfast', 'mid-morning': 'snack', 'morning snack': 'snack', lunch: 'lunch', snack: 'snack', 'evening snack': 'snack', dinner: 'dinner' };
   function guideToLog(d) {
     if (get('dayMode_' + d, null) !== 'guide') return;
     const done = guideMeals(d).filter(m => m.done); if (!done.length) return;
@@ -502,5 +577,5 @@
   }
   const currentMode = () => modeFor(todayStr());
 
-  window.EBDayMode = { confirmSwitch, openSearch, closeSearch, subpage, closeSubpages, openMealPlan, openDishes, paint, refresh, modeFor, estimate, guideMeals, changeMode, currentMode, hasFood, MODES };
+  window.EBDayMode = { confirmSwitch, openSearch, closeSearch, subpage, closeSubpages, openMealPlan, openMyPlan, openDishes, paint, refresh, modeFor, estimate, guideMeals, guideSize, guideNote, changeMode, currentMode, hasFood, MODES };
 })();

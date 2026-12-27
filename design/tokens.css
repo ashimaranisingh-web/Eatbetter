@@ -76,7 +76,7 @@
 
   /* Spacing */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px;
-  --page-margin: var(--s-4); --card-padding: var(--s-4); --card-gap: var(--s-4); --tap-min: 44px;
+  --page-margin: var(--s-4); --card-padding: var(--s-3);   /* every card: 12px inside (Ash, 27 Dec) */ --card-gap: var(--s-4); --tap-min: 44px;
   --tabbar-h: 64px; --tabbar-clearance: 112px; --tabbar-gap: 0px;
 
   /* Shape: soft rectangles; circles only for avatar, pills and dots */
@@ -84,7 +84,7 @@
   --btn-h: 52px; --btn-h-2: 44px; --btn-pad: 16px; --r-btn: 12px; --r-btn-2: 10px;
   /* Shape rule: rounded rectangles for cards, buttons, checkboxes, segmented controls and the avatar, with modest corners.
      Fully round only for chips and status pills (--r-pill), the tab bar and its active tab (--r-tabbar), the tiny phase dots (--r-dot), and the avatar (--r-avatar). */
-  --r-card: 20px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%; --r-avatar: 50%;
+  --r-card: 18px; --r-inset: 12px; --r-inner: 12px; --r-small: 8px; --r-check: 5px; --r-tabbar: 999px; --r-pill: 999px; --r-dot: 50%; --r-avatar: 50%;
   /* The picked day's box in the calendar strip: a fixed width, centred in its day's column. */
   --cal-pick-w: 51px;
   /* Nutrition: space between meal cards, and the search bar's height. */
@@ -108,6 +108,32 @@
   --wm-dot-delay: 700ms; --wm-dot-in: 800ms; --wm-dot-from: 0.6; --wm-dot-drop: -0.6em; --wm-dot-hop: -0.14em;   /* the dot drops onto the ı and bounces twice */
   /* Welcome sequence, one thing at a time: word 0 → dot 700 → name 1600 → line 2200 → buttons 2800. Each fades and rises a little. */
   --spl-in: 600ms; --spl-rise: 10px; --spl-name-at: 1600ms; --spl-line-at: 2200ms; --spl-cta-at: 2800ms;
+
+  /* ── Brand: the logo's dot (brand.js brandDotColor). The ONLY colours the dot may use. ──
+     Both themes are always defined, so code can ask for either. Light values keep 3:1 on white.
+     scripts/gen-dot-colors.mjs turns these into the widget's Swift colours; don't edit those by hand. */
+  --dot-brand-dark: #FF3DA5;      --dot-brand-light: #E0238A;
+  --dot-period-dark: #FF453A;     --dot-period-light: #E0342A;
+  --dot-follicular-dark: #40C8FF; --dot-follicular-light: #0A8FC7;
+  --dot-ovulation-dark: #B8FF3C;  --dot-ovulation-light: #4C9400;
+  --dot-pms-dark: #A77BFF;        --dot-pms-light: #8457F0;
+  --dot-unlit: #3A3A3E;           /* the returning splash's dot before it lights up */
+  /* Logo letters and the splash (Menufi home canvas: Logo, Splash · first launch, Splash · returning) */
+  --logo-ink: #FFFFFF; --logo-w: 230px; --logo-h: 92px;     /* 300 × 120 drawing, shown at 230 × 92 */
+  --logo-glow-far: 10px; --logo-glow-near: 3px;              /* dot glow at full size (dark mode only) */
+  --spl-page: #000000;            /* both splashes and the launch screen */
+  --spl-top: 300px; --spl-logo-gap: var(--s-5); --spl-foot-bottom: 48px; --spl-glow-h: 420px;
+  --spl-sub: #8E8E93; --spl-sub-strong: #FFFFFF;             /* "Me·Nu·Fi" line: grey with white initials */
+  --spl-glow-strong: 0.42; --spl-glow-soft: 0.10;            /* Glow A at the top */
+  --spl-btn-h: 52px; --spl-btn-r: 14px; --spl-btn2-h: 44px; --spl-btn2-r: 12px; --spl-btn2-line: rgba(255,255,255,0.14);
+  --spl-btn-text: 16px; --spl-btn2-text: 15px;
+  /* First launch: the i pops in, then the word opens out of it */
+  --spl-pop: 450ms; --spl-pop-from: 0.82; --spl-open-at: 600ms; --spl-open: 800ms; --spl-open-x: 133.5px; --spl-open-word: 276px;
+  --spl-glow-at: 1300ms; --spl-glow-in: 700ms; --spl-sub-at: 1850ms; --spl-sub-in: 500ms; --spl-btn-at: 2200ms; --spl-btn-in: 500ms;
+  --ease-pop: cubic-bezier(.2,.8,.2,1); --ease-open: cubic-bezier(.65,0,.25,1); --ease-wake: cubic-bezier(.3,.7,.3,1);
+  /* Returning: the dot wakes to today's phase, then Home */
+  --ret-in: 120ms; --ret-wake-at: 100ms; --ret-wake: 450ms; --ret-pulse: 1.28; --ret-glow-at: 150ms; --ret-glow-in: 400ms;
+  --ret-line-at: 350ms; --ret-line-in: 300ms; --ret-out-at: 700ms; --ret-out: 200ms;
   /* Tick sequence (a ticked row leaving a list): tick 150 → pause to 600 → leave 250 → close the gap 250. Ease out, no bounce. */
   --ease-out: cubic-bezier(.22,1,.36,1); --row-leave: 250ms; --row-enter: 250ms; --row-shift: 40px; --row-rise: 12px;
   --float: 2400ms; --float-rise: 3px; --float-step: 200ms;   /* empty state: meal icons drift up and down, one after another */
@@ -155,9 +181,12 @@
   --wm-glow-a: 0;                          /* the wordmark dot has no glow */
   --ico-tile-phase: var(--c-inset); --ico-phase: var(--ph-now);   /* active rows: deep icon on an inset tile */
   --icon-stroke-meal: 1;                   /* 1px icon strokes */
-  --r-card: 14px;
+  --r-card: 12px;
   --line: 0.5px;                           /* hairlines: card edges, outlines, the tab bar's top edge */
   /* Values used only by the light rules in design/system.css */
+  /* Logo and splash in light mode: dark letters, white page, no glow (the dot uses its -light colours) */
+  --logo-ink: #0E0E10; --spl-page: #FFFFFF; --spl-sub: var(--c-ink-2); --spl-sub-strong: var(--c-ink);
+  --spl-glow-strong: 0; --spl-glow-soft: 0; --spl-btn2-line: rgba(0,0,0,0.14);
   --lt-r-row: 12px; --lt-r-tile: 10px; --lt-r-track: 10px; --lt-r-btn: 8px; --lt-r-day: 10px;
   --lt-stroke: 1px;                        /* nav and row icons */
   --lt-done-ico: #9A9AA0;                  /* icon on a finished row */

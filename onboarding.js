@@ -108,9 +108,9 @@
     { v: 'prep', t: 'Meal prep', syn: ['meal prep', 'prep', 'batch'] }
   ];
   const TRACK_MODES = [
-    { v: 'plan', t: 'Plan', d: 'A week of meals built for you. Tick each one as you eat it.' },
-    { v: 'log', t: 'Log', d: 'Search any food or scan a pack, and add it.' },
-    { v: 'guide', t: 'Guide', d: 'Calories and protein for each meal. Nothing to log.' }
+    { v: 'plan', t: 'Follow my meal plan', d: 'A week of meals built for you. Tick each one as you eat it.' },
+    { v: 'log', t: 'Log what I eat', d: 'Search any food or scan a pack, and add it.' },
+    { v: 'guide', t: 'Just guide me', d: 'Calories and protein for each meal. Nothing to log.' }
   ];
   const YESNO = [
     { v: 'yes', t: 'Yes', syn: ['yes', 'yeah', 'yep', 'i do', 'sure'] },
@@ -267,9 +267,11 @@
     if (p.goal === 'gain' && g <= c) return 'To gain weight, set a goal above your current weight.';
     const diff = Math.round(Math.abs(c - g) * 10) / 10;
     if (diff === 0) return 'Plan set to maintain.';
-    const perWeek = u === 'kg' ? 0.5 : 1.1;
-    const weeks = Math.ceil(diff / perWeek);
-    return `${g < c ? '−' : '+'}${diff} ${u} · about ${weeks} week${weeks === 1 ? '' : 's'} at a steady pace`;
+    // Follows the pace she picks below (the planner's real weekly change), not a fixed one.
+    const n = window.EBPlanner && EBPlanner.numbers(p), kgWk = n && Math.abs(n.perWeekKg);
+    const perWeek = kgWk ? (u === 'lb' ? kgWk * 2.20462 : kgWk) : (u === 'kg' ? 0.5 : 1.1);
+    const weeks = Math.ceil(diff / perWeek), pw = Math.round(perWeek * 100) / 100;
+    return `${g < c ? '−' : '+'}${diff} ${u} · about ${weeks} week${weeks === 1 ? '' : 's'} at ${pw} ${u} a week`;
   }
   function weightValid(p) {
     const lim = p.weight.unit === 'kg' ? [30, 300] : [66, 660];
@@ -343,13 +345,55 @@
             ${warn ? `<p class="ob-num-warn ${n.warn}">${warn}</p>` : ''}
           </div>` : ''}
           <div class="ob-num-result">
-            <span>Your daily target</span><b>${fmt(n.target)} cal</b>
+            <span>My daily target</span><b>${fmt(n.target)} cal</b>
             <p>${n.perWeekKg ? `About ${w(Math.abs(n.perWeekKg))} ${n.losing ? 'lost' : 'gained'} a week${n.weeks ? `, reaching ${w(n.goalKg)} around ${done}` : ''}. ` : 'Your weight should stay steady. '}
             ${p.cycle.tracks === false ? '' : 'On PMS days I add about 150 cal, because your body burns a little more before your period.'}</p>
           </div>
           <p class="eb-privacy">An estimate to start from, not medical advice. It updates as you log your weight.</p>
         </div>
       </div>`;
+  }
+
+  // Main Goal page, under the weights: the numbers, then how fast, then the result. One page, top to bottom.
+  const PACES = [0.25, 0.5, 0.75, 1];   // kg a week; 1 kg ≈ 7,700 cal, so 0.5 kg a week ≈ 550 cal a day
+  function planBlock(p) {
+    const n = window.EBPlanner && EBPlanner.numbers(p);
+    if (!n) return '';
+    const u = p.weight.unit, w = v => `${Math.round((u === 'lb' ? v * 2.20462 : v) * 10) / 10} ${u}`;
+    const done = n.weeks ? (() => { const d = new Date(); d.setDate(d.getDate() + n.weeks * 7);
+      return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }); })() : '';
+    const rows = [
+      n.bmi != null && { k: 'BMI', v: `${n.bmi}`, tag: n.bmiCat,
+        d: `${({ underweight: 'Under 18.5 is underweight.', healthy: 'Between 18.5 and 22.9 is healthy.', overweight: '23 to 27.4 is overweight.', obese: '27.5 and above is obese.' })[n.bmiCat] || ''}` },
+      n.bmr && { k: 'Calories at rest (BMR)', v: fmt(n.bmr), d: 'What your body burns doing nothing.' },
+      { k: 'Maintenance', v: fmt(n.tdee), maint: true,
+        d: n.overridden
+          ? `Your own number. <button type="button" class="eb-link" data-action="calcMaint">Use ${fmt(n.tdeeCalc)} from your details</button>`
+          : 'Eat this much and your weight stays the same.' }
+    ].filter(Boolean);
+    // Three numbers side by side, label above value (like Eaten / Burned / Left on Home). No explanations.
+    const nums = `<div class="app-stats3">${rows.map(x => `<div><span>${x.k === 'Calories at rest (BMR)' ? 'BMR' : x.k}</span>
+      <b>${x.v}${x.maint ? ' cal' : ''}${x.tag ? ` <small>${BMI_WORDS[x.tag]}</small>` : ''}</b></div>`).join('')}</div>
+      ${n.overridden ? `<p class="eb-hint">Maintenance is your own number. <button type="button" class="eb-link" data-action="calcMaint">Use ${fmt(n.tdeeCalc)} from your details</button></p>` : ''}`;
+    // One block: pick a pace, and the target and its line change with it.
+    const reach = `${n.weeks ? `reaching ${w(n.goalKg)} around ${done}` : ''}`;
+    let pace;
+    if (n.losing) {
+      // kg: 0.25–1 kg a week (1 kg ≈ 7,700 cal). lb: 0.5–2 lb a week (1 lb ≈ 3,500 cal).
+      const opts = u === 'lb' ? [0.5, 1, 1.5, 2].map(k => ({ t: `${k} lb`, d: Math.round(k * 3500 / 7) }))
+                              : PACES.map(k => ({ t: `${k} kg`, d: Math.round(k * 7700 / 7) }));
+      const chosen = p.plan && p.plan.deficit != null && p.plan.deficit !== '' ? +p.plan.deficit : n.deficit;
+      const line = n.warn === 'steep' || n.warn === 'below'
+        ? 'This is a hard cut. It can cost muscle and energy, and delay your period.'
+        : `${fmt(n.deficit)} cal under maintenance${reach ? `, ${reach}` : ''}.`;
+      pace = `<div class="ob-pace">${field('How much do you want to lose a week?', `<div class="eb-seg" role="radiogroup" aria-label="Weight to lose a week">${opts.map(o => {
+        const on = o.d === chosen;
+        return `<button type="button" class="eb-seg-btn${on ? ' on' : ''}" data-pace="${o.d}" role="radio" aria-checked="${on}">${o.t}</button>`; }).join('')}</div>`)}
+        <div class="ob-pace-out" aria-live="polite"><span>My daily target</span><b>${fmt(n.target)} cal</b><p>${line}</p></div></div>`;
+    } else {
+      pace = `<div class="ob-pace-out"><span>My daily target</span><b>${fmt(n.target)} cal</b>${reach ? `<p>About ${w(Math.abs(n.perWeekKg))} gained a week, ${reach}.</p>` : ''}</div>`;
+    }
+    return `${field('My numbers', nums)}${pace}<p class="eb-privacy">An estimate to start from, not medical advice.</p>`;
   }
 
   // ── Steps ──
@@ -440,7 +484,7 @@
       ${p.cycle.lastStart ? `<button type="button" class="eb-link ob-add-date" data-action="addPeriod">+ Add an earlier period</button>` : ''}
       ${field('How many days does your period last?', stepper('cycle.periodLength', p.cycle.periodLength, 1, 12, 'days'), 'eb-field-gap')}
       ${gaps.length
-        ? field('Your cycle length', `${stepper('cycle.cycleLength', p.cycle.cycleLength, 15, 60, 'days')}<p class="ob-note">${p.cycle.lengthSet ? 'Set by you.' : `Worked out from your ${all.length} dates.`} Change it if you know it’s different.</p>`, 'eb-field-gap')
+        ? field('My cycle length', `${stepper('cycle.cycleLength', p.cycle.cycleLength, 15, 60, 'days')}<p class="ob-note">${p.cycle.lengthSet ? 'Set by you.' : `Worked out from your ${all.length} dates.`} Change it if you know it’s different.</p>`, 'eb-field-gap')
         : field('How long is your cycle?', `${stepper('cycle.cycleLength', p.cycle.cycleLength, 15, 60, 'days')}<p class="ob-note">Not sure? Leave it at 28. Add earlier periods above, or log 3 periods in the app, and we’ll work out your real length.</p>`, 'eb-field-gap')}`;
   }
 
@@ -465,15 +509,25 @@
             ${maintain ? '' : field('Goal weight', `<div class="eb-num"><input class="eb-input" data-path="weight.goal" inputmode="decimal" placeholder="0" value="${esc(p.weight.goal)}" aria-label="Goal weight"><span>${p.weight.unit}</span></div>`)}
           </div>
           ${maintain ? '' : `<p class="eb-hint" data-live="weightHint">${weightHint(p)}</p>`}
+          ${(() => { const h = toFtIn(p.body.height); return `<div class="ob-section">
+            <p class="eb-field-note">Fill in these details so we can work out your BMI and calories.</p>
+              ${field('Height', `<div class="eb-pair">
+                <div class="eb-num"><input class="eb-input" data-ftin="ft" inputmode="numeric" placeholder="5" value="${h.ft}" aria-label="Height, feet"><span>ft</span></div>
+                <div class="eb-num"><input class="eb-input" data-ftin="in" inputmode="numeric" placeholder="4" value="${h.inch}" aria-label="Height, inches"><span>in</span></div></div>`)}
+              ${field('Age', `<div class="eb-num"><input class="eb-input" data-path="body.age" inputmode="numeric" placeholder="0" value="${esc(p.body.age)}" aria-label="Age in years"><span>yrs</span></div>`)}
+            </div>`; })()}
+          <div class="ob-section" data-live-html="plan">${planBlock(p)}</div>
           ${maintain ? field('Anything else you’d like help with?', checkRows('goals', EXTRA_GOALS, p.goals), 'eb-field-gap') : ''}`;
       },
       live: { weightHint },
+      liveHTML: { plan: planBlock },
       onChange: p => { if (p.goal === 'maintain') p.weight.goal = p.weight.current; },
-      valid: p => !!p.goal && weightValid(p),
-      summary: p => [label(GOALS, p.goal), p.weight.current && `${p.weight.current}${p.goal === 'maintain' ? '' : ` → ${p.weight.goal || '—'}`} ${p.weight.unit}`].filter(Boolean).join(' · ')
+      valid: p => !!p.goal && weightValid(p) && bodyValid(p),
+      summary: p => { const n = window.EBPlanner && EBPlanner.numbers(p);
+        return [label(GOALS, p.goal), p.weight.current && `${p.weight.current}${p.goal === 'maintain' ? '' : ` → ${p.weight.goal || '—'}`} ${p.weight.unit}`, n && `${fmt(n.target)} cal a day`].filter(Boolean).join(' · '); }
     },
     {
-      id: 'weight', short: 'Body', title: 'About you',
+      id: 'weight', short: 'Body', title: 'About you', ob: false, profile: false,   // now on the Main Goal page
       render: p => { const h = toFtIn(p.body.height); return `
         <p class="eb-field-note">Used to work out your BMI and how many calories your body needs.</p>
         ${field('Height', `<div class="eb-pair">
@@ -511,7 +565,7 @@
       summary: () => window.EBHealth && EBHealth.isConnected() ? 'Connected' : ''
     },
     {
-      id: 'numbers', short: 'Calories', title: 'Your plan is ready',
+      id: 'numbers', short: 'Calories', title: 'Your plan is ready', ob: false, profile: false,   // now on the Main Goal page
       render: p => numbersView(p),
       onShow: () => { if (!numbersSeen) setTimeout(() => { numbersSeen = true; }, 2600); },
       valid: () => true,
@@ -703,6 +757,8 @@
         if (path === 'cycle.cycleLength') p.cycle.lengthSet = true;
         return changed(true);
       }
+      const pc = e.target.closest('[data-pace]');
+      if (pc && !pc.disabled) { p.plan.deficit = +pc.dataset.pace; return changed(true); }
       const act = e.target.closest('[data-action]');
       if (act && act.dataset.action === 'recDeficit') { p.plan.deficit = null; return changed(true); }
       if (act && act.dataset.action === 'calcMaint') { p.plan.maintenance = null; return changed(true); }
@@ -734,11 +790,16 @@
         changed(true);
       }
     });
+    // Blocks that redraw while she types (the numbers under her weight, height and age).
+    const liveHTML = () => step.liveHTML && Object.entries(step.liveHTML).forEach(([k, fn]) => {
+      const out = root.querySelector(`[data-live-html="${k}"]`); if (out) out.innerHTML = fn(p);
+    });
     root.addEventListener('input', (e) => {
       const el = e.target;
       if (el.dataset.ftin) {
         const box = el.closest('.eb-pair'), ft = +(box.querySelector('[data-ftin="ft"]').value) || 0, inch = +(box.querySelector('[data-ftin="in"]').value) || 0;
         p.body.height = ft || inch ? String(Math.round((ft * 12 + inch) * 2.54)) : '';
+        liveHTML();
         return changed(false);
       }
       if (!el.dataset.path) return;
@@ -746,6 +807,7 @@
       if (step.live) Object.entries(step.live).forEach(([k, fn]) => {
         const out = root.querySelector(`[data-live="${k}"]`); if (out) out.textContent = fn(p);
       });
+      liveHTML();
       changed(false);
     });
     root.addEventListener('change', async (e) => {
@@ -800,20 +862,20 @@
     return `<button type="button" class="eb-icon-btn" data-ob="theme" aria-label="Switch to ${light ? 'dark' : 'light'} mode">${light ? ICONS.moon : ICONS.sun}</button>`;
   }
 
-  // Splash → welcome: just the glossy M (mark.js) settling in on black, the line and
-  // subline centred under it, then the buttons at the bottom.
-  const MARK = () => window.EBMark ? EBMark.wordmark(44) : '';   // 44 = --splash-word in tokens.css   // the lowercase wordmark; the launch splash keeps the M
+  // Splash · first launch (brand.js logo, system.css): the i from the app icon opens up into
+  // "menufi" while the dot runs through the four phases back to brand pink; then Glow A, the
+  // Me·Nu·Fi line and the two buttons. It waits for a tap. Always brand pink, never her phase.
   function renderWelcome() {
     el.classList.add('ob-splash');
+    const logo = window.EBBrand ? EBBrand.logo({ dot: EBBrand.brandDotColor(undefined, undefined, true) }).replace('<svg ', '<svg data-dot="brand" ') : '';
     el.innerHTML = `
-      <div class="spl-mark">${MARK()}</div>
-      <p class="spl-sub spl-name"><b>Men</b>struation, <b>Nu</b>trition and <b>Fi</b>tness</p>
-      <div class="spl-text">
-        <h1 class="spl-line" id="obTitle">Eat and move with your cycle.</h1>
+      <div class="spl-glow" aria-hidden="true" style="--logo-dot:${window.EBBrand ? EBBrand.brandDotColor(undefined, undefined, true) : ''}"></div>
+      <div class="spl-stack">${logo}
+        <p class="spl-name" id="obTitle"><b>Me</b>nstruation · <b>Nu</b>trition · <b>Fi</b>tness</p>
       </div>
       <div class="ob-foot spl-foot">
         <button type="button" class="eb-btn primary" data-ob="start">Get started</button>
-        ${window.EBSync && EBSync.enabled() ? '<button type="button" class="eb-link spl-signin" data-ob="signin">I already have an account</button>' : ''}
+        ${window.EBSync && EBSync.enabled() ? '<button type="button" class="eb-btn spl-alt" data-ob="signin">I already have an account</button>' : ''}
       </div>`;
     el.onclick = (e) => {
       const a = e.target.closest('[data-ob]'); if (!a) return;
@@ -980,7 +1042,7 @@
       draft.reminders.length
         ? { icon: ICONS.check, t: `Reminders: ${labels(REMINDERS, draft.reminders).replace(/(^|, )\w/g, m => m.toLowerCase()).replace(/\bpMS\b/g, 'PMS')}` }
         : null,
-      draft.coach && { icon: ICONS.check, t: `Your coach: ${label(COACHES, draft.coach).toLowerCase()}` }
+      draft.coach && { icon: ICONS.check, t: `My coach: ${label(COACHES, draft.coach).toLowerCase()}` }
     ].filter(Boolean).slice(0, 3);
     el.innerHTML = `
       <div class="ob-top">
@@ -1290,17 +1352,11 @@
   // ── Public ──
   window.EBOnboarding = { open, STEPS, titleOf, bindStep, openCalendar, DIETS, CUISINES, isDone: () => !!EB.getProfile().completedAt };
 
-  // Launch: onboarding has its own splash; everyone else sees the M once per launch.
+  // Launch: onboarding has its own splash; everyone else sees Splash · returning (brand.js)
+  // once per cold launch. Coming back from the background doesn't reload the page.
   function launchSplash() {
     try { if (sessionStorage.getItem('eb_launch_seen')) return; sessionStorage.setItem('eb_launch_seen', '1'); } catch {}
-    const s = document.createElement('div');
-    s.className = 'launch-splash'; s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = `<div class="spl-mark">${MARK()}</div>`;
-    document.body.appendChild(s);
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const done = () => { if (!s.isConnected) return; s.classList.add('out'); setTimeout(() => s.remove(), 400); };
-    s.addEventListener('click', done);   // tap to skip
-    setTimeout(done, calm ? 700 : 2900);
+    if (window.EBBrand) EBBrand.returning();
   }
   function boot() { if (!EBOnboarding.isDone() && !(window.EBExplore && EBExplore.isOn())) open(); else launchSplash(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

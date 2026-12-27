@@ -90,14 +90,17 @@
   function paint() { if (ov) ov.querySelector('.app-sheet-body').innerHTML = bodyHTML(); window.dispatchEvent(new Event('eb:grocery')); }
   function open() {
     if (ov) return paint();
-    ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay';
-    ov.innerHTML = `<div class="eb-cal app-sheet gr-sheet" role="dialog" aria-modal="true" aria-label="Groceries">
-      <div class="app-sheet-head"><b>Groceries</b><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    // A full page: back arrow and title on top, the list, then Add at the bottom.
+    ov = document.createElement('div'); ov.className = 'ob pf app-subpage gr-page';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Groceries');
+    ov.innerHTML = `<div class="ob-top"><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1 class="pf-title">Groceries</h1><span class="eb-icon-btn" aria-hidden="true"></span></div>
+      <div class="ob-body app-subpage-body">
       <div class="app-sheet-body"></div>
       <form class="gr-add" data-gr-form>
         <input class="eb-input" type="text" enterkeyhint="done" autocomplete="off" placeholder="Add a food, e.g. paneer" aria-label="Add a food">
         <button type="submit" class="eb-btn primary">Add</button>
       </form></div>`;
+    document.documentElement.classList.add('eb-locked');
     document.body.appendChild(ov); paint();
     let sw = null;
     const shut = keep => ov.querySelectorAll('.gr-swipe-wrap.open').forEach(w => { if (w !== keep) { w.classList.remove('open'); w.querySelector('.gr-item').style.transform = ''; } });
@@ -124,7 +127,7 @@
     ov.addEventListener('submit', onSubmit);
     track('grocery_opened');
   }
-  function close() { if (ov) { ov.remove(); ov = null; } window.dispatchEvent(new Event('eb:grocery')); }
+  function close() { if (ov) { ov.remove(); ov = null; document.documentElement.classList.remove('eb-locked'); } window.dispatchEvent(new Event('eb:grocery')); }
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
   // Adding something already on the list moves it back to To buy (no duplicates).
@@ -144,7 +147,7 @@
   }
   function onClick(e) {
     const t = e.target, at = s => t.closest(s); let n;
-    if (t === ov || at('[data-sheet-close]')) return close();
+    if (at('[data-sheet-close]')) return close();   // a full page: only Back closes it
     // A tap on an open row (not its Delete) just closes it.
     const openRow = at('.gr-swipe-wrap.open');
     if (openRow && !at('.gr-swipe-act')) { openRow.classList.remove('open'); return; }

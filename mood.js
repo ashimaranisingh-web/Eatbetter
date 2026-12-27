@@ -124,7 +124,7 @@
     const logged = (window.EBApp && EBApp.loggedChips) ? EBApp.loggedChips(ds) : [];
     const ov = document.createElement('div');
     ov.className = 'eb-cal-overlay app-sheet-overlay';
-    ov.innerHTML = `<div class="eb-cal app-sheet mood-sheet" role="dialog" aria-modal="true" aria-label="Your mood on ${when}">
+    ov.innerHTML = `<div class="eb-cal app-sheet mood-sheet" role="dialog" aria-modal="true" aria-label="My mood on ${when}">
       <div class="mood-head"><div><b>How are you feeling?</b><span>${when}</span></div><button type="button" class="eb-icon-btn" data-mood-x aria-label="Close">${X}</button></div>
       ${logged.length ? `<div class="mood-logged" aria-label="Logged this day">${logged.map(t => `<span class="eb-chip on">${t}</span>`).join('')}</div>` : ''}
       <div class="mood-pad"><svg viewBox="0 0 100 100" fill="none" style="color:${color};stroke:${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g class="mood-done"></g><path class="mood-live"/></svg><span class="mood-empty">Draw your face<small>Double tap inside a shape to fill it</small></span></div>

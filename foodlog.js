@@ -16,7 +16,7 @@
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const r1 = n => Math.round((+n || 0) * 10) / 10;
 
-  const SRC = { usda: 'USDA FoodData Central', ifct: 'IFCT 2017 (NIN)', mf: 'Home recipe (Menufi)', plan: 'Your meal plan', own: 'Your own food', you: 'Your numbers', off: 'Open Food Facts', label: 'Your pack label', shared: 'Menufi pack labels' };
+  const SRC = { usda: 'USDA FoodData Central', ifct: 'IFCT 2017 (NIN)', mf: 'Home recipe (Menufi)', plan: 'My meal plan', own: 'My own food', you: 'My numbers', off: 'Open Food Facts', label: 'My pack label', shared: 'Menufi pack labels' };
   const SLOTS = [['wakeup', 'Pre-brekkie'], ['coffee', 'Coffee'], ['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
   const SLOT_NAME = Object.fromEntries(SLOTS);
   const PLURAL = { pack: 'packs', piece: 'pieces', katori: 'katori', spoon: 'spoons', cup: 'cups', serving: 'servings', g: 'g', ml: 'ml' };
@@ -416,13 +416,13 @@
         const f = v && byId(v.ref || 'b:' + k);
         if (f && !shown.has(f.id) && packs.length < 6) { shown.add(f.id); packs.push(f); }
       });
-      const mine = savedMeals().slice(0, 6), mineHTML = mine.length ? `<p class="fl-label">Your meals</p><ul class="fl-list">${mine.map(mealRowHTML).join('')}</ul>` : '';
+      const mine = savedMeals().slice(0, 6), mineHTML = mine.length ? `<p class="fl-label">My meals</p><ul class="fl-list">${mine.map(mealRowHTML).join('')}</ul>` : '';
       if (!rec.length && !packs.length) return mineHTML + `<p class="fl-hint">Type what you ate, like “2 roti”, “1 katori dal”, “aloo” or “100 g paneer”, or scan a pack. Foods you add show up here next time.</p>`;
       return mineHTML + (rec.length ? `<p class="fl-label">Recent</p><ul class="fl-list">${rec.map(([f, r]) => r ? rowHTML(f, `${qtyLabel(f, r.amt, r.unit)} · ${totals(f, r.amt, r.unit).cal} cal`) : rowHTML(f)).join('')}</ul>` : '')
         + (packs.length ? `<p class="fl-label">Packs you’ve scanned</p><ul class="fl-list">${packs.map(f => rowHTML(f)).join('')}</ul>` : '');
     }
     const list = search(q), mm = mealsMatching(q).slice(0, 4);
-    const mineHTML = mm.length ? `<p class="fl-label">Your meals</p><ul class="fl-list">${mm.map(mealRowHTML).join('')}</ul>` : '';
+    const mineHTML = mm.length ? `<p class="fl-label">My meals</p><ul class="fl-list">${mm.map(mealRowHTML).join('')}</ul>` : '';
     const online = st.online && st.online.q === q ? onlineHTML()
       : (q.length >= 3 ? `<button type="button" class="eb-link fl-make" data-fl-online>Search packaged foods for “${esc(foodWords(st.raw))}”</button>` : '');
     const make = `${online}<button type="button" class="eb-link fl-make" data-fl-create>Can’t find it? Create my own food</button>`;
@@ -711,7 +711,7 @@
     const per = L.basis === 'serve' ? 'per serving' : `per 100 ${u}`;
     return `<div class="fl-create">
       <div class="fl-scan-head"><p class="fl-label">From the pack label</p><button type="button" class="fl-scan-x" data-fl-lbx aria-label="Close">×</button></div>
-      ${L.img ? `<button type="button" class="fl-photo" data-fl-photo aria-label="Show the photo bigger"><img src="${L.img}" alt="Your photo of the nutrition label"></button>` : ''}
+      ${L.img ? `<button type="button" class="fl-photo" data-fl-photo aria-label="Show the photo bigger"><img src="${L.img}" alt="My photo of the nutrition label"></button>` : ''}
       <p class="fl-src">${msg}${L.worked ? ' Calories were worked out from protein, carbs and fat.' : ''}${L.converted ? ` This label only showed per serve (${L.converted} ${u}), so the numbers were converted to per 100 ${u}.` : ''}</p>
       <label><span>Name</span><input class="eb-input" type="text" value="${esc(L.name)}" data-fl-lb="name" autocomplete="off" placeholder="e.g. Maggi masala noodles"></label>
       <div class="eb-seg fl-slots-sm" role="radiogroup" aria-label="Solid or drink">
@@ -934,7 +934,7 @@
     const d = st.d, log = getSlotLog(d);
     if (!Array.isArray(log[slot])) log[slot] = log[slot] ? [log[slot]] : [];
     const at = Date.now() + st.tray.length;   // unique per item, even when two land in the same millisecond
-    log[slot].push({ ...entry, at });   // when she logged it (for the evening review)
+    log[slot].push({ ...entry, at, ...(st.part && slot === 'snack' ? { part: st.part } : {}) });   // when she logged it (for the evening review)
     setSlotLog(d, log);
     if (st.replace === slot) st.replace = null;   // the new meal now stands in for the plan
     // Lock the day in whatever mode it's in (searching on a Plan day keeps it Plan).
@@ -1046,7 +1046,7 @@
     const at = sel => t.closest(sel);
     let n;
     if (at('[data-fl-close]')) { Object.assign(st, { open: null, fix: null, scan: null, label: null, pick: null }); return paintResults(); }
-    if ((n = at('[data-fl-slot]'))) { st.slot = n.dataset.flSlot; return paintResults(); }
+    if ((n = at('[data-fl-slot]'))) { st.slot = n.dataset.flSlot; st.part = null; return paintResults(); }
     if (at('[data-fl-scan]')) return startScan();
     if ((n = at('[data-fl-label]'))) return readLabel(n.dataset.flLabel);
     if (at('[data-fl-labeltype]')) { const sc = st.scan; st.label = { code: sc && sc.code || null, name: sc && sc.name || foodWords(st.raw), cal: '', p: '', c: '', f: '', fib: '', sug: '', na: '', pack: '', serving: '', pieceG: '', pieceName: '', basis: '100', liquid: false, read: -1 }; st.scan = null; st.create = null; return paintResults(); }
@@ -1277,7 +1277,7 @@
     if (window.EBDayMode && EBDayMode.openSearch) EBDayMode.openSearch();   // Plan days: unfold the search row
     if (slot && SLOT_NAME[slot]) st.slot = slot;
     Object.assign(st, { raw: query || '', open: null, create: null, scan: null, label: null, online: null, edit: null,
-      replace: opts && opts.replace ? slot : null });
+      replace: opts && opts.replace ? slot : null, part: opts && opts.part || null });   // part: Guide's "Morning snack" on five-meal days
     if (window.EBDayMode) EBDayMode.paint();
     setTimeout(() => {
       const s = $('flSearch'); if (!s) return;
@@ -1301,7 +1301,7 @@
   // Is search doing something (a query, a replace, a scan, an open food)? Then it stays unfolded.
   const isActive = () => !!(st.raw || st.replace || st.scan || st.label || st.open || st.create || st.edit || st.tray.length);
   // Back to an empty, idle search.
-  function reset() { Object.assign(st, { raw: '', open: null, fix: null, create: null, edit: null, scan: null, label: null, online: null, replace: null, tray: [], trayAs: '', trayName: '', trayOpen: false }); }
+  function reset() { Object.assign(st, { raw: '', open: null, fix: null, create: null, edit: null, scan: null, label: null, online: null, replace: null, tray: [], trayAs: '', trayName: '', trayOpen: false, part: null }); }
   // For the edit sheet on Nutrition's meal cards.
   const food = id => byId(id);
 

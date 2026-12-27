@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build-web.mjs",
     "ios": "npm run build && npx cap sync ios && npx cap open ios",
-    "audit": "node scripts/audit/run.mjs"
+    "audit": "node scripts/audit/run.mjs",
+    "test": "node tests/brand-dot.test.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.5.3",
