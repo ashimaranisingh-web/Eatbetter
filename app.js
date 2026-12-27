@@ -422,7 +422,7 @@
   // Heads-up: what's coming and how to prepare. Shows 1–3 days before a phase change, never on the day.
   // Phase 2: a character delivers this card (the .app-headsup slot).
   const HEADS_UP = {
-    menstrual: { title: 'My period', body: 'Energy drops and cramps may start. Plan lighter workouts and keep warm, iron-rich food ready.' },
+    menstrual: { title: 'Your period', body: 'Energy drops and cramps may start. Plan lighter workouts and keep warm, iron-rich food ready.' },
     follicular: { title: 'Follicular phase', body: 'Energy starts climbing again. Line up a workout you’ve been putting off.' },
     ovulation: { title: 'Ovulation', body: 'Your strongest days are close. Save your hardest workout for then.' },
     luteal: { title: 'Luteal phase', body: 'Energy dips and cravings creep up. Use today’s energy, and keep dark chocolate and roasted chana ready.' },
@@ -813,6 +813,7 @@
       band.after(fb); return;   // Fitness: the Burned bar only, no phase line under it
     }
     if (active === 'food') { try { trackerFold(); } catch {} return; }   // Nutrition: no phase line under the Eaten bar
+    if (active === 'cycle') return;   // Menstruation: the Today card says it
     const ds = sharedDs || dateToStr(new Date()), info = phaseOf(ds); if (!info || !PH_LINE[info.phase]) return;
     const name = PH_NAME[info.phase];
     // Fitness: the line is today's workout guidance ("Moderate effort, lighter weights, more rest."), not a general one.
@@ -1111,7 +1112,7 @@
 
   // Logged period starts, the real gap between each, and how that compares
   // with the cycle length typed at onboarding.
-  function periodLogHTML(p, patterns) {
+  function periodLogHTML(p, patterns, list = true) {   // list false: just the check, no Past periods (the calendar shows them)
     const hist = periodHistory();
     const gaps = periodGaps(hist);
     const real = gaps.filter(g => g >= 15 && g <= 60);
@@ -1142,7 +1143,7 @@
     // Part of the one "Your cycle" card: averages, then past periods folded away.
     return `${patterns || ''}
       ${avg ? `<p class="app-muted">${verdict}${spread}</p>` : ''}
-      ${rows ? `<details class="cyc-history"${historyOpen ? ' open' : ''} data-cyc-history>
+      ${rows && list ? `<details class="cyc-history"${historyOpen ? ' open' : ''} data-cyc-history>
         <summary>Past periods <span>${hist.length} logged</span>${CHEV_DOWN}</summary>
         <div class="cyc-history-body"><ul class="app-period-list">${rows}</ul></div>
       </details>` : ''}`;
@@ -1224,40 +1225,40 @@
     const nxt = runs[1], when = r => { const n = Math.round((new Date(r.start) - new Date(ds)) / 86400000); return n === 1 ? 'tomorrow' : `on ${new Date(r.start + 'T00:00').toLocaleDateString(undefined, { weekday: 'long' })}${n > 6 ? ` ${short(r.start).replace(/^\w+ /, '')}` : ''}`; };
     hl.innerHTML = !cur ? 'Add your last period date and I’ll show you where you are.' + ADD_DATE
       : `${HL_NAME[cur.phase]} ${left <= 1 ? 'ends today' : `has ${left} days to go`}.${nxt ? ` ${HL_NAME[nxt.phase]} starts ${when(nxt)}.` : ''}`;
-    const g = info ? phaseGuide(diet).find(x => x.k === info.phase) : null;
     const feel = info && FEEL[info.phase];
-    const nowCard = cur ? `<section class="app-listcard cyc-where">
-        <div class="app-list-head"><h2 class="app-list-title">Now</h2><span>${span(cur)}</span></div>
+    // 1. Coming up: only when a period or PMS days are next (follicular and ovulation aren't shown).
+    const inDays = r => Math.round((new Date(r.start) - new Date(ds)) / 86400000);
+    const comingTitle = nxt && nxt.phase === 'menstrual' ? 'Your period' : nxt && nxt.phase === 'luteal' ? 'PMS days' : '';
+    const coming = comingTitle ? `<p class="app-headsup-title" role="note" style="${phVars(nxt.phase)}"><span class="cycle-dot" aria-hidden="true"></span>${comingTitle} ${nxt.phase === 'luteal' ? 'start' : 'starts'} ${inDays(nxt) <= 1 ? 'tomorrow' : `in ${inDays(nxt)} days`}</p>` : '';   // just the line: no card, no dates
+    // 2. Today: where you are (phase, day of it) and, when it's next, your period or PMS days.
+    const dayOf = cur ? Math.round((new Date(ds) - new Date(cur.start)) / 86400000) + 1 : 0, lenOf = cur ? Math.round((new Date(cur.end) - new Date(cur.start)) / 86400000) + 1 : 0;
+    const todayCard = cur ? `<section class="app-listcard cyc-where">
+        <div class="app-list-head"><h2 class="app-list-title">${isToday ? 'Today' : esc(short(ds))}</h2></div>
         <div class="app-card app-glow-edge cyc-now-card" style="${phVars(cur.phase)}">
-          <div class="app-row"><p class="app-phase-name"><span class="cycle-dot" aria-hidden="true"></span>${PHASE_NAME[cur.phase]}</p><span class="app-status">${left <= 1 ? 'Ends today' : `Day ${Math.round((new Date(ds) - new Date(cur.start)) / 86400000) + 1} of ${Math.round((new Date(cur.end) - new Date(cur.start)) / 86400000) + 1}`}</span></div>
-          <p class="app-phase-advice">${esc(PLAIN[cur.phase])}</p>
-          <div class="app-stats3 cyc-feel">${[['Energy', feel[0]], ['Mood', feel[1]], ['Appetite', feel[2]]].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-          <div class="cyc-go">
-            <button type="button" data-go="food"><span>Eat</span>${esc(((PHASE_NUTRIENTS[cur.phase] || []).map(([n]) => n.toLowerCase()).join(', ')).replace(/^./, c => c.toUpperCase()))}${CHEV}</button>
-            ${g ? `<button type="button" data-go="fitness"><span>Move</span>${esc(g.move)}${CHEV}</button>` : ''}
-          </div>
+          <div class="app-row"><p class="app-phase-name"><span class="cycle-dot" aria-hidden="true"></span>${PHASE_NAME[cur.phase]}</p><span class="app-status">${left <= 1 ? 'Ends today' : `Day ${dayOf} of ${lenOf}`}</span></div>
+          ${coming}
         </div>
       </section>` : `<div class="app-card"><p class="app-muted">Add the first day of your last period and I’ll map your cycle.</p></div>`;
-    const coming = runs.length > 1 ? `<section class="app-listcard">
-        <div class="app-list-head"><h2 class="app-list-title">Coming up</h2></div>
-        <div class="app-card cyc-coming"><ul class="cyc-phases">${runs.slice(1, 4).map(r => `<li class="cyc-phase" style="${phVars(r.phase)}"><details>
-          <summary><i class="cycle-dot"></i><span><b>${PHASE_NAME[r.phase]}</b><small>${span(r)} · ${COMING[r.phase]}</small></span>${CHEV_DOWN}</summary>
-          <div class="cyc-next-body">${phaseDetail(r.phase, diet, false)}</div></details></li>`).join('')}</ul></div>
+    // 3. Your cycle's hormones: its own heading (ⓘ opens Hormones explained), then the graph card.
+    const hzLen = Math.max(20, Math.min(45, Math.round(info ? info.cycleLength : 28)));
+    const hzCard = info && window.EBHormones ? `<section class="app-listcard cyc-hz">
+        <div class="app-list-head"><h2 class="app-list-title">Women · ${hzLen}-day cycle</h2><button type="button" class="eb-icon-btn app-head-icon" data-hz-info aria-label="How your hormones work">${EBIcons.info}</button></div>
+        ${EBHormones.html(info.dayNum, info.cycleLength, +p.cycle.periodLength || 5, { label: false })}
       </section>` : '';
-    const logRow = `<button type="button" class="eb-btn primary cyc-logbtn" data-cyclog-open aria-haspopup="dialog">${isToday ? 'Log period, mood or symptoms' : `Log ${short(ds)}`}</button>`;
+    // 3. Log sits in the My cycles heading; the logged periods list sits inside the card.
+    const logBtn = `<button type="button" class="app-link-btn" data-cyclog-open aria-haspopup="dialog">${EBIcons.plus.replace('class="eb-ico"', 'class="eb-ico cta-ico"')}${isToday ? 'Log' : `Log ${short(ds)}`}</button>`;
+    // 4. My cycles: averages, then every logged period (the cravings and calorie notes are gone).
     const pat = patternsHTML(p);
     const avgCycle = pat.stats[0][1], rest = pat.stats.slice(1);
     const cycles = `<section class="app-listcard cyc-yours">
-        <div class="app-list-head"><h2 class="app-list-title">My cycles</h2></div>
+        <div class="app-list-head"><h2 class="app-list-title">My cycles</h2>${logBtn}</div>
         <div class="app-card app-cycle-card">
-          ${periodHistory().length >= 2 ? `<div class="app-numblock"><p class="app-num-label">Average cycle</p><p class="app-num"><b>${avgCycle.replace(/ days?$/, '')}</b><span class="app-unit">days</span></p></div>
-          <div class="app-stats3">${rest.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}${info ? `<div><span>Next period</span><b>in ${info.cycleLength - info.dayNum + 1} days</b></div>` : ''}</div>`
+          ${periodHistory().length >= 2 ? `<div class="app-stats3 cyc-stats">${[['Average cycle', avgCycle], ...rest].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`   /* Next period: the Coming up card says it */
           : `<p class="app-muted cyc-avg-wait">Your averages appear after two periods.</p>`}
-          ${pat.insights}
-          ${periodLogHTML(p, '')}
+          ${periodLogHTML(p, '', false)}
         </div>
       </section>`;
-    body.innerHTML = `${suggestHTML()}${nowCard}${coming}${logRow}${cycles}${hz}
+    body.innerHTML = `${suggestHTML()}${todayCard}${cycles}${hzCard}
       <p class="app-muted small cyc-note">General guidance, not medical advice.</p>`;
     syncLogSheet();
     // The strip shows which day this page is about.
@@ -1335,10 +1336,6 @@
     const picks = sg.options.filter(o => !doneNames.has(o.name)).slice(0, 2);
     const lv = lvlOf(energyFor(ds)) || lvlOf(phaseEnergy(ds));   // her pick, or what the phase suggests
     const tabs = `<div class="eb-seg fit-energy" role="radiogroup" aria-label="Energy">${ENERGY.map(x => `<button type="button" class="eb-seg-btn${lv === x.v ? ' on' : ''}" data-energy="${x.v}" role="radio" aria-checked="${lv === x.v}">${x.t}</button>`).join('')}</div>`;
-    const next = phaseRuns(ds)[1], inN = next ? daysBetween(ds, next.start) : 0;
-    const heads = next && inN >= 1 && inN <= 3 ? `<div class="app-card app-headsup app-glow-edge" role="note" style="${phVars(next.phase)}">
-        <p class="app-headsup-title"><span class="cycle-dot" aria-hidden="true"></span>${esc(HEADS_UP[next.phase].title)} starts ${inN === 1 ? 'tomorrow' : `in ${inN} days`}</p>
-        <p class="app-headsup-body">${esc(FIT_NEXT[next.phase])}</p></div>` : '';
     const sugRow = o => `<div class="fit-main"><span class="app-plan-ico" aria-hidden="true">${EBIcons.move}</span>
           <span class="app-plan-text"><b>${esc(o.name)}, ${o.mins} min</b><small>About ${o.kcal} cal</small></span>
           ${isToday ? `<button type="button" class="app-tick" data-log-opt="${o.kind}" role="checkbox" aria-checked="false" aria-label="Mark ${esc(o.name.toLowerCase())} done">${EBIcons.tick}</button>` : ''}</div>`;
@@ -1351,7 +1348,15 @@
       <div class="app-card app-glow-edge fit-card"${info ? ` style="${phVars(info.phase)}"` : ''}>
         ${picks.map(sugRow).join('')}${done}
       </div>
-    </section>${heads}`;
+    </section>`;
+  }
+  // Heads-up when a new phase starts within 3 days: its own card, right under the Burned bar.
+  function fitHeadsHTML() {
+    let ds = ''; try { ds = selectedDateStr(); } catch { return ''; }
+    const next = phaseRuns(ds)[1], inN = next ? daysBetween(ds, next.start) : 0;
+    return next && inN >= 1 && inN <= 3 ? `<div class="app-card app-headsup app-glow-edge" role="note" style="${phVars(next.phase)}">
+        <p class="app-headsup-title"><span class="cycle-dot" aria-hidden="true"></span>${esc(HEADS_UP[next.phase].title)} starts ${inN === 1 ? 'tomorrow' : `in ${inN} days`}</p>
+        <p class="app-headsup-body">${esc(FIT_NEXT[next.phase])}</p></div>` : '';
   }
 
   // Fitness: unticking a logged workout removes it for the day, with Undo.
@@ -1428,13 +1433,14 @@
     const info = ds && phaseOf(ds);
     if (info) hl.textContent = FIT_HEAD[info.phase]; else hl.innerHTML = 'Add your last period date and workouts follow your cycle.' + ADD_DATE;
     const td = page.querySelector('.app-fit-today'); if (td) td.innerHTML = fitTodayHTML();
-    const en = page.querySelector('.app-fit-energy'); if (en) en.innerHTML = '';   // energy now lives in the workouts section
+    const en = page.querySelector('.app-fit-energy'); if (en) en.innerHTML = fitHeadsHTML();   // the heads-up card, right under Burned
     // A challenge shows only while one is running; starting one lives under "Did something else?".
     const chs = page.querySelector('.app-fit-challenges');
     if (chs && window.EBChallenges) chs.innerHTML = EBChallenges.cardHTML();
     const h = page.querySelector('.app-fit-health'); if (h) h.innerHTML = healthHTML();
     const bn = page.querySelector('.app-fit-burned'); if (bn) bn.innerHTML = '';   // the Burned bar at the top and the log list cover it
     if (typeof renderFitness === 'function') renderFitness();
+    if (active === 'fitness') paintPhaseLine();   // the Burned bar at the top counts what's just been logged
   }
   // Fitness: what was burned on the picked day, and where each number came from.
   function burnedHTML() {
@@ -1912,7 +1918,7 @@
     groc.addEventListener('click', () => window.EBGrocery && EBGrocery.open());
     const kitchen = document.createElement('section'); kitchen.className = 'app-listcard app-kitchen';
     kitchen.innerHTML = '<div class="app-list-head"><h2 class="app-list-title">Kitchen</h2></div>';
-    const kRow = food.querySelector('.app-tiles') || document.createElement('div'); kRow.className = 'app-kitchen-row app-food-rows';   // one stacked list: cravings (daymode.js), Groceries, Snacks, Meal prep
+    const kRow = food.querySelector('.app-tiles') || document.createElement('div'); kRow.className = 'app-kitchen-row app-kitchen-stack';   // stacked cards: cravings (daymode.js), Groceries, Snacks, Meal prep
     kRow.prepend(groc); kitchen.appendChild(kRow); food.appendChild(kitchen);
     // Plan / Log / Guide is set in Profile, not on this page, so dmBox isn't mounted.
     const searchBar = document.createElement('button');
@@ -2322,9 +2328,7 @@
     })();
     const hiddenRow = back.length ? `<p class="ml-hidden">Add ${back.map(s => `<button type="button" data-ml-unhide="${s.id}">+ ${esc(s.name)}</button>`).join('')}</p>` : '';
     // Log days with nothing logged: one button to start. Craving and wrap-up wait until a meal is logged.
-    const empty = view === 'log' && !html ? `<button type="button" class="ml-empty" data-tools-search>
-        <span class="ml-empty-icons" aria-hidden="true">${['Breakfast', 'Lunch', 'Snack', 'Dinner'].map(k => `<i>${EBIcons['meal' + k]}</i>`).join('')}</span>
-        <span class="ml-empty-link">${EBIcons.plus}Start logging your meals now.</span></button>` : '';
+    const empty = '';   // no empty state: the search bar right above says how to log
     const pf = $('pageFood'); if (pf) pf.toggleAttribute('data-log-empty', !!empty);
     // The "Add + Pre-brekkie / + Coffee / + Protein" row sits above the first meal.
     el.innerHTML = `<div class="ml">${onlyLogged && !guide ? '' : hiddenRow}${lead}${lead ? '' : empty}${guide ? html + guideSecs : html}${reviewHTML(ds)}</div>`;
@@ -2985,9 +2989,30 @@
     slot.appendChild($('cycleSection'));
     const days = document.querySelector('.day-tabs');
     if (days) park.appendChild(days);
-    // Moving the strip resets its scroll; repaint so today is centred again.
-    if (page.id !== 'appParking') { try { renderCycleCalendar(); } catch {} markPicked(); }
+    // Moving the strip resets its scroll; repaint, then put back the week she was looking at on the last tab.
+    if (page.id !== 'appParking') {
+      const keep = stripWeek;
+      try { renderCycleCalendar(); } catch {} markPicked();
+      if (keep) requestAnimationFrame(() => requestAnimationFrame(() => scrollStripTo(keep)));
+    }
   }
+  // One calendar position across all tabs: remember the first day showing whenever the strip scrolls.
+  let stripWeek = null;
+  // Where the first day sits when the strip is scrolled to the very start (the strip's own inset included).
+  const stripEdge = (wrap, cells) => cells[0].getBoundingClientRect().left + wrap.scrollLeft;
+  function scrollStripTo(ds) {
+    const wrap = $('cycleCalWrap'); if (!wrap) return;
+    const cells = [...wrap.querySelectorAll('.cycle-day-cell')], c = cells.find(x => x.dataset.date === ds); if (!c || !cells[0]) return;
+    wrap.scrollLeft += c.getBoundingClientRect().left - stripEdge(wrap, cells);
+  }
+  document.addEventListener('scroll', e => {
+    const wrap = e.target; if (!wrap || wrap.id !== 'cycleCalWrap') return;
+    const cells = [...wrap.querySelectorAll('.cycle-day-cell')]; if (!cells[0]) return;
+    const edge = stripEdge(wrap, cells);
+    let best = null, d = Infinity;   // the day whose left edge sits nearest the strip's left edge (measured on screen, so tabs never drift)
+    for (const x of cells) { const dx = Math.abs(x.getBoundingClientRect().left - edge); if (dx < d) { d = dx; best = x; } else if (best) break; }
+    if (best) stripWeek = best.dataset.date;
+  }, true);
 
   // Strip ↔ logging day (Nutrition and Fitness)
   const WEEK = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -3487,6 +3512,13 @@
     b.dataset.wrapped = done ? '1' : '';
     // Evening only (from 6 pm), unless the day is already wrapped or already over.
     b.hidden = !(done || ds < dateToStr(new Date()) || new Date().getHours() >= 18);
+    // Reset Day only once there's something worth resetting: more than two meals logged that day.
+    const r = document.querySelector('#dayCtas [data-clear-day]');
+    if (r) {
+      let n = 0; try { n = Object.values(getSlotLog(ds) || {}).filter(v => Array.isArray(v) ? v.length : !!v).length; } catch {}
+      r.hidden = n <= 2;
+    }
+    const row = $('dayCtas'); if (row) row.hidden = b.hidden && (!r || r.hidden);
   }
   // First time for a day: confirm, since wrapping counts the day as finished in the weekly estimate.
   document.addEventListener('click', e => {

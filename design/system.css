@@ -1012,6 +1012,20 @@
 :where(.fit-log-page .app-listcard) { display: grid; gap: var(--s-2); }
 :where(.fit-log-page #activityList) { display: none; }   /* Logged today replaces it */
 :where(.fit-log-page .fit-card) { display: grid; gap: var(--s-3); }
+/* Kitchen: each row is its own card, stacked */
+:where(.app-kitchen-stack) { display: grid; grid-template-columns: 1fr; gap: var(--s-2); }
+:where(.app-kitchen-stack > .app-food-row) { border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
+:where(.app-day-ctas[hidden], .app-day-ctas > [hidden]) { display: none; }   /* Wrap up / Reset Day hide until they're useful */
+/* My cycles: average cycle, period and spread on one row, same level; no rule above (it's the card's first row) */
+:where(.cyc-stats) { padding-top: 0; border-top: 0; }
+/* Hormones explained: legend with a play button on the right; the day line shows only while playing */
+:where(.hzi-top) { display: flex; align-items: center; gap: var(--s-2); }
+:where(.hzi-top .hzi-legend) { flex: 1; }
+:where(.hzi-top .hc-play) { flex: none; color: var(--ph-now-bright); }
+:where(.hzi-cursor) { opacity: 0; }
+:where(.hzi-playing .hzi-cursor) { opacity: 1; }
+/* Menstruation Today: a divider between where you are and what's coming */
+:where(.cyc-now-card > .app-headsup-title) { padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
