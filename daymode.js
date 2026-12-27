@@ -35,7 +35,7 @@
     // Lunch heaviest, breakfast second, a small snack, a lighter dinner.
     3: [['Breakfast', 35], ['Lunch', 40], ['Dinner', 25]],
     4: [['Breakfast', 30], ['Lunch', 35], ['Snack', 10], ['Dinner', 25]],
-    5: [['Breakfast', 25], ['Mid-morning', 10], ['Lunch', 35], ['Snack', 10], ['Dinner', 20]]
+    5: [['Breakfast', 25], ['Morning snack', 10], ['Lunch', 35], ['Evening snack', 10], ['Dinner', 20]]
   };
   function guideFor(d) {
     const g = get('guide_' + d, null);
@@ -113,27 +113,48 @@
     if (focus === 'btn') { const b = box.querySelector('[data-dm-toggle]'); if (b) b.focus(); }
   }
 
+  // Plain words instead of percentages: which meal is big and which is light (used on each meal card, app.js).
+  function guideSize(d) {
+    const meals = guideMeals(d), order = meals.map((m, i) => [m.pct, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    return (m, i) => /snack|mid-morning/i.test(m.name) ? 'A small snack'
+      : i === order[0] ? 'Your heaviest meal' : i === order[1] ? 'Second heaviest' : 'Keep it light';
+  }
+  // What each Guide meal is for, in plain words: why it matters, what to put on the plate, and a few ideas.
+  // Ideas follow her diet (no eggs, fish or meat where she doesn't eat them).
+  const NOTES = {
+    breakfast: { why: 'Protein and fibre in the morning keep you full and your focus steady until lunch. A sugary or very light breakfast often brings a mid-morning crash, cravings and brain fog.',
+      plate: 'Whole grains (oats, millets, whole-wheat) instead of white bread or sugary cereal, with a protein and some fruit or veg.',
+      ideas: { all: ['Oats with nuts and seeds', 'Moong dal or besan chilla', 'Poha or upma with peanuts and veg', 'Curd or Greek yoghurt with fruit'], egg: ['Eggs with whole-wheat toast'] } },
+    lunch: { why: 'Your main fuel for the afternoon. A balanced plate keeps energy even and helps you avoid the 3 pm slump and evening overeating.',
+      plate: 'Half the plate vegetables, a quarter protein (dal, paneer, tofu, curd), a quarter whole grains (roti, brown rice, millets).',
+      ideas: { all: ['Dal, roti and sabzi with salad', 'Rajma or chole with brown rice', 'Paneer or tofu bowl with veg and millets'], egg: ['Egg curry with roti'], fish: ['Fish curry with rice and veg'], meat: ['Chicken with roti and veg'] } },
+    snack: { why: 'Bridges the long gap so you don’t reach the next meal starving. Pair protein or healthy fat with fibre to keep blood sugar steady.',
+      plate: 'Something you can hold in one hand: fruit, nuts, roasted chana, curd.',
+      ideas: { all: ['Roasted chana or makhana', 'An apple or banana with a few nuts', 'Sprouts chaat', 'Buttermilk or a small bowl of curd'], egg: ['A boiled egg'] } },
+    dinner: { why: 'Lighter and earlier is easier on digestion and sleep. Protein helps your body repair overnight, and vegetable fibre keeps you regular.',
+      plate: 'Mostly vegetables and protein, with a smaller portion of whole grains. Go easy on fried food and sweets late at night.',
+      ideas: { all: ['Dal with sabzi and one roti', 'Vegetable khichdi with curd', 'Grilled paneer or tofu with sautéed veg'], egg: ['Egg bhurji with veg'], fish: ['Grilled fish with veg'], meat: ['Chicken soup or grilled chicken with veg'] } }
+  };
+  function guideNote(m) {
+    const k = /breakfast/i.test(m.name) ? 'breakfast' : /lunch/i.test(m.name) ? 'lunch' : /dinner/i.test(m.name) ? 'dinner' : 'snack';
+    const n = NOTES[k], diet = ((profile() || {}).food || {}).diet || '';
+    const extra = [].concat(['egg', 'nonveg', 'pescatarian'].includes(diet) ? n.ideas.egg || [] : [], ['nonveg', 'pescatarian'].includes(diet) ? n.ideas.fish || [] : [], diet === 'nonveg' ? n.ideas.meat || [] : []);
+    const ideas = n.ideas.all.slice(0, 3).concat(extra.slice(0, 1));
+    return { why: n.why, plate: n.plate, ideas,
+      aim: `About ${m.p} g protein, ${m.fib} g fibre and ${m.c} g carbs` };
+  }
+  // Guide's top card: how many meals today and the day's targets. Each meal is its own card below it (app.js mealList).
   function guideHTML(d) {
-    const g = guideFor(d), meals = guideMeals(d), T = dayTargets();
+    const g = guideFor(d), T = dayTargets();
     let deficit = 0;
     try { const n = window.EBPlanner && EBPlanner.numbers(EB.getProfile()); if (n) deficit = n.deficit; } catch {}
-    // Plain words instead of percentages: which meal is big and which is light.
-    const order = meals.map((m, i) => [m.pct, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-    const size = (m, i) => /snack|mid-morning/i.test(m.name) ? 'A small snack'
-      : i === order[0] ? 'Your heaviest meal' : i === order[1] ? 'Second heaviest' : 'Keep it light';
     const pms = typeof isPMSMode === 'function' && isPMSMode();
     return `<div class="app-card app-guide">
       <div class="app-row"><p class="app-card-label">Meals today</p>
         <div class="eb-seg app-guide-n" role="radiogroup" aria-label="Meals today">${[3, 4, 5].map(n =>
           `<button type="button" class="eb-seg-btn${g.n === n ? ' on' : ''}" data-guide-n="${n}" role="radio" aria-checked="${g.n === n}"${g.done.length && g.n !== n ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>
       <p class="app-guide-why">You have <b>${T.cal.toLocaleString()} cal</b> a day${deficit > 0 ? `, with a ${deficit.toLocaleString()} cal deficit included` : ''}${pms ? ' (plus about 150 for PMS days)' : ''}. Aim for <b>${T.p} g protein</b>, ${T.c} g carbs and ${T.f} g fat.</p>
-      <ul class="app-guide-list">${meals.map((m, i) => `<li class="${m.done ? 'done' : ''}">
-          <button type="button" class="app-guide-tick" data-guide-done="${i}" aria-pressed="${m.done}" aria-label="${esc(m.name)} done">${EBIcons.tick}</button>
-          <div class="app-guide-text">
-            <div class="app-guide-head"><b>${esc(m.name)}</b><span>${m.lo}–${m.hi} cal</span></div>
-            <p><span class="app-guide-size">${size(m, i)}</span> · about ${m.p} g protein</p>
-          </div></li>`).join('')}</ul>
-      <p class="app-muted small">Tick a meal when you’ve had it; it counts at the middle of its range. General guidance, not medical advice.</p>
+      <p class="app-muted small">Add what you eat to each meal. General guidance, not medical advice.</p>
     </div>`;
   }
 
@@ -465,7 +486,7 @@
     try { Object.keys(localStorage).filter(k => k.startsWith('slotEaten_' + d + '_')).forEach(k => localStorage.removeItem(k)); } catch {}
   }
   // Leaving Guide: each ticked meal becomes a logged estimate in its meal, so it still counts.
-  const GUIDE_SLOT = { breakfast: 'breakfast', 'mid-morning': 'snack', lunch: 'lunch', snack: 'snack', dinner: 'dinner' };
+  const GUIDE_SLOT = { breakfast: 'breakfast', 'mid-morning': 'snack', 'morning snack': 'snack', lunch: 'lunch', snack: 'snack', 'evening snack': 'snack', dinner: 'dinner' };
   function guideToLog(d) {
     if (get('dayMode_' + d, null) !== 'guide') return;
     const done = guideMeals(d).filter(m => m.done); if (!done.length) return;
@@ -502,5 +523,5 @@
   }
   const currentMode = () => modeFor(todayStr());
 
-  window.EBDayMode = { confirmSwitch, openSearch, closeSearch, subpage, closeSubpages, openMealPlan, openDishes, paint, refresh, modeFor, estimate, guideMeals, changeMode, currentMode, hasFood, MODES };
+  window.EBDayMode = { confirmSwitch, openSearch, closeSearch, subpage, closeSubpages, openMealPlan, openDishes, paint, refresh, modeFor, estimate, guideMeals, guideSize, guideNote, changeMode, currentMode, hasFood, MODES };
 })();

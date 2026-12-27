@@ -89,6 +89,8 @@
 :where(.app-stats3 > div) { padding: 0; }
 :where(.app-stats3 span) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(.app-stats3 b) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(.app-stats4) { grid-template-columns: repeat(4, 1fr); }   /* Daily breakdown: protein, carbs, fat, fibre */
+:where(.app-stats4 b small) { font-size: var(--t-tiny); color: var(--c-ink-3); }
 :where(.app-phasecard .app-stats3, .app-weekcard .app-stats3) { padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
 
 /* ── List card: title outside, inset list inside ── */
@@ -250,6 +252,10 @@
 :where(.ml-sec.done .ml-name, .ml-sec.done .ml-cal) { color: var(--c-ink-2); }
 :where(.ml-target) { padding: var(--s-3) var(--s-4); font-size: var(--t-body); }
 :where(.ml-target b) { font-weight: var(--w-regular); color: var(--c-ink); }
+/* Guide: what the meal is for, above the foods she adds to it */
+:where(.ml-guide) { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); }
+:where(.ml-guide b) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.ml-guide p) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
 :where(#pageFood[data-dayview="log"] #slotSection) { display: block; }
 :where(.app-food-rows) { display: grid; grid-template-columns: 1fr; justify-content: stretch; align-items: stretch; gap: 0; min-height: 0; margin-top: var(--s-4); border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
 :where(.app-food-row) { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: var(--s-3) var(--s-4); border: 0; background: none; font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
@@ -781,6 +787,7 @@
 :where(button.cycle-month) { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 /* The phase line above the first card on every tab. */
 :where(.app-phase-line) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(.app-phase-line > span:last-child) { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* always one line */
 :where(.app-phase-line .cycle-dot) { translate: 0 -1px; }
 /* Icons on calls to action, left of the label. */
 :where(:is(.eb-btn, .app-opt-btn, .app-link-btn):has(> .cta-ico)) { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); }

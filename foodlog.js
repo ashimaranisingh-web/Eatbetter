@@ -934,7 +934,7 @@
     const d = st.d, log = getSlotLog(d);
     if (!Array.isArray(log[slot])) log[slot] = log[slot] ? [log[slot]] : [];
     const at = Date.now() + st.tray.length;   // unique per item, even when two land in the same millisecond
-    log[slot].push({ ...entry, at });   // when she logged it (for the evening review)
+    log[slot].push({ ...entry, at, ...(st.part && slot === 'snack' ? { part: st.part } : {}) });   // when she logged it (for the evening review)
     setSlotLog(d, log);
     if (st.replace === slot) st.replace = null;   // the new meal now stands in for the plan
     // Lock the day in whatever mode it's in (searching on a Plan day keeps it Plan).
@@ -1046,7 +1046,7 @@
     const at = sel => t.closest(sel);
     let n;
     if (at('[data-fl-close]')) { Object.assign(st, { open: null, fix: null, scan: null, label: null, pick: null }); return paintResults(); }
-    if ((n = at('[data-fl-slot]'))) { st.slot = n.dataset.flSlot; return paintResults(); }
+    if ((n = at('[data-fl-slot]'))) { st.slot = n.dataset.flSlot; st.part = null; return paintResults(); }
     if (at('[data-fl-scan]')) return startScan();
     if ((n = at('[data-fl-label]'))) return readLabel(n.dataset.flLabel);
     if (at('[data-fl-labeltype]')) { const sc = st.scan; st.label = { code: sc && sc.code || null, name: sc && sc.name || foodWords(st.raw), cal: '', p: '', c: '', f: '', fib: '', sug: '', na: '', pack: '', serving: '', pieceG: '', pieceName: '', basis: '100', liquid: false, read: -1 }; st.scan = null; st.create = null; return paintResults(); }
@@ -1277,7 +1277,7 @@
     if (window.EBDayMode && EBDayMode.openSearch) EBDayMode.openSearch();   // Plan days: unfold the search row
     if (slot && SLOT_NAME[slot]) st.slot = slot;
     Object.assign(st, { raw: query || '', open: null, create: null, scan: null, label: null, online: null, edit: null,
-      replace: opts && opts.replace ? slot : null });
+      replace: opts && opts.replace ? slot : null, part: opts && opts.part || null });   // part: Guide's "Morning snack" on five-meal days
     if (window.EBDayMode) EBDayMode.paint();
     setTimeout(() => {
       const s = $('flSearch'); if (!s) return;
@@ -1301,7 +1301,7 @@
   // Is search doing something (a query, a replace, a scan, an open food)? Then it stays unfolded.
   const isActive = () => !!(st.raw || st.replace || st.scan || st.label || st.open || st.create || st.edit || st.tray.length);
   // Back to an empty, idle search.
-  function reset() { Object.assign(st, { raw: '', open: null, fix: null, create: null, edit: null, scan: null, label: null, online: null, replace: null, tray: [], trayAs: '', trayName: '', trayOpen: false }); }
+  function reset() { Object.assign(st, { raw: '', open: null, fix: null, create: null, edit: null, scan: null, label: null, online: null, replace: null, tray: [], trayAs: '', trayName: '', trayOpen: false, part: null }); }
   // For the edit sheet on Nutrition's meal cards.
   const food = id => byId(id);
 
