@@ -249,7 +249,8 @@
     const items = dish.items.map(([n, q, cal, pr, c, fa, fib]) =>
       ({ n: `${n} (${q})`, cal: r(cal * f), p: r(pr * f), c: r(c * f), f: r(fa * f), fib: r(fib * f) }));
     const sum = k => items.reduce((a, it) => a + it[k], 0);
-    const portion = Math.abs(f - 1) >= 0.1 ? ` · ${f > 1 ? 'larger' : 'smaller'} portion (${Math.round(f * 100)}%)` : '';
+    // Plain "you" wording, no percentage (Ash, 28 Dec)
+    const portion = Math.abs(f - 1) >= 0.1 ? ` · ${f > 1 ? 'Have a bigger helping to meet your calories' : 'Have a smaller helping to fit your calories'}` : '';
     return {
       name: dish.name,
       qty: dish.items.map(([n, q]) => `${n} (${q})`).join(' · ') + portion,
