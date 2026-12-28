@@ -14,12 +14,12 @@
 @layer l1_2_2_2 { :where(html.noir body :is(.ml-head, .eb-group-label, .app-card-label, .app-rail-label, .cal-term-label, .metric-label, .ob-eyebrow)) { font-size: var(--t-tiny); font-weight: var(--w-medium); } }
 
 /* ── Cards: near-black with a fine light edge ── */
-@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-goals, .app-tile, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .app-lsheet, .pf-track > *, .dish-list)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-goals, .app-tile, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .app-lsheet, .pf-track > *, .dish-list)) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border: 0; color: var(--c-ink); } }
 @layer l1_3_3_2 { :where(html.noir body .eb-list-row + .eb-list-row), :where(html.noir body .ml-row + .ml-row) { box-shadow: inset 0 .5px 0 var(--c-line); border-top: 0; } }
 
 /* Counters: the numbers that matter sit on a lifted surface with an accent strip */
-@layer l1_4_2_2 { :where(html.noir body :is(#tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; border-left: 3px solid var(--c-ink); } }
-@layer l1_4_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini, #tracker.is-stuck)) { background: var(--c-raised); color: var(--c-ink); box-shadow: none; } }
+@layer l1_4_2_2 { :where(html.noir body :is(#tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card)) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border: 0; border-left: 3px solid var(--c-ink); } }
+@layer l1_4_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini, #tracker.is-stuck)) { background: var(--c-raised); color: var(--c-ink); box-shadow: none; outline: 0; } }
 @layer l0_0_3_2 { :where(html.noir body .cal-term-val.burned) { color: var(--c-ink); } }
 @layer l0_0_2_2 { :where(html.noir body .burned) { color: var(--c-ink); } }
 @layer l1_2_2_2 { :where(html.noir body .bar), :where(html.noir body .wk-bar), :where(html.noir body .week-bar) { background: var(--c-raised); } }
@@ -57,23 +57,23 @@
 
 /* ── Tab bar ── */
 @layer l0_2_2_2 { :where(html.noir body .eb-tabbar) { -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px); } }
-@layer l1_2_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); border-top: .5px solid var(--c-line); box-shadow: none; } }
+@layer l1_2_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); border-top: .5px solid var(--c-line); box-shadow: none; outline: 0; } }
 @layer l1_3_3_3 { :where(html.noir body .eb-tabbar button[aria-current="page"]), :where(html.noir body .eb-tabbar button.active), :where(html.noir body .eb-tabbar button.on) { color: var(--c-ink); } }
 
 /* ── Sheets and dialogs ── */
-@layer l1_4_2_2 { :where(html.noir body :is(.eb-cal, .modal, .phase-popup, .talk-popup, .as-sheet, #flSheet .fl-sheet, #foodsSheet .fl-sheet, .eb-explore-card, .app-sheet, .ch-sheet)) { background: var(--c-card); color: var(--c-ink); box-shadow: none; } }
+@layer l1_4_2_2 { :where(html.noir body :is(.eb-cal, .modal, .phase-popup, .talk-popup, .as-sheet, #flSheet .fl-sheet, #foodsSheet .fl-sheet, .eb-explore-card, .app-sheet, .ch-sheet)) { background: var(--c-card); color: var(--c-ink); box-shadow: none; outline: 0; } }
 @layer l1_2_2_2 { :where(html.noir body :is(.eb-cal-overlay, .app-sheet-overlay, .phase-popup-overlay, .talk-popup-overlay, .eb-explore-sheet)) { background: var(--c-raised); } }
 @layer l1_3_2_2 { :where(html.noir body .eb-toast), :where(html.noir body .app-undo) { background: var(--c-raised); color: var(--c-ink); } }
 
 /* ── Account highlights ── */
 @layer l1_3_2_2 { :where(html.noir body .pf-test-card) { background: var(--c-btn-primary); } }
 @layer l0_0_2_2 { :where(html.noir body .pf-avatar-img) { background: var(--c-raised); color: var(--c-ink); } }
-@layer l1_3_2_2 { :where(html.noir body .eb-explore-bar) { background: var(--c-raised); box-shadow: none; } }
+@layer l1_3_2_2 { :where(html.noir body .eb-explore-bar) { background: var(--c-raised); box-shadow: none; outline: 0; } }
 @layer l1_3_3_2 { :where(html.noir body .dish-list .dish-x) { background: var(--c-raised); color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .dish-tag) { background: var(--c-glass); color: var(--c-ink); } }
 
 /* ── Second pass: everything the audit still found light ── */
-@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .app-today-setup, .app-weekcard, .app-shortcuts, .app-foods, .app-logcta, .app-cycle-card, .app-period-log, .app-log-card, .app-health, .app-goals, .ch-card, .fitness-row)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.app-card, .app-today-setup, .app-weekcard, .app-shortcuts, .app-foods, .app-logcta, .app-cycle-card, .app-period-log, .app-log-card, .app-health, .app-goals, .ch-card, .fitness-row)) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border: 0; color: var(--c-ink); } }
 @layer l1_4_2_2 { :where(html.noir body :is(.app-energy-card, .app-weekcard, #tracker:not(.is-stuck))) { background: var(--c-card); border-left: 3px solid var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.ml-row, .ml-add)) { background: transparent; color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body .ml-add) { color: var(--c-ink); } }
@@ -89,15 +89,15 @@
 /* Ticks drawn with ::before: empty = dark ring, done = accent */
 @layer l1_1_3_3 { :where(html.noir body :is(.ml-tick, .ch-done.ch-tick, .app-tick))::before { background: transparent; border: 1.5px solid var(--c-glass); } }
 @layer l1_3_4_3 { :where(html.noir body :is(.ml-tick.on, .ch-done.ch-tick.on, .app-tick.on, .app-tick[aria-checked="true"], .ch-tick[aria-checked="true"]))::before { background: var(--c-ink); border-color: var(--c-ink); } }
-@layer l1_3_4_2 { :where(html.noir body .ch-home .ch-home-dot:not(.done)) { box-shadow: none; background: transparent; } }
+@layer l1_3_4_2 { :where(html.noir body .ch-home .ch-home-dot:not(.done)) { box-shadow: none; outline: 0; background: transparent; } }
 /* Rows sit on top of their swipe actions, so they must be opaque */
 @layer l1_3_2_3 { :where(html.noir body :is(.fl-label, .fl-sub, .fl-head2 small)) { color: var(--c-ink-2); } }
 
 /* ── Setup screens ── */
 @layer l1_3_2_2 { :where(html.noir body .ob-progress) { background: var(--c-raised); } }
 @layer l1_3_2_3 { :where(html.noir body .ob-progress > span) { background: var(--ph-now-bright); } }
-@layer l1_3_2_2 { :where(html.noir body :is(.eb-row, .ob-picked, .ob-section, .ob-num, .ob-why, .ob-targets-big, .eb-stepper, .ob-voice, .eb-cal-grid)) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; color: var(--c-ink); } }
-@layer l1_3_3_3 { :where(html.noir body :is(.eb-row.on, .eb-row[aria-pressed="true"], .eb-row[aria-checked="true"], .eb-row:has(input:checked))) { box-shadow: 0 0 0 1.5px var(--c-ink); background: var(--c-glass); } }
+@layer l1_3_2_2 { :where(html.noir body :is(.eb-row, .ob-picked, .ob-section, .ob-num, .ob-why, .ob-targets-big, .eb-stepper, .ob-voice, .eb-cal-grid)) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border: 0; color: var(--c-ink); } }
+@layer l1_3_3_3 { :where(html.noir body :is(.eb-row.on, .eb-row[aria-pressed="true"], .eb-row[aria-checked="true"], .eb-row:has(input:checked))) { box-shadow: none; outline: 1.5px solid var(--c-ink); outline-offset: 0; background: var(--c-glass); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-row-title)) { color: var(--c-ink); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.eb-row-desc, .eb-hint, .ob-note, .eb-label-note, .ob-num-top, .ob-targets-sub)) { color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body :is(.ob-how-ico, .ob-why-ico)) { background: var(--c-glass); color: var(--c-ink); } }
@@ -107,7 +107,7 @@
 @layer l1_1_2_3 { :where(html.noir body .ob-foot)::before { background: linear-gradient(transparent, var(--c-page)); } }
 
 /* "Why Menufi" list: no card behind it */
-@layer l1_3_2_2 { :where(html.noir body .ob-why) { background: transparent; box-shadow: none; } }
+@layer l1_3_2_2 { :where(html.noir body .ob-why) { background: transparent; box-shadow: none; outline: 0; } }
 /* Meal sections: 8px from label to card, 16px between cards */
 @layer l0_1_3_2 { :where(html.noir body #slotSection .ml-sec .ml-head) { margin: 0 var(--s-4) var(--s-2); } }
 @layer l0_1_2_2 { :where(html.noir body #slotSection .ml-sec) { margin: 0; } }
@@ -135,13 +135,13 @@
    the whole section is the card; the inner list loses its own box. */
 @layer l0_4_4_2 { :where(html.noir body #slotSection .ml-sec[data-slot] .ml-head) { display: flex; align-items: center; justify-content: space-between; } }
 @layer l1_4_4_2 { :where(html.noir body #slotSection .ml-sec[data-slot] .ml-head) { margin: 0 var(--s-4) var(--s-1); } }
-@layer l1_3_4_2 { :where(html.noir body #slotSection .ml-sec[data-slot] .ml-group) { background: transparent; box-shadow: none; border-left: 0; border-radius: 0; margin: 0; } }
+@layer l1_3_4_2 { :where(html.noir body #slotSection .ml-sec[data-slot] .ml-group) { background: transparent; box-shadow: none; outline: 0; border-left: 0; border-radius: 0; margin: 0; } }
 
 /* 20px between meal cards (12 here + the list's own 4px … made 16; now 16 + 4) */
 @layer l1_4_3_2 { :where(html.noir body #slotSection .ml-sec + .ml-sec), :where(html.noir body #slotSection .app-crave-link + .ml-sec) { margin-top: var(--s-4); } }
 /* Planned meal actions along the bottom of the card, like the original */
 /* Replacing a meal: target banner above the search */
-@layer l0_3_2_2 { :where(html.noir body .fl-replace) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-2); padding: var(--s-3) var(--s-4); background: var(--c-card); border-radius: var(--r-inner); box-shadow: 0 0 0 .5px var(--c-line-strong); border-left: 3px solid var(--c-ink); } }
+@layer l0_3_2_2 { :where(html.noir body .fl-replace) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); margin: 0 0 var(--s-2); padding: var(--s-3) var(--s-4); background: var(--c-card); border-radius: var(--r-inner); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border-left: 3px solid var(--c-ink); } }
 @layer l0_3_2_3 { :where(html.noir body .fl-replace b) { display: block; font-size: var(--t-small); margin-bottom: var(--s-1); } }
 @layer l0_3_2_3 { :where(html.noir body .fl-replace span) { font-size: var(--t-small); color: var(--c-ink-2); line-height: 1.45; } }
 @layer l0_3_2_3 { :where(html.noir body .fl-replace strong) { color: var(--c-ink); } }
@@ -167,7 +167,7 @@
 
 /* ── Craving page ── */
 @layer l1_0_2_2 { :where(html.noir body .craving-btn) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; } }
-@layer l1_3_2_2 { :where(html.noir body .craving-result) { background: transparent; box-shadow: none; border: 0; overflow: visible; } }
+@layer l1_3_2_2 { :where(html.noir body .craving-result) { background: transparent; box-shadow: none; outline: 0; border: 0; overflow: visible; } }
 @layer l1_3_2_2 { :where(html.noir body .craving-result-label) { padding: var(--s-4) 0 var(--s-2); } }
 @layer l0_3_2_2 { :where(html.noir body .craving-logic) { margin: 0 0 var(--s-2); font-size: var(--t-small); line-height: 1.5; color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .craving-option-name) { color: var(--c-ink); } }
@@ -184,7 +184,7 @@
 @layer l1_3_2_4 { :where(html.noir body :is(.app-cycle-bar-ends span, .app-cycle-bar-ends, .cyc-guide dd small)) { color: var(--c-ink-2); } }
 @layer l1_3_2_3 { :where(html.noir body :is(.hero-kicker, .cyc-guide dt)) { color: var(--c-ink-2); } }
 /* Date picker: no boxes around the grid; picked day = accent circle, today = accent ring */
-@layer l1_3_2_2 { :where(html.noir body .eb-cal-grid) { background: transparent; box-shadow: none; } }
+@layer l1_3_2_2 { :where(html.noir body .eb-cal-grid) { background: transparent; box-shadow: none; outline: 0; } }
 @layer l1_3_3_2 { :where(html.noir body .eb-cal-day.on) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); } }
 @layer l1_3_4_2 { :where(html.noir body .eb-cal-day.today:not(.on)) { box-shadow: inset 0 0 0 1.5px var(--c-ink); color: var(--c-ink); background: transparent; } }
 /* Hairline dividers between log sections and history rows, not bright white */
@@ -192,8 +192,8 @@
 
 /* ── Food drawer: dark groups, controls and menus ── */
 @layer l0_1_2_2 { :where(html.noir body #flSheet .fl-group) { background: var(--c-raised); } }
-@layer l0_1_3_2 { :where(html.noir body #flSheet .fl-grow + .fl-grow) { border-color: var(--c-line-strong); box-shadow: none; } }
-@layer l0_1_2_2 { :where(html.noir body #flSheet .fl-grow) { border-color: var(--c-line-strong); box-shadow: none; } }
+@layer l0_1_3_2 { :where(html.noir body #flSheet .fl-grow + .fl-grow) { border-color: var(--c-line-strong); box-shadow: none; outline: 0; } }
+@layer l0_1_2_2 { :where(html.noir body #flSheet .fl-grow) { border-color: var(--c-line-strong); box-shadow: none; outline: 0; } }
 @layer l1_1_2_3 { :where(html.noir body #flSheet .fl-step button) { background: var(--c-raised); color: var(--c-ink); } }
 @layer l1_1_2_3 { :where(html.noir body #flSheet :is(.fl-menu, .fl-menu select, .fl-grow > span)) { background-color: transparent; color: var(--c-ink); } }
 @layer l0_1_2_4 { :where(html.noir body #flSheet .fl-menu select option) { background: var(--c-raised); color: var(--c-ink); } }
@@ -217,7 +217,7 @@
 @layer l0_0_3_0 { :where(.eb-cta-row > .eb-btn.primary) { order: 2; } }
 
 /* ── Setup sections: no box around them, just spacing ── */
-@layer l1_3_2_2 { :where(html.noir body .ob-section) { background: transparent; box-shadow: none; border: 0; padding-top: var(--s-1); } }
+@layer l1_3_2_2 { :where(html.noir body .ob-section) { background: transparent; box-shadow: none; outline: 0; border: 0; padding-top: var(--s-1); } }
 
 /* ── Energy card: workout and food rails slide inside the card, not past its edge ── */
 @layer l1_3_2_2 { :where(html.noir body .app-energy-card) { overflow: hidden; } }
@@ -256,7 +256,7 @@
 
 /* ── Confirm popup (EB.ask) ── */
 @layer l0_0_1_0 { :where(.eb-ask-overlay) { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--s-5); background: var(--c-raised); animation: ebAskIn .15s ease-out; } }
-@layer l0_0_1_0 { :where(.eb-ask) { width: min(100%, 340px); padding: var(--s-5); border-radius: var(--r-card); background: var(--c-card, var(--c-btn-primary)); color: var(--c-ink); box-shadow: none; } }
+@layer l0_0_1_0 { :where(.eb-ask) { width: min(100%, 340px); padding: var(--s-5); border-radius: var(--r-card); background: var(--c-card, var(--c-btn-primary)); color: var(--c-ink); box-shadow: none; outline: 0; } }
 @layer l0_0_1_1 { :where(.eb-ask h2) { margin: 0 0 var(--s-2); font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_0_1_1 { :where(.eb-ask p) { margin: 0 0 var(--s-5); font-size: var(--t-small); line-height: 1.45; color: var(--c-ink-2); } }
 @layer l1_3_2_2 { :where(html.noir body .eb-ask) { background: var(--c-card); } }
@@ -288,14 +288,14 @@
    with a dot on each side so the two colours are always visible. The day's
    numbers below lose their box and sit on the black page, so the switch is
    the only strong shape at the top. */
-@layer l0_1_2_2 { :where(html.noir body #pageFood .mode-toggle-bar) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: var(--s-1) 0 var(--s-4); padding: var(--s-1); border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
+@layer l0_1_2_2 { :where(html.noir body #pageFood .mode-toggle-bar) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin: var(--s-1) 0 var(--s-4); padding: var(--s-1); border-radius: var(--r-small); background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; } }
 @layer l0_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; transition: background .2s, color .2s; } }
-@layer l1_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { padding: 0 var(--s-3); border-radius: var(--r-small); font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink-2); background: transparent; box-shadow: none; } }
+@layer l1_4_3_2 { :where(html.noir body #pageFood .mode-toggle-bar .mode-btn) { padding: 0 var(--s-3); border-radius: var(--r-small); font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink-2); background: transparent; box-shadow: none; outline: 0; } }
 @layer l0_2_2_3 { :where(html.noir body #pageFood .mode-toggle-bar #btnPMS)::before { background: var(--c-ink); } }
 /* No explanation line under the switch: the switch speaks for itself */
 
 /* Day numbers: no box, straight on the black page */
-@layer l0_2_2_2 { :where(html.noir body #pageFood #tracker:not(.is-stuck)) { background: transparent; box-shadow: none; border: 0; border-left: 0; padding: var(--s-1) 0 var(--s-3); margin-bottom: var(--s-2); } }
+@layer l0_2_2_2 { :where(html.noir body #pageFood #tracker:not(.is-stuck)) { background: transparent; box-shadow: none; outline: 0; border: 0; border-left: 0; padding: var(--s-1) 0 var(--s-3); margin-bottom: var(--s-2); } }
 /* The day's target takes the mode's colour, so it reads as set by the switch above */
 @layer l0_5_2_2 { :where(html.noir body #pageFood #tracker .cal-term-sub) { font-weight: var(--w-medium); } }
 @layer l1_5_2_2 { :where(html.noir body #pageFood #tracker .cal-term-sub) { color: var(--c-ink); } }
@@ -317,20 +317,20 @@
 /* One × only: the close button beside the bar also clears the search */
 @layer l1_0_2_0 { :where(.fl-bar-row .fl-clear) { display: none; } }
 /* Search / scan icons: no grey box, just the icons on black */
-@layer l0_0_2_2 { :where(html.noir body .app-tools-btn) { background: transparent; box-shadow: none; } }
+@layer l0_0_2_2 { :where(html.noir body .app-tools-btn) { background: transparent; box-shadow: none; outline: 0; } }
 
 /* ── Nutrition: switch + day numbers in one grey block ── */
 /* The switch sits on the block's grey, no second box around it */
-@layer l1_4_3_2 { :where(html.noir body #pageFood .app-modecard .mode-toggle-bar) { margin: 0 0 var(--s-3); padding: 0; background: transparent; box-shadow: none; } }
+@layer l1_4_3_2 { :where(html.noir body #pageFood .app-modecard .mode-toggle-bar) { margin: 0 0 var(--s-3); padding: 0; background: transparent; box-shadow: none; outline: 0; } }
 /* Switch → numbers: 16px of air and a hairline between them */
 @layer l1_5_3_2 { :where(html.noir body #pageFood .app-modecard #tracker:not(.is-stuck)) { margin: 0; padding: 0; padding-top: var(--s-4); border-top: .5px solid var(--c-line-strong); } }
 /* Food sheet: no macro split bar, the protein / carbs / fat line says it */
 @layer l1_0_1_0 { :where(.fl-macbar) { display: none; } }
 
 /* ── Craving swaps: one card each, Log on the right ── */
-@layer l0_3_2_2 { :where(html.noir body .craving-option) { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); border-radius: var(--r-inner); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
+@layer l0_3_2_2 { :where(html.noir body .craving-option) { display: flex; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-2); border-radius: var(--r-inner); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; } }
 @layer l1_3_2_2 { :where(html.noir body .craving-option) { padding: var(--s-3); border: 0; background: var(--c-card); } }
-@layer l1_3_3_2 { :where(html.noir body .craving-option.rec) { box-shadow: 0 0 0 1px var(--c-ink); } }
+@layer l1_3_3_2 { :where(html.noir body .craving-option.rec) { box-shadow: none; outline: 1px solid var(--c-ink); outline-offset: 0; } }
 @layer l0_0_1_0 { :where(.craving-option-main) { flex: 1; min-width: 0; display: grid; gap: var(--s-1); } }
 @layer l0_3_2_2 { :where(html.noir body .craving-option-name) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l0_3_2_2 { :where(html.noir body .craving-option-why) { font-size: var(--t-small); } }
@@ -345,7 +345,7 @@
 /* Food search: meal-time choices were white with white text in the dark design */
 /* The divider above the numbers is a straight line: no rounded corners on the numbers block */
 /* Inside the mode block: no lines around the numbers, and the Macros toggle sits under the macros */
-@layer l0_2_2_2 { :where(html.noir body #pageFood .app-modecard :is(.tracker-head, #calEquation)) { border-bottom: 0; box-shadow: none; } }
+@layer l0_2_2_2 { :where(html.noir body #pageFood .app-modecard :is(.tracker-head, #calEquation)) { border-bottom: 0; box-shadow: none; outline: 0; } }
 @layer l0_2_2_2 { :where(html.noir body #pageFood .app-modecard #tracker) { border-radius: 0; display: flex; flex-direction: column; } }
 @layer l0_2_2_2 { :where(html.noir body #pageFood .app-modecard #macrosToggle) { order: 10; align-self: center; } }
 @layer l0_6_3_2 { :where(html.noir body #pageFood .app-modecard #tracker.macros-open #trackerGrid) { margin-bottom: var(--s-1); } }
@@ -391,7 +391,7 @@
 @layer l0_1_1_0 { :where(#mealPlanFoot .app-mp-text) { display: block; margin: var(--s-4) 0 0; min-height: 44px; } }
 
 /* ── Fitness: weekly goal rows, no box around each one ── */
-@layer l1_3_2_2 { :where(html.noir body .fitness-row) { background: transparent; box-shadow: none; border: 0; border-radius: 0; } }
+@layer l1_3_2_2 { :where(html.noir body .fitness-row) { background: transparent; box-shadow: none; outline: 0; border: 0; border-radius: 0; } }
 @layer l1_3_3_2 { :where(html.noir body .fitness-row + .fitness-row) { border-top: .5px solid var(--c-line); } }
 
 /* ── Home: the cycle day number, 24px ── */
@@ -403,14 +403,14 @@
 @layer l1_3_2_2 { :where(html.noir body .ch-day) { color: var(--c-ink-2); } }
 /* Tick: a 28px circle inside the 44px tap area, never a filled square */
 @layer l0_3_3_2 { :where(html.noir body .ch-done.ch-tick) { display: grid; place-items: center; } }
-@layer l1_3_3_2 { :where(html.noir body .ch-done.ch-tick) { width: 44px; height: 44px; min-width: 44px; margin: 0 0 0 0; padding: 0; background: transparent; box-shadow: none; border: 0; } }
+@layer l1_3_3_2 { :where(html.noir body .ch-done.ch-tick) { width: 44px; height: 44px; min-width: 44px; margin: 0 0 0 0; padding: 0; background: transparent; box-shadow: none; outline: 0; border: 0; } }
 @layer l0_3_4_2 { :where(html.noir body .ch-done.ch-tick.on) { display: grid; place-items: center; } }
-@layer l1_3_4_2 { :where(html.noir body .ch-done.ch-tick.on) { width: 44px; height: 44px; min-width: 44px; margin: 0 0 0 0; padding: 0; background: transparent; box-shadow: none; border: 0; } }
+@layer l1_3_4_2 { :where(html.noir body .ch-done.ch-tick.on) { width: 44px; height: 44px; min-width: 44px; margin: 0 0 0 0; padding: 0; background: transparent; box-shadow: none; outline: 0; border: 0; } }
 @layer l1_3_3_3 { :where(html.noir body .ch-done.ch-tick)::before { width: 28px; height: 28px; border-radius: var(--r-small); } }
 @layer l1_3_4_3 { :where(html.noir body .ch-done.ch-tick.on)::before { background: var(--c-ink); border-color: var(--c-ink); } }
 /* Manage at the bottom of the card, + New challenge under the card: quiet text actions */
 @layer l0_0_1_0 { :where(.ch-manage), :where(.ch-new-out), :where(.ch-text-btn) { font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); cursor: pointer; min-height: 44px; padding: 0 var(--s-1); } }
-@layer l1_0_1_0 { :where(.ch-manage), :where(.ch-new-out), :where(.ch-text-btn) { background: none; border: 0; box-shadow: none; } }
+@layer l1_0_1_0 { :where(.ch-manage), :where(.ch-new-out), :where(.ch-text-btn) { background: none; border: 0; box-shadow: none; outline: 0; } }
 @layer l1_3_2_2 { :where(html.noir body :is(.ch-manage, .ch-new-out, .ch-text-btn)) { color: var(--c-ink); text-decoration: none; } }
 @layer l0_0_1_0 { :where(.ch-new-out) { display: block; margin: var(--s-1) auto var(--s-4); } }
 @layer l0_0_2_0 { :where(.ch-mrow .ch-text-btn) { padding: 0 var(--s-2); } }
@@ -490,16 +490,16 @@
 @layer l0_0_3_2 { :where(html.noir body .app-coach .coach-img) { width: 118px; height: auto; align-self: end; margin-left: 0; display: block; filter: drop-shadow(0 6px 14px var(--c-raised)); } }
 @layer l0_0_3_3 { :where(html.noir body .app-coach .coach-bubble p) { margin: 0; font-size: var(--t-small); line-height: 1.4; font-weight: var(--w-regular); color: var(--c-ink); } }
 /* Coach: no card behind her, she stands on the page itself */
-@layer l1_3_2_2 { :where(html.noir body .app-coach) { background: transparent; box-shadow: none; border: 0; padding: 0; overflow: visible; } }
+@layer l1_3_2_2 { :where(html.noir body .app-coach) { background: transparent; box-shadow: none; outline: 0; border: 0; padding: 0; overflow: visible; } }
 
 /* Coach line: no bubble, just a thin line from her to the words */
-@layer l0_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); background: var(--c-raised); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
-@layer l1_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { background: transparent; box-shadow: none; padding: 0 0 0 var(--s-5); margin: 0 0 var(--s-5); } }
-@layer l0_0_3_3 { :where(html.noir body .app-coach .coach-bubble)::before { content: ''; position: absolute; left: -6px; top: 22px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--c-raised); box-shadow: -0.5px 0.5px 0 var(--c-line-strong); left: -8px; top: 50%; width: 22px; height: 1px; transform: none; background: var(--c-glass); box-shadow: none; } }
+@layer l0_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { position: relative; align-self: center; margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); background: var(--c-raised); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; } }
+@layer l1_0_3_2 { :where(html.noir body .app-coach .coach-bubble) { background: transparent; box-shadow: none; outline: 0; padding: 0 0 0 var(--s-5); margin: 0 0 var(--s-5); } }
+@layer l0_0_3_3 { :where(html.noir body .app-coach .coach-bubble)::before { content: ''; position: absolute; left: -6px; top: 22px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--c-raised); left: -8px; top: 50%; width: 22px; height: 1px; transform: none; background: var(--c-glass); box-shadow: none; outline: 0; } }
 @layer l0_3_3_3 { :where(html.noir body .app-coach .coach-bubble small) { display: block; margin-top: var(--s-2); font-size: var(--t-tiny); } }
 @layer l1_3_3_3 { :where(html.noir body .app-coach .coach-bubble small) { color: var(--c-ink-2); display: none; } }
 /* She stands behind the Today card: it overlaps her a little */
-@layer l0_0_2_2 { :where(html.noir body .app-coach) { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px; background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border: 0; position: relative; z-index: 0; margin-bottom: 0; } }
+@layer l0_0_2_2 { :where(html.noir body .app-coach) { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-3) 0 0; overflow: hidden; cursor: pointer; min-height: 132px; background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border: 0; position: relative; z-index: 0; margin-bottom: 0; } }
 @layer l0_1_3_2 { :where(html.noir body .app-coach + .app-card) { position: relative; z-index: 1; } }
 
 /* ── Coach motion ── */
@@ -540,7 +540,7 @@
 /* ══ Today line, Time picker, meal cards, edit sheet, review, search page ══ */
 /* One line under the calendar / current weight: eaten · burned · left */
 @layer l0_0_1_0 { :where(.app-sum) { padding: var(--s-3) var(--s-4); border-radius: var(--r-inner); margin-bottom: var(--s-4); } }
-@layer l1_3_2_2 { :where(html.noir body .app-sum) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
+@layer l1_3_2_2 { :where(html.noir body .app-sum) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; } }
 @layer l0_0_1_0 { :where(.app-sum-line) { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); margin: 0; font-size: var(--t-small); } }
 @layer l0_3_2_3 { :where(html.noir body .app-sum-line b) { font-weight: var(--w-medium); font-variant-numeric: tabular-nums; } }
 @layer l1_3_2_3 { :where(html.noir body .app-sum-line b) { color: var(--c-ink); } }
@@ -583,7 +583,7 @@
 
 /* End-of-day review */
 @layer l0_0_1_0 { :where(.ml-review) { margin-top: var(--s-4); padding: var(--s-3) var(--s-4) var(--s-4); border-radius: var(--r-inner); } }
-@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-review) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); } }
+@layer l0_1_2_2 { :where(html.noir body #slotSection .ml-review) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; } }
 @layer l0_1_3_2 { :where(html.noir body #slotSection .ml-review .ml-head) { margin: 0 0 var(--s-2); } }
 @layer l0_0_1_1 { :where(.ml-review dl) { margin: 0; display: grid; gap: var(--s-3); } }
 @layer l0_0_1_2 { :where(.ml-review dl > div) { display: grid; gap: var(--s-1); } }
@@ -742,7 +742,7 @@
 /* Edit sheet radios: no box, just the dot and text; the chosen one turns green */
 @layer l0_3_3_2 { :where(html.noir body .ml-edit .fl-radio) { gap: 0 var(--s-2); } }
 @layer l0_3_3_2 { :where(html.noir body .ml-edit .fl-radio-opt) { min-height: 40px; border-radius: 0; font-size: var(--t-small); } }
-@layer l1_3_3_2 { :where(html.noir body .ml-edit .fl-radio-opt) { background: transparent; border: 0; box-shadow: none; padding: 0; color: var(--c-ink); } }
+@layer l1_3_3_2 { :where(html.noir body .ml-edit .fl-radio-opt) { background: transparent; border: 0; box-shadow: none; outline: 0; padding: 0; color: var(--c-ink); } }
 @layer l0_3_4_2 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"]) { font-weight: var(--w-medium); } }
 @layer l1_3_4_2 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"]) { color: var(--c-ink); background: transparent; } }
 @layer l1_3_4_3 { :where(html.noir body .ml-edit .fl-radio-opt[aria-checked="true"] i) { border-color: var(--c-ink); background: radial-gradient(circle, var(--c-ink) 0 4px, transparent 4.5px); } }
@@ -791,7 +791,7 @@
 @layer l0_3_2_2 { :where(html.noir body .fl-fix-name) { display: grid; gap: var(--s-1); margin: var(--s-2) 0; } }
 
 /* ══ Home: Calories card ══ */
-@layer l1_3_3_2 { :where(html.noir body .app-weekcard .app-sum) { background: transparent; box-shadow: none; padding: 0 0 var(--s-3); margin: 0 0 var(--s-3); border-radius: 0; border-bottom: .5px solid var(--c-line-strong); border-bottom: 0; padding: 0; margin: var(--s-2) 0 0; } }
+@layer l1_3_3_2 { :where(html.noir body .app-weekcard .app-sum) { background: transparent; box-shadow: none; outline: 0; padding: 0 0 var(--s-3); margin: 0 0 var(--s-3); border-radius: 0; border-bottom: .5px solid var(--c-line-strong); border-bottom: 0; padding: 0; margin: var(--s-2) 0 0; } }
 @layer l0_0_1_0 { :where(.app-sum-big) { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; } }
 @layer l0_0_1_1 { :where(.app-sum-big b) { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-size: var(--t-number); font-weight: var(--w-medium); line-height: 1.1; font-variant-numeric: tabular-nums; } }
 @layer l0_3_2_3 { :where(html.noir body .app-sum-big span) { font-size: var(--t-small); } }
@@ -813,7 +813,7 @@
 @layer l1_3_3_2 { :where(html.noir body :is(.app-card-label, .eb-group-label, .app-rail-label, .ml-edit-label, .gr-plan-head p, .cyc-sub, .wrap-label, .cal-term-label, .metric-label, .tracker-label, .wk-label, .ch-head .app-card-label)) { font-size: var(--t-small); font-weight: var(--w-medium); text-transform: none; letter-spacing: 0; color: var(--c-ink-2); } }
 
 /* ══ Nutrition numbers card: no empty header; 8 padding, 16 between sections, 8 within ══ */
-@layer l0_1_2_2 { :where(html.noir body #pageFood .app-modecard) { margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small); background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); padding: var(--s-2); } }
+@layer l0_1_2_2 { :where(html.noir body #pageFood .app-modecard) { margin: var(--s-1) 0 var(--s-4); padding: var(--s-3); border-radius: var(--r-small); background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; padding: var(--s-2); } }
 @layer l0_2_1_2 { :where(html.noir body #tracker #calEquation) { margin: 0; } }
 @layer l0_2_1_2 { :where(html.noir body #tracker #trackerGrid) { margin: var(--s-4) 0 0; } }
 @layer l0_2_1_2 { :where(html.noir body #tracker #macrosToggle) { min-height: 40px; } }
@@ -849,7 +849,7 @@
 @layer l0_0_3_0 { :where(.app-wkmini .wkm:disabled) { cursor: default; } }
 @layer l0_0_1_0 { :where(.wkm-n) { height: 16px; font-size: var(--t-tiny); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; white-space: nowrap; visibility: hidden; } }
 @layer l0_0_4_0 { :where(.app-wkmini .wkm[aria-pressed="true"] .wkm-n) { visibility: visible; } }
-@layer l0_3_5_2 { :where(html.noir body .app-wkmini .wkm[aria-pressed="true"] .wkm-bar) { box-shadow: 0 0 0 1.5px var(--c-ink-2); } }
+@layer l0_3_5_2 { :where(html.noir body .app-wkmini .wkm[aria-pressed="true"] .wkm-bar) { box-shadow: none; outline: 1.5px solid var(--c-ink-2); outline-offset: 0; } }
 /* Nutrition equation now reads like Home: Target − Eaten + Burned = Left */
 @layer l0_0_2_2 { :where(html.noir body .cal-equation) { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: var(--s-1); } }
 /* "Eat in a 400 cal deficit…" shows only with Macros open */
@@ -872,7 +872,7 @@
 /* Current weight lives on Home only */
 @layer l1_4_2_2 { :where(html.noir body #cycleSection .cycle-weight) { display: none; } }
 /* Every meal card keeps its coloured left edge (Wake up, Coffee, Protein too) */
-@layer l0_1_3_2 { :where(html.noir body #slotSection .ml-sec[data-slot]) { background: var(--c-card); box-shadow: 0 0 0 .5px var(--c-line-strong); border-left: 3px solid var(--slot-accent, var(--c-line-strong)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3); border-left: 3px solid var(--slot-accent, var(--c-line-strong)); } }
+@layer l0_1_3_2 { :where(html.noir body #slotSection .ml-sec[data-slot]) { background: var(--c-card); box-shadow: none; outline: .5px solid var(--c-line-strong); outline-offset: 0; border-left: 3px solid var(--slot-accent, var(--c-line-strong)); border-radius: var(--r-inner); overflow: hidden; padding-top: var(--s-3); border-left: 3px solid var(--slot-accent, var(--c-line-strong)); } }
 /* Edit on the regulars, next to the calorie target */
 @layer l0_1_2_3 { :where(html.noir body #slotSection .ml-head em) { color: var(--c-ink-2); font-size: var(--t-small); font-weight: var(--w-regular); text-transform: none; letter-spacing: 0; margin-left: auto; } }
 @layer l0_1_2_2 { :where(html.noir body #slotSection .ml-slot-edit) { min-height: 32px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; font: inherit; font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); cursor: pointer; } }
@@ -919,14 +919,14 @@
 @layer l0_0_2_0 { :where(.pb-page .pb-search) { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-inner); } }
 @layer l1_3_3_2 { :where(html.noir body .pb-page .pb-search) { color: var(--c-ink-2); } }
 @layer l0_0_3_1 { :where(.pb-page .pb-search input[type="search"]) { flex: 1; min-width: 0; height: 50px; font: inherit; font-size: var(--t-body); outline: none; -webkit-appearance: none; } }
-@layer l1_0_3_1 { :where(.pb-page .pb-search input[type="search"]) { border: 0; background: transparent; box-shadow: none; padding: 0; margin: 0; } }
+@layer l1_0_3_1 { :where(.pb-page .pb-search input[type="search"]) { border: 0; background: transparent; box-shadow: none; outline: 0; padding: 0; margin: 0; } }
 @layer l1_3_3_3 { :where(html.noir body .pb-page .pb-search input) { color: var(--c-ink); } }
 @layer l0_0_2_2 { :where(.pb-page .pb-search input)::-webkit-search-cancel-button { display: none; } }
 /* One header height on Nutrition, Menstruation and Fitness, so the title and date strip don't jump between tabs */
 /* Rule of 8 for the tab headers: 16 above · 24 title line · 16 below = 56 */
 @layer l0_1_2_2 { :where(html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head) { min-height: 56px; } }
 @layer l1_1_2_2 { :where(html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head) { padding-top: var(--s-4); padding-bottom: var(--s-4); } }
-@layer l0_1_3_2 { :where(html.noir body :is(#pageFood, #pageFitness) .app-head .app-head-row) { height: 24px; } }
+@layer l0_1_3_2 { :where(html.noir body :is(#pageFood, #pageFitness, #pageCycle) .app-head .app-head-row) { height: 24px; } }
 @layer l0_1_2_3 { :where(html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head h1) { margin: 0; line-height: 25px; line-height: 24px; height: 24px; } }
 @layer l1_4_3_2 { :where(html.noir body :is(#pageFood, #pageCycle, #pageFitness) .app-head + .app-shared) { margin-top: 0; } }
 
@@ -963,7 +963,7 @@
 /* Meal picker everywhere: radio + text, no background or border; selected turns accent (3 columns) */
 @layer l0_0_2_2 { :where(html.noir body .fl-meal-radio) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--s-2); margin: 0; } }
 @layer l0_0_3_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt) { min-height: 44px; white-space: nowrap; } }
-@layer l1_0_3_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: var(--t-small); color: var(--c-ink); } }
+@layer l1_0_3_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: 0; font-size: var(--t-small); color: var(--c-ink); } }
 @layer l0_0_3_3 { :where(html.noir body .fl-meal-radio .fl-radio-opt i) { border-color: var(--c-ink-2); background: none; } }
 @layer l0_3_4_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on) { font-weight: var(--w-medium); } }
 @layer l1_3_4_2 { :where(html.noir body .fl-meal-radio .fl-radio-opt.on) { color: var(--c-ink); } }
@@ -1080,7 +1080,7 @@
 @layer l0_0_1_0 { :where(.hc-line) { fill: none; stroke: var(--hc); stroke-opacity: var(--chart-dim-opacity); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke-opacity 300ms ease, stroke-width 300ms ease; } }
 @layer l0_0_2_0 { :where(.hc-line.on) { stroke-opacity: 1; stroke-width: 2.5; } }
 @layer l0_0_1_0 { :where(.hc-scrub) { stroke: var(--c-chart-scrub); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; } }
-@layer l0_0_1_0 { :where(.hc-dot) { position: absolute; display: none; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--hc); box-shadow: 0 0 0 2px var(--c-page); translate: -50% -50%; pointer-events: none; } }
+@layer l0_0_1_0 { :where(.hc-dot) { position: absolute; display: none; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--hc); box-shadow: none; outline: 2px solid var(--c-page); outline-offset: 0; translate: -50% -50%; pointer-events: none; } }
 @layer l0_0_2_0 { :where(.hc-dot.on) { display: block; } }
 @layer l0_0_1_0 { :where(.hc-days) { position: relative; height: var(--s-4); margin-top: var(--s-2); } }
 @layer l0_0_1_1 { :where(.hc-days span) { position: absolute; top: 0; translate: -50% 0; font-size: var(--t-tiny); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); font-variant-numeric: tabular-nums; } }
@@ -1096,7 +1096,7 @@
 @layer l0_0_1_0 { :where(.hc-disclaimer) { display: flex; align-items: flex-start; gap: var(--s-2); width: 100%; min-height: var(--tap-min); margin-top: var(--s-6); padding: 0; border: 0; background: none; text-align: left; font: inherit; font-size: var(--t-small); font-weight: var(--w-regular); line-height: var(--lh-body); color: var(--c-ink-2); cursor: pointer; } }
 @layer l0_0_1_1 { :where(.hc-disclaimer svg) { flex: none; } }
 @media (prefers-reduced-motion: reduce) { @layer l0_0_1_0 { :where(.hc-line), :where(.hc-chip), :where(.hc-swap) { transition: none; } } }
-@layer l0_0_3_2 { :where(html.noir body .hz-card.hz-card) { background: transparent; box-shadow: none; border-radius: var(--r-card); padding: var(--s-4); } }
+@layer l0_0_3_2 { :where(html.noir body .hz-card.hz-card) { background: transparent; box-shadow: none; outline: 0; border-radius: var(--r-card); padding: var(--s-4); } }
 /* Panel labels: coloured text only, no pill. */
 
 /* ═══ Hormones explained (full page) ═══ */
@@ -1110,7 +1110,7 @@
 @layer l0_0_1_0 { :where(.hzi-body) { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: var(--s-4) var(--s-4) calc(env(safe-area-inset-bottom, 0) + var(--s-6)); } }
 @layer l0_0_1_0 { :where(.hzi-lead) { font-size: var(--t-small); line-height: 1.5; color: var(--c-ink-2, var(--c-ink-2)); margin: var(--s-1) 0 var(--s-5); } }
 @layer l0_0_1_1 { :where(.hzi-lead b) { color: var(--c-ink); } }
-@layer l0_0_1_0 { :where(.hzi-sec) { border-radius: var(--r-card); box-shadow: none; padding: var(--s-4); margin-bottom: var(--s-4); } }
+@layer l0_0_1_0 { :where(.hzi-sec) { border-radius: var(--r-card); box-shadow: none; outline: 0; padding: var(--s-4); margin-bottom: var(--s-4); } }
 @layer l0_0_1_0 { :where(.hzi-title) { display: flex; gap: var(--s-3); align-items: flex-start; } }
 @layer l0_0_1_1 { :where(.hzi-title > i) { flex: none; width: 12px; height: 12px; margin-top: var(--s-2); border-radius: var(--r-dot); background: var(--c); } }
 @layer l0_0_1_1 { :where(.hzi-title h3) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c); } }
@@ -1131,7 +1131,7 @@
 @layer l0_0_1_0 { :where(.hzi-foot) { margin-top: var(--s-2); } }
 /* Craving swaps ("Craving sweet? Try …"): dark pills like the rest of the app, not the light theme's white chips. */
 @layer l0_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { font-weight: var(--w-medium); } }
-@layer l1_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { background: var(--c-raised, var(--c-raised)); color: var(--c-ink, var(--c-ink)); box-shadow: none; } }
+@layer l1_3_3_2 { :where(html.noir body .app-swap .app-opt-btn), :where(html.noir body .app-opt-btn.ghost) { background: var(--c-raised, var(--c-raised)); color: var(--c-ink, var(--c-ink)); box-shadow: none; outline: 0; } }
 @layer l1_3_4_2 { :where(html.noir body .app-swap .app-opt-btn:active) { background: var(--c-glass, var(--c-raised)); } }
 /* "Now" tag on the current phase: tinted dark pill, not the light theme's pastel one. */
 
@@ -1147,7 +1147,7 @@
 @layer l0_0_2_0 { :where(.mood-logged .eb-chip) { pointer-events: none; } }
 /* Period / Ovulation flags sit in their own row above the plot, clear of the curves. */
 /* Hormone card: no outline, content lines up with the Log button and the cards below. */
-@layer l1_1_3_2 { :where(html.noir body .hz-card.hz-card) { gap: 0; box-shadow: none; border: 0; border-radius: 0; padding: 0; } }
+@layer l1_1_3_2 { :where(html.noir body .hz-card.hz-card) { gap: 0; box-shadow: none; outline: 0; border: 0; border-radius: 0; padding: 0; } }
 
 /* ═══ Clean pass (Dec 2026) ═════════════════════════════════════════════
    Same noir language (black page, green accent, phase and meal colours),
@@ -1156,9 +1156,9 @@
    · things inside a card are filled tiles, never cards with their own outline
    · every card title is the same: 16px, semibold, white
    · every text action is the same: accent green, semibold, no underline */
-@layer l1_6_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-goals, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .dish-list, .pf-track-opt, .app-grocery, .cyc-history, .app-modecard, .ml-sec, #tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card)) { box-shadow: none; border-radius: var(--r-card); } }
+@layer l1_6_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-goals, .ch-card, .eb-list, .ml-group, .insight-card, .daily-msg-card, .prep-card, .supp-card, .cycle-setup, .eb-card, .craving-result, .dish-list, .pf-track-opt, .app-grocery, .cyc-history, .app-modecard, .ml-sec, #tracker:not(.is-stuck), .week-card, .app-week, .app-energy-card)) { box-shadow: none; outline: 0; border-radius: var(--r-card); } }
 @layer l1_5_3_2 { :where(html.noir body :is(.app-card:not(.app-coach), .drawer-group, .ch-card, .app-energy-card, .app-week)) { margin-bottom: var(--s-3); } }
-@layer l1_0_3_2 { :where(html.noir body :is(.app-rail-tile, .app-card .app-rail-tile, .app-energy-card .app-rail-tile)) { box-shadow: none; border-radius: var(--r-inner); } }
+@layer l1_0_3_2 { :where(html.noir body :is(.app-rail-tile, .app-card .app-rail-tile, .app-energy-card .app-rail-tile)) { box-shadow: none; outline: 0; border-radius: var(--r-inner); } }
 
 /* One card title */
 @layer l0_5_2_3 { :where(html.noir body :is(.app-card-label, .cyc-history > summary)) { margin-bottom: var(--s-1); } }
@@ -1172,7 +1172,7 @@
 @layer l1_5_5_3 { :where(html.noir body :is(.app-card, .drawer-group) :is(.eb-chip, .wk-chip):not(.on):not(:has(input:checked))) { border-color: transparent; box-shadow: none; background: var(--c-raised); } }
 /* Normal / PMS switch: rounder, flat fill (no glow) */
 @layer l1_4_3_2 { :where(html.noir body .app-modecard .mode-toggle-bar) { border-radius: var(--r-inner); } }
-@layer l1_4_3_2 { :where(html.noir body .app-modecard .mode-btn) { border-radius: var(--r-inner); box-shadow: none; } }
+@layer l1_4_3_2 { :where(html.noir body .app-modecard .mode-btn) { border-radius: var(--r-inner); box-shadow: none; outline: 0; } }
 
 /* TYPE SYSTEM — final, do not override ═══════════════════════════════════
    5 sizes (40 / 20 / 16 / 14 / 11), 3 weights (400 / 600 / 700),
@@ -1212,7 +1212,7 @@
 
 /* ── Menstruation tab ── */
 @layer l1_3_3_3 { :where(html.noir body :is(.app-head .app-hero-line, .app-head .app-hero-line b)) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); } }
-@layer l0_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-btn-primary); color: var(--c-btn-primary-text); box-shadow: none; font: inherit; font-size: var(--t-body); font-weight: var(--w-medium); cursor: pointer; } }
+@layer l0_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0 0 var(--s-4); padding: 0 var(--s-4); border: 0; border-radius: var(--r-inner); background: var(--c-btn-primary); color: var(--c-btn-primary-text); box-shadow: none; outline: 0; font: inherit; font-size: var(--t-body); font-weight: var(--w-medium); cursor: pointer; } }
 @layer l1_1_4_2 { :where(html.noir body #pageCycle .app-logbtn.eb-btn.primary) { font-size: var(--t-body); font-weight: var(--w-medium); } }
 @layer l1_4_1_3 { :where(html.noir body #pageCycle dt) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 @layer l1_6_1_3 { :where(html.noir body #pageCycle dd) { color: var(--c-ink-2); } }
@@ -1312,7 +1312,7 @@
    · 16px inside every card
    · header text lines up with the card edges, 16px from the screen */
 @layer l1_6_2_2 { :where(html.noir body :is(.app-weekcard, .app-week, .week-card, .app-energy-card, .app-modecard, #tracker:not(.is-stuck))) { background: var(--c-card); border-left: 0; } }
-@layer l1_6_3_2 { :where(html.noir body .app-modecard #tracker:not(.is-stuck)) { border-top: 0; border-radius: 0; box-shadow: none; background: transparent; } }
+@layer l1_6_3_2 { :where(html.noir body .app-modecard #tracker:not(.is-stuck)) { border-top: 0; border-radius: 0; box-shadow: none; outline: 0; background: transparent; } }
 @layer l1_4_3_2 { :where(html.noir body :is(.app-card:not(.app-coach), .drawer-group, .app-modecard)) { padding: var(--s-4); } }
 @layer l1_4_2_2 { :where(html.noir body .app-head) { padding-left: 0; padding-right: 0; } }
 /* Cycle day is a key number too: hero size (one hero per card, not per screen).
@@ -1331,31 +1331,31 @@
 /* ═══ Surfaces and buttons (values: design/tokens.css, rules: design/DESIGN_SYSTEM.md) ═══ */
 
 /* ── Cards: no borders, no shadows. Glass on main places, solid on tasks ── */
-@layer l1_5_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-modecard, .ml-sec, .eb-list, .ch-card, .pf-track-opt, .app-grocery, .cyc-history, .eb-card, .insight-card)) { background: var(--c-card); border: 0; box-shadow: none; } }
+@layer l1_5_2_2 { :where(html.noir body :is(.app-card, .drawer-group, .app-modecard, .ml-sec, .eb-list, .ch-card, .pf-track-opt, .app-grocery, .cyc-history, .eb-card, .insight-card)) { background: var(--c-card); border: 0; box-shadow: none; outline: 0; } }
 @layer l0_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); } }
 @layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.app-card:not(.app-coach):not(.hz-card), .drawer-group, .app-modecard, .ml-sec, .ch-card, .app-grocery, .cyc-history)) { background: var(--c-glass); } }
 /* meal cards keep their coloured left edge (it names the meal) */
 @layer l1_5_3_2 { :where(html.noir body :is(.app-card.app-coach, .hz-card)) { background: transparent; } }
 /* things inside a card */
-@layer l1_5_2_3 { :where(html.noir body :is(.app-rail-tile, .app-tile, .eb-input, .pf-inline, .eb-textarea, .modal-input, .activity-input, input[type="text"], input[type="email"], input[type="number"], input[type="date"], select, textarea)) { background: var(--c-raised); border-color: transparent; box-shadow: none; } }
+@layer l1_5_2_3 { :where(html.noir body :is(.app-rail-tile, .app-tile, .eb-input, .pf-inline, .eb-textarea, .modal-input, .activity-input, input[type="text"], input[type="email"], input[type="number"], input[type="date"], select, textarea)) { background: var(--c-raised); border-color: transparent; box-shadow: none; outline: 0; } }
 /* dividers between rows only */
-@layer l1_5_3_2 { :where(html.noir body :is(.eb-list-row + .eb-list-row, .ml-row + .ml-row, .app-quick-row, .app-today-next + *)) { box-shadow: none; border-top-color: var(--c-line); } }
+@layer l1_5_3_2 { :where(html.noir body :is(.eb-list-row + .eb-list-row, .ml-row + .ml-row, .app-quick-row, .app-today-next + *)) { box-shadow: none; outline: 0; border-top-color: var(--c-line); } }
 
 /* ── Buttons ── */
 /* Primary: white pill on tasks, glass pill on main places. One per screen. */
-@layer l1_0_3_2 { :where(html.noir body :is(.eb-btn.primary, .modal-save)) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; } }
+@layer l1_0_3_2 { :where(html.noir body :is(.eb-btn.primary, .modal-save)) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; outline: 0; } }
 @layer l1_6_4_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.primary, .app-logbtn.eb-btn.primary)) { background: var(--c-glass); color: var(--c-ink); } }
 /* Secondary: raised pill on tasks, glass pill on main places */
-@layer l0_0_3_2 { :where(html.noir body :is(.eb-btn.secondary, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn)) { background: var(--c-raised); color: var(--c-ink); border: 0; border-radius: var(--r-pill); box-shadow: none; } }
+@layer l0_0_3_2 { :where(html.noir body :is(.eb-btn.secondary, .modal-cancel, .ai-estimate-btn, .reset-original-btn, .activity-add-btn)) { background: var(--c-raised); color: var(--c-ink); border: 0; border-radius: var(--r-pill); box-shadow: none; outline: 0; } }
 @layer l1_6_3_2 { :where(html.noir body :is(#pageHome, #pageCycle, #pageFood, #pageFitness) :is(.eb-btn.secondary, .activity-add-btn)) { background: var(--c-glass); } }
 /* Text actions: no background, green */
-@layer l1_4_3_2 { :where(html.noir body :is(.app-opt-btn:not(.primary), .app-week-more, .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action)) { background: transparent; box-shadow: none; border: 0; } }
+@layer l1_4_3_2 { :where(html.noir body :is(.app-opt-btn:not(.primary), .app-week-more, .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action)) { background: transparent; box-shadow: none; outline: 0; border: 0; } }
 @layer l1_5_3_2 { :where(html.noir body :is(.app-opt-btn:not(.primary), .cycle-today-btn, .eb-link, .ch-manage, .ml-slot-edit, .cl-past, .type-action)) { color: var(--c-ink); } }
 /* Chips: raised + white text; selected = white + black text */
 @layer l1_5_3_2 { :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn)) { background: var(--c-raised); color: var(--c-ink); border: 0; box-shadow: none; } }
 @layer l1_5_4_3 { :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked))), :where(html.noir body :is(.eb-chip, .eb-seg-btn, .slot-chip, .wk-chip, .mode-toggle-bar .mode-btn):is(.on, .active, .selected, [aria-pressed="true"], [aria-checked="true"], :has(input:checked)) *) { background-color: var(--c-ink); color: var(--c-btn-primary-text); } }
 /* Destructive: plain text, no background (DESIGN_SYSTEM §3 status) */
-@layer l1_5_3_2 { :where(html.noir body :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger])) { background: transparent; color: var(--c-ink); box-shadow: none; } }
+@layer l1_5_3_2 { :where(html.noir body :is(.pf-danger-link, .eb-btn.danger, .danger-btn, [data-danger])) { background: transparent; color: var(--c-ink); box-shadow: none; outline: 0; } }
 /* Active tab pill (see tab bar below) */
 /* ── Colour clean-up found by the audit ── */
 /* outlines and light-theme lines → one divider, or none */
@@ -1372,25 +1372,25 @@
 @layer l0_1_2_2 { :where(html.noir body #pageCycle .cyc-now-tag) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); font-style: normal; background: var(--c-raised); } }
 @layer l1_6_2_4 { :where(html.noir body #pageCycle :is(details.cyc-now, details.cyc-now li, .cyc-next-body li, .app-food-list li, .cyc-next > li, .app-period-list > li)) { border-color: var(--c-line); } }
 /* ── Task screens: sheets, modals and popups are plain black, no shadow ── */
-@layer l1_5_2_2 { :where(html.noir body :is(.modal, .app-sheet, .ch-sheet, .eb-cal, .talk-popup, .phase-popup, .mood-sheet)) { background: var(--c-page); box-shadow: none; border: 0; } }
-@layer l0_0_2_2 { :where(html.noir body :is(.quick-pick-acc, .quick-pick-list)) { border: 0; box-shadow: none; } }
+@layer l1_5_2_2 { :where(html.noir body :is(.modal, .app-sheet, .ch-sheet, .eb-cal, .talk-popup, .phase-popup, .mood-sheet)) { background: var(--c-page); box-shadow: none; outline: 0; border: 0; } }
+@layer l0_0_2_2 { :where(html.noir body :is(.quick-pick-acc, .quick-pick-list)) { border: 0; box-shadow: none; outline: 0; } }
 /* Forms and popups sit above the tab bar (a later dark-theme rule had brought it back) */
 @layer l1_5_4_2 { :where(html.noir body:is(:has(.modal-overlay.open), :has(.phase-popup-overlay)) .eb-tabbar) { display: none; } }
 
 /* ── Date strip: one selected day ──
    The picked day gets the raised highlight; today loses its own highlight while
    another day is picked (it keeps its bold number so you can still find it). */
-@layer l0_1_6_2 { :where(html.noir body #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked)) { background: transparent; box-shadow: none; } }
+@layer l0_1_6_2 { :where(html.noir body #cycleSection:has(.cycle-day-cell.picked) .cycle-day-cell.today:not(.picked)) { background: transparent; box-shadow: none; outline: 0; } }
 @layer l1_5_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.today .cycle-day-num) { font-weight: var(--w-medium); } }
 
 /* ── Fixes found by the cleanup (Dec 6) ── */
 /* Phase popup: grey sentence-case date line, header-size title, body text, white primary */
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-phase) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); text-transform: none; letter-spacing: normal; } }
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-title) { font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); line-height: 1.25; } }
-@layer l1_5_2_2 { :where(html.noir body .phase-popup-body) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; background: var(--c-card); border: 0; box-shadow: none; } }
-@layer l1_5_2_2 { :where(html.noir body .phase-popup-pills) { background: var(--c-card); border: 0; box-shadow: none; } }
+@layer l1_5_2_2 { :where(html.noir body .phase-popup-body) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); line-height: 1.4; background: var(--c-card); border: 0; box-shadow: none; outline: 0; } }
+@layer l1_5_2_2 { :where(html.noir body .phase-popup-pills) { background: var(--c-card); border: 0; box-shadow: none; outline: 0; } }
 @layer l1_5_2_2 { :where(html.noir body .phase-popup-pill) { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink); background: var(--c-raised); border: 0; text-transform: none; } }
-@layer l1_5_2_2 { :where(html.noir body .phase-popup-close) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; font-size: var(--t-body); font-weight: var(--w-medium); } }
+@layer l1_5_2_2 { :where(html.noir body .phase-popup-close) { background: var(--c-btn-primary); color: var(--c-btn-primary-text); border: 0; border-radius: var(--r-pill); box-shadow: none; outline: 0; font-size: var(--t-body); font-weight: var(--w-medium); } }
 
 /* Add / Edit meal form */
 @layer l0_0_3_4 { :where(html.noir body :is(.quick-pick-summary > span:not(.quick-pick-caret), .quick-pick-acc summary > span:first-child)) { font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); } }
@@ -1438,7 +1438,7 @@
 
 /* §5 Tab bar: blur; active pill; icon and label of each tab share one colour */
 @layer l0_5_2_2 { :where(html.noir body .eb-tabbar) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); } }
-@layer l1_5_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); box-shadow: none; } }
+@layer l1_5_2_2 { :where(html.noir body .eb-tabbar) { background: var(--c-raised); box-shadow: none; outline: 0; } }
 /* one layer only: the row of tabs sits on the bar's background (two layers left a lighter strip below) */
 @layer l1_5_2_5 { :where(html.noir body .eb-tabbar-pill button svg :is(path, circle, rect, line, polyline, polygon, ellipse)) { stroke: currentColor; } }
 
@@ -1455,11 +1455,11 @@
 @layer l1_5_4_3 { :where(html.noir body .app-wkmini li.today .wkm-d) { color: var(--c-ink); } }
 
 /* §3 Dots: each day's own accent (set per dot by cycleAccentFor) */
-@layer l0_0_2_2 { :where(html.noir body .cycle-dot) { background: var(--dot, var(--c-ink-3)); box-shadow: none; } }
+@layer l0_0_2_2 { :where(html.noir body .cycle-dot) { background: var(--dot, var(--c-ink-3)); box-shadow: none; outline: 0; } }
 /* "Today" (back to today on Home): a secondary button on a main tab */
 @layer l1_0_2_2 { :where(html.noir body .app-back-today) { background: var(--c-glass); color: var(--c-ink); border-radius: var(--r-pill); } }
 /* Picked date on the strip: the "selected" style (DESIGN_SYSTEM §7), so it stands out on black and on the gradient */
-@layer l1_7_3_2 { :where(html.noir body #cycleSection .cycle-day-cell.picked) { background: var(--c-btn-primary); box-shadow: none; } }
+@layer l1_7_3_2 { :where(html.noir body #cycleSection .cycle-day-cell.picked) { background: var(--c-btn-primary); box-shadow: none; outline: 0; } }
 @layer l1_5_4_2 { :where(html.noir body #cycleSection .cycle-day-cell.picked :is(.cycle-day-name, .cycle-day-num)) { color: var(--c-btn-primary-text); } }
 /* Clover: sits on a small dark glass circle (same-colour glass vanished on the gradient) so it reads on every day (same clover size; the circle adds 4px around it) */
 @layer l0_0_2_2 { :where(html.noir body .app-clover) { box-sizing: content-box; padding: var(--s-1); top: var(--s-5); right: var(--s-3); border-radius: var(--r-small); background: var(--c-raised); box-shadow: inset 0 0 0 1px var(--c-line-strong); } }
@@ -1469,7 +1469,7 @@
    so it blends into the gradient on Home and the black on the other tabs. */
 @layer l0_0_3_3 { :where(html.noir:has(body[data-tab]:is([data-tab="home"], [data-tab="cycle"], [data-tab="food"], [data-tab="fitness"])))::before { content: ''; position: fixed; inset: 0 0 auto 0; height: calc(var(--safe-top) + 24px); z-index: 150; pointer-events: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(var(--c-page) 50%, transparent); mask-image: linear-gradient(var(--c-page) 50%, transparent); } }
 /* Sticky summary bars (Nutrition, Fitness): same blur, and a soft bottom edge instead of a hard line */
-@layer l0_0_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini)) { background: var(--c-raised); box-shadow: none; border: 0; -webkit-mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); padding-bottom: var(--s-5); } }
+@layer l0_0_2_2 { :where(html.noir body :is(.tracker-mini, .week-mini)) { background: var(--c-raised); box-shadow: none; outline: 0; border: 0; -webkit-mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); mask-image: linear-gradient(var(--c-page) calc(100% - 16px), transparent); padding-bottom: var(--s-5); } }
 /* Meal rows are see-through on glass cards, so their swipe actions only show while a row is swiped */
 @layer l0_0_7_2 { :where(html.noir body .ml-row-wrap:not(:has(> .ml-row.open)):not(:has(> .ml-row[style*="translate"])) > .ml-swipe) { visibility: hidden; } }
 /* Ticks on the accent fill: the accent is light, so the mark is dark (like text on the white primary button) */
@@ -1521,7 +1521,7 @@
 @layer l0_5_2_4 { :where(html.noir body .app-stats3 > div > :is(span, b, small)) { white-space: nowrap; } }
 @layer l1_5_2_4 { :where(html.noir body .app-stats3 > div > :is(span, b, small)) { line-height: var(--lh-body); margin: 0; padding: 0; } }
 /* Previous cycles is a section of the cycle card, not a card inside it */
-@layer l1_7_3_2 { :where(html.noir body #pageCycle .app-cycle-card .cyc-history) { background: transparent; box-shadow: none; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; margin: 0; } }
+@layer l1_7_3_2 { :where(html.noir body #pageCycle .app-cycle-card .cyc-history) { background: transparent; box-shadow: none; outline: 0; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; margin: 0; } }
 @layer l1_7_3_2 { :where(html.noir body #pageCycle .app-cycle-card .cyc-history-body) { padding-bottom: 0; } }
 @layer l1_7_4_2 { :where(html.noir body #pageCycle .app-cycle-card .cyc-history + .cyc-now-label) { margin-top: 0; padding-top: var(--s-3); } }
 @layer l1_7_5_3 { :where(html.noir body #pageCycle .app-cycle-card .cyc-history .app-period-list > li:last-child) { padding-bottom: var(--s-1); } }

@@ -1919,7 +1919,10 @@
     const kitchen = document.createElement('section'); kitchen.className = 'app-listcard app-kitchen';
     kitchen.innerHTML = '<div class="app-list-head"><h2 class="app-list-title">Kitchen</h2></div>';
     const kRow = food.querySelector('.app-tiles') || document.createElement('div'); kRow.className = 'app-kitchen-row app-kitchen-stack';   // stacked cards: cravings (daymode.js), Groceries, Snacks, Meal prep
-    kRow.prepend(groc); kitchen.appendChild(kRow); food.appendChild(kitchen);
+    kRow.prepend(groc);
+    // Groceries, Snacks and Meal prep share one box with dividers; the cravings card sits above it on its own (Ash, 28 Dec).
+    const kGroup = document.createElement('div'); kGroup.className = 'app-kitchen-group'; kGroup.append(...kRow.children); kRow.appendChild(kGroup);
+    kitchen.appendChild(kRow); food.appendChild(kitchen);
     // Plan / Log / Guide is set in Profile, not on this page, so dmBox isn't mounted.
     const searchBar = document.createElement('button');
     searchBar.type = 'button'; searchBar.className = 'app-food-search'; searchBar.dataset.foodSearch = '';
@@ -2051,7 +2054,7 @@
       const before = (() => { try { return getWakeupItems(ds); } catch { return []; } })();
       try { setWakeupItems(ds, []); localStorage.removeItem('wakeup_checked_' + ds); } catch {}
       repaintMeals();
-      return undoToast('Pre-brekkie unticked', () => { try { setWakeupItems(ds, before); } catch {} repaintMeals(); });
+      return undoToast('Morning routine unticked', () => { try { setWakeupItems(ds, before); } catch {} repaintMeals(); });
     }
     const log = getSlotLog(ds), before = log[slot], wasEaten = (() => { try { return getSlotEaten(ds, slot); } catch { return false; } })();
     delete log[slot]; setSlotLog(ds, log);
@@ -2077,23 +2080,25 @@
   const GROUP_AT = 4;   // 4 or more separate foods in a meal: offer "Group these into a meal"
   const TAGS = { worth: 'Worth it', skip: 'Skip' };
   const WHYS = { hungry: 'Hungry', craving: 'Craving', bored: 'Bored', stressed: 'Stressed', social: 'Social', notime: 'No time' };
-  function mlRow({ done, name, cal, p, sub, tick, open, swipe, x }) {
+  function mlRow({ done, name, lines, cal, p, sub, tick, open, swipe, x }) {
     return `<div class="ml-row-wrap">${swipe ? `<div class="ml-swipe">${swipe}</div>` : ''}
       <div class="ml-row${done && !x ? ' done' : ''}">
-        <button type="button" class="ml-main" ${open || ''}><span class="ml-name">${esc(name)}</span>${sub && sub.trim() ? `<span class="ml-sub">${sub}</span>` : ''}</button>
+        <button type="button" class="ml-main" ${open || ''}><span class="ml-name">${esc(name)}</span>${(lines || []).map(l => `<span class="ml-name">${esc(l)}</span>`).join('')}${sub && sub.trim() ? `<span class="ml-sub">${sub}</span>` : ''}</button>
         ${cal === null ? '' : `<span class="ml-cal">${Math.round(+cal || 0)} cal</span>`}
         ${x ? `<button type="button" class="ml-x" ${tick} aria-label="Remove ${esc(name)}">${EBIcons.close}</button>`
           : `<button type="button" class="ml-tick${done ? ' on' : ''}" ${tick} role="checkbox" aria-checked="${!!done}" aria-label="${done ? 'Eaten. Tap to undo' : 'Mark eaten'}">${EBIcons.tick}</button>`}
       </div></div>`;
   }
   // Regulars (Wake up, Coffee, Protein) can be hidden from her day and added back later.
-  const HIDE_KEY = 'eb_hidden_slots', HIDEABLE = ['wakeup', 'coffee', 'protein'];
+  const HIDE_KEY = 'eb_hidden_slots', HIDEABLE = ['wakeup', 'coffee', 'amsnack', 'protein'];
   const hiddenSlots = () => { try { return JSON.parse(localStorage.getItem(HIDE_KEY)) || []; } catch { return []; } };
   const setHidden = a => { try { localStorage.setItem(HIDE_KEY, JSON.stringify(a)); } catch {} };
+  const mlOpen = new Set();   // 'date:slot' planned meals she's opened (tap the name; not stored)
+  let manageState = [];   // set by mealList: every card, and whether it's on the day (for the Manage page)
   const openPersonal = {};   // { date: [slot ids] } personal slots she opened for that day (not stored)
   // Pre-brekkie: its own page to delete items, add her own, or hide the card.
   function preBrekkiePage() {
-    const pg = document.createElement('div'); pg.className = 'fl-page pb-page'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Pre-brekkie');
+    const pg = document.createElement('div'); pg.className = 'fl-page pb-page'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Morning routine');
     document.body.appendChild(pg); document.body.classList.add('fl-page-open');
     const close = () => { pg.remove(); document.body.classList.remove('fl-page-open'); mealList(); try { renderTracker(); } catch {} };
     let q = '';
@@ -2107,19 +2112,19 @@
         return `<li><span><b>${esc(f.n)}</b><small>${esc(FL.qtyLabel(f, a, u))} · ${t.cal} cal</small></span><button type="button" class="pb-addbtn" data-pb-pick="${esc(f.id)}" aria-label="Add ${esc(f.n)}">+ Add</button></li>`; }).join('')}</ul>`;
     };
     const paint = (err = '') => {
-      const live = WAKEUP_ITEMS.filter(it => !it.off);
-      pg.innerHTML = `<div class="flp-head"><button type="button" class="flp-back" data-pb="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Pre-brekkie</b></div>
+      const live = WAKEUP_ITEMS;   // every usual item, ticked when it's part of my morning routine (unticked ones stay, to tick back)
+      pg.innerHTML = `<div class="flp-head"><button type="button" class="flp-back" data-pb="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Morning routine</b></div>
         <label class="fl-search pb-search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input type="search" data-pb-q placeholder="Search food, e.g. soaked almonds" value="${esc(q)}" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search food"></label>
         <div data-pb-results>${resultsHTML()}</div>
         <button type="button" class="eb-link pb-own-link" data-pb="new">Can’t find it? Add a new food</button>
-        <p class="app-card-label pb-add-label">My pre-brekkie</p>
-        ${live.length ? `<ul class="pb-list">${live.map(it => `<li><span><b>${esc(it.name)}</b><small>${esc(it.unit || '')}${it.unit ? ' · ' : ''}${Math.round(it.cal)} cal</small></span><button type="button" class="pb-del" data-pb-del="${esc(it.id)}" aria-label="Delete ${esc(it.name)}">Delete</button></li>`).join('')}</ul>`
+        <p class="app-card-label pb-add-label">My morning routine</p>
+        ${live.length ? `<ul class="pb-list">${live.map(it => `<li><span><b>${esc(it.name)}</b><small>${esc(it.unit || '')}${it.unit ? ' · ' : ''}${Math.round(it.cal)} cal</small></span><button type="button" class="app-tick${it.off ? '' : ' on'}" data-pb-del="${esc(it.id)}" role="checkbox" aria-checked="${!it.off}" aria-label="${esc(it.name)} in my morning routine">${EBIcons.tick}</button></li>`).join('')}</ul>`
           : `<p class="pb-empty">Nothing here yet. Search above or add your own.</p>`}
-        <button type="button" class="eb-link pb-hide" data-pb="hide">Hide Pre-brekkie from my day</button>`;
+        <button type="button" class="eb-link pb-hide" data-pb="hide">Hide Morning routine from my day</button>`;
     };
     // Step 2 for Pre-brekkie: the same amount drawer as everywhere, then it joins her list.
-    const askAmount = f => FL.pickAmount(f, { meal: false, cta: 'Add to Pre-brekkie', onDone: (f, amt, unit, t) => {
+    const askAmount = f => FL.pickAmount(f, { meal: false, cta: 'Add to Morning routine', onDone: (f, amt, unit, t) => {
       WAKEUP_ITEMS.push({ id: 'pb-' + Date.now(), name: f.n, unit: FL.qtyLabel(f, amt, unit), cal: t.cal, p: t.p || 0, c: t.c || 0, f: t.f || 0, fib: t.fib || 0 });
       saveWakeupList(); q = ''; if (pg.isConnected) paint();
       undoToast(`${f.n} added`, () => { WAKEUP_ITEMS.pop(); saveWakeupList(); if (pg.isConnected) paint(); else mealList(); });
@@ -2135,12 +2140,12 @@
       const del = e.target.closest('[data-pb-del]');
       if (del) {
         const it = WAKEUP_ITEMS.find(x => x.id === del.dataset.pbDel); if (!it) return;
-        it.off = true; saveWakeupList(); paint();
-        return undoToast(`${it.name} deleted`, () => { it.off = false; saveWakeupList(); if (pg.isConnected) paint(); else mealList(); });
+        it.off = !it.off; saveWakeupList(); paint();   // tick on / off: off items leave the card but stay here
+        return;
       }
       const b = e.target.closest('[data-pb]'); if (!b) return;
       if (b.dataset.pb === 'back') return close();
-      if (b.dataset.pb === 'hide') { close(); setHidden([...new Set([...hiddenSlots(), 'wakeup'])]); mealList(); return undoToast('Pre-brekkie hidden', () => { setHidden(hiddenSlots().filter(x => x !== 'wakeup')); mealList(); }); }
+      if (b.dataset.pb === 'hide') { close(); setHidden([...new Set([...hiddenSlots(), 'wakeup'])]); mealList(); return undoToast('Morning routine hidden', () => { setHidden(hiddenSlots().filter(x => x !== 'wakeup')); mealList(); }); }
       if (b.dataset.pb === 'add') {
         const v = k => (pg.querySelector(`[data-pb-f="${k}"]`).value || '').trim();
         const name = v('name'), cal = parseFloat(v('cal'));
@@ -2191,10 +2196,19 @@
     mlToday = ds === dateToStr(new Date());
     // Section heading above the meal cards ("Meals" on any day that isn't today).
     let mh = $('mealsHead');
-    if (!mh) { mh = document.createElement('div'); mh.id = 'mealsHead'; mh.className = 'app-list-head'; mh.innerHTML = '<h2 class="app-list-title"></h2>'; }
-    if (el.previousElementSibling !== mh) el.before(mh);
-    const st = $('dayModeTop'); if (st && mh.previousElementSibling !== st) mh.before(st);
-    // "Today's meals" (or "Meals" on another day); the search bar sits just above it (daymode.js).
+    if (!mh) { mh = document.createElement('div'); mh.id = 'mealsHead'; mh.className = 'app-list-head'; mh.innerHTML = '<h2 class="app-list-title"></h2>';
+      mh.addEventListener('click', e => { if (e.target.closest('[data-ml-addslot]')) managePage(); }); }
+    // Order (Ash, 28 Dec): calendar → the Eaten bar (like Home and Fitness) → search → "Today's meals" + Manage → the meal cards.
+    // The heading and the cards share one block, 12px apart, so the heading reads as theirs.
+    let blk = $('mealsBlock');
+    if (!blk) { blk = document.createElement('div'); blk.id = 'mealsBlock'; el.before(blk); }
+    if (blk.firstElementChild !== mh) blk.prepend(mh);
+    if (el.parentElement !== blk) blk.appendChild(el);
+    const trk = $('tracker') && ($('tracker').closest('.app-modecard') || $('tracker'));
+    const st = $('dayModeTop'), prev = blk.previousElementSibling;
+    if (st && prev !== st && !(prev && prev.id === 'dayModeBody' && prev.previousElementSibling === st)) blk.before(st);
+    if (trk && st && st.previousElementSibling !== trk) st.before(trk);
+    // "Today's meals" (or "Meals" on another day).
     mh.hidden = false;
     const mhT = mh.querySelector('.app-list-title'), mhText = mlToday ? 'Today’s meals' : 'Meals';
     if (mhT && mhT.textContent !== mhText) mhT.textContent = mhText;
@@ -2206,7 +2220,8 @@
     const hasItems = s => s.fixed ? getWakeupItems(ds).length > 0 || logged(s.id).length > 0 : logged(s.id).length > 0;
     // Personal slots (Pre-brekkie, Coffee, Protein shake) only show on a day they hold something,
     // or after she taps "+ Coffee" etc. for that day. Breakfast, Lunch, Snack and Dinner always show.
-    const personalOn = s => !HIDEABLE.includes(s.id) || hasItems(s) || (openPersonal[ds] || []).includes(s.id);
+    const personalOn = s => !HIDEABLE.includes(s.id) || hasItems(s) || (openPersonal[ds] || []).includes(s.id)
+      || (!onlyLogged && !!s.defaultMeal && !!getEffectiveDefaultMeal(s, currentDay, pms));   // a plan meal for it (Ash's own plan: Wake up, Workout)
     const guide = view === 'guide';
     const opened = s => (openPersonal[ds] || []).includes(s.id);
     // Guide days: Breakfast, Lunch, Snack and Dinner are the Guide meal cards (below), so only the extras she adds show here.
@@ -2216,12 +2231,15 @@
     const isMain = s => !s.fixed && !BUILDERS[s.id] && s.defaultMeal;
     const nextSlot = ds >= dateToStr(new Date()) ? all.find(s => isMain(s) && !hidden.includes(s.id) && !logged(s.id).length) : null;
     const secs = slots.map(slot => {
-      const edit = HIDEABLE.includes(slot.id) ? `<button type="button" class="ml-slot-edit" data-ml-slotedit="${slot.id}" aria-label="Edit ${esc(slot.name)}">${EBIcons.pencil}</button>` : '';
+      const edit = '';   // no pencil on the cards (Ash, 28 Dec): Manage, and "Edit my morning routine" in it, do its job
       // Chip shows the meal name only (no time). The regulars show Edit instead of a calorie number.
       const mIco = EBIcons['meal' + slot.id.charAt(0).toUpperCase() + slot.id.slice(1)];
-      const head = (right, withEdit) => `<p class="ml-head"><span>${mIco ? `<i class="ml-head-ico" aria-hidden="true">${mIco}</i>` : ''}${esc(slot.name)}</span>${withEdit === 'noEdit' ? (right ? `<em>${right}</em>` : '') : `${right && !edit ? `<em>${right}</em>` : ''}${edit}`}</p>`;   // Pre-brekkie: its total, no pencil (Ash, 27 Dec)
+      // A plan meal's own numbers (Ash's plan, e.g. Morning routine) show like the other plan cards, with the pencil after them.
+      let numsFirst = false;
+      const head = (right, withEdit) => `<p class="ml-head"><span>${mIco ? `<i class="ml-head-ico" aria-hidden="true">${mIco}</i>` : ''}${esc(slot.name)}</span>${withEdit === 'noEdit' ? (right ? `<em>${right}</em>` : '') : numsFirst && right ? `<em>${right}</em>${edit}` : `${right && !edit ? `<em>${right}</em>` : ''}${edit}`}</p>`;   // Pre-brekkie: its total, no pencil (Ash, 27 Dec)
       // Wake up: tick each item
-      if (slot.fixed) {
+      const prePlanned = slot.fixed && slot.defaultMeal && !getWakeupItems(ds).length && !onlyLogged && getEffectiveDefaultMeal(slot, currentDay, pms);
+      if (slot.fixed && !prePlanned) {
         const picked = getWakeupItems(ds);
         // Total for Pre-brekkie: the ticked usual items plus anything added from search, shown beside Edit.
         const wakeCal = Math.round((wakeupTotals(ds).cal || 0) + logged(slot.id).reduce((a, m) => a + (+m.cal || 0), 0));
@@ -2235,15 +2253,35 @@
       let items = log[slot.id]; items = !items ? [] : Array.isArray(items) ? items : [items];
       // Ash's own plan (myplan.js): the header shows that meal's own calories and protein, not the app's per-meal target.
       const own = window.EBOwnPlan && EBOwnPlan.isOn() && slot.defaultMeal ? getEffectiveDefaultMeal(slot, currentDay, pms) : null;
-      const target = own && own.ownPlan ? `~${Math.round(own.cal)} cal · ${Math.round(own.p)} g protein`
-        : slot.targetCal ? `~${Math.round(slot.targetCal)} cal${slot.targetP ? ` · ${Math.round(slot.targetP)} g protein` : ''}` : '';
+      numsFirst = !!(own && own.ownPlan && own.cal > 0);
+      // Heading: calories only, like the Eaten bar; the protein is in the open details (Ash, 28 Dec).
+      const target = own && own.ownPlan ? (own.cal > 0 ? `~${Math.round(own.cal)} cal` : '')
+        : slot.targetCal ? `~${Math.round(slot.targetCal)} cal` : '';
+      const protein = own && own.ownPlan ? (own.cal > 0 ? Math.round(own.p) : 0) : Math.round(slot.targetP || 0);
       const rows = [];
       const planned = !onlyLogged && !items.length && slot.defaultMeal && !replaceModeSlots.has(slot.id);
       if (planned) {
         const d = getEffectiveDefaultMeal(slot, currentDay, pms);
         // Ash's own plan: the card heading already shows this meal's calories, so the row shows the portions instead.
-        if (d) rows.push(mlRow({ done: false, name: plainName(d.name), cal: d.ownPlan ? null : d.cal, p: d.p, sub: d.ownPlan && d.qty ? esc(d.qty) : '', tick: `data-ml-accept="${slot.id}"`, open: `data-ml-info="${slot.id}:plan"`,
+        // Morning routine from her plan: each line (water, before, during) shown in full, in white; nothing hidden.
+        const preLines = slot.id === 'wakeup' && d && d.ownPlan && d.items && d.items.length ? [plainName(d.name)] : null;   // one line: the meal's name
+        if (d && preLines) rows.push(mlRow({ done: false, name: preLines[0], lines: preLines.slice(1), cal: null, sub: '', tick: `data-ml-accept="${slot.id}"`,
+          swipe: `${d.items.length > 1 ? `<button type="button" data-ml-part="${slot.id}">Ate part</button>` : ''}<button type="button" class="alt" data-ml-replace="${slot.id}">Replace</button>` }));
+        else if (d) rows.push(mlRow({ done: false, name: plainName(d.name), cal: d.ownPlan ? null : d.cal, p: d.p, sub: '', tick: `data-ml-accept="${slot.id}"`, open: `data-ml-info="${slot.id}:plan"${d.qty || (d.items && d.items.length) ? ` aria-expanded="${mlOpen.has(ds + ':' + slot.id)}"` : ''}`,
           swipe: `${d.items ? `<button type="button" data-ml-part="${slot.id}">Ate part</button>` : ''}<button type="button" class="alt" data-ml-replace="${slot.id}">Replace</button>` }));
+        // Open: what's in it and the meal's actions, right in the card (no sheet). A meal that's only its name has nothing to open.
+        if (d && !preLines && mlOpen.has(ds + ':' + slot.id)) {
+          const what = d.qty ? String(d.qty).replace(/<br\s*\/?>/g, ' · ') : (d.items ? d.items.map(it => it.n).join(' · ') : '');
+          if (what) rows.push(`<div class="ml-more">${what ? `<p class="ml-more-what">${esc(plainName(what)).split(' · ').join('<br>')}</p>` : ''}${(() => {   // all the macros, one line, below what's in it (Ash, 28 Dec)
+            const n = v => v == null || v === '' ? null : Math.round(+v);
+            const m = [[n(d.p) ?? (protein || null), 'protein'], [n(d.c), 'carbs'], [n(d.f), 'fat'], [n(d.fib), 'fibre']].filter(([v]) => v != null);
+            return m.length ? `<p class="ml-more-what">~${m.map(([v, k]) => `${v} g ${k}`).join(' · ')}</p>` : '';
+          })()}${(() => {   // "Rich in …" from the ingredients (richin.js, sourced)
+            const rich = window.EBRichIn ? EBRichIn([d.name, what].join(' ')) : [];
+            return rich.length ? `<p class="ml-more-what">Rich in ${rich.join(', ')}</p>` : '';
+          })()}
+            <div class="ml-more-acts">${d.items && d.items.length > 1 ? `<button type="button" class="app-link-btn" data-ml-part="${slot.id}">Ate part of this</button>` : ''}<button type="button" class="app-link-btn" data-ml-replace="${slot.id}">Replace / Add</button></div></div>`);
+        }
         // Same placement as the original cards: quiet actions along the bottom
         // No action links on the card: tapping the meal opens its sheet (Ate part of this, Replace / Add).
         if (d && d.items && partialMode.has(slot.id)) {
@@ -2295,7 +2333,10 @@
       const isNext = !onlyLogged && nextSlot && slot.id === nextSlot.id;
       // Log days: a logged meal is just logged, so no card is greyed out as finished.
       const fin = items.length && view !== 'log';
-      return `<section class="ml-sec${fin && !plannedOnly ? ' done' : ''}${fin ? ' is-finished' : ''}${isNext ? ' ml-next' : ''}" data-slot="${slot.id}">${head(items.length && !plannedOnly ? `<b>${Math.round(eaten).toLocaleString()} kcal</b> · ${Math.round(prot)} g protein` : target)}<div class="ml-group">${rows.join('')}</div></section>`;
+      // A chevron at the end of the heading on cards that open, the same spot on every card (Ash, 28 Dec).
+      const openRow = rows.join('').match(/data-ml-info="([^"]+:plan)"[^>]*aria-expanded="(true|false)"/);
+      const chev = openRow ? `<button type="button" class="ml-chev" data-ml-info="${openRow[1]}" aria-expanded="${openRow[2]}" aria-label="${openRow[2] === 'true' ? 'Hide' : 'Show'} details">${EBIcons.chevronDown}</button>` : '';
+      return `<section class="ml-sec${fin && !plannedOnly ? ' done' : ''}${fin ? ' is-finished' : ''}${isNext ? ' ml-next' : ''}" data-slot="${slot.id}">${(h => chev ? h.replace(/<\/p>$/, chev + '</p>') : h)(head(items.length && !plannedOnly ? `<b>${Math.round(eaten).toLocaleString()} kcal</b> · ${Math.round(prot)} g protein` : target))}<div class="ml-group">${rows.join('')}</div></section>`;
     });
     // Log days: no planned dish, so "Eat next" is the meal's target and a way to add what she ate.
     const logNext = view === 'log' && nextSlot ? `<section class="ml-sec ml-next" data-slot="${nextSlot.id}">
@@ -2304,6 +2345,7 @@
     // Cards keep their order (Breakfast → Dinner) when one is finished; nothing moves to the top.
     // Log days show only what's logged: no "eat next" card.
     const lead = view === 'log' ? '' : logNext;
+    // A quiet note between Lunch and Snack on plan days, so the details aren't a hidden feature (Ash, 28 Dec).
     const html = secs.join('');
     const back = all.filter(s => (hidden.includes(s.id) || !personalOn(s)) && !(guide && !HIDEABLE.includes(s.id)));
     // Guide days: one card per meal (3 = breakfast, lunch, dinner; 4 adds a snack; 5 adds two), each with its
@@ -2326,12 +2368,18 @@
         return `<section class="ml-sec" data-slot="${sid}"><p class="ml-head"><span>${ico ? `<i class="ml-head-ico" aria-hidden="true">${ico}</i>` : ''}${esc(m.name)}</span><em>${right}</em></p><div class="ml-group">${items.length ? '' : note}${rows.join('')}<div class="ml-acts ml-acts-one"><button type="button" data-ml-add="${sid}"${am && five ? ' data-guide-part="am"' : ''}>+ Add food</button></div></div></section>`;
       }).join('');
     })();
-    const hiddenRow = back.length ? `<p class="ml-hidden">Add ${back.map(s => `<button type="button" data-ml-unhide="${s.id}">+ ${esc(s.name)}</button>`).join('')}</p>` : '';
+    // "Manage" beside "Today's meals" (no row of chips): it lists Morning routine, Coffee / chai, Morning snack, Protein, and any she hid.
+    // soft: an extra that's only on because she switched it on for this day (nothing in it, no plan meal): unticking just takes it off this day.
+    manageState = all.map(s => ({ id: s.id, name: s.name, time: s.time, on: !hidden.includes(s.id) && personalOn(s),
+      soft: HIDEABLE.includes(s.id) && opened(s) && !hasItems(s) && !(!onlyLogged && s.defaultMeal && getEffectiveDefaultMeal(s, currentDay, pms)) }));
+    let addBtn = mh.querySelector('[data-ml-addslot]');
+    if (!addBtn) { addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'app-link-btn'; addBtn.dataset.mlAddslot = ''; addBtn.setAttribute('aria-haspopup', 'dialog');
+      addBtn.innerHTML = `${EBIcons.sliders.replace('class="eb-ico"', 'class="eb-ico cta-ico"')}Manage`; mh.appendChild(addBtn); }
+    addBtn.hidden = onlyLogged && !guide;
     // Log days with nothing logged: one button to start. Craving and wrap-up wait until a meal is logged.
     const empty = '';   // no empty state: the search bar right above says how to log
     const pf = $('pageFood'); if (pf) pf.toggleAttribute('data-log-empty', !!empty);
-    // The "Add + Pre-brekkie / + Coffee / + Protein" row sits above the first meal.
-    el.innerHTML = `<div class="ml">${onlyLogged && !guide ? '' : hiddenRow}${lead}${lead ? '' : empty}${guide ? html + guideSecs : html}${reviewHTML(ds)}</div>`;
+    el.innerHTML = `<div class="ml">${lead}${lead ? '' : empty}${guide ? html + guideSecs : html}${reviewHTML(ds)}</div>`;
   }
   // A meal's sheet: each food (tap to edit), and what she can do with the meal.
   let openSheetSlot = null;
@@ -2366,18 +2414,30 @@
     ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-sheet-close]')) closeSlotSheet(); });
   }
   function closeSlotSheet() { openSheetSlot = null; document.querySelector('.ml-sheet-ov')?.remove(); }
-  // "Add a slot": Pre-brekkie, Coffee, Protein for this day, or ones she hid.
-  function addSlotSheet() {
+  // "Manage": a full page listing every meal card, each with a checkbox for whether it's on her day (Ash, 28 Dec).
+  // Ticking an extra (Coffee / chai, Protein…) adds it to this day; unticking any card hides it until she ticks it again.
+  function managePage() {
     let ds; try { ds = selectedDateStr(); } catch { return; }
-    const all = isPMSMode() ? PMS_MEAL_SLOTS : MEAL_SLOTS, hidden = hiddenSlots(), log = getSlotLog(ds);
-    const has = s => s.fixed ? getWakeupItems(ds).length > 0 : !!log[s.id];
-    const back = all.filter(s => hidden.includes(s.id) || (HIDEABLE.includes(s.id) && !has(s) && !(openPersonal[ds] || []).includes(s.id)));
-    const ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay ml-sheet-ov';
-    ov.innerHTML = `<div class="eb-cal app-sheet ml-sheet" role="dialog" aria-modal="true" aria-label="Add a slot">
-      <div class="app-sheet-head"><b>Add a slot</b><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Close">${ICONS.close}</button></div>
-      <div class="app-food-rows">${back.map(s => `<button type="button" class="app-food-row" data-ml-unhide="${s.id}"><span><b>${esc(s.name)}</b><small>${s.targetCal ? `About ${Math.round(s.targetCal)} cal` : ''}</small></span><span class="cyc-chev">${EBIcons.plus}</span></button>`).join('')}</div></div>`;
-    document.body.appendChild(ov);
-    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-sheet-close]')) ov.remove(); });
+    const pg = document.createElement('div'); pg.className = 'fl-page pb-page'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Manage meals');
+    document.body.appendChild(pg); document.body.classList.add('fl-page-open');
+    const close = () => { pg.remove(); document.body.classList.remove('fl-page-open'); mealList(); };
+    const paint = () => {
+      pg.innerHTML = `<div class="flp-head"><button type="button" class="flp-back" data-mg="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Manage meals</b></div>
+        <ul class="pb-list">${manageState.map(c => `<li><span><b>${esc(c.name)}</b>${c.time ? `<small>${esc(c.time)}</small>` : ''}</span><div class="mg-acts">${c.id === 'wakeup' ? `<button type="button" class="app-link-btn" data-mg="routine" aria-label="Edit morning routine">Edit</button>` : ''}<button type="button" class="app-tick${c.on ? ' on' : ''}" data-mg-tick="${c.id}" role="checkbox" aria-checked="${c.on}" aria-label="Show ${esc(c.name)} on my day">${EBIcons.tick}</button></div></li>`).join('')}</ul>`;
+    };
+    pg.addEventListener('click', e => {
+      const t = e.target.closest('[data-mg-tick]');
+      if (t) {
+        const id = t.dataset.mgTick, c = manageState.find(x => x.id === id); if (!c) return;
+        if (c.on) { if (!c.soft) setHidden([...new Set([...hiddenSlots(), id])]); openPersonal[ds] = (openPersonal[ds] || []).filter(x => x !== id); }
+        else { setHidden(hiddenSlots().filter(x => x !== id)); if (HIDEABLE.includes(id)) openPersonal[ds] = [...new Set([...(openPersonal[ds] || []), id])]; }
+        mealList(); return paint();   // mealList refreshes manageState
+      }
+      const b = e.target.closest('[data-mg]'); if (!b) return;
+      if (b.dataset.mg === 'back') return close();
+      if (b.dataset.mg === 'routine') { close(); return preBrekkiePage(); }   // Morning routine's usual items
+    });
+    paint();
   }
   // Details sheet for a meal row (what's in it + actions)
   function mealInfo(key) {
@@ -2426,7 +2486,7 @@
   const UNIT_NAMES = { g: 'grams', piece: 'pieces', katori: 'katori / bowl', cup: 'cup', serving: 'serving', ml: 'ml', spoon: 'spoon', pack: 'pack' };
   function editSheet(slotId, i) {
     let ds; try { ds = selectedDateStr(); } catch { return; }
-    const slots = (isPMSMode() ? PMS_MEAL_SLOTS : MEAL_SLOTS).filter(x => ['wakeup', 'coffee', 'breakfast', 'lunch', 'snack', 'dinner'].includes(x.id));
+    const slots = (isPMSMode() ? PMS_MEAL_SLOTS : MEAL_SLOTS).filter(x => ['wakeup', 'coffee', 'breakfast', 'amsnack', 'lunch', 'snack', 'dinner'].includes(x.id));
     const log = getSlotLog(ds), arr = Array.isArray(log[slotId]) ? log[slotId] : log[slotId] ? [log[slotId]] : [];
     const m = arr[i]; if (!m) return;
     const FL = window.EBFoodLog;
@@ -2638,27 +2698,31 @@
     const d = t.dataset;
     try { window.EBNative && EBNative.haptic && EBNative.haptic('light'); } catch {}
     if (d.mlSheet) return slotSheet(d.mlSheet);
-    if ('mlAddslot' in d) return addSlotSheet();
+    if ('mlAddslot' in d) return managePage();
     if (d.mlWake) return toggleWakeupItem(ds, d.mlWake);   // inside the Pre-brekkie sheet: it stays open (mealList repaints it)
     // Everything else leaves the meal's sheet.
     const inSheet = !!t.closest('.ml-sheet'); if (inSheet) { closeSlotSheet(); document.querySelector('.ml-sheet-ov')?.remove(); }
     if (d.mlWakeall) {
       const before = getWakeupItems(ds);
-      if (d.mlWakeall === '1') { setWakeupItems(ds, WAKEUP_ITEMS.filter(it => !it.off).map(it => it.id)); repaintMeals(); return undoToast('Pre-brekkie marked eaten', () => { setWakeupItems(ds, before); repaintMeals(); }); }
-      setWakeupItems(ds, []); repaintMeals(); return undoToast('Pre-brekkie unticked', () => { setWakeupItems(ds, before); repaintMeals(); });
+      if (d.mlWakeall === '1') { setWakeupItems(ds, WAKEUP_ITEMS.filter(it => !it.off).map(it => it.id)); repaintMeals(); return undoToast('Morning routine marked eaten', () => { setWakeupItems(ds, before); repaintMeals(); }); }
+      setWakeupItems(ds, []); repaintMeals(); return undoToast('Morning routine unticked', () => { setWakeupItems(ds, before); repaintMeals(); });
     }
     if (d.mlRepeat) return repeatLastBuild(d.mlRepeat, ds);
     if (d.mlBuild) return openBuilder(d.mlBuild, ds);
     if (d.mlAccept) return acceptDefault(d.mlAccept, ds);
     if (d.mlUnplan) { const sid = d.mlUnplan; return undoToast('Marked not eaten', () => acceptDefault(sid, ds)), restoreDefault(sid, ds); }
     if (d.mlDel) { const [sid, i] = d.mlDel.split(':'); return delItem(sid, +i, ds); }
-    if (d.mlInfo) return mealInfo(d.mlInfo);
+    if (d.mlInfo) {   // planned meal: open or close the card in place
+      const [sid, which] = d.mlInfo.split(':'); if (which !== 'plan') return mealInfo(d.mlInfo);
+      const k = ds + ':' + sid; mlOpen.has(k) ? mlOpen.delete(k) : mlOpen.add(k); return mealList();
+    }
     if (d.mlEdit) { const [sid, i] = d.mlEdit.split(':'); return editSheet(sid, +i); }
     if (d.mlSlotedit) return slotEdit(d.mlSlotedit);
     if (d.mlUnhide) {
       setHidden(hiddenSlots().filter(x => x !== d.mlUnhide));
       let ds2; try { ds2 = selectedDateStr(); } catch {}
       if (ds2) openPersonal[ds2] = [...new Set([...(openPersonal[ds2] || []), d.mlUnhide])];   // this day only, not saved
+      document.querySelector('.ml-sheet-ov')?.remove();   // picked from the "+ Add" sheet: close it
       return mealList();
     }
     if (d.mlMeal) { const [sid, i] = d.mlMeal.split(':'); return mealSheet(sid, +i); }
@@ -2993,13 +3057,17 @@
     if (page.id !== 'appParking') {
       const keep = stripWeek;
       try { renderCycleCalendar(); } catch {} markPicked();
-      if (keep) requestAnimationFrame(() => requestAnimationFrame(() => scrollStripTo(keep)));
+      // Put the week back straight away, before the page is drawn, so the strip doesn't slide into place
+      // on every tab switch (Ash, 28 Dec); the second try catches a late layout.
+      if (keep) { scrollStripTo(keep); requestAnimationFrame(() => requestAnimationFrame(() => scrollStripTo(keep))); }
     }
   }
   // One calendar position across all tabs: remember the first day showing whenever the strip scrolls.
   let stripWeek = null;
   // Where the first day sits when the strip is scrolled to the very start (the strip's own inset included).
   const stripEdge = (wrap, cells) => cells[0].getBoundingClientRect().left + wrap.scrollLeft;
+  // For the calendar's own redraw (index.html): put back the week she was looking at, if any.
+  window.EBScrollStrip = () => { if (!stripWeek) return false; scrollStripTo(stripWeek); return true; };
   function scrollStripTo(ds) {
     const wrap = $('cycleCalWrap'); if (!wrap) return;
     const cells = [...wrap.querySelectorAll('.cycle-day-cell')], c = cells.find(x => x.dataset.date === ds); if (!c || !cells[0]) return;

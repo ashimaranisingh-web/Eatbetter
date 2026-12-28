@@ -52,12 +52,14 @@
     shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
     chart: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
     sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',   // Manage
-    mealWakeup: '<path d="M13.5 3 6 13.2h5.6L10.5 21 18 10.8h-5.6z"/>',   // Pre-brekkie: a bolt, for energy before the day or a workout
+    mealWakeup: '<path d="M13.5 3 6 13.2h5.6L10.5 21 18 10.8h-5.6z"/>',   // (replaced by the sun below)
     mealCoffee: '<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3"/><path d="M12 3.5c-.8 1 .8 2 0 3"/>',
     mealLunch: '<circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="2.9"/><path d="M2.8 5v4.2a1.1 1.1 0 0 0 2.2 0V5M3.9 9.4V19"/><ellipse cx="20.3" cy="7.4" rx="1.5" ry="2.4"/><path d="M20.3 9.8V19"/>',
     mealSnack: '<path d="M12 7.6c-2.2-1.4-6.5-.9-6.5 4 0 4.6 3.3 8.7 6.5 7.2 3.2 1.5 6.5-2.6 6.5-7.2 0-4.9-4.3-5.4-6.5-4z"/><path d="M12 7.6c0-1.8.7-3.2 1.8-4"/><path d="M13.7 5.4c1.1-1.3 2.8-1.6 3.9-1.3-.4 1.5-1.9 2.4-3.4 2.2"/>',
     mealDinner: '<path d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 20.5h6"/><path d="M14.5 12 19 4.5"/><path d="M7.5 4.5c-.8 1 .8 2 0 3"/><path d="M11 4.5c-.8 1 .8 2 0 3"/>',
   };
+  D.mealWakeup = D.sun;   // Morning routine reuses the sun
+  D.mealAmsnack = D.mealSnack;   // Morning snack: the same as Snack
   const out = {}, tab = {};
   for (const k in D) { out[k] = svg(D[k], false); tab[k] = svg(D[k], false); }   // line icons only: no inner fill
   out.tab = tab;

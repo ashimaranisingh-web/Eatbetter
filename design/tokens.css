@@ -88,8 +88,8 @@
   /* The picked day's box in the calendar strip: a fixed width, centred in its day's column. */
   --cal-pick-w: 51px;
   /* Nutrition: space between meal cards, and the search bar's height. */
-  --gap-card: 20px;   /* Nutrition: space between every card on the page */
-  --ml-card-gap: var(--gap-card); --search-h: 40px;
+  --gap-card: var(--s-4);   /* 16px, on the spacing scale (audit, Ash 28 Dec); Nutrition now uses --s-4 directly */
+  --ml-card-gap: var(--s-4);   /* 16px between meal cards (Ash, 28 Dec) */ --search-h: var(--tap-min);   /* 44px: the tap minimum (Ash, 28 Dec) */
   /* The small switch beside the search bar (Profile keeps the full-size one). */
   --switch-sm-w: 40px; --switch-sm-h: 24px; --switch-sm-knob: 20px;
   --dot: 8px; --bar-h: 6px; --marker-h: 12px; --icon-row: 22px; --icon-inline: 16px; --dot-strip: 6px; --wk-bar-w: 6px; --wk-bar-h: 64px; --menu-w: 260px; --check: 20px; --tick-w: 7px; --tick-h: 12px; --tick-line: 2px; --avatar: 44px; --icon: 24px;

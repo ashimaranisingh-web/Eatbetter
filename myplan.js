@@ -218,15 +218,24 @@
   let on = false;
   try { on = localStorage.getItem(FLAG) === '1'; } catch {}
 
+  // Morning routine only carries a planned meal on this account, and only while the plan is on.
+  const MARK = { name: 'Own plan', own: true };
+  [typeof MEAL_SLOTS !== 'undefined' && MEAL_SLOTS, typeof PMS_MEAL_SLOTS !== 'undefined' && PMS_MEAL_SLOTS].forEach(list => (list || []).forEach(s => {
+    if (s.id === 'wakeup') Object.defineProperty(s, 'defaultMeal', { get: () => on ? MARK : undefined, configurable: true });
+  }));
   const before = window.getEffectiveDefaultMeal;
   window.getEffectiveDefaultMeal = function (slot, day, pms) {
-    const at = slot && SLOT_AT[slot.id], d = DAYS.indexOf(day);
-    if (!on || !at || d < 0 || typeof dateStrForDay !== 'function') return before.apply(this, arguments);
+    const id = slot && slot.id, at = SLOT_AT[id], d = DAYS.indexOf(day);
+    const mine = at || id === 'wakeup';
+    if (!on || !mine || d < 0 || typeof dateStrForDay !== 'function') return before.apply(this, arguments);
     const row = WEEKS[weekOf(dateStrForDay(day))][d];
-    // Breakfast opens with the morning water, the before-workout food and the drink for during it;
-    // dinner carries the plan's before-8pm rule.
-    const extra = at === 1 ? [WATER, ...row[0], ...(row[0].length ? [DURING] : [])] : [];
-    const m = meal(row[at], extra);
+    // Morning routine: what to have before the workout, then the drink during it, without the "Before / During workout:" labels
+    // and without the morning water (Ash, 28 Dec). Sundays: no workout, so no card.
+    // One line (Ash, 28 Dec): "Banana + coconut water / lemon water or ginger-fennel seed water", no "(1)".
+    if (id === 'wakeup') return row[0].length ? meal(M([...row[0].map(it => it[0].replace(/^Before workout: /, '').replace(/\s*\(1\)$/, '')), 'coconut water / lemon water or ginger-fennel seed water'].join(' + '),
+      ...row[0].map(it => [it[0].replace(/^Before workout: /, ''), ...it.slice(1)]), ['Coconut water / lemon water or ginger-fennel seed water', ...DURING.slice(1)]), []) : null;
+    // Dinner carries the plan's before-8pm rule.
+    const m = meal(row[at], []);
     if (at === 4) return meal({ name: m.name, items: [...row[4].items, BY8] }, []);
     return m;
   };

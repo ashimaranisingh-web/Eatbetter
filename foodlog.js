@@ -17,7 +17,7 @@
   const r1 = n => Math.round((+n || 0) * 10) / 10;
 
   const SRC = { usda: 'USDA FoodData Central', ifct: 'IFCT 2017 (NIN)', mf: 'Home recipe (Menufi)', plan: 'My meal plan', own: 'My own food', you: 'My numbers', off: 'Open Food Facts', label: 'My pack label', shared: 'Menufi pack labels' };
-  const SLOTS = [['wakeup', 'Pre-brekkie'], ['coffee', 'Coffee'], ['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
+  const SLOTS = [['wakeup', 'Morning routine'], ['coffee', 'Coffee / chai'], ['breakfast', 'Breakfast'], ['amsnack', 'Morning snack'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
   const SLOT_NAME = Object.fromEntries(SLOTS);
   const PLURAL = { pack: 'packs', piece: 'pieces', katori: 'katori', spoon: 'spoons', cup: 'cups', serving: 'servings', g: 'g', ml: 'ml' };
   const RECENT = 'eb_food_recent', FAV = 'eb_food_fav', SCANNED = 'eb_food_scanned';

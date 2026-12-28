@@ -400,7 +400,7 @@
 :where(.app-page, .app-home-body, .app-cycle-body, .app-fit-today, .app-subpage-body) > :where(div:empty) { display: none; }   /* an empty holder must not add a second gap */
 
 /* The header band: title row, headline, week strip, 8 apart; nothing extra under the days */
-:where(.app-band) { display: grid; gap: var(--s-2); margin: 0; }
+:where(.app-band) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); margin: 0; }   /* never wider than the page, so the calendar is the same width on every tab (Ash, 28 Dec) */
 :where(.app-band > *, .app-band .app-shared, .app-band #cycleSection) { margin: 0; }
 :where(.app-band .cycle-calendar) { padding-block: 0; }
 /* Each day keeps its own height: a mood face on one day doesn't stretch every other day (and the picked day's box). */
@@ -436,8 +436,9 @@
 /* Nutrition day card = Number card: "Left today" and the big number, a ⋯ menu, one hairline, three facts (Burned opens Fitness). */
 /* Nutrition's sum card and each meal card: a hairline all round, a lighter one along the top. */
 :where(#slotSection .ml-sec[data-slot]) { border: var(--line) solid var(--c-line); border-top-color: var(--c-glass-edge); }
-/* Nutrition: one inset and one gap. 16px side margins (the page), 20px between cards, 16px inside each card. */
-:where(#pageFood) { gap: var(--gap-card); }
+/* Nutrition: one inset and one gap. 16px side margins (the page), 16px between sections like Home and Fitness,
+   so the Eaten bar sits in the same spot on all three (Ash, 28 Dec), 16px inside each card. */
+:where(#pageFood) { gap: var(--s-4); }
 /* The checkbox's 44px tap box is wider than the box drawn, so the row's right padding is smaller to land the box 16px in. */
 :where(#slotSection .ml-row) { padding-right: var(--s-1); }
 /* Macros: the "/ 96g" target is grey, so the eaten amount reads first. */
@@ -480,7 +481,7 @@
 :where(.cal-foot .app-link-btn svg) { width: var(--icon-inline); height: var(--icon-inline); }
 
 /* Nutrition: meal cards. The meal name is a plain title (the divider already separates); actions line up with the rows */
-:where(#slotSection .ml) { display: grid; gap: var(--ml-card-gap); }   /* meal cards 20px apart, like every card on the page */
+:where(#slotSection .ml) { display: grid; gap: var(--ml-card-gap); }   /* meal cards 16px apart (Ash, 28 Dec) */
 :where(#slotSection .ml-sec + .ml-sec) { margin-top: 0; }   /* the gap above does the spacing */
 
 /* Menstruation: the hormone card. Chips and the play button share the top row */
@@ -589,8 +590,8 @@
 /* Tap area: small controls keep their drawn size, but an invisible layer centred
    on them is at least 44 × 44, so a finger can't miss. Switches use ::before
    (their ::after is the knob); everything else uses ::after. */
-:where(.eb-chip, .ml-main, .ml-hidden button, .goal-step button, .eb-step-btn, .ml-step, .app-link-btn, .craving-btn, .as-input .eb-mic) { position: relative; }   /* the setup mic is already placed inside its text box */
-:where(.eb-chip, .ml-main, .ml-hidden button, .goal-step button, .eb-step-btn, .ml-step, .app-link-btn, .craving-btn, .eb-mic)::after,
+:where(.eb-chip, .ml-main, .ml-chev, .cycle-month, .cal-eaten-row, .ml-hidden button, .goal-step button, .eb-step-btn, .ml-step, .app-link-btn, .craving-btn, .as-input .eb-mic) { position: relative; }   /* the setup mic is already placed inside its text box */
+:where(.eb-chip, .ml-main, .ml-chev, .cycle-month, .cal-eaten-row, .ml-hidden button, .goal-step button, .eb-step-btn, .ml-step, .app-link-btn, .craving-btn, .eb-mic)::after,
 :where(.pf-switch)::before {
   content: ''; position: absolute; left: 50%; top: 50%;
   width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); translate: -50% -50%;
@@ -728,10 +729,10 @@
 /* Groceries add bar: the field takes the room, Add is only as wide as its word. */
 :where(.gr-add .eb-btn) { flex: none; width: auto; }
 /* Food search page bar: the same bar as the one on Nutrition (height, fill, line, icons, text). */
-:where(#foodLog .fl-search, #flSheet .fl-search) { min-height: 0; height: var(--search-h); gap: var(--s-2); padding: 0 0 0 var(--s-4); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-inner); color: var(--c-ink-2); }
-:where(#foodLog .fl-search input, #flSheet .fl-search input) { height: 100%; padding: 0; border: 0; background: none; font-size: var(--t-body); color: var(--c-ink); }
-:where(#foodLog .fl-search input, #flSheet .fl-search input)::placeholder { color: var(--c-ink-2); }
-:where(#foodLog .fl-search :is(.fl-scan, .fl-clear), #flSheet .fl-search :is(.fl-scan, .fl-clear)) { width: var(--search-h); height: var(--search-h); color: var(--c-ink-2); }
+:where(.fl-search) {   /* every search bar: the same 44px field as Home's */ min-height: 0; height: var(--search-h); gap: var(--s-2); padding: 0 0 0 var(--s-4); background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-inner); color: var(--c-ink-2); }
+:where(.fl-search input) { height: 100%; padding: 0; border: 0; background: none; font-size: var(--t-body); color: var(--c-ink); }
+:where(.fl-search input)::placeholder { color: var(--c-ink-2); }
+:where(.fl-search :is(.fl-scan, .fl-clear)) { width: var(--search-h); height: var(--search-h); color: var(--c-ink-2); }
 :where(.fl-search svg) { width: var(--icon-row); height: var(--icon-row); }
 :where(.app-search-main) { font-size: var(--t-body); }
 /* Log days: a cross removes a logged food (no checkbox). */
@@ -1013,8 +1014,9 @@
 :where(.fit-log-page #activityList) { display: none; }   /* Logged today replaces it */
 :where(.fit-log-page .fit-card) { display: grid; gap: var(--s-3); }
 /* Kitchen: each row is its own card, stacked */
-:where(.app-kitchen-stack) { display: grid; grid-template-columns: 1fr; gap: var(--s-2); }
-:where(.app-kitchen-stack > .app-food-row) { border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
+:where(.app-kitchen-stack) { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }   /* Kitchen cards 16px apart, like the meal cards (Ash, 28 Dec) */
+:where(.app-kitchen-stack > .app-food-row, .app-kitchen-group) { border: var(--line) solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
+:where(.app-kitchen-group) { display: grid; overflow: hidden; }   /* Groceries · Snacks · Meal prep in one box; the dividers come from .app-food-row + .app-food-row */
 :where(.app-day-ctas[hidden], .app-day-ctas > [hidden]) { display: none; }   /* Wrap up / Reset Day hide until they're useful */
 /* My cycles: average cycle, period and spread on one row, same level; no rule above (it's the card's first row) */
 :where(.cyc-stats) { padding-top: 0; border-top: 0; }
@@ -1026,6 +1028,34 @@
 :where(.hzi-playing .hzi-cursor) { opacity: 1; }
 /* Menstruation Today: a divider between where you are and what's coming */
 :where(.cyc-now-card > .app-headsup-title) { padding-top: var(--s-3); border-top: var(--line) solid var(--c-line); }
+/* Today's meals "Add" chips: one row that scrolls sideways */
+/* A planned meal opened in place: its numbers, what's in it, then its actions as links */
+:where(.ml-more) { display: grid; gap: var(--s-2); padding: var(--s-2) var(--card-padding) var(--card-padding); }
+:where(.ml-more) > :where(p) { margin: 0; }
+:where(.ml-more-what) { font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
+:where(.ml-more-acts) { display: flex; gap: var(--s-4); }
+:where(.ml-more-acts > .app-link-btn) { flex: 1 1 0; justify-content: center; text-align: center; }   /* each link fills an equal share, its words centred */
+/* Today's meals: the plain note above Breakfast (no box) */
+/* Morning routine from a plan: its lines (water, before, during) in light, at the usual 16px */
+:where(#slotSection .ml-main:has(.ml-name + .ml-name) .ml-name) { font-weight: var(--w-light); }   /* light: Ash's call, 28 Dec */
+/* Heads-up card ("Your period starts in 3 days"): title and line 4px apart (Ash, 28 Dec) */
+:where(.app-card.app-headsup) { row-gap: var(--s-1); }
+/* "Today's meals" + Manage and its cards: one block, the heading 12px above the first card (Ash, 28 Dec) */
+:where(#mealsBlock) { display: grid; gap: var(--s-3); }
+:where(#mealsBlock > [hidden]) { display: none; }
+/* Manage meals: "Edit" on the Morning routine row, just before its checkbox */
+:where(.pb-list .mg-acts) { display: flex; align-items: center; gap: var(--s-4); }
+/* Meal card chevron: the end of the heading row, the same spot on every card; flips when open (Ash, 28 Dec) */
+:where(#slotSection .ml-head:has(.ml-chev)) { display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: var(--s-2); }
+:where(#slotSection .ml-chev) { display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--c-ink-3); cursor: pointer; }
+:where(#slotSection .ml-chev svg) { width: var(--icon-row); height: var(--icon-row); transition: rotate var(--fade) var(--ease-out); }
+:where(#slotSection .ml-chev[aria-expanded="true"] svg) { rotate: 180deg; }
+/* Audit 28 Dec: spacing comes from the parent's gap, not the component's own margin */
+:where(.ob-tester-sub, .ob-never, .eb-field-note) { margin: 0; }
+/* The keyboard focus ring wins over any card outline (outlines replaced ring shadows, audit 28 Dec) */
+:where(:is(button, a[href], [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):focus-visible) { outline: 2px solid var(--c-ink); outline-offset: 2px; }   /* controls only: headings and text fields keep their own focus look */
+/* Search bars: the line is drawn inside the 44px (an inset outline, not a border), so what you tap is the full 44px (Ash, 28 Dec) */
+:where(.app-search-bar, .fl-search) { border: 0; outline: var(--line) solid var(--c-line); outline-offset: calc(-1 * var(--line)); }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

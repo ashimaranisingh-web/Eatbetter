@@ -420,8 +420,10 @@
     const headRow = document.querySelector('#pageFood .app-head-row');
     if (headRow && pt.parentElement !== headRow) { const h = headRow.querySelector('h1'); h ? h.after(pt) : headRow.appendChild(pt); }
     // Search sits just above "Today's meals" (or right after the numbers if the heading isn't there yet).
-    const mh = $('mealsHead');
-    if (mh) { if (mh.previousElementSibling !== top) mh.before(top); } else if (tracker && tracker.nextElementSibling !== top) tracker.after(top);
+    const mh = $('mealsBlock') || $('mealsHead');   // "Today's meals" and its cards
+    // (The Eaten bar sits between search and "Today's meals", so search goes above the bar when it's there.)
+    if (mh) { const above = tracker && tracker.nextElementSibling === mh ? tracker : mh; if (above.previousElementSibling !== top) above.before(top); }
+    else if (tracker && tracker.nextElementSibling !== top) tracker.after(top);
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.
     // Every mode searches on its own full-screen page (Log included); the day page keeps just a bar and the meal cards.
@@ -438,7 +440,8 @@
     let foot = $('mealPlanFoot');
     if (!foot) { foot = document.createElement('div'); foot.id = 'mealPlanFoot'; }
     const slots = $('slotSection');
-    if (slots && slots.nextElementSibling !== foot) slots.after(foot);
+    const slotsAt = slots && (slots.closest('#mealsBlock') || slots);   // after the meals block, not inside it
+    if (slotsAt && slotsAt.nextElementSibling !== foot) slotsAt.after(foot);
     // The cravings row sits first in the Kitchen list, above Groceries, Snacks and Meal prep.
     const kit = document.querySelector('#pageFood .app-kitchen');
     if (kit) {
