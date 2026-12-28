@@ -304,7 +304,10 @@
     return { sig: signature(p), at: Date.now(), targets: t,
       normal: week(p, t.normal, false), pms: week(p, t.pms, true) };
   }
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } }
+  // Plans saved before 28 Dec say "larger portion (140%)": show the plain wording instead (read only, the saved plan isn't changed).
+  const OLD_PORTION = / · (larger|smaller) portion \(\d+%\)/g;
+  const plainPortion = (m, w) => ` · ${w === 'larger' ? 'Have a bigger helping to meet your calories' : 'Have a smaller helping to fit your calories'}`;
+  function load() { try { return JSON.parse((localStorage.getItem(KEY) || 'null').replace(OLD_PORTION, plainPortion)); } catch { return null; } }
   function save(plan) { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch {} }
 
   const usePlan = p => p.completedAt && p.planSource !== 'original';
