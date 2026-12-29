@@ -60,7 +60,7 @@
   /* Type: one font, three weights, no bold */
   --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; --font-display: var(--font-text);
   --w-light: 300; /* big numbers only */ --w-regular: 400; --w-medium: 500; /* small titles, button labels */
-  --t-number: 40px; --t-headline: 20px; --t-title: 16px; --t-body: 16px; --t-small: 14px; --t-tiny: 12px;
+  --t-number: 40px; --t-headline: 20px; --t-title: 16px; --t-body: 16px; --t-small: 14px; --t-tiny: 12px; --t-micro: 11px;   /* minor chips only, e.g. "Tap what you skipped" (Ash, 29 Dec) */
   --lh-tight: 1.2; --lh-body: 1.4;
   --ring-size: 56px; --ring-stroke: 4px;   /* Nutrition's macro rings */
   --prog-h: 4px; --r-prog: 2px; --prog-move: 300ms;   /* Home plan footer progress bar */
@@ -76,6 +76,7 @@
 
   /* Spacing */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 40px;
+  --pin-pad-top: 20px;   /* pinned Eaten bar on Nutrition: space below the notch (Ash, 28 Dec) */
   --page-margin: var(--s-4); --card-padding: var(--s-3);   /* every card: 12px inside (Ash, 27 Dec) */ --card-gap: var(--s-4); --tap-min: 44px;
   --tabbar-h: 64px; --tabbar-clearance: 112px; --tabbar-gap: 0px;
 

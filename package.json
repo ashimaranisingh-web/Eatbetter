@@ -7,6 +7,7 @@
     "build": "node scripts/build-web.mjs",
     "ios": "npm run build && npx cap sync ios && npx cap open ios",
     "audit": "node scripts/audit/run.mjs",
+    "hygiene": "node scripts/hygiene/run.mjs",
     "test": "node tests/brand-dot.test.mjs"
   },
   "dependencies": {

@@ -17,7 +17,7 @@
   const r1 = n => Math.round((+n || 0) * 10) / 10;
 
   const SRC = { usda: 'USDA FoodData Central', ifct: 'IFCT 2017 (NIN)', mf: 'Home recipe (Menufi)', plan: 'My meal plan', own: 'My own food', you: 'My numbers', off: 'Open Food Facts', label: 'My pack label', shared: 'Menufi pack labels' };
-  const SLOTS = [['wakeup', 'Morning routine'], ['coffee', 'Coffee / chai'], ['breakfast', 'Breakfast'], ['amsnack', 'Morning snack'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
+  const SLOTS = [['wakeup', 'Morning routine'], ['coffee', 'Coffee / chai'], ['breakfast', 'Breakfast'], ['amsnack', 'Snack'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
   const SLOT_NAME = Object.fromEntries(SLOTS);
   const PLURAL = { pack: 'packs', piece: 'pieces', katori: 'katori', spoon: 'spoons', cup: 'cups', serving: 'servings', g: 'g', ml: 'ml' };
   const RECENT = 'eb_food_recent', FAV = 'eb_food_fav', SCANNED = 'eb_food_scanned';
@@ -277,7 +277,18 @@
     if (fresh) { el = document.createElement('div'); el.id = 'flSheet'; document.body.appendChild(el); }
     el.innerHTML = body;
     document.body.classList.add('fl-sheet-open');
-    if (fresh) { const s = $('flSearch'); if (s) s.blur(); el.classList.add('fl-enter'); setTimeout(() => el.classList.remove('fl-enter'), 300); }
+    if (fresh) {
+      // The keyboard closes first, then the sheet slides up: no jump while the screen resizes (Ash, 28 Dec).
+      const s = $('flSearch'), typing = s && document.activeElement === s, vv = window.visualViewport;
+      const enter = () => { if (!el.isConnected) return; el.style.visibility = ''; el.classList.add('fl-enter'); setTimeout(() => el.classList.remove('fl-enter'), 300); };
+      if (s) s.blur();
+      if (typing && vv && vv.height < window.innerHeight - 80) {   // keyboard is up
+        el.style.visibility = 'hidden';
+        let done = false; const go = () => { if (done) return; done = true; vv.removeEventListener('resize', onR); enter(); };
+        const onR = () => { if (vv.height >= window.innerHeight - 80) setTimeout(go, 30); };
+        vv.addEventListener('resize', onR); setTimeout(go, 400);
+      } else enter();
+    }
   }
 
   function amountHTML(f, amt, unit) {
@@ -381,7 +392,12 @@
 
   // Which meal: radio buttons with text everywhere (Pre-brekkie · Coffee · Breakfast · Lunch · Snack · Dinner).
   function slotSeg(sel, attr) {
-    return `<div class="fl-radio fl-meal-radio" role="radiogroup" aria-label="Which meal">${SLOTS.map(([v, l]) =>
+    // Just Breakfast, Lunch, Snack and Dinner (Ash, 29 Dec); the meal she came from shows too if it's another one.
+    // The second snack card, when it's on for the day, sits between Breakfast and Lunch, also called Snack.
+    const amOn = sel === 'amsnack' || !!document.querySelector('#slotSection [data-slot="amsnack"]');
+    const four = [['breakfast', 'Breakfast'], ...(amOn ? [['amsnack', 'Snack']] : []), ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
+    const opts = four.some(([v]) => v === sel) || !SLOT_NAME[sel] ? four : [[sel, SLOT_NAME[sel]], ...four];
+    return `<div class="fl-radio fl-meal-radio" role="radiogroup" aria-label="Which meal">${opts.map(([v, l]) =>
       `<button type="button" class="fl-radio-opt${sel === v ? ' on' : ''}" ${attr}="${v}" role="radio" aria-checked="${sel === v}"><i aria-hidden="true"></i>${l}</button>`).join('')}</div>`;
   }
   let compact = false;   // Plan / Guide days: just the bar until she types or scans
@@ -406,19 +422,19 @@
     const { q } = parse(st.raw);
     if (!q) {
       const favs = get(FAV, []).map(byId).filter(Boolean);
-      // One list: Recent, newest first (favourites are starred, not a separate list).
-      // Starred foods she hasn't had lately still show, at the top, so a favourite never disappears.
-      const recent = get(RECENT, []).map(r => [byId(r.id), r]).filter(x => x[0]);
-      const rec = [...favs.filter(f => !recent.some(([g]) => g.id === f.id)).map(f => [f, null]), ...recent].slice(0, 12);
-      const shown = new Set(rec.map(([f]) => f.id));
+      // My meals, then Favourites (its own section again, Ash 28 Dec), then Recent without the favourites.
+      const favSet = new Set(favs.map(f => f.id));
+      const rec = get(RECENT, []).map(r => [byId(r.id), r]).filter(x => x[0] && !favSet.has(x[0].id)).slice(0, 12);
+      const shown = new Set([...favSet, ...rec.map(([f]) => f.id)]);
       const packs = [];
       Object.entries(get(SCANNED, {})).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).forEach(([k, v]) => {
         const f = v && byId(v.ref || 'b:' + k);
         if (f && !shown.has(f.id) && packs.length < 6) { shown.add(f.id); packs.push(f); }
       });
       const mine = savedMeals().slice(0, 6), mineHTML = mine.length ? `<p class="fl-label">My meals</p><ul class="fl-list">${mine.map(mealRowHTML).join('')}</ul>` : '';
-      if (!rec.length && !packs.length) return mineHTML + `<p class="fl-hint">Type what you ate, like “2 roti”, “1 katori dal”, “aloo” or “100 g paneer”, or scan a pack. Foods you add show up here next time.</p>`;
-      return mineHTML + (rec.length ? `<p class="fl-label">Recent</p><ul class="fl-list">${rec.map(([f, r]) => r ? rowHTML(f, `${qtyLabel(f, r.amt, r.unit)} · ${totals(f, r.amt, r.unit).cal} cal`) : rowHTML(f)).join('')}</ul>` : '')
+      const favHTML = favs.length ? `<p class="fl-label">Favourites</p><ul class="fl-list">${favs.slice(0, 12).map(f => rowHTML(f)).join('')}</ul>` : '';
+      if (!favs.length && !rec.length && !packs.length) return mineHTML + `<p class="fl-hint">Type what you ate, like “2 roti”, “1 katori dal”, “aloo” or “100 g paneer”, or scan a pack. Foods you add show up here next time.</p>`;
+      return mineHTML + favHTML + (rec.length ? `<p class="fl-label">Recent</p><ul class="fl-list">${rec.map(([f, r]) => r ? rowHTML(f, `${qtyLabel(f, r.amt, r.unit)} · ${totals(f, r.amt, r.unit).cal} cal`) : rowHTML(f)).join('')}</ul>` : '')
         + (packs.length ? `<p class="fl-label">Packs you’ve scanned</p><ul class="fl-list">${packs.map(f => rowHTML(f)).join('')}</ul>` : '');
     }
     const list = search(q), mm = mealsMatching(q).slice(0, 4);
@@ -951,7 +967,8 @@
   const trayAs = n => st.trayAs || (n >= 3 ? 'meal' : 'split');
   // The tray: pinned at the bottom of search. "3 foods · 420 cal · 18 g protein"; tap to open the list.
   function trayHTML() {
-    const items = trayItems(); if (!items.length) return '';
+    // One food is already logged when she taps Add; the tray only appears once there are two or more (Ash, 28 Dec).
+    const items = trayItems(); if (items.length < 2) return '';
     const slots = [...new Set(items.map(x => x.slot))], one = slots.length === 1;
     const t = EBMealMath.sum(items.map(x => x.m)), n = EBMealMath.flatten(items.map(x => x.m)).length;
     const canMeal = one && items.length > 1, as = canMeal ? trayAs(n) : 'split';   // a single saved meal is already one meal

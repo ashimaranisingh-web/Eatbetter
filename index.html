@@ -3747,11 +3747,9 @@ const BUILDERS = {
     title: 'Build your coffee',
     items: [
       { id:'black',   name:'Black coffee',        unit:'1 cup',    cal:5,   p:0.3, c:1, f:0,   fib:0, on:true },
-      { id:'slim',    name:'Slim milk',           unit:'60ml',     cal:22,  p:2,   c:3, f:0.1, fib:0 },
-      { id:'lf',      name:'Lactose-free milk',   unit:'60ml',     cal:35,  p:2,   c:3, f:1.8, fib:0 },
-      { id:'lf250',   name:'Lactose-free milk',   unit:'250ml',    cal:148, p:8,   c:12,f:7.5, fib:0 },
-      { id:'monkfruit',name:'Monk fruit sweetener', unit:'1 tsp',    cal:0,   p:0,   c:0, f:0,   fib:0 },
-      { id:'whey_c',  name:'Whey isolate',        unit:'1 scoop',  cal:130, p:30,  c:1, f:0.5, fib:0 },
+      // Slim milk: Nestlé a+ Slim, per 100ml. Lactose-free: Amul, per 100ml. Tap either to change the amount (Ash, 29 Dec).
+      { id:'slim100', name:'Slim milk',           unit:'100ml',    cal:34,  p:3,   c:5,   f:0.2, fib:0 },
+      { id:'lf100',   name:'Lactose-free milk',   unit:'100ml',    cal:59,  p:3.2, c:4.8, f:3,   fib:0 },
     ]
   }
 };
@@ -3815,7 +3813,7 @@ const MEAL_SLOTS = [
     defaultMeal: { name:'Moong dal chilla (2) + boiled eggs (2)', qty:'Moong dal chilla (2 / 100g each, incl. oil) · Boiled eggs (2)', cal:370, p:27, c:20, f:16, fib:8,
       items:[ { n:'Moong dal chilla (2)', cal:230, p:15, c:20, f:6, fib:8 },
               { n:'Boiled eggs (2)',      cal:140, p:12, c:0,  f:10, fib:0 } ] } },
-  { id:'amsnack',   emoji:'🍎', name:'Morning snack', time:'11am–12pm', targetP:0, targetCal:0 },   // optional second snack, between Breakfast and Lunch
+  { id:'amsnack',   emoji:'🍎', name:'Snack', time:'11am–12pm', targetP:0, targetCal:0 },   // optional second snack, between Breakfast and Lunch
   { id:'lunch',     emoji:'🍚', name:'Lunch',     time:'1–2pm',   targetP:28, targetCal:400, ingredientList:'main',
     defaultMeal: { name:'Chicken + rice + salad', qty:'Chicken breast grilled (100g raw) · Rice cooked (115g ≈150 cal) · Salad (1 bowl)', cal:310, p:27, c:40, f:3, fib:3,
       items:[ { n:'Chicken breast (100g raw)', cal:120, p:23, c:0,  f:2, fib:0 },
@@ -3852,7 +3850,7 @@ const PMS_MEAL_SLOTS = [
   // includeJunk: junk options sit in this slot's dropdown alongside real food,
   // so PMS lunch is still a real lunch you can log — it used to be junk-only,
   // which left no way to log an actual midday meal.
-  { id:'amsnack',   emoji:'🍎', name:'Morning snack', time:'11am–12pm', targetP:0, targetCal:0 },   // optional second snack, between Breakfast and Lunch
+  { id:'amsnack',   emoji:'🍎', name:'Snack', time:'11am–12pm', targetP:0, targetCal:0 },   // optional second snack, between Breakfast and Lunch
   { id:'lunch',     emoji:'🍕', name:'Lunch',     time:'1–3pm',   targetP:25, targetCal:450, ingredientList:'main', includeJunk:true,
     defaultMeal: { name:'Paneer paratha + hung curd + pickle', qty:'Paneer paratha (1 medium, 70g paneer inside) · Hung curd (100g) · Cucumber (60g) · Pickle (small)', cal:410, p:28, c:40, f:16, fib:4,
       items:[ { n:'Paneer paratha (1)', cal:300, p:19, c:31, f:12, fib:3 },
@@ -4410,9 +4408,11 @@ function renderBuilder(slotId, dateStr) {
       <span class="builder-total-cal">${t.cal} cal</span>
       <span class="builder-total-macros">${r1(t.p)}g P · ${r1(t.c)}g C · ${r1(t.f)}g F</span>
     </div>
-    <button class="talk-open-claude" ${t.cal === 0 ? 'disabled style="opacity:.5"' : ''}
-      onclick="confirmBuilder('${slotId}', '${dateStr}')">Add ${t.cal ? t.cal + ' cal' : ''} →</button>
-    <button class="talk-cancel" onclick="document.getElementById('builderOverlay').remove()">Cancel</button>`;
+    <div class="builder-acts">
+      <button class="talk-cancel" onclick="document.getElementById('builderOverlay').remove()">Cancel</button>
+      <button class="talk-open-claude" ${t.cal === 0 ? 'disabled style="opacity:.5"' : ''}
+        onclick="confirmBuilder('${slotId}', '${dateStr}')">Add ${t.cal ? t.cal + ' cal' : ''} →</button>
+    </div>`;
 }
 
 // Last build per slot, so it can be repeated in one tap.

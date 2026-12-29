@@ -793,7 +793,7 @@
 /* Every page that opens (sub-pages, sheets, search, calendar) is phone width, like the tab bar. */
 :where(.ob, .fl-page, .eb-cal-overlay) { left: 0; right: 0; width: auto; max-width: var(--phone-w); margin-inline: auto; }
 /* Bottom sheets sit on a see-through scrim, so the screen they came from stays visible. */
-:where(.eb-cal-overlay, .app-sheet-overlay) { background: var(--c-scrim); }
+:where(.eb-cal-overlay, .app-sheet-overlay, #flSheet .fl-sheet-bg, #foodsSheet .fl-sheet-bg, .talk-popup-overlay, .phase-popup-overlay, .modal-overlay, .talk-toast-overlay) { background: var(--c-scrim); }   /* every bottom sheet: the screen behind stays visible (menufi_rules.md) */
 /* Toasts and undo bars hug their text instead of spanning the screen. */
 :where(.eb-toast) { max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); width: max-content; }
 :where(.app-undo) { left: 0; right: 0; width: max-content; max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); margin-inline: auto; gap: var(--s-3); }
@@ -1056,6 +1056,28 @@
 :where(:is(button, a[href], [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]):focus-visible) { outline: 2px solid var(--c-ink); outline-offset: 2px; }   /* controls only: headings and text fields keep their own focus look */
 /* Search bars: the line is drawn inside the 44px (an inset outline, not a border), so what you tap is the full 44px (Ash, 28 Dec) */
 :where(.app-search-bar, .fl-search) { border: 0; outline: var(--line) solid var(--c-line); outline-offset: calc(-1 * var(--line)); }
+/* Nutrition: pinned Eaten bar. Solid black, 20 below the notch, 12 underneath (Ash, 28 Dec) */
+:where(html body .tracker-mini) { background: var(--c-page); padding: calc(var(--safe-top) + var(--pin-pad-top)) var(--page-margin) var(--s-3); border: 0; -webkit-mask-image: none; mask-image: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+:where(html body .tracker-mini.show) { pointer-events: auto; }
+/* Food sheet: Breakfast, Lunch, Snack, Dinner in two columns, nothing cut off (Ash, 29 Dec) */
+:where(html body .fl-meal-radio) { grid-template-columns: repeat(2, 1fr); }
+:where(html body .fl-grow-meal .fl-meal-radio) { flex: 1; width: 100%; }   /* fill the row, not just the labels */
+:where(html body .fl-meal-radio .fl-radio-opt) { justify-content: flex-start; text-align: left; }
+/* "Replacing lunch": a plain card, no one-sided edge (Ash, 29 Dec) */
+:where(html body .fl-replace) { border: var(--line) solid var(--c-line); }
+/* A ticked builder checkbox: white fill, black tick */
+:where(html body .builder-row.on .builder-check) { background: var(--c-btn-primary); border-color: var(--c-btn-primary); color: var(--c-btn-primary-text); }
+/* Builder buttons side by side, half each, text centred */
+:where(html body .builder-acts) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+:where(html body .builder-acts > button) { margin: 0; width: 100%; justify-content: center; text-align: center; }
+/* "Ate part of this": smaller chips so two fit a line; Cancel and Log side by side, half each (Ash, 29 Dec) */
+:where(html body .ml-partial-items button) { padding: 0 var(--s-2); font-size: var(--t-micro); }
+:where(html body .ml-partial-items button small) { font-size: var(--t-micro); }
+:where(html body #slotSection .ml-partial) { padding-inline: var(--card-padding); }   /* same sides as the details above */
+:where(html body .ml-partial-acts) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); align-items: center; }
+:where(html body .ml-partial-acts > button) { width: 100%; margin: 0; justify-content: center; text-align: center; }
+/* Meal details: a line between what's in it, the macros and "Rich in" (Ash, 29 Dec) */
+:where(html body .ml-more) > :where(.ml-more-what + .ml-more-what) { padding-top: var(--s-2); border-top: var(--line) solid var(--c-line); }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

@@ -376,6 +376,7 @@
   });
 
   let searchOpen = false;   // Plan days: is the search row unfolded into a bar?
+  let wasOpen = false, keepY = 0;   // where the day page was when search opened
   function openSearch() { searchOpen = true; if (window.EBFoodLog && EBFoodLog.focus) EBFoodLog.focus(); }
   function closeSearch() { searchOpen = false; if (window.EBFoodLog && EBFoodLog.reset) EBFoodLog.reset(); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && searchOpen && !$('flSheet')) { closeSearch(); paint(); } });
@@ -430,6 +431,10 @@
     const open = searchOpen || (window.EBFoodLog && EBFoodLog.isActive && EBFoodLog.isActive());
     page.classList.toggle('tools-open', !!open);
     document.body.classList.toggle('fl-page-open', !!open);
+    // Back from search: the day page stays where she was (e.g. at Dinner), not at the top (Ash, 28 Dec).
+    if (open && !wasOpen) keepY = window.scrollY;
+    else if (!open && wasOpen) { const y = keepY; [0, 60, 250].forEach(ms => setTimeout(() => { if (!document.body.classList.contains('fl-page-open')) window.scrollTo(0, y); }, ms)); }
+    wasOpen = !!open;
     // Order: numbers → Guide list / plan setup → meals (Eat next first) → the two rows → search page (when open)
     if (tracker && top.nextElementSibling !== body) top.after(body);
     // The finder itself waits, hidden, until the link opens it on its own page.
@@ -551,7 +556,7 @@
     done.forEach(m => {
       const slot = GUIDE_SLOT[m.name.toLowerCase()] || 'snack';
       if (!Array.isArray(log[slot])) log[slot] = log[slot] ? [log[slot]] : [];
-      log[slot].push({ name: m.name, qty: 'Guide estimate', cal: m.mid, p: m.p, c: m.c, f: m.f, fib: m.fib, src: 'guide', at: Date.now() });
+      log[slot].push({ name: m.name.replace(/^(morning|evening) snack$/i, 'Snack'), qty: 'Guide estimate', cal: m.mid, p: m.p, c: m.c, f: m.f, fib: m.fib, src: 'guide', at: Date.now() });
     });
     try { setSlotLog(d, log); } catch {}
     const g = guideFor(d); g.done = []; saveGuide(d, g);

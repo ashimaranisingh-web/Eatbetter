@@ -10,6 +10,11 @@
 - No `!important` and no `:not(#_x)` hacks. Rules live in cascade layers (DESIGN_SYSTEM.md §11).
 - If something isn't covered by the design system, ask. Don't invent a value.
 
+## Before and after every UI change
+- Read `menufi_rules.md` and `menufi_taste.md` first.
+- When Ash changes or renames something, search the whole app and change it everywhere, not just the screen she showed.
+- Before saying it's done, run `npm run hygiene` and the done check in `menufi_rules.md`, and end the reply with the filled-in done check.
+
 ## Brand
 - The app's name is **Menufi**: capital M, one word. Never Menufy, Menu-fi, Menify, MenuFi or Menufi.app.
 - The logo is always lowercase "menufi" (`img/logo/`, `brand.js`). Its accessibility label is "Menufi".
