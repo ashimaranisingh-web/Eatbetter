@@ -30,6 +30,7 @@
     calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
     trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/>',
     refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',
+    share: '<path d="M12 15V4M8 8l4-4 4 4M7 11H5.5v9h13v-9H17"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     chevronDown: '<path d="M6 9.5l6 6 6-6"/>',
     // Pencil with an eraser band
@@ -66,5 +67,7 @@
   // The checkbox tick: one thin stroke, about 11px wide, centred in the 20px box.
   // pathLength=1 lets CSS draw it in with stroke-dashoffset 1 → 0 (design/system.css).
   out.tick = '<svg class="eb-tickmark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M4.6 10.4l3.6 3.5 7.2-7.6"/></svg>';
+  // Spotting: a light splatter of three red dots, each a different size. It takes a dot's space and spills past it.
+  out.spotting = '<svg class="eb-spots" viewBox="0 3 12 6" aria-hidden="true" focusable="false"><circle cx="3.6" cy="5.4" r="2.3"/><circle cx="9.2" cy="3.4" r="1.5"/><circle cx="7.9" cy="9.3" r="1.1"/></svg>';
   window.EBIcons = out;
 })();

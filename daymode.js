@@ -353,6 +353,13 @@
     });
     const showDishes = () => dishList(dishes, 'Done', () => { if (window.EBPlanner) EBPlanner.refresh(); refresh(); closeSubpages(); });
     showDishes();
+    // Change one day's meal for good (the same screen as in setup).
+    if (window.EBProfile && EBProfile.edit) {
+      const wk = document.createElement('div'); wk.className = 'eb-list';
+      wk.innerHTML = `<button type="button" class="eb-list-row" data-mp-week><span class="eb-row-text"><span class="eb-list-label">My Week</span><span class="eb-list-value">Change a meal on one day, every week</span></span>${EB.ICONS.chevron}</button>`;
+      body.insertBefore(wk, dishes);
+      wk.addEventListener('click', () => EBProfile.edit('planWeek'));
+    }
   }
   function openDishes() {
     const body = subpage('Planned Meals');

@@ -2511,7 +2511,7 @@ function renderFitness() {
   document.querySelectorAll('.fit-goals .app-list-head [data-goals-manage]').forEach(b => { b.hidden = !shown.length; });
   if (!shown.length) {
     listEl.innerHTML = `<div class="fitness-empty"><p class="fitness-empty-text">Set a weekly goal, like pilates twice a week.</p>
-      <div class="fit-goal-btns"><button type="button" class="eb-btn secondary" data-goals-manage>Add goal</button></div></div>`;
+      <div class="fit-goal-btns"><button type="button" class="app-link-btn" data-goals-manage>Add goal</button></div></div>`;
     if (sumEl) { sumEl.textContent = 'No weekly goals yet'; sumEl.classList.remove('has-burn'); }
     return;
   }
@@ -2982,8 +2982,8 @@ function updateCycleMonth() {
   if (!cell) return;
   const [y, m] = cell.dataset.date.split('-').map(Number);
   const d = new Date(y, m - 1, 1);
-  const text = d.toLocaleDateString(undefined,
-    y === new Date().getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
+  // Month only, never the year: the full calendar page shows the year.
+  const text = d.toLocaleDateString(undefined, { month: 'long' });
   if (label.textContent !== text) label.textContent = text;
   // The today icon only shows once today has scrolled out of view or another day is picked.
   const btn = document.querySelector('.app-head-tools .cycle-today-icon');
@@ -4329,12 +4329,34 @@ function getIngredientListForSlot(slotId) {
 }
 
 // Open the builder overlay for a slot ('protein' or 'coffee').
-function openBuilder(slotId, dateStr) {
+// Which logged coffee / shake is open to change (its place in that meal's list), or null when making a new one.
+let builderEdit = {};
+// What's in a logged coffee / shake: the picks saved with it, or for older logs read back from its list ("Slim milk (150ml) · …").
+function picksFromMeal(slotId, m) {
+  if (m && m.build) return JSON.parse(JSON.stringify(m.build));
+  const cfg = BUILDERS[slotId], o = {};
+  String((m && m.qty) || '').split(' · ').forEach(part => {
+    const it = cfg.items.find(x => part === `${x.name} (${x.unit})`) || cfg.items.find(x => part.startsWith(x.name + ' ('));
+    if (!it || o[it.id]) return;
+    const qty = part.slice(it.name.length + 2, -1);
+    if (qty === it.unit) { o[it.id] = true; return; }
+    const mm = qty.match(/^(\d+(?:\.\d+)?)\s*(ml|g)$/i);
+    if (mm && window.EBFoodLog && EBFoodLog.totals) { const amt = +mm[1], unit = mm[2].toLowerCase(); o[it.id] = { amt, unit, qty, t: EBFoodLog.totals(builderFood(it), amt, unit) }; }
+    else o[it.id] = true;
+  });
+  return o;
+}
+function openBuilder(slotId, dateStr, editIdx) {
   const cfg = BUILDERS[slotId];
   if (!cfg) return;
-  // Start from the defaults each time it's opened.
+  // A new one starts from the defaults; changing a logged one starts from what's in it.
   builderPicks[slotId] = {};
-  cfg.items.forEach(it => { if (it.on) builderPicks[slotId][it.id] = true; });
+  builderEdit[slotId] = editIdx == null ? null : editIdx;
+  if (editIdx != null) {
+    const l = getSlotLog(dateStr)[slotId], m = (Array.isArray(l) ? l : l ? [l] : [])[editIdx];
+    if (!m) return;
+    builderPicks[slotId] = picksFromMeal(slotId, m);
+  } else cfg.items.forEach(it => { if (it.on) builderPicks[slotId][it.id] = true; });
   const overlay = document.createElement('div');
   overlay.className = 'talk-popup-overlay';
   overlay.id = 'builderOverlay';
@@ -4352,13 +4374,18 @@ function builderFood(it) {
   return m ? { id: 'bld:' + it.id, n: it.name, per: +m[1], units: { serving: +m[1], [m[2].toLowerCase()]: 1 }, serving: it.unit, nut, src: 'builder' }
            : { id: 'bld:' + it.id, n: it.name, per: 1, units: { serving: 1 }, serving: it.unit, nut, src: 'builder' };
 }
-// Tap an item: pick how much (same drawer as everywhere). Tap a ticked item: take it out.
+// Tap an item: pick how much (same drawer as everywhere). A ticked item opens at its amount, so the milk can be changed;
+// the ✕ beside it takes it out.
+function removeBuilderItem(slotId, itemId, dateStr) {
+  if (builderPicks[slotId]) delete builderPicks[slotId][itemId];
+  renderBuilder(slotId, dateStr);
+}
 function toggleBuilderItem(slotId, itemId, dateStr) {
   if (!builderPicks[slotId]) builderPicks[slotId] = {};
-  if (builderPicks[slotId][itemId]) { delete builderPicks[slotId][itemId]; return renderBuilder(slotId, dateStr); }
-  const it = BUILDERS[slotId].items.find(x => x.id === itemId);
-  if (!it || !window.EBFoodLog || !EBFoodLog.pickAmount) { builderPicks[slotId][itemId] = true; return renderBuilder(slotId, dateStr); }
-  EBFoodLog.pickAmount(builderFood(it), { meal: false, cta: `Add to ${slotId === 'protein' ? 'shake' : 'coffee'}`,
+  const it = BUILDERS[slotId].items.find(x => x.id === itemId), cur = builderPicks[slotId][itemId];
+  if (!it || !window.EBFoodLog || !EBFoodLog.pickAmount) { if (cur) delete builderPicks[slotId][itemId]; else builderPicks[slotId][itemId] = true; return renderBuilder(slotId, dateStr); }
+  EBFoodLog.pickAmount(builderFood(it), { meal: false, pre: cur && cur !== true ? { amt: cur.amt, unit: cur.unit } : undefined,
+    cta: cur ? 'Save' : `Add to ${slotId === 'protein' ? 'shake' : 'coffee'}`,
     onDone: (f, amt, unit, t) => { builderPicks[slotId][itemId] = { amt, unit, qty: EBFoodLog.qtyLabel(f, amt, unit), t }; renderBuilder(slotId, dateStr); } });
 }
 // A pick is `true` (the item's usual amount) or { amt, unit, qty, t } after choosing an amount.
@@ -4388,30 +4415,32 @@ function renderBuilder(slotId, dateStr) {
 
   const rows = cfg.items.map(it => {
     const on = !!picks[it.id], v = on ? pickValues(it, picks[it.id]) : { qty: it.unit, cal: it.cal, p: it.p };
-    return `<button type="button" class="builder-row${on ? ' on' : ''}"
-      onclick="toggleBuilderItem('${slotId}', '${it.id}', '${dateStr}')">
+    return `<div class="builder-item"><button type="button" class="builder-row${on ? ' on' : ''}"
+      onclick="toggleBuilderItem('${slotId}', '${it.id}', '${dateStr}')" aria-label="${it.name}, ${v.qty}${on ? ', change amount' : ''}">
       <span class="builder-check">${on ? '✓' : ''}</span>
       <span class="builder-info">
         <span class="builder-name">${it.name} <span class="builder-unit">${v.qty}</span></span>
         ${it.note ? `<span class="builder-note">${it.note}</span>` : ''}
       </span>
       <span class="builder-macros">${Math.round(v.cal)} cal · ${r1(v.p)}g P</span>
-    </button>`;
+    </button>${on ? `<button type="button" class="ml-x" onclick="removeBuilderItem('${slotId}', '${it.id}', '${dateStr}')" aria-label="Take out ${it.name}">${EBIcons.close}</button>` : ''}</div>`;
   }).join('');
+  const editing = builderEdit[slotId] != null, what = slotId === 'protein' ? 'shake' : 'coffee';
 
   panel.innerHTML = `
     <div class="talk-popup-handle"></div>
-    <div class="talk-popup-title">${cfg.title}</div>
-    <div class="talk-popup-sub" style="margin-bottom:var(--s-3)">Tap what you put in, then pick how much.</div>
+    <div class="talk-popup-title">${editing ? `Your ${what}` : cfg.title}</div>
+    <div class="talk-popup-sub" style="margin-bottom:var(--s-3)">${editing ? 'Tap anything to change how much.' : 'Tap what you put in, then pick how much.'}</div>
     <div class="builder-list">${rows}</div>
     <div class="builder-total">
       <span class="builder-total-cal">${t.cal} cal</span>
       <span class="builder-total-macros">${r1(t.p)}g P · ${r1(t.c)}g C · ${r1(t.f)}g F</span>
     </div>
     <div class="builder-acts">
-      <button class="talk-cancel" onclick="document.getElementById('builderOverlay').remove()">Cancel</button>
+      ${editing ? `<button type="button" class="eb-link del" onclick="removeBuilt('${slotId}', '${dateStr}')">Remove ${what}</button>`
+        : `<button class="talk-cancel" onclick="document.getElementById('builderOverlay').remove()">Cancel</button>`}
       <button class="talk-open-claude" ${t.cal === 0 ? 'disabled style="opacity:.5"' : ''}
-        onclick="confirmBuilder('${slotId}', '${dateStr}')">Add ${t.cal ? t.cal + ' cal' : ''} →</button>
+        onclick="confirmBuilder('${slotId}', '${dateStr}')">${editing ? 'Save' : `Add ${t.cal ? t.cal + ' cal' : ''} →`}</button>
     </div>`;
 }
 
@@ -4439,6 +4468,7 @@ function repeatLastBuild(slotId, dateStr) {
   if (!Object.keys(picks).length) return;
   window.EBAnalytics && EBAnalytics.track('meal_logged', { source: 'repeat', slot: slotId });
   builderPicks[slotId] = JSON.parse(JSON.stringify(picks));
+  builderEdit[slotId] = null;
   confirmBuilder(slotId, dateStr);
 }
 
@@ -4452,14 +4482,29 @@ function confirmBuilder(slotId, dateStr) {
   const meal = {
     name: slotId === 'protein' ? 'Protein shake' : 'Coffee',
     qty: t.names.join(' · '),
-    cal: t.cal, p: r1(t.p), c: r1(t.c), f: r1(t.f), fib: r1(t.fib)
+    cal: t.cal, p: r1(t.p), c: r1(t.c), f: r1(t.f), fib: r1(t.fib),
+    build: JSON.parse(JSON.stringify(builderPicks[slotId] || {}))   // what's in it, so it opens here again to change
   };
   const log = getSlotLog(dateStr);
   if (!Array.isArray(log[slotId])) log[slotId] = log[slotId] ? [log[slotId]] : [];
-  log[slotId].push(meal);
+  const at = builderEdit[slotId];
+  if (at != null && log[slotId][at]) log[slotId][at] = { ...log[slotId][at], ...meal };
+  else log[slotId].push(meal);
+  builderEdit[slotId] = null;
   setSlotLog(dateStr, log);
   const ov = document.getElementById('builderOverlay');
   if (ov) ov.remove();
+  renderSlotSection(); renderTracker(); renderWeeklyTracker(); renderTabs();
+}
+
+// Remove the logged coffee / shake that's open in the builder.
+function removeBuilt(slotId, dateStr) {
+  const at = builderEdit[slotId], ov = document.getElementById('builderOverlay');
+  if (ov) ov.remove();
+  builderEdit[slotId] = null;
+  if (at == null) return;
+  if (window.EBDelItem) return EBDelItem(slotId, at, dateStr);
+  removeSlotMeal(slotId, at, dateStr);
   renderSlotSection(); renderTracker(); renderWeeklyTracker(); renderTabs();
 }
 

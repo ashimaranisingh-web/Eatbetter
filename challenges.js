@@ -206,7 +206,10 @@
     const live = s.list.filter(ch => !ch.archived);
     const manageIco = window.EBIcons && EBIcons.sliders ? EBIcons.sliders.replace('class="eb-ico"', 'class="eb-ico cta-ico"') : '';
     const head = `<div class="app-list-head"><h2 class="app-list-title">Today’s challenges</h2><button type="button" class="app-link-btn" data-ch-manage>${manageIco}Manage</button></div>`;
-    if (!live.length) return `<section class="app-listcard ch-sec">${head}<p class="app-all-set">No challenges yet. Add one from Manage.</p></section>`;
+    // Empty: the same card as empty weekly goals, with no Manage until there's something to manage.
+    if (!live.length) return `<section class="app-listcard ch-sec"><div class="app-list-head"><h2 class="app-list-title">Today’s challenges</h2></div>
+      <div class="app-card"><div class="fitness-empty"><p class="fitness-empty-text">Start a daily challenge, like 20 squats a day.</p>
+        <div class="fit-goal-btns"><button type="button" class="app-link-btn" data-ch-new>${window.EBIcons && EBIcons.plus ? EBIcons.plus.replace('class="eb-ico"', 'class="eb-ico cta-ico"') : ''}Add challenge</button></div></div></div></section>`;
     const cards = live.map(ch => {
       const st = state(ch, ds, ctx);
       const unit = ch.unit === 'reps' ? ' reps' : '';
@@ -357,7 +360,7 @@
           <span><b>One reminder for everything</b><small>${s.settings.combined ? '“Today: 20 push-ups, 15 crunches” at your earliest time' : 'A separate reminder for each challenge'}</small></span><i></i></button>
         <button type="button" class="ch-toggle${s.settings.nudge ? ' on' : ''}" data-ch-opt="nudge" role="switch" aria-checked="${s.settings.nudge}">
           <span><b>Evening nudge if not done</b><small>One gentle reminder. Tap Done in the app and it won’t come.</small></span><i></i></button>
-        ${s.settings.nudge ? `<label class="ch-field"><span>Nudge at</span><input type="time" class="eb-input" data-ch-nudge value="${s.settings.nudgeTime}"></label>` : ''}
+        ${s.settings.nudge ? `<label class="ch-field"><span>Notify at</span><input type="time" class="eb-input" data-ch-nudge value="${s.settings.nudgeTime}"></label>` : ''}
         ${native ? '' : '<p class="app-muted small">Reminders arrive through the iPhone app. Here you can track and tick off your challenges.</p>'}`;
     };
     const { ov } = sheet('My challenges', body(), (e, ov, close) => {

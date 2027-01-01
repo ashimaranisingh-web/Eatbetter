@@ -56,7 +56,8 @@
 :where(.app-home-head .app-head-row h1) { flex: 1; min-width: 0; }
 :where(.pf-avatar-img) { border-radius: var(--r-avatar); }
 :where(.eb-avatar-btn) { border-radius: var(--r-avatar); display: grid; place-items: center; width: var(--avatar); height: var(--avatar); background: none; border: var(--line) solid var(--c-line); color: var(--c-ink); font-size: var(--t-small); font-weight: var(--w-medium); }
-:where(.cycle-month-nav .cycle-month) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(.cycle-month-nav .cycle-month) { font-size: var(--t-small); font-weight: var(--w-medium); color: var(--c-ink); white-space: nowrap; }   /* one line always; the ‹ › move left to make room */
+:where(.app-head-tools .cycle-month-nav) { flex-shrink: 0; }
 :where(.cycle-month-btn, .cycle-today-icon) { color: var(--c-ink-3); }
 :where(#pageHome .app-home-headline) { font-size: var(--t-headline); font-weight: var(--w-regular); line-height: var(--lh-tight); color: var(--c-ink); margin: var(--s-4) 0 var(--s-2); }
 
@@ -793,7 +794,7 @@
 /* Every page that opens (sub-pages, sheets, search, calendar) is phone width, like the tab bar. */
 :where(.ob, .fl-page, .eb-cal-overlay) { left: 0; right: 0; width: auto; max-width: var(--phone-w); margin-inline: auto; }
 /* Bottom sheets sit on a see-through scrim, so the screen they came from stays visible. */
-:where(.eb-cal-overlay, .app-sheet-overlay, #flSheet .fl-sheet-bg, #foodsSheet .fl-sheet-bg, .talk-popup-overlay, .phase-popup-overlay, .modal-overlay, .talk-toast-overlay) { background: var(--c-scrim); }   /* every bottom sheet: the screen behind stays visible (menufi_rules.md) */
+:where(.eb-cal-overlay, .app-sheet-overlay, #flSheet .fl-sheet-bg, #foodsSheet .fl-sheet-bg, .talk-popup-overlay, .phase-popup-overlay, .modal-overlay, .talk-toast-overlay, .eb-ask-overlay, .as-overlay, .hzi-overlay) { background: var(--c-scrim); }   /* every bottom sheet: the screen behind stays visible (menufi_rules.md) */
 /* Toasts and undo bars hug their text instead of spanning the screen. */
 :where(.eb-toast) { max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); width: max-content; }
 :where(.app-undo) { left: 0; right: 0; width: max-content; max-width: calc(min(100vw, var(--phone-w)) - var(--s-4) - var(--s-4)); margin-inline: auto; gap: var(--s-3); }
@@ -1078,6 +1079,77 @@
 :where(html body .ml-partial-acts > button) { width: 100%; margin: 0; justify-content: center; text-align: center; }
 /* Meal details: a line between what's in it, the macros and "Rich in" (Ash, 29 Dec) */
 :where(html body .ml-more) > :where(.ml-more-what + .ml-more-what) { padding-top: var(--s-2); border-top: var(--line) solid var(--c-line); }
+/* edit sheets: answers in two columns, like the meal picker */
+:where(html body .ml-edit .fl-radio) { display: grid; grid-template-columns: repeat(2, 1fr); }
+/* edit sheets: the quiet action and the main one side by side, sharing the width */
+:where(html body .ml-edit-acts) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--s-2); align-items: center; }
+:where(html body .ml-edit-acts > button) { width: 100%; margin: 0; justify-content: center; text-align: center; }
+/* no pinned Eaten bar over the search page */
+:where(html body.fl-page-open .tracker-mini) { display: none; }
+
+/* empty states (weekly goals, challenges): text and button centred */
+:where(html body .fitness-empty) { justify-items: center; text-align: center; }
+:where(html body .fitness-empty .fit-goal-btns) { display: flex; justify-content: center; }
+/* empty states: Add goal / Add challenge are ghost buttons (white text, no fill or border) */
+:where(html body .fitness-empty .app-link-btn) { color: var(--c-ink); }
+/* a hidden button stays hidden, even ones laid out as flex */
+:where(html body :is(.eb-btn, .app-opt-btn, .app-link-btn)[hidden]) { display: none; }
+/* challenge reminders: the standard switch (off: raised track, white knob; on: white track, dark knob) */
+:where(html body .ch-toggle) { background: var(--c-card); }
+:where(html body .ch-toggle i) { width: 51px; height: 31px; border-radius: var(--r-pill); background: var(--c-raised); }
+:where(html body .ch-toggle i)::after { top: 2px; left: 2px; width: 27px; height: 27px; border-radius: var(--r-dot); background: var(--c-btn-primary); }
+:where(html body .ch-toggle.on i) { background: var(--c-btn-primary); }
+:where(html body .ch-toggle.on i)::after { transform: translateX(20px); background: var(--c-btn-primary-text); }
+/* time fields: no browser clock icon */
+:where(html body input[type="time"].eb-input)::-webkit-calendar-picker-indicator { display: none; }
+/* wrap-up: each meal's name above its foods; Open day sits centred under the buttons */
+
+/* Wrap up my day: one summary card, sections divided by hairlines, one row pattern in every section */
+:where(html body .wrap-page .app-subpage-body) { display: grid; gap: var(--s-4); align-content: start; }
+:where(html body .wrap-card) { display: grid; padding: 0 var(--card-padding); }
+:where(html body .wrap-card.app-glow-edge)::after { top: calc(-1 * var(--line)); bottom: auto; }
+:where(html body .wrap-card > section) { display: grid; gap: var(--s-3); padding-block: var(--card-padding); }
+:where(html body .wrap-card > section + section) { border-top: var(--line) solid var(--c-line); }
+:where(html body .wrap-head) { gap: var(--s-1); }
+:where(html body .wrap-date) { margin: 0; font-size: var(--t-headline); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(html body .wrap-cycle) { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(html body .wrap-dot) { flex: none; width: var(--s-2); height: var(--s-2); border-radius: var(--r-dot); background: var(--ph-card); }
+:where(html body .wrap-totals) { grid-auto-flow: column; grid-auto-columns: 1fr; }
+:where(html body .wrap-totals div) { display: grid; gap: var(--s-1); }
+:where(html body .wrap-card .wrap-label, html body .wrap-totals span) { margin: 0; font-size: var(--t-small); font-weight: var(--w-regular); color: var(--c-ink-2); }
+:where(html body .wrap-totals b) { font-size: var(--t-headline); font-weight: var(--w-regular); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+:where(html body .wrap-totals small, html body .wrap-num small) { font-size: var(--t-small); color: var(--c-ink-2); }
+:where(html body .wrap-list) { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+:where(html body .wrap-list li) { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-3); }
+:where(html body .wrap-list li > div) { display: grid; gap: var(--s-1); min-width: 0; }
+:where(html body .wrap-list b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(html body .wrap-list li span) { font-size: var(--t-small); color: var(--c-ink-2); }
+:where(html body .wrap-num) { flex: none; margin: 0; font-size: var(--t-body); color: var(--c-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(html body .wrap-note) { gap: var(--s-1); }
+:where(html body .wrap-note-in) { width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: none; resize: none; overflow: hidden; font: inherit; font-size: var(--t-body); line-height: var(--lh-body); color: var(--c-ink); }
+:where(html body .wrap-note-in)::placeholder { color: var(--c-ink-3); }
+:where(html body .wrap-note-in:focus) { outline: none; }
+:where(html body .wrap-page .wrap-fine) { margin: 0; font-size: var(--t-small); line-height: var(--lh-body); color: var(--c-ink-2); }
+/* My cycles: Past periods, one row per period (date, then a grey line), divided from the averages by a hairline */
+:where(html body .cyc-past) { display: grid; gap: var(--s-3); padding-top: var(--card-padding); border-top: var(--line) solid var(--c-line); }
+:where(html body .cyc-past-label) { margin: 0; font-size: var(--t-small); color: var(--c-ink-2); }
+:where(html body .cyc-past-list) { display: grid; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+:where(html body .cyc-past-row) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); width: 100%; min-height: var(--tap-min); padding: 0; border: 0; background: none; text-align: left; color: var(--c-ink-2); }
+:where(html body .cyc-past-row span) { display: grid; gap: var(--s-1); }
+:where(html body .cyc-past-row b) { font-size: var(--t-body); font-weight: var(--w-regular); color: var(--c-ink); }
+:where(html body .cyc-past-row small) { font-size: var(--t-small); color: var(--c-ink-2); }
+/* Spotting: a light red splatter of three dots (design/icons.js), in a dot's space so rows don't move; strip and period calendar */
+:where(html body .cycle-spots, html body .pcal-spots) { display: inline-flex; align-items: center; justify-content: center; }
+:where(html body .eb-spots) { width: var(--marker-h); height: var(--dot-strip); overflow: visible; fill: var(--ph-period); }
+:where(html body .pcal-day i.is-logged) { width: var(--dot-strip); height: var(--dot-strip); background: var(--dot-c, var(--c-ink-3)); }   /* logged day: smaller than a period dot */
+:where(html body .pcal-dot.is-logged) { width: var(--dot-strip); height: var(--dot-strip); background: var(--c-ink-3); }
+/* Light mode: meal cards are white like every light card (the grey wash is dark mode's lift) */
+:where(:root[data-mode="light"] body #slotSection .ml-sec[data-slot]) { background: var(--c-card); }
+:where(html body .builder-item) { display: flex; align-items: center; gap: var(--s-2); }
+:where(html body .builder-item > .builder-row) { flex: 1; min-width: 0; }
+:where(html body .builder-acts > .eb-link.del) { justify-content: center; }
+/* Setup: the "usual day" error line only takes space when there's something to say. */
+:where(html body .ob .fl-field-err:empty) { display: none; }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }

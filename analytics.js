@@ -21,6 +21,7 @@
     craving_swap_logged:  [],
     day_wrapped:          [],   // that a day was wrapped up, never the numbers   // that a swap was logged, never which food
     dish_crossed_out:     ['slot'],
+    plan_meal_changed:    [],   // that one day's meal was changed for good, never which dish
     favourite_added:      [],
     favourite_removed:    [],
     workout_logged:       ['source', 'kind'],

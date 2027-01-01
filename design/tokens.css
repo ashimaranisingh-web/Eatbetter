@@ -34,12 +34,12 @@
   --mk-filter:     none; /* the splash M image as it is: white glass */
 
   /* Phase colours: signals only (dots, status pill outline, glowing edge, top glow). Never text or fills. */
-  --ph-period:     #FF453A; --ph-period-rgb: 255,69,58;      --ph-period-core: 255,150,140;
+  --ph-period:     #E35D57; --ph-period-rgb: 227,93,87;      --ph-period-core: 240,160,155;   /* softer than system red, easier on the eyes (Ash, 31 Dec) */
   --ph-follicular: #40C8FF; --ph-follicular-rgb: 64,200,255; --ph-follicular-core: 150,225,255;
   --ph-ovulation:  #B8FF3C; --ph-ovulation-rgb: 184,255,60;  --ph-ovulation-core: 214,255,120;
   --ph-pms:        #A77BFF; --ph-pms-rgb: 167,123,255;       --ph-pms-core: 200,175,255;
   /* Brighter phase colours (90% saturation) for anything bigger than 8px: bars, progress, rings, icons. Never text, card fills or checkboxes. */
-  --ph-period-bright:     oklch(0.664 0.208 28);
+  --ph-period-bright:     oklch(0.65 0.16 25);
   --ph-follicular-bright: oklch(0.775 0.129 229);
   --ph-ovulation-bright:  oklch(0.90 0.205 128);
   --ph-pms-bright:        oklch(0.687 0.177 296);
@@ -114,7 +114,7 @@
      Both themes are always defined, so code can ask for either. Light values keep 3:1 on white.
      scripts/gen-dot-colors.mjs turns these into the widget's Swift colours; don't edit those by hand. */
   --dot-brand-dark: #FF3DA5;      --dot-brand-light: #E0238A;
-  --dot-period-dark: #FF453A;     --dot-period-light: #E0342A;
+  --dot-period-dark: #E35D57;     --dot-period-light: #C42B3C;
   --dot-follicular-dark: #40C8FF; --dot-follicular-light: #0A8FC7;
   --dot-ovulation-dark: #B8FF3C;  --dot-ovulation-light: #4C9400;
   --dot-pms-dark: #A77BFF;        --dot-pms-light: #8457F0;
@@ -150,7 +150,7 @@
   --c-card:        #FFFFFF;
   --c-inset:       #F5F5F7; /* icon tiles, inner areas */
   --c-raised:      #F2F2F4; /* selected pills, toggle tracks, the picked day, the selected tab */
-  --c-done:        #F5F5F7; /* finished meals and workouts */
+  --c-done:        #FFFFFF; /* finished meals and workouts: stay white, only the text and icon step back (Ash, 31 Dec) */
   --c-line:        rgba(0,0,0,0.10);
   --c-line-strong: rgba(0,0,0,0.18);
   --c-ink:         #0A0A0B;
@@ -162,18 +162,18 @@
   --c-btn-primary: #0A0A0B; --c-btn-primary-text: #FFFFFF;
   --c-brand:       #0A0A0B; /* the M and the wordmark are near-black */
   --mk-filter:     invert(1); /* turns the white-glass M image near-black */
-  --c-check: var(--c-line-strong); --c-check-on: var(--c-ink); --c-check-fill: var(--c-ink); --c-tick: #FFFFFF;   /* done = filled ink, white tick */
+  --c-check: var(--c-line-strong); --c-check-on: var(--c-ink-3); --c-check-fill: var(--c-raised); --c-tick: var(--c-ink);   /* done = soft grey box, dark tick (never solid black; Ash, 31 Dec) */
   --c-ico-tile:    var(--c-inset);
   --c-glass-edge:  var(--c-line);
   --c-tabbar-bg:   #FFFFFF;
   --c-chart-line-dim: rgba(0,0,0,0.18); --c-chart-band: rgba(0,0,0,0.04); --c-chart-scrub: rgba(0,0,0,0.30);
   /* Phase colours, deep: anything thin (1px icons, dots, small marks, the selected tab icon, the wordmark dot) */
-  --ph-period:     #D92D20; --ph-period-rgb: 217,45,32;
+  --ph-period:     #C42B3C; --ph-period-rgb: 196,43,60;   /* crimson, not orange (Ash, 31 Dec) */
   --ph-follicular: #0284C7; --ph-follicular-rgb: 2,132,199;
   --ph-ovulation:  #4D8C00; --ph-ovulation-rgb: 77,140,0;
   --ph-pms:        #6D3FE6; --ph-pms-rgb: 109,63,230;
   /* Phase colours, bright: anything with area (progress bars, rings, filled segments) */
-  --ph-period-bright:     #FF3B30;
+  --ph-period-bright:     #DC3449;
   --ph-follicular-bright: #18AEF5;
   --ph-ovulation-bright:  #6CB800;
   --ph-pms-bright:        #8E5CFF;

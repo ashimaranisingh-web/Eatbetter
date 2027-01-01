@@ -37,6 +37,7 @@ function browserPath() {
 const SCREENS = [
   { id: 'home', tab: 'home' },
   { id: 'cycle', tab: 'cycle' },
+  { id: 'period-calendar', tab: 'cycle', step: async () => { window.openPeriodCalendar && openPeriodCalendar(); } },
   { id: 'fitness', tab: 'fitness' },
   { id: 'nutrition', tab: 'food' },
   { id: 'nutrition-pinned-bar', tab: 'food', step: async () => { scrollTo(0, 700); } },
@@ -47,6 +48,8 @@ const SCREENS = [
   { id: 'replace-search', tab: 'food', step: async w => { EBFoodLog.focusSearch('lunch', '', { replace: true }); await w(400); const s = document.getElementById('flSearch'); s.value = 'roti'; s.dispatchEvent(new Event('input', { bubbles: true })); } },
   { id: 'food-sheet', tab: 'food', step: async w => { EBFoodLog.focusSearch('lunch', ''); await w(400); const s = document.getElementById('flSearch'); s.value = 'dal'; s.dispatchEvent(new Event('input', { bubbles: true })); await w(400); document.querySelector('#flResults [data-fl-open]')?.click(); } },
   { id: 'coffee-builder', tab: 'food', step: async () => { openBuilder('coffee', selectedDateStr()); } },
+  { id: 'wrap-up', tab: 'food', step: async () => { window.EBWrapUp && EBWrapUp(); } },
+  { id: 'confirm-box', tab: 'food', step: async () => { EB.ask({ title: 'Ready to wrap up?', body: 'Check', ok: 'Wrap up', cancel: 'Not yet' }); } },
   { id: 'shake-builder', tab: 'food', step: async () => { openBuilder('protein', selectedDateStr()); } },
 ];
 
@@ -71,7 +74,8 @@ function check(banned) {
     const cs = getComputedStyle(e), r = e.getBoundingClientRect();
     // A bottom sheet over a solid background (the screen behind should show, dimmed).
     if (cs.position === 'fixed' && r.width >= vw * 0.95 && r.height >= vh * 0.95 && alpha(cs.backgroundColor) > 0.98) {
-      const sheet = [...e.children].find(k => { const kr = k.getBoundingClientRect(); return vis(k) && kr.top > vh * 0.15 && Math.abs(kr.bottom - vh) <= 3; });
+      // a sheet rising from the bottom, or a box in the middle (a confirmation): either way the screen should show behind
+      const sheet = [...e.children].find(k => { const kr = k.getBoundingClientRect(); return vis(k) && kr.height < vh * 0.9 && (Math.abs(kr.bottom - vh) <= 3 || (kr.top > vh * 0.1 && kr.bottom < vh * 0.9)); });
       if (sheet) out.push(['Sheet on a solid background', label(e)]);
     }
     // Text cut off.
