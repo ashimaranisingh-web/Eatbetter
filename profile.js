@@ -365,7 +365,7 @@
       delete draft.weight._unit;
       EB.saveProfile(draft);
       if (window.EBReminders && (step.id === 'reminders' || step.id === 'cycle')) EBReminders.apply(draft);
-      ed.remove(); render();
+      ed.remove(); if (el) render();
       if (step.id === 'food' && draft.trackMode !== 'guide' && window.EBDayMode && EBDayMode.openDishes) EBDayMode.openDishes();
     }
     ed.addEventListener('click', (e) => {
@@ -419,5 +419,5 @@
   document.addEventListener('eb:profile', renderHeaderAvatar);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountHeader); else mountHeader();
 
-  window.EBProfile = { open, close: () => el && close(), isOpen: () => !!el };
+  window.EBProfile = { open, close: () => el && close(), isOpen: () => !!el, edit: openEditor };
 })();

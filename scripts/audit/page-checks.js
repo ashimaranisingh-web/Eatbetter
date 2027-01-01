@@ -48,7 +48,8 @@
     const out = {};
     for (const k of ['period', 'follicular', 'ovulation', 'pms']) { t.style.color = `var(--ph-${k})`; out[getComputedStyle(t).color] = k; }
     const allowed = new Set();
-    for (const k of ['--c-ink', '--c-ink-2', '--c-ink-3', '--c-advice', '--c-btn-primary-text', '--c-btn-primary']) { t.style.color = `var(${k})`; allowed.add(getComputedStyle(t).color); }
+    // --ph-now-bright: tertiary text links, the app's accent (CLAUDE.md; Ash, 28 Dec)
+    for (const k of ['--c-ink', '--c-ink-2', '--c-ink-3', '--c-advice', '--c-btn-primary-text', '--c-btn-primary', '--ph-now-bright']) { t.style.color = `var(${k})`; allowed.add(getComputedStyle(t).color); }
     t.remove();
     return { phase: out, allowed };
   }

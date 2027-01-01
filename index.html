@@ -2511,7 +2511,7 @@ function renderFitness() {
   document.querySelectorAll('.fit-goals .app-list-head [data-goals-manage]').forEach(b => { b.hidden = !shown.length; });
   if (!shown.length) {
     listEl.innerHTML = `<div class="fitness-empty"><p class="fitness-empty-text">Set a weekly goal, like pilates twice a week.</p>
-      <div class="fit-goal-btns"><button type="button" class="eb-btn secondary" data-goals-manage>Add goal</button></div></div>`;
+      <div class="fit-goal-btns"><button type="button" class="app-link-btn" data-goals-manage>Add goal</button></div></div>`;
     if (sumEl) { sumEl.textContent = 'No weekly goals yet'; sumEl.classList.remove('has-burn'); }
     return;
   }
@@ -2919,7 +2919,9 @@ function renderCycleCalendar() {
     // Centre on the picked day if this tab has one, else on today.
     const picked = wrap.querySelector('.cycle-day-cell.picked');
     const idx = picked ? [...cellsEl].indexOf(picked) : todayIdx;
-    wrap.scrollLeft = Math.floor(idx / 7) * 7 * cellW;   // the week that holds it
+    // The week she was last looking at, when there is one (app.js), so a redraw never jumps the strip
+    // to another week and back on a tab switch (Ash, 28 Dec); else the week that holds the day.
+    if (!(window.EBScrollStrip && EBScrollStrip())) wrap.scrollLeft = Math.floor(idx / 7) * 7 * cellW;
     updateCycleMonth();
     wrap.addEventListener('scroll', updateCycleMonth, { passive: true });
   });
@@ -2980,8 +2982,8 @@ function updateCycleMonth() {
   if (!cell) return;
   const [y, m] = cell.dataset.date.split('-').map(Number);
   const d = new Date(y, m - 1, 1);
-  const text = d.toLocaleDateString(undefined,
-    y === new Date().getFullYear() ? { month: 'long' } : { month: 'long', year: 'numeric' });
+  // Month only, never the year: the full calendar page shows the year.
+  const text = d.toLocaleDateString(undefined, { month: 'long' });
   if (label.textContent !== text) label.textContent = text;
   // The today icon only shows once today has scrolled out of view or another day is picked.
   const btn = document.querySelector('.app-head-tools .cycle-today-icon');
@@ -3745,11 +3747,9 @@ const BUILDERS = {
     title: 'Build your coffee',
     items: [
       { id:'black',   name:'Black coffee',        unit:'1 cup',    cal:5,   p:0.3, c:1, f:0,   fib:0, on:true },
-      { id:'slim',    name:'Slim milk',           unit:'60ml',     cal:22,  p:2,   c:3, f:0.1, fib:0 },
-      { id:'lf',      name:'Lactose-free milk',   unit:'60ml',     cal:35,  p:2,   c:3, f:1.8, fib:0 },
-      { id:'lf250',   name:'Lactose-free milk',   unit:'250ml',    cal:148, p:8,   c:12,f:7.5, fib:0 },
-      { id:'monkfruit',name:'Monk fruit sweetener', unit:'1 tsp',    cal:0,   p:0,   c:0, f:0,   fib:0 },
-      { id:'whey_c',  name:'Whey isolate',        unit:'1 scoop',  cal:130, p:30,  c:1, f:0.5, fib:0 },
+      // Slim milk: Nestlé a+ Slim, per 100ml. Lactose-free: Amul, per 100ml. Tap either to change the amount (Ash, 29 Dec).
+      { id:'slim100', name:'Slim milk',           unit:'100ml',    cal:34,  p:3,   c:5,   f:0.2, fib:0 },
+      { id:'lf100',   name:'Lactose-free milk',   unit:'100ml',    cal:59,  p:3.2, c:4.8, f:3,   fib:0 },
     ]
   }
 };
@@ -3763,7 +3763,7 @@ const WAKEUP_ITEMS = [
   { id:'banana60',    name:'Banana',                    unit:'60g',       cal:53, p:0.8, c:13.5, f:0.2, fib:1.6 },
   { id:'chia',        name:'Chia seeds & lemon water',  unit:'5g + 250ml',cal:30, p:1,   c:3,    f:1.5, fib:2 },
 ];
-// She can delete items or add her own (Nutrition → Pre-brekkie → Edit).
+// She can delete items or add her own (Nutrition → Morning routine → Edit).
 // Deleted items stay in the list marked off, so days she already ticked them keep their calories.
 (function () { try { const v = JSON.parse(localStorage.getItem('eb_prebrekkie')); if (Array.isArray(v) && v.length) WAKEUP_ITEMS.splice(0, WAKEUP_ITEMS.length, ...v); } catch {} })();
 function saveWakeupList() { try { localStorage.setItem('eb_prebrekkie', JSON.stringify(WAKEUP_ITEMS)); } catch {} }
@@ -3802,17 +3802,18 @@ function wakeupTotals(ds) {
 
 const MEAL_SLOTS = [
   {
-    id: 'wakeup', emoji: '☀️', name: 'Pre-brekkie', time: '7–8am',
+    id: 'wakeup', emoji: '☀️', name: 'Morning routine', time: 'Morning',   // her own morning routine: water, pre-workout… (id stays 'wakeup': saved logs use it)
     targetP: 1, targetCal: 40, fixed: true,
     meal: { name: 'Chia seeds + lemon water + electrolytes', cal: 40, p: 1, c: 5, f: 2, fib: 4,
       desc: 'Chia seeds (5g) soaked overnight in water · Fresh lemon juice · Water (250ml) · Electrolyte tablet (1)' }
   },
-  { id:'coffee',    emoji:'☕', name:'Coffee',    time:'Anytime', targetP:2,  targetCal:25,  ingredientList:'coffee' },
+  { id:'coffee',    emoji:'☕', name:'Coffee / chai', time:'Anytime', targetP:2,  targetCal:25,  ingredientList:'coffee' },
   { id:'protein',   emoji:'🥤', name:'Protein',   time:'Anytime', targetP:25, targetCal:150, ingredientList:'protein' },
   { id:'breakfast', emoji:'🍳', name:'Breakfast', time:'9–10am',  targetP:28, targetCal:380, ingredientList:'main',
     defaultMeal: { name:'Moong dal chilla (2) + boiled eggs (2)', qty:'Moong dal chilla (2 / 100g each, incl. oil) · Boiled eggs (2)', cal:370, p:27, c:20, f:16, fib:8,
       items:[ { n:'Moong dal chilla (2)', cal:230, p:15, c:20, f:6, fib:8 },
               { n:'Boiled eggs (2)',      cal:140, p:12, c:0,  f:10, fib:0 } ] } },
+  { id:'amsnack',   emoji:'🍎', name:'Snack', time:'11am–12pm', targetP:0, targetCal:0 },   // optional second snack, between Breakfast and Lunch
   { id:'lunch',     emoji:'🍚', name:'Lunch',     time:'1–2pm',   targetP:28, targetCal:400, ingredientList:'main',
     defaultMeal: { name:'Chicken + rice + salad', qty:'Chicken breast grilled (100g raw) · Rice cooked (115g ≈150 cal) · Salad (1 bowl)', cal:310, p:27, c:40, f:3, fib:3,
       items:[ { n:'Chicken breast (100g raw)', cal:120, p:23, c:0,  f:2, fib:0 },
@@ -3835,12 +3836,12 @@ const MEAL_SLOTS = [
 
 const PMS_MEAL_SLOTS = [
   {
-    id: 'wakeup', emoji: '☀️', name: 'Pre-brekkie', time: '7–8am',
+    id: 'wakeup', emoji: '☀️', name: 'Morning routine', time: 'Morning',   // her own morning routine: water, pre-workout… (id stays 'wakeup': saved logs use it)
     targetP: 1, targetCal: 40, fixed: true,
     meal: { name: 'Chia seeds + lemon water + electrolytes', cal: 40, p: 1, c: 5, f: 2, fib: 4,
       desc: 'Chia seeds (5g) soaked overnight in water · Fresh lemon juice · Water (250ml) · Electrolyte tablet (1)' }
   },
-  { id:'coffee',    emoji:'☕', name:'Coffee',    time:'Anytime', targetP:2,  targetCal:25,  ingredientList:'coffee' },
+  { id:'coffee',    emoji:'☕', name:'Coffee / chai', time:'Anytime', targetP:2,  targetCal:25,  ingredientList:'coffee' },
   { id:'protein',   emoji:'🥤', name:'Protein',   time:'Anytime', targetP:25, targetCal:150, ingredientList:'protein' },
   { id:'breakfast', emoji:'🍳', name:'Breakfast', time:'9–10am',  targetP:28, targetCal:300, ingredientList:'main',
     defaultMeal: { name:'2 boiled eggs + paneer', qty:'Boiled eggs (2) · High protein paneer (100g)', cal:305, p:29, c:4, f:25, fib:0,
@@ -3849,6 +3850,7 @@ const PMS_MEAL_SLOTS = [
   // includeJunk: junk options sit in this slot's dropdown alongside real food,
   // so PMS lunch is still a real lunch you can log — it used to be junk-only,
   // which left no way to log an actual midday meal.
+  { id:'amsnack',   emoji:'🍎', name:'Snack', time:'11am–12pm', targetP:0, targetCal:0 },   // optional second snack, between Breakfast and Lunch
   { id:'lunch',     emoji:'🍕', name:'Lunch',     time:'1–3pm',   targetP:25, targetCal:450, ingredientList:'main', includeJunk:true,
     defaultMeal: { name:'Paneer paratha + hung curd + pickle', qty:'Paneer paratha (1 medium, 70g paneer inside) · Hung curd (100g) · Cucumber (60g) · Pickle (small)', cal:410, p:28, c:40, f:16, fib:4,
       items:[ { n:'Paneer paratha (1)', cal:300, p:19, c:31, f:12, fib:3 },
@@ -4327,12 +4329,34 @@ function getIngredientListForSlot(slotId) {
 }
 
 // Open the builder overlay for a slot ('protein' or 'coffee').
-function openBuilder(slotId, dateStr) {
+// Which logged coffee / shake is open to change (its place in that meal's list), or null when making a new one.
+let builderEdit = {};
+// What's in a logged coffee / shake: the picks saved with it, or for older logs read back from its list ("Slim milk (150ml) · …").
+function picksFromMeal(slotId, m) {
+  if (m && m.build) return JSON.parse(JSON.stringify(m.build));
+  const cfg = BUILDERS[slotId], o = {};
+  String((m && m.qty) || '').split(' · ').forEach(part => {
+    const it = cfg.items.find(x => part === `${x.name} (${x.unit})`) || cfg.items.find(x => part.startsWith(x.name + ' ('));
+    if (!it || o[it.id]) return;
+    const qty = part.slice(it.name.length + 2, -1);
+    if (qty === it.unit) { o[it.id] = true; return; }
+    const mm = qty.match(/^(\d+(?:\.\d+)?)\s*(ml|g)$/i);
+    if (mm && window.EBFoodLog && EBFoodLog.totals) { const amt = +mm[1], unit = mm[2].toLowerCase(); o[it.id] = { amt, unit, qty, t: EBFoodLog.totals(builderFood(it), amt, unit) }; }
+    else o[it.id] = true;
+  });
+  return o;
+}
+function openBuilder(slotId, dateStr, editIdx) {
   const cfg = BUILDERS[slotId];
   if (!cfg) return;
-  // Start from the defaults each time it's opened.
+  // A new one starts from the defaults; changing a logged one starts from what's in it.
   builderPicks[slotId] = {};
-  cfg.items.forEach(it => { if (it.on) builderPicks[slotId][it.id] = true; });
+  builderEdit[slotId] = editIdx == null ? null : editIdx;
+  if (editIdx != null) {
+    const l = getSlotLog(dateStr)[slotId], m = (Array.isArray(l) ? l : l ? [l] : [])[editIdx];
+    if (!m) return;
+    builderPicks[slotId] = picksFromMeal(slotId, m);
+  } else cfg.items.forEach(it => { if (it.on) builderPicks[slotId][it.id] = true; });
   const overlay = document.createElement('div');
   overlay.className = 'talk-popup-overlay';
   overlay.id = 'builderOverlay';
@@ -4350,13 +4374,18 @@ function builderFood(it) {
   return m ? { id: 'bld:' + it.id, n: it.name, per: +m[1], units: { serving: +m[1], [m[2].toLowerCase()]: 1 }, serving: it.unit, nut, src: 'builder' }
            : { id: 'bld:' + it.id, n: it.name, per: 1, units: { serving: 1 }, serving: it.unit, nut, src: 'builder' };
 }
-// Tap an item: pick how much (same drawer as everywhere). Tap a ticked item: take it out.
+// Tap an item: pick how much (same drawer as everywhere). A ticked item opens at its amount, so the milk can be changed;
+// the ✕ beside it takes it out.
+function removeBuilderItem(slotId, itemId, dateStr) {
+  if (builderPicks[slotId]) delete builderPicks[slotId][itemId];
+  renderBuilder(slotId, dateStr);
+}
 function toggleBuilderItem(slotId, itemId, dateStr) {
   if (!builderPicks[slotId]) builderPicks[slotId] = {};
-  if (builderPicks[slotId][itemId]) { delete builderPicks[slotId][itemId]; return renderBuilder(slotId, dateStr); }
-  const it = BUILDERS[slotId].items.find(x => x.id === itemId);
-  if (!it || !window.EBFoodLog || !EBFoodLog.pickAmount) { builderPicks[slotId][itemId] = true; return renderBuilder(slotId, dateStr); }
-  EBFoodLog.pickAmount(builderFood(it), { meal: false, cta: `Add to ${slotId === 'protein' ? 'shake' : 'coffee'}`,
+  const it = BUILDERS[slotId].items.find(x => x.id === itemId), cur = builderPicks[slotId][itemId];
+  if (!it || !window.EBFoodLog || !EBFoodLog.pickAmount) { if (cur) delete builderPicks[slotId][itemId]; else builderPicks[slotId][itemId] = true; return renderBuilder(slotId, dateStr); }
+  EBFoodLog.pickAmount(builderFood(it), { meal: false, pre: cur && cur !== true ? { amt: cur.amt, unit: cur.unit } : undefined,
+    cta: cur ? 'Save' : `Add to ${slotId === 'protein' ? 'shake' : 'coffee'}`,
     onDone: (f, amt, unit, t) => { builderPicks[slotId][itemId] = { amt, unit, qty: EBFoodLog.qtyLabel(f, amt, unit), t }; renderBuilder(slotId, dateStr); } });
 }
 // A pick is `true` (the item's usual amount) or { amt, unit, qty, t } after choosing an amount.
@@ -4386,29 +4415,33 @@ function renderBuilder(slotId, dateStr) {
 
   const rows = cfg.items.map(it => {
     const on = !!picks[it.id], v = on ? pickValues(it, picks[it.id]) : { qty: it.unit, cal: it.cal, p: it.p };
-    return `<button type="button" class="builder-row${on ? ' on' : ''}"
-      onclick="toggleBuilderItem('${slotId}', '${it.id}', '${dateStr}')">
+    return `<div class="builder-item"><button type="button" class="builder-row${on ? ' on' : ''}"
+      onclick="toggleBuilderItem('${slotId}', '${it.id}', '${dateStr}')" aria-label="${it.name}, ${v.qty}${on ? ', change amount' : ''}">
       <span class="builder-check">${on ? '✓' : ''}</span>
       <span class="builder-info">
         <span class="builder-name">${it.name} <span class="builder-unit">${v.qty}</span></span>
         ${it.note ? `<span class="builder-note">${it.note}</span>` : ''}
       </span>
       <span class="builder-macros">${Math.round(v.cal)} cal · ${r1(v.p)}g P</span>
-    </button>`;
+    </button>${on ? `<button type="button" class="ml-x" onclick="removeBuilderItem('${slotId}', '${it.id}', '${dateStr}')" aria-label="Take out ${it.name}">${EBIcons.close}</button>` : ''}</div>`;
   }).join('');
+  const editing = builderEdit[slotId] != null, what = slotId === 'protein' ? 'shake' : 'coffee';
 
   panel.innerHTML = `
     <div class="talk-popup-handle"></div>
-    <div class="talk-popup-title">${cfg.title}</div>
-    <div class="talk-popup-sub" style="margin-bottom:var(--s-3)">Tap what you put in, then pick how much.</div>
+    <div class="talk-popup-title">${editing ? `Your ${what}` : cfg.title}</div>
+    <div class="talk-popup-sub" style="margin-bottom:var(--s-3)">${editing ? 'Tap anything to change how much.' : 'Tap what you put in, then pick how much.'}</div>
     <div class="builder-list">${rows}</div>
     <div class="builder-total">
       <span class="builder-total-cal">${t.cal} cal</span>
       <span class="builder-total-macros">${r1(t.p)}g P · ${r1(t.c)}g C · ${r1(t.f)}g F</span>
     </div>
-    <button class="talk-open-claude" ${t.cal === 0 ? 'disabled style="opacity:.5"' : ''}
-      onclick="confirmBuilder('${slotId}', '${dateStr}')">Add ${t.cal ? t.cal + ' cal' : ''} →</button>
-    <button class="talk-cancel" onclick="document.getElementById('builderOverlay').remove()">Cancel</button>`;
+    <div class="builder-acts">
+      ${editing ? `<button type="button" class="eb-link del" onclick="removeBuilt('${slotId}', '${dateStr}')">Remove ${what}</button>`
+        : `<button class="talk-cancel" onclick="document.getElementById('builderOverlay').remove()">Cancel</button>`}
+      <button class="talk-open-claude" ${t.cal === 0 ? 'disabled style="opacity:.5"' : ''}
+        onclick="confirmBuilder('${slotId}', '${dateStr}')">${editing ? 'Save' : `Add ${t.cal ? t.cal + ' cal' : ''} →`}</button>
+    </div>`;
 }
 
 // Last build per slot, so it can be repeated in one tap.
@@ -4435,6 +4468,7 @@ function repeatLastBuild(slotId, dateStr) {
   if (!Object.keys(picks).length) return;
   window.EBAnalytics && EBAnalytics.track('meal_logged', { source: 'repeat', slot: slotId });
   builderPicks[slotId] = JSON.parse(JSON.stringify(picks));
+  builderEdit[slotId] = null;
   confirmBuilder(slotId, dateStr);
 }
 
@@ -4448,14 +4482,29 @@ function confirmBuilder(slotId, dateStr) {
   const meal = {
     name: slotId === 'protein' ? 'Protein shake' : 'Coffee',
     qty: t.names.join(' · '),
-    cal: t.cal, p: r1(t.p), c: r1(t.c), f: r1(t.f), fib: r1(t.fib)
+    cal: t.cal, p: r1(t.p), c: r1(t.c), f: r1(t.f), fib: r1(t.fib),
+    build: JSON.parse(JSON.stringify(builderPicks[slotId] || {}))   // what's in it, so it opens here again to change
   };
   const log = getSlotLog(dateStr);
   if (!Array.isArray(log[slotId])) log[slotId] = log[slotId] ? [log[slotId]] : [];
-  log[slotId].push(meal);
+  const at = builderEdit[slotId];
+  if (at != null && log[slotId][at]) log[slotId][at] = { ...log[slotId][at], ...meal };
+  else log[slotId].push(meal);
+  builderEdit[slotId] = null;
   setSlotLog(dateStr, log);
   const ov = document.getElementById('builderOverlay');
   if (ov) ov.remove();
+  renderSlotSection(); renderTracker(); renderWeeklyTracker(); renderTabs();
+}
+
+// Remove the logged coffee / shake that's open in the builder.
+function removeBuilt(slotId, dateStr) {
+  const at = builderEdit[slotId], ov = document.getElementById('builderOverlay');
+  if (ov) ov.remove();
+  builderEdit[slotId] = null;
+  if (at == null) return;
+  if (window.EBDelItem) return EBDelItem(slotId, at, dateStr);
+  removeSlotMeal(slotId, at, dateStr);
   renderSlotSection(); renderTracker(); renderWeeklyTracker(); renderTabs();
 }
 
@@ -4913,6 +4962,7 @@ renderWeight();
 <script src="hormones.js"></script>
 <script src="mealmath.js"></script>
 <script src="reasons.js"></script>
+<script src="richin.js"></script>
 <script src="app.js"></script>
 <script src="onboarding.js"></script>
 <script src="profile.js"></script>

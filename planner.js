@@ -249,7 +249,8 @@
     const items = dish.items.map(([n, q, cal, pr, c, fa, fib]) =>
       ({ n: `${n} (${q})`, cal: r(cal * f), p: r(pr * f), c: r(c * f), f: r(fa * f), fib: r(fib * f) }));
     const sum = k => items.reduce((a, it) => a + it[k], 0);
-    const portion = Math.abs(f - 1) >= 0.1 ? ` · ${f > 1 ? 'larger' : 'smaller'} portion (${Math.round(f * 100)}%)` : '';
+    // Plain "you" wording, no percentage (Ash, 28 Dec)
+    const portion = Math.abs(f - 1) >= 0.1 ? ` · ${f > 1 ? 'Have a bigger helping to meet your calories' : 'Have a smaller helping to fit your calories'}` : '';
     return {
       name: dish.name,
       qty: dish.items.map(([n, q]) => `${n} (${q})`).join(' · ') + portion,
@@ -289,24 +290,33 @@
         used.set(pick, (used.get(pick) || 0) + 1);
         order.push(pick);
       }
-      DAYS.forEach((d, i) => (plan[d][slot] = scaled(order[i], target)));
+      // A meal she changed for one day (setup or My Meal Plan) stays that day, every week.
+      const pins = (p.food && p.food.pins) || {};
+      DAYS.forEach((d, i) => {
+        const pin = pins[`${d}:${slot}`], mine = pin && DISHES.find(x => x.name === pin && x.slot === slot && ok.includes(x.d) && (diet !== 'jain' || x.jain));
+        plan[d][slot] = scaled(mine || order[i], target);
+      });
     });
     return plan;
   }
 
   function signature(p) {
-    return JSON.stringify([p.food.diet, p.food.cuisines, p.food.usual, skipped(p), p.weight, p.activity.level, p.goal, p.body, p.plan]);
+    return JSON.stringify([p.food.diet, p.food.cuisines, p.food.usual, skipped(p), p.food.pins || {}, p.weight, p.activity.level, p.goal, p.body, p.plan]);
   }
+  // Always a plan of our own, so the original starter plan (chicken at lunch and dinner) never shows.
+  // No diet yet means vegetarian (week() already does this), and no weight yet means the starter targets.
   function build(p) {
-    const t = targetsFor(p);
-    if (!t || !p.food.diet) return null;
+    const t = targetsFor(p) || { tdee: origTargets.tdee, normal: { ...origTargets.n }, pms: { ...origTargets.pms } };
     return { sig: signature(p), at: Date.now(), targets: t,
       normal: week(p, t.normal, false), pms: week(p, t.pms, true) };
   }
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } }
+  // Plans saved before 28 Dec say "larger portion (140%)": show the plain wording instead (read only, the saved plan isn't changed).
+  const OLD_PORTION = / · (larger|smaller) portion \(\d+%\)/g;
+  const plainPortion = (m, w) => ` · ${w === 'larger' ? 'Have a bigger helping to meet your calories' : 'Have a smaller helping to fit your calories'}`;
+  function load() { try { return JSON.parse((localStorage.getItem(KEY) || 'null').replace(OLD_PORTION, plainPortion)); } catch { return null; } }
   function save(plan) { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch {} }
 
-  const usePlan = p => p.completedAt && p.planSource !== 'original';
+  const usePlan = p => p.planSource !== 'original';
 
   // ── Hooking into the meal plan page ──
   let current = null;

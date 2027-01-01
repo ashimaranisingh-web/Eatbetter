@@ -77,9 +77,13 @@
   ];
   const MORE_ACTIVE = [{ v: 'yes', t: 'Yes' }, { v: 'maybe', t: 'Maybe' }, { v: 'no', t: 'I’m happy' }];
   const CYCLE_TYPES = [
-    { v: 'regular', t: 'Regular' }, { v: 'irregular', t: 'Irregular' }, { v: 'pcos', t: 'PCOS / PCOD' },
-    { v: 'thyroid', t: 'Thyroid' }, { v: 'unsure', t: 'Not sure' }
+    { v: 'regular', t: 'Regular', only: true }, { v: 'irregular', t: 'Irregular' }, { v: 'pcos', t: 'PCOS / PCOD' },
+    { v: 'thyroid', t: 'Thyroid' }, { v: 'unsure', t: 'Not sure', only: true }
   ];
+  // She can pick more than one (PCOS and thyroid together). cycle.conditions keeps them all;
+  // cycle.condition stays the single main one the rest of the app already reads.
+  const CYCLE_RANK = ['pcos', 'thyroid', 'irregular', 'regular', 'unsure'];
+  const cycleConds = p => Array.isArray(p.cycle.conditions) ? p.cycle.conditions : p.cycle.condition ? [p.cycle.condition] : [];
   const TRACKERS = [
     { v: 'apple', t: 'Apple Watch / Health', syn: ['apple', 'watch', 'iphone', 'health app'] },
     { v: 'fitbit', t: 'Fitbit', syn: ['fitbit'] }, { v: 'garmin', t: 'Garmin', syn: ['garmin'] },
@@ -419,14 +423,45 @@
     return { ft: Math.floor(t / 12), inch: t % 12 };
   }
 
+  // Follow my meal plan needs her usual foods: once a diet is picked and the box is still empty, say so (Continue stays off).
+  const usualErr = p => p.trackMode === 'plan' && p.food.diet && !String(p.food.usual || '').trim() ? 'Add a few foods you usually eat, so your plan is built around them.' : '';
+  // ── Your week of meals ──
+  // A day picker, that day's four meals, and (after tapping one) the other dishes her diet allows for it.
+  const WEEK = [['mon', 'Mon', 'Monday'], ['tue', 'Tue', 'Tuesday'], ['wed', 'Wed', 'Wednesday'], ['thu', 'Thu', 'Thursday'], ['fri', 'Fri', 'Friday'], ['sat', 'Sat', 'Saturday'], ['sun', 'Sun', 'Sunday']];
+  const MEALS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
+  let weekDay = 'mon', swapOpen = '';
+  function planWeekView(p) {
+    const plan = window.EBPlanner && EBPlanner.build(p);
+    if (!plan) return '<p class="eb-hint">Pick how you eat first.</p>';
+    const pins = p.food.pins || {}, dayName = (WEEK.find(w => w[0] === weekDay) || WEEK[0])[2];
+    const meal = slot => (plan.normal[weekDay] || {})[slot];
+    const open = swapOpen.startsWith(weekDay + ':') ? swapOpen.split(':')[1] : '';
+    const cur = open && meal(open);
+    const others = open ? ((EBPlanner.suggest(p).find(g => g.slot === open) || {}).dishes || []).filter(d => !d.out && (!cur || d.name !== cur.name)) : [];
+    return `<p class="ob-lead">Built from what you eat. Tap a meal to change it. Your change stays on that day every week.</p>
+      <div class="eb-seg ob-week" role="radiogroup" aria-label="Day">${WEEK.map(([k, t, full]) =>
+        `<button type="button" class="eb-seg-btn${weekDay === k ? ' on' : ''}" data-action="weekDay" data-d="${k}" role="radio" aria-checked="${weekDay === k}" aria-label="${full}">${t}</button>`).join('')}</div>
+      <div class="eb-list">${MEALS.map(([slot, name]) => { const m = meal(slot); return m ? `
+        <button type="button" class="eb-list-row" data-action="swapOpen" data-k="${weekDay}:${slot}" aria-expanded="${open === slot}">
+          <span class="eb-row-text"><span class="eb-list-label">${esc(m.name)}</span>
+          <span class="eb-list-value">${name}${pins[`${weekDay}:${slot}`] ? ' · changed by you' : ''}</span></span>${ICONS.chevron}</button>` : ''; }).join('')}</div>
+      ${open ? `<div class="eb-field" role="group" aria-labelledby="obSwapT"><p class="eb-label" id="obSwapT">Instead of ${esc(cur ? cur.name : '')} on ${dayName}</p>
+        <div class="eb-list">${others.map(d => `
+          <button type="button" class="eb-list-row" data-action="swapPick" data-name="${esc(d.name)}">
+            <span class="eb-row-text"><span class="eb-list-label">${esc(d.name)}</span><span class="eb-list-value">${esc(d.what)}</span></span></button>`).join('')}
+          ${pins[`${weekDay}:${open}`] ? `<button type="button" class="eb-list-row" data-action="swapReset"><span class="eb-row-text"><span class="eb-list-label">Go back to the suggested meal</span></span></button>` : ''}
+        </div></div>` : ''}`;
+  }
+
   // Under "How do you want to track food?": what that choice needs.
   function trackSection(p) {
     if (p.trackMode === 'plan') return `
       ${field('How do you eat?', chips('food.diet', DIETS, p.food.diet))}
       ${field('Food you enjoy', chips('food.cuisines', CUISINES, p.food.cuisines, { multi: true }), 'eb-field-gap')}
       ${field('What do you eat on a usual day?', `<p class="eb-field-note">Your meal plan is built around these.</p><div class="eb-textarea-wrap">
-        <textarea class="eb-input eb-textarea ob-usual" data-path="food.usual" rows="5" placeholder="e.g. poha and chai for breakfast, dal rice and sabzi for lunch, makhana in the evening, paneer and roti at night">${esc(p.food.usual)}</textarea>
-        <button type="button" class="eb-mic" data-dictate aria-label="Dictate" aria-pressed="false">${ICONS.mic}</button></div>`)}`;
+        <textarea class="eb-input eb-textarea ob-usual" data-path="food.usual" rows="5" placeholder="e.g. poha, dal rice, paneer roti"${usualErr(p) ? ' aria-invalid="true"' : ''} aria-describedby="obUsualErr">${esc(p.food.usual)}</textarea>
+        <button type="button" class="eb-mic" data-dictate aria-label="Dictate" aria-pressed="false">${ICONS.mic}</button></div>
+        <p class="fl-field-err" id="obUsualErr" role="alert" data-live="usualErr">${usualErr(p)}</p>`)}`;
     if (p.trackMode === 'log') return `<ul class="ob-how">
       <li><span class="ob-how-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span><b>Search any food</b>Type what you ate, like “2 roti” or “1 katori dal”, and add it.</span></li>
       <li><span class="ob-how-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 011-1h2M17 4h2a1 1 0 011 1v2M20 17v2a1 1 0 01-1 1h-2M7 20H5a1 1 0 01-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span><b>Scan a pack</b>Point the camera at the barcode and the nutrition comes up.</span></li>
@@ -473,11 +508,12 @@
     p.cycle.claimedLength = +p.cycle.cycleLength || 28;
   }
   function cycleView(p) {
+    if (!Array.isArray(p.cycle.conditions)) p.cycle.conditions = cycleConds(p);
     const all = cycleDates(p), gaps = cycleGaps(all), extra = all.slice(0, -1).reverse();
-    const varies = ['irregular', 'pcos', 'thyroid', 'unsure'].includes(p.cycle.condition);
+    const varies = cycleConds(p).some(c => ['irregular', 'pcos', 'thyroid', 'unsure'].includes(c));
     const short = d => EB.fmtDate(d, { day: 'numeric', month: 'short', year: 'numeric' });
     return `
-      ${field('Is your cycle regular?', chips('cycle.condition', CYCLE_TYPES, p.cycle.condition))}
+      ${field('Is your cycle regular? <span class="eb-label-note">pick all that apply</span>', chips('cycle.conditions', CYCLE_TYPES, cycleConds(p), { multi: true }))}
       ${varies ? `<p class="ob-note">Cycles like yours vary, so dates start as estimates and get more accurate with every period you log.</p>` : ''}
       ${field('First day of your last period', datePicker('cycle.lastStart', p.cycle.lastStart), 'eb-field-gap')}
       ${extra.length ? `<ul class="ob-dates">${extra.map(d => `<li><span>${short(d)}</span><button type="button" class="eb-icon-btn" data-action="removePeriod" data-d="${d}" aria-label="Remove ${short(d)}">✕</button></li>`).join('')}</ul>` : ''}
@@ -512,8 +548,8 @@
           ${(() => { const h = toFtIn(p.body.height); return `<div class="ob-section">
             <p class="eb-field-note">Fill in these details so we can work out your BMI and calories.</p>
               ${field('Height', `<div class="eb-pair">
-                <div class="eb-num"><input class="eb-input" data-ftin="ft" inputmode="numeric" placeholder="5" value="${h.ft}" aria-label="Height, feet"><span>ft</span></div>
-                <div class="eb-num"><input class="eb-input" data-ftin="in" inputmode="numeric" placeholder="4" value="${h.inch}" aria-label="Height, inches"><span>in</span></div></div>`)}
+                <div class="eb-num"><input class="eb-input" data-ftin="ft" inputmode="numeric" placeholder="0" value="${h.ft}" aria-label="Height, feet"><span>ft</span></div>
+                <div class="eb-num"><input class="eb-input" data-ftin="in" inputmode="numeric" placeholder="0" value="${h.inch}" aria-label="Height, inches"><span>in</span></div></div>`)}
               ${field('Age', `<div class="eb-num"><input class="eb-input" data-path="body.age" inputmode="numeric" placeholder="0" value="${esc(p.body.age)}" aria-label="Age in years"><span>yrs</span></div>`)}
             </div>`; })()}
           <div class="ob-section" data-live-html="plan">${planBlock(p)}</div>
@@ -531,8 +567,8 @@
       render: p => { const h = toFtIn(p.body.height); return `
         <p class="eb-field-note">Used to work out your BMI and how many calories your body needs.</p>
         ${field('Height', `<div class="eb-pair">
-          <div class="eb-num"><input class="eb-input" data-ftin="ft" inputmode="numeric" placeholder="5" value="${h.ft}" aria-label="Height, feet"><span>ft</span></div>
-          <div class="eb-num"><input class="eb-input" data-ftin="in" inputmode="numeric" placeholder="4" value="${h.inch}" aria-label="Height, inches"><span>in</span></div></div>`)}
+          <div class="eb-num"><input class="eb-input" data-ftin="ft" inputmode="numeric" placeholder="0" value="${h.ft}" aria-label="Height, feet"><span>ft</span></div>
+          <div class="eb-num"><input class="eb-input" data-ftin="in" inputmode="numeric" placeholder="0" value="${h.inch}" aria-label="Height, inches"><span>in</span></div></div>`)}
         ${field('Age', `<div class="eb-num"><input class="eb-input" data-path="body.age" inputmode="numeric" placeholder="0" value="${esc(p.body.age)}" aria-label="Age in years"><span>yrs</span></div>`)}`; },
       valid: p => bodyValid(p),
       summary: p => [p.body.height && (() => { const h = toFtIn(p.body.height); return `${h.ft}′${h.inch}″`; })(), p.body.age && `${p.body.age} yrs`].filter(Boolean).join(' · ')
@@ -543,15 +579,25 @@
       render: p => `${rows('trackMode', TRACK_MODES, p.trackMode)}
         ${p.trackMode ? `<div class="ob-section">${trackSection(p)}</div>` : ''}
         ${p.trackMode ? `<div class="ob-section">${field('Have a diet plan? <span class="eb-label-note">PDF, Excel or photo</span>', fileBlock(p))}</div>` : ''}`,
-      valid: p => !!p.trackMode && (p.trackMode !== 'plan' || !!p.food.diet),
+      valid: p => !!p.trackMode && (p.trackMode !== 'plan' || (!!p.food.diet && !!String(p.food.usual || '').trim())),
+      live: { usualErr },
       summary: p => [label(TRACK_MODES, p.trackMode), p.food.diet && label(DIETS, p.food.diet)].filter(Boolean).join(' · ')
+    },
+    {
+      // Right after the food answers: the week those answers built. Tap a meal to change it for that day, every week.
+      // Also opens from Profile → My Meal Plan.
+      id: 'planWeek', short: 'My Week', title: 'Your week of meals',
+      when: p => p.trackMode === 'plan',
+      render: p => planWeekView(p),
+      valid: () => true,
+      summary: p => { const n = Object.keys(p.food.pins || {}).length; return n ? `${n} meal${n === 1 ? '' : 's'} changed by you` : 'As suggested'; }
     },
     {
       id: 'cycle', short: 'Cycle', title: 'Tell us a little about your cycle',
       render: p => cycleView(p),
-      onChange: p => { p.cycle.tracks = true; p.cycle.regular = p.cycle.condition === 'regular' ? 'yes' : p.cycle.condition ? 'no' : ''; syncCycle(p); },
+      onChange: p => { p.cycle.conditions = cycleConds(p); p.cycle.condition = CYCLE_RANK.find(c => p.cycle.conditions.includes(c)) || ''; p.cycle.tracks = true; p.cycle.regular = p.cycle.condition === 'regular' ? 'yes' : p.cycle.condition ? 'no' : ''; syncCycle(p); },
       valid: p => !!p.cycle.condition && !!p.cycle.lastStart,
-      summary: p => p.cycle.lastStart ? [label(CYCLE_TYPES, p.cycle.condition), `${p.cycle.cycleLength}-day cycle`, `${p.cycle.periodLength}-day period`].filter(Boolean).join(' · ') : ''
+      summary: p => p.cycle.lastStart ? [labels(CYCLE_TYPES, cycleConds(p)), `${p.cycle.cycleLength}-day cycle`, `${p.cycle.periodLength}-day period`].filter(Boolean).join(' · ') : ''
     },
     {
       id: 'appleHealth', short: 'Apple Health', profile: false, optional: true, skipLabel: 'Not now',
@@ -632,7 +678,7 @@
       render: p => p.trackMode === 'guide' ? chips('food.diet', DIETS, p.food.diet) : `
         ${chips('food.diet', DIETS, p.food.diet)}
         ${field('What do you usually eat?', chips('food.cuisines', CUISINES, p.food.cuisines, { multi: true }), 'eb-field-gap')}
-        ${field('What do you eat on a usual day?', `<p class="eb-field-note">This lets me build your meal plan around food you already like.</p>${textarea('food.usual', p.food.usual, 'e.g. poha and chai, dal-roti-sabzi, fruit, paneer and rice')}`)}
+        ${field('What do you eat on a usual day?', `<p class="eb-field-note">This lets me build your meal plan around food you already like.</p>${textarea('food.usual', p.food.usual, 'e.g. poha, dal rice, paneer roti')}`)}
         ${field('Have a diet plan? <span class="eb-label-note">PDF, Excel or photo</span>', fileBlock(p))}`,
       valid: p => !!p.food.diet,
       summary: p => [label(DIETS, p.food.diet), labels(CUISINES, p.food.cuisines),
@@ -781,6 +827,15 @@
         EBSync.openSignIn(() => changed(true));
       }
       if (act && act.dataset.action === 'goalChange') { p.goal = ''; return changed(true); }
+      if (act && act.dataset.action === 'weekDay') { weekDay = act.dataset.d; swapOpen = ''; return changed(true); }
+      if (act && act.dataset.action === 'swapOpen') { swapOpen = swapOpen === act.dataset.k ? '' : act.dataset.k; return changed(true); }
+      if (act && (act.dataset.action === 'swapPick' || act.dataset.action === 'swapReset')) {
+        const pins = { ...(p.food.pins || {}) };
+        if (act.dataset.action === 'swapPick') pins[swapOpen] = act.dataset.name; else delete pins[swapOpen];
+        p.food.pins = pins; swapOpen = '';
+        window.EBAnalytics && EBAnalytics.track('plan_meal_changed');
+        return changed(true);
+      }
       if (act && act.dataset.action === 'addPeriod') return openCalendar(null, v => { p.cycle._extra = (p.cycle._extra || []).concat(v); changed(true); });
       if (act && act.dataset.action === 'removePeriod') { p.cycle._extra = (p.cycle._extra || []).filter(d => d !== act.dataset.d); return changed(true); }
       if (act && act.dataset.action === 'removeFile') {
@@ -807,6 +862,7 @@
       if (step.live) Object.entries(step.live).forEach(([k, fn]) => {
         const out = root.querySelector(`[data-live="${k}"]`); if (out) out.textContent = fn(p);
       });
+      if (el.classList.contains('ob-usual')) { if (usualErr(p)) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
       liveHTML();
       changed(false);
     });

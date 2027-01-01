@@ -75,7 +75,10 @@
   function cellMark(ds, dotClass) {
     const f = features(get(ds));
     if (f.length) return faceSVG(f, colorFor(ds), 'cycle-face', 6);
-    const c = colorFor(ds); return `<span class="cycle-dot ${dotClass}"${c !== GREY ? ` style="--dot:${c}"` : ''}></span>`;
+    const c = colorFor(ds), one = `<span class="cycle-dot ${dotClass}"${c !== GREY ? ` style="--dot:${c}"` : ''}></span>`;
+    // Spotting (logged in Menstruation): a small red splatter of three dots instead of the one dot.
+    let spot = false; try { spot = (JSON.parse(localStorage.getItem('eb_cycle_daily') || '{}')[ds] || {}).flow === 'spotting'; } catch {}
+    return spot && window.EBIcons ? `<span class="cycle-spots" role="img" aria-label="Spotting">${EBIcons.spotting}</span>` : one;
   }
 
   // ── Smoothing: a light moving average takes the wobble out of a finger stroke ──

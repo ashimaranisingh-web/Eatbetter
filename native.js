@@ -12,8 +12,8 @@
 
   function haptic(style = 'light') { if (M) M.haptic({ style }).catch(() => {}); }
 
-  async function share(dataUrl, filename = 'menufi-week.png') {
-    if (M) { try { await M.shareImage({ base64: dataUrl }); return; } catch {} }
+  async function share(dataUrl, filename = 'menufi-week.png', opts = {}) {
+    if (M) { try { await M.shareImage({ base64: dataUrl, ...(opts.pdfName ? { pdfName: opts.pdfName } : {}) }); return; } catch {} }
     try {
       const blob = await (await fetch(dataUrl)).blob();
       const file = new File([blob], filename, { type: 'image/png' });

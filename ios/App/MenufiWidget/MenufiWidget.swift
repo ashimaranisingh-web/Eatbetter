@@ -131,7 +131,7 @@ enum Tok {
 /// The logo dot colours (--dot-*). The widget is always dark, so it uses .dark.
 enum BrandDot {
     static let brand = (dark: Color(hex: "#FF3DA5"), light: Color(hex: "#E0238A"))
-    static let period = (dark: Color(hex: "#FF453A"), light: Color(hex: "#E0342A"))
+    static let period = (dark: Color(hex: "#E35D57"), light: Color(hex: "#C42B3C"))
     static let follicular = (dark: Color(hex: "#40C8FF"), light: Color(hex: "#0A8FC7"))
     static let ovulation = (dark: Color(hex: "#B8FF3C"), light: Color(hex: "#4C9400"))
     static let pms = (dark: Color(hex: "#A77BFF"), light: Color(hex: "#8457F0"))

@@ -353,6 +353,13 @@
     });
     const showDishes = () => dishList(dishes, 'Done', () => { if (window.EBPlanner) EBPlanner.refresh(); refresh(); closeSubpages(); });
     showDishes();
+    // Change one day's meal for good (the same screen as in setup).
+    if (window.EBProfile && EBProfile.edit) {
+      const wk = document.createElement('div'); wk.className = 'eb-list';
+      wk.innerHTML = `<button type="button" class="eb-list-row" data-mp-week><span class="eb-row-text"><span class="eb-list-label">My Week</span><span class="eb-list-value">Change a meal on one day, every week</span></span>${EB.ICONS.chevron}</button>`;
+      body.insertBefore(wk, dishes);
+      wk.addEventListener('click', () => EBProfile.edit('planWeek'));
+    }
   }
   function openDishes() {
     const body = subpage('Planned Meals');
@@ -376,6 +383,7 @@
   });
 
   let searchOpen = false;   // Plan days: is the search row unfolded into a bar?
+  let wasOpen = false, keepY = 0;   // where the day page was when search opened
   function openSearch() { searchOpen = true; if (window.EBFoodLog && EBFoodLog.focus) EBFoodLog.focus(); }
   function closeSearch() { searchOpen = false; if (window.EBFoodLog && EBFoodLog.reset) EBFoodLog.reset(); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && searchOpen && !$('flSheet')) { closeSearch(); paint(); } });
@@ -420,14 +428,20 @@
     const headRow = document.querySelector('#pageFood .app-head-row');
     if (headRow && pt.parentElement !== headRow) { const h = headRow.querySelector('h1'); h ? h.after(pt) : headRow.appendChild(pt); }
     // Search sits just above "Today's meals" (or right after the numbers if the heading isn't there yet).
-    const mh = $('mealsHead');
-    if (mh) { if (mh.previousElementSibling !== top) mh.before(top); } else if (tracker && tracker.nextElementSibling !== top) tracker.after(top);
+    const mh = $('mealsBlock') || $('mealsHead');   // "Today's meals" and its cards
+    // (The Eaten bar sits between search and "Today's meals", so search goes above the bar when it's there.)
+    if (mh) { const above = tracker && tracker.nextElementSibling === mh ? tracker : mh; if (above.previousElementSibling !== top) above.before(top); }
+    else if (tracker && tracker.nextElementSibling !== top) tracker.after(top);
     // Plan / Guide days: search is its own full-screen page (recent + frequent foods),
     // so the meal list underneath never gets mixed up with results.
     // Every mode searches on its own full-screen page (Log included); the day page keeps just a bar and the meal cards.
     const open = searchOpen || (window.EBFoodLog && EBFoodLog.isActive && EBFoodLog.isActive());
     page.classList.toggle('tools-open', !!open);
     document.body.classList.toggle('fl-page-open', !!open);
+    // Back from search: the day page stays where she was (e.g. at Dinner), not at the top (Ash, 28 Dec).
+    if (open && !wasOpen) keepY = window.scrollY;
+    else if (!open && wasOpen) { const y = keepY; [0, 60, 250].forEach(ms => setTimeout(() => { if (!document.body.classList.contains('fl-page-open')) window.scrollTo(0, y); }, ms)); }
+    wasOpen = !!open;
     // Order: numbers → Guide list / plan setup → meals (Eat next first) → the two rows → search page (when open)
     if (tracker && top.nextElementSibling !== body) top.after(body);
     // The finder itself waits, hidden, until the link opens it on its own page.
@@ -438,7 +452,8 @@
     let foot = $('mealPlanFoot');
     if (!foot) { foot = document.createElement('div'); foot.id = 'mealPlanFoot'; }
     const slots = $('slotSection');
-    if (slots && slots.nextElementSibling !== foot) slots.after(foot);
+    const slotsAt = slots && (slots.closest('#mealsBlock') || slots);   // after the meals block, not inside it
+    if (slotsAt && slotsAt.nextElementSibling !== foot) slotsAt.after(foot);
     // The cravings row sits first in the Kitchen list, above Groceries, Snacks and Meal prep.
     const kit = document.querySelector('#pageFood .app-kitchen');
     if (kit) {
@@ -548,7 +563,7 @@
     done.forEach(m => {
       const slot = GUIDE_SLOT[m.name.toLowerCase()] || 'snack';
       if (!Array.isArray(log[slot])) log[slot] = log[slot] ? [log[slot]] : [];
-      log[slot].push({ name: m.name, qty: 'Guide estimate', cal: m.mid, p: m.p, c: m.c, f: m.f, fib: m.fib, src: 'guide', at: Date.now() });
+      log[slot].push({ name: m.name.replace(/^(morning|evening) snack$/i, 'Snack'), qty: 'Guide estimate', cal: m.mid, p: m.p, c: m.c, f: m.f, fib: m.fib, src: 'guide', at: Date.now() });
     });
     try { setSlotLog(d, log); } catch {}
     const g = guideFor(d); g.done = []; saveGuide(d, g);

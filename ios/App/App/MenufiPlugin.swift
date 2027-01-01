@@ -86,9 +86,12 @@ public class MenufiPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let data = Data(base64Encoded: b64), let image = UIImage(data: data) else {
             call.reject("bad image"); return
         }
+        let pdfName = call.getString("pdfName")
         DispatchQueue.main.async {
             guard let vc = self.bridge?.viewController else { call.reject("no view"); return }
-            let sheet = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+            // The day summary also offers "Save as PDF" in the same sheet (the weekly poster doesn't).
+            let extra: [UIActivity] = pdfName.map { [SavePDFActivity(image: image, fileName: $0)] } ?? []
+            let sheet = UIActivityViewController(activityItems: [image], applicationActivities: extra)
             sheet.popoverPresentationController?.sourceView = vc.view
             sheet.completionWithItemsHandler = { _, done, _, _ in call.resolve(["shared": done]) }
             vc.present(sheet, animated: true)
@@ -408,4 +411,46 @@ final class BarcodeScannerViewController: UIViewController, AVCaptureMetadataOut
     }
 
     override var prefersStatusBarHidden: Bool { true }
+}
+
+/// "Save as PDF" in the share sheet: the summary image on one page the same size and look,
+/// named "Menufi summary - <date>.pdf", then Save to Files.
+final class SavePDFActivity: UIActivity, UIDocumentPickerDelegate {
+    private let image: UIImage
+    private let fileName: String
+    private var picker: UIViewController?
+
+    init(image: UIImage, fileName: String) {
+        self.image = image
+        self.fileName = fileName
+        super.init()
+    }
+
+    override class var activityCategory: UIActivity.Category { .action }
+    override var activityType: UIActivity.ActivityType? { UIActivity.ActivityType("com.ashimaranisingh.menufi.savepdf") }
+    override var activityTitle: String? { "Save as PDF" }
+    override var activityImage: UIImage? { UIImage(systemName: "doc") }
+    override func canPerform(withActivityItems activityItems: [Any]) -> Bool { true }
+
+    override func prepare(withActivityItems activityItems: [Any]) {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+        let width: CGFloat = 595                                   // A4 width in points; height follows the image
+        let page = CGRect(x: 0, y: 0, width: width, height: width * image.size.height / max(image.size.width, 1))
+        do {
+            try UIGraphicsPDFRenderer(bounds: page).writePDF(to: url) { ctx in
+                ctx.beginPage()
+                image.draw(in: page)
+            }
+            let p = UIDocumentPickerViewController(forExporting: [url], asCopy: true)
+            p.delegate = self
+            picker = p
+        } catch {
+            picker = nil
+        }
+    }
+
+    override var activityViewController: UIViewController? { picker }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { activityDidFinish(true) }
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { activityDidFinish(false) }
 }

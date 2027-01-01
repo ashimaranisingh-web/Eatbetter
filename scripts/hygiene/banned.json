@@ -1,0 +1,6 @@
+[
+ { "find": "Morning snack", "use": "Snack" },
+ { "find": "Evening snack", "use": "Snack" },
+ { "find": "Menufy|Menu-fi|Menify|MenuFi|Menufi\\.app", "use": "Menufi", "matchCase": true },
+ { "find": "larger portion \\(|smaller portion \\(", "use": "Have a bigger/smaller helping…" }
+]
