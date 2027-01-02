@@ -975,9 +975,10 @@
     const sum = `${n} food${n === 1 ? '' : 's'} · ${Math.round(t.cal).toLocaleString()} cal · ${Math.round(t.p)} g protein`;
     const row = x => {
       const m = x.m, nm = plain(m.name), meal = Array.isArray(m.parts) && m.parts.length;
-      const sub = meal ? `${m.parts.length} foods` : plain(m.qty || '');
-      return `<li><span><b>${esc(nm)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<small>${Math.round(+m.cal || 0)} cal · ${Math.round(+m.p || 0)} g protein</small></span>
-        ${meal ? '' : `<span class="fl-tray-step"><button type="button" class="ml-step" data-fl-traystep="${x.at}:-1" aria-label="Less ${esc(nm)}">−</button><button type="button" class="ml-step" data-fl-traystep="${x.at}:1" aria-label="More ${esc(nm)}">+</button></span>`}
+      // The amount is a field she types into ("125 g"), in place of − / + and its own line (Ash, 2 Jan).
+      const q = meal ? null : trayQty(m);
+      return `<li><span><b>${esc(nm)}</b><small>${meal ? `${m.parts.length} foods · ` : ''}${Math.round(+m.cal || 0)} cal · ${Math.round(+m.p || 0)} g protein</small></span>
+        ${meal ? '' : `<label class="fl-tray-amt"><input class="eb-input" type="number" inputmode="decimal" min="0" step="any" value="${q.amt}" data-fl-trayamt="${x.at}" aria-label="Amount of ${esc(nm)}"><span>${esc(q.unit)}</span></label>`}
         <button type="button" class="ml-x" data-fl-trayx="${x.at}" aria-label="Remove ${esc(nm)}">${EBIcons.close}</button></li>`;
     };
     return `<section class="fl-tray" aria-label="Foods to add">
@@ -991,6 +992,26 @@
     </section>`;
   }
   // Change one food's amount in the tray; totals follow.
+  // The amount and its unit for the tray field: "125" + "g", "1.65" + "× 100g", "2" + "rotis".
+  function trayQty(m) {
+    const f = m.ref && m.amt != null ? byId(m.ref) : null;
+    if (f && f.units && f.units[m.unit]) {
+      const amt = +m.amt || 0, lbl = qtyLabel(f, amt, m.unit), head = `${amt} `;
+      return { amt, unit: lbl.startsWith(head) ? lbl.slice(head.length) : `× ${lbl}` };
+    }
+    return { amt: +m.mult || 1, unit: `× ${plain(m.qty || 'serving').replace(/^1\s+/, '')}` };
+  }
+  function traySet(at, v) {
+    const x = trayItems().find(y => String(y.at) === String(at)); if (!x || !(v > 0)) return;
+    const log = getSlotLog(st.d), arr = [].concat(log[x.slot] || []), m = arr[x.i];
+    const f = m.ref && m.amt != null ? byId(m.ref) : null;
+    if (f && f.units && f.units[m.unit]) Object.assign(m, totals(f, v, m.unit), { amt: v, qty: qtyLabel(f, v, m.unit) });
+    else {
+      const base = m.base || { cal: +m.cal || 0, p: +m.p || 0, c: +m.c || 0, f: +m.f || 0, fib: +m.fib || 0 };
+      Object.assign(m, { base, mult: v, cal: Math.round(base.cal * v), p: r1(base.p * v), c: r1(base.c * v), f: r1(base.f * v), fib: r1(base.fib * v) });
+    }
+    log[x.slot] = arr; setSlotLog(st.d, log);
+  }
   function trayStep(at, dir) {
     const x = trayItems().find(y => String(y.at) === String(at)); if (!x) return;
     const log = getSlotLog(st.d), arr = [].concat(log[x.slot] || []), m = arr[x.i];
@@ -1254,6 +1275,10 @@
     if (t.matches('[data-fl-efixin]')) { st.edit.fix[t.dataset.flEfixin] = Math.max(0, +t.value || 0); return; }
     if (t.matches('[data-fl-cr]')) { st.create[t.dataset.flCr] = t.value; return; }
     if (t.matches('[data-fl-lb]')) { st.label[t.dataset.flLb] = t.value; return; }
+  });
+  document.addEventListener('change', e => {
+    const a = e.target.closest && e.target.closest('[data-fl-trayamt]');
+    if (a) { traySet(a.dataset.flTrayamt, parseFloat(a.value)); return repaint(); }   // on Done or leaving the field, so typing isn't interrupted
   });
   document.addEventListener('change', e => {
     const t = e.target; if (!t.matches || !t.matches('#foodLog [data-fl-unit], #flSheet [data-fl-unit]')) return;

@@ -1153,13 +1153,13 @@
 /* Meal rows: the name wraps to two lines at most, then "…" (Ash, 2 Jan). */
 :where(html body #slotSection .ml-name) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 /* Edit a food: the same grouped rows, number and macro dots as the Add food sheet (Ash, 2 Jan). */
-:where(html body .ml-edit .fl-group) { background: var(--c-raised); border-radius: var(--r-inner); overflow: hidden; }
+:where(html body :is(.ml-edit, #flSheet) .fl-group) { background: var(--c-card); border: var(--line) solid var(--c-line); border-radius: var(--r-inner); overflow: hidden; }   /* one surface: card + hairline, never grey on black (Ash, 2 Jan) */
 :where(html body .ml-edit .fl-grow) { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--tap-min); padding: var(--s-1) var(--s-4); font-size: var(--t-body); color: var(--c-ink); }
 :where(html body .ml-edit .fl-grow + .fl-grow) { border-top: var(--line) solid var(--c-line); }
 :where(html body .ml-edit .fl-grow-meal) { padding: var(--s-1) var(--s-2); }
 :where(html body .ml-edit .fl-step) { display: flex; align-items: center; gap: var(--s-1); }
-:where(html body .ml-edit .fl-step button) { width: var(--s-7); height: var(--s-6); border: 0; border-radius: var(--r-small); background: var(--c-raised); font-size: var(--t-headline); line-height: 1; color: var(--c-ink); cursor: pointer; }
-:where(html body .ml-edit .fl-step .fl-amt-in) { width: calc(var(--s-6) + var(--s-4)); height: var(--s-6); padding: 0; border: 0; border-radius: var(--r-small); background: var(--c-raised); text-align: center; font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); }
+:where(html body .ml-edit .fl-step button) { width: var(--s-7); height: var(--s-6); border: 0; border-radius: var(--r-small); background: none; font-size: var(--t-headline); line-height: 1; color: var(--c-ink); cursor: pointer; }
+:where(html body .ml-edit .fl-step .fl-amt-in) { width: calc(var(--s-6) + var(--s-4)); height: var(--s-6); padding: 0; border: 0; border-radius: var(--r-small); background: none; text-align: center; font-size: var(--t-body); font-weight: var(--w-medium); color: var(--c-ink); }
 :where(html body .ml-edit .fl-menu select) { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--c-ink-2); text-align: right; cursor: pointer; }
 :where(html body .ml-edit .fl-menu-one) { color: var(--c-ink-2); }
 :where(html body .ml-edit .fl-live) { display: grid; justify-items: center; gap: var(--s-2); }
@@ -1171,6 +1171,12 @@
 :where(html body .ml-edit .fl-mac i) { width: var(--dot); height: var(--dot); border-radius: var(--r-dot); background: var(--c-ink); }
 /* Share the day: the wrap-up card is laid out off screen only long enough to draw it (Ash, 2 Jan). */
 :where(html body .wrap-offscreen) { position: fixed; inset: 0 auto auto 100vw; width: 100vw; visibility: hidden; pointer-events: none; }
+/* Foods to add: the amount is a small field with its unit, in place of − / + (Ash, 2 Jan). */
+:where(html body .fl-tray-amt) { display: flex; align-items: center; gap: var(--s-2); font-size: var(--type-secondary); color: var(--c-ink-2); }
+:where(html body .fl-tray-amt .eb-input) { width: calc(var(--s-7) + var(--s-5)); min-height: var(--tap-min); height: var(--tap-min); padding: 0 var(--s-2); background: none; border: var(--line) solid var(--c-line-strong); text-align: center; font-size: var(--type-body); }   /* outlined, not grey */
+:where(html body .ml-edit .ml-edit-name) { background: var(--c-card); border: var(--line) solid var(--c-line); }   /* the name field matches the groups below it */
+:where(html body #flSheet .fl-step :is(button, .fl-amt-in)) { background: none; }   /* no box inside a box */
+:where(html body .ml-edit) { gap: var(--card-gap); }   /* blocks breathe like page cards */
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
