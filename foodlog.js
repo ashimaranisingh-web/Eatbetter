@@ -393,9 +393,9 @@
   // Which meal: radio buttons with text everywhere (Pre-brekkie · Coffee · Breakfast · Lunch · Snack · Dinner).
   function slotSeg(sel, attr) {
     // Just Breakfast, Lunch, Snack and Dinner (Ash, 29 Dec); the meal she came from shows too if it's another one.
-    // The second snack card, when it's on for the day, sits between Breakfast and Lunch, also called Snack.
-    const amOn = sel === 'amsnack' || !!document.querySelector('#slotSection [data-slot="amsnack"]');
-    const four = [['breakfast', 'Breakfast'], ...(amOn ? [['amsnack', 'Snack']] : []), ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
+    // One snack only (Ash, 2 Jan): food from the old second snack picks Snack.
+    if (sel === 'amsnack') sel = 'snack';
+    const four = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['snack', 'Snack'], ['dinner', 'Dinner']];
     const opts = four.some(([v]) => v === sel) || !SLOT_NAME[sel] ? four : [[sel, SLOT_NAME[sel]], ...four];
     return `<div class="fl-radio fl-meal-radio" role="radiogroup" aria-label="Which meal">${opts.map(([v, l]) =>
       `<button type="button" class="fl-radio-opt${sel === v ? ' on' : ''}" ${attr}="${v}" role="radio" aria-checked="${sel === v}"><i aria-hidden="true"></i>${l}</button>`).join('')}</div>`;

@@ -40,8 +40,10 @@
   };
   function guideFor(d) {
     const g = get('guide_' + d, null);
+    // One snack only (Ash, 2 Jan): a day saved with 5 meals shows as 4; its ticks move to the same meals.
+    if (g && g.n === 5) return { n: 4, split: SPLITS[4].map(x => x[1]), done: [...new Set((g.done || []).map(i => [0, 2, 1, 2, 3][i]).filter(i => i != null))] };
     if (g && SPLITS[g.n]) return g;
-    const n = get('eb_guideMeals', 4);
+    const n = Math.min(4, get('eb_guideMeals', 4));
     return { n, split: SPLITS[n].map(x => x[1]), done: [] };
   }
   const saveGuide = (d, g) => { put('guide_' + d, g); put('eb_guideMeals', g.n); };
@@ -152,7 +154,7 @@
     const pms = typeof isPMSMode === 'function' && isPMSMode();
     return `<div class="app-card app-guide">
       <div class="app-row"><p class="app-card-label">Meals today</p>
-        <div class="eb-seg app-guide-n" role="radiogroup" aria-label="Meals today">${[3, 4, 5].map(n =>
+        <div class="eb-seg app-guide-n" role="radiogroup" aria-label="Meals today">${[3, 4].map(n =>
           `<button type="button" class="eb-seg-btn${g.n === n ? ' on' : ''}" data-guide-n="${n}" role="radio" aria-checked="${g.n === n}"${g.done.length && g.n !== n ? ' disabled' : ''}>${n}</button>`).join('')}</div></div>
       <p class="app-guide-why">You have <b>${T.cal.toLocaleString()} cal</b> a day${deficit > 0 ? `, with a ${deficit.toLocaleString()} cal deficit included` : ''}${pms ? ' (plus about 150 for PMS days)' : ''}. Aim for <b>${T.p} g protein</b>, ${T.c} g carbs and ${T.f} g fat.</p>
       <p class="app-muted small">Add what you eat to each meal. General guidance, not medical advice.</p>

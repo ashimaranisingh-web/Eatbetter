@@ -9,6 +9,7 @@
   const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform() && cap.getPlatform() === 'ios');
   const Health = native ? cap.registerPlugin('Health') : null;
   const KEY = 'eb_health';
+  const SINCE = '2020-01-01';   // how far back Apple Health history comes in
 
   function state() {
     try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
@@ -54,36 +55,60 @@
       }
     } catch {}
 
+    if (changed) EB.saveProfile(p);
+
+    // Periods: everything logged in Apple Health since 2020. Flow days fill in her
+    // period log (a day she logged in Menufi is never overwritten), and Health's
+    // period starts join her history. Her cycle length is never changed here: if
+    // the logged cycles say otherwise, the Menstruation tab asks her (cycleSuggestion).
     if (p.cycle.tracks !== false) {
       try {
-        const { starts } = await Health.periodStarts({ days: 200 });
-        if (starts && starts.length) {
-          const last = starts[starts.length - 1];
-          if (p.cycle.lastStart !== last) { p.cycle.lastStart = last; p.cycle.tracks = true; changed = true; }
-          // Average of recent gaps, ignoring missed months (gap > 60 days)
-          const gaps = starts.slice(1).map((s, i) => (new Date(s) - new Date(starts[i])) / 86400000).filter(g => g >= 15 && g <= 60);
-          if (gaps.length) {
-            const avg = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
-            if (p.cycle.cycleLength !== avg) { p.cycle.cycleLength = avg; changed = true; }
+        const { starts, flow } = await Health.periodStarts({ since: SINCE });
+        const today = iso(new Date());
+        const days = (a, b) => Math.abs(new Date(a) - new Date(b)) / 86400000;
+        // Flow and spotting days, only where her own log has no flow for that day.
+        if (flow && flow.length) {
+          let log = {}; try { log = JSON.parse(localStorage.getItem('eb_cycle_daily') || '{}'); } catch {}
+          let added = 0;
+          flow.forEach(({ date, flow: f }) => {
+            if (!date || date > today || !f) return;
+            const d = log[date] || {};
+            if (d.flow) return;
+            log[date] = { ...d, flow: f, hk: true }; added++;
+          });
+          if (added) try { localStorage.setItem('eb_cycle_daily', JSON.stringify(log)); } catch {}
+        }
+        if (starts && starts.length && window.EBSavePeriods) {
+          const pr = EB.getProfile(), c = pr.cycle;
+          const mine = [...new Set([...(c.history || []), c.lastStart].filter(Boolean))];
+          // A Health start within 7 days of one she logged is the same period: hers stays.
+          const fresh = starts.filter(s => s <= today && !mine.some(m => days(m, s) < 7));
+          const hk = [...new Set([...(c.hkStarts || []), ...starts.filter(s => s <= today)])].sort();
+          if (fresh.length || (c.hkStarts || []).length !== hk.length) {
+            c.hkStarts = hk; c.tracks = true; EB.saveProfile(pr);
+            EBSavePeriods([...mine, ...fresh]);
           }
         }
       } catch {}
     }
-    if (changed) EB.saveProfile(p);
 
-    // Workouts from the last 7 days become burned-calorie entries on their day.
+    // Workouts: every one since 2020 the first time, then from a week before the
+    // last sync. Each becomes an entry on its day, once (matched by Health's id).
     try {
-      const since = new Date(); since.setDate(since.getDate() - 7);
-      const { workouts } = await Health.workouts({ since: iso(since) });
+      const st = state();
+      let since = SINCE;
+      if (st.workoutsFrom) { const d = new Date(st.workoutsFrom + 'T00:00'); d.setDate(d.getDate() - 7); since = iso(d); }
+      const { workouts } = await Health.workouts({ since });
       let added = false;
       (workouts || []).forEach(w => {
-        if (!(w.kcal > 0)) return;
+        if (!w.date) return;
         const list = getActivities(w.date);
         if (list.some(a => a.hk === w.id)) return;
-        list.push({ name: w.name, cal: Math.round(w.kcal), ts: Date.parse(w.start) || Date.now(), hk: w.id });
+        list.push({ name: w.name, cal: Math.round(w.kcal || 0), mins: w.minutes || 0, ts: Date.parse(w.start) || Date.now(), hk: w.id });
         setActivities(w.date, list);
         added = true;
       });
+      setState({ workoutsFrom: iso(new Date()) });
       if (added) { renderActivity(); renderTracker(); renderWeeklyTracker(); }
     } catch {}
 
@@ -110,8 +135,33 @@
       });
       if (touched) { renderActivity(); renderTracker(); renderWeeklyTracker(); }
     } catch {}
+    // How active she really is: the last 4 weeks of workouts and steps, put on the
+    // same scale as the activity levels in setup. The Fitness tab compares it with
+    // the level she picked and asks before changing anything (activitySuggestion).
+    try {
+      const { days } = await Health.dailyActivity({ days: 28 });
+      const from = new Date(); from.setDate(from.getDate() - 27);
+      const { workouts } = await Health.workouts({ since: iso(from) });
+      const stepDays = (days || []).filter(d => d.steps > 0);
+      const n = (workouts || []).filter(w => (w.minutes || 0) >= 10).length;   // short blips don't count as a workout
+      if (stepDays.length >= 14 || n >= 4) {
+        const steps = stepDays.length ? Math.round(stepDays.reduce((a, d) => a + d.steps, 0) / stepDays.length) : 0;
+        const perWeek = Math.round(n / 4 * 10) / 10;
+        setState({ activity: { perWeek, steps, days: stepDays.length, level: levelFrom(perWeek, steps), at: iso(new Date()) } });
+      }
+    } catch {}
     setState({ lastSync: Date.now() });
+    document.dispatchEvent(new Event('eb-health-synced'));
   }
+  // Same bands as setup's activity question: 1–2 workouts a week is light, 3–4 moderate,
+  // 5+ very. Lots of steps (an on-your-feet day) lifts the level too.
+  const ORDER = ['sedentary', 'light', 'moderate', 'very'];
+  function levelFrom(perWeek, steps) {
+    const byWorkouts = perWeek >= 5 ? 3 : perWeek >= 3 ? 2 : perWeek >= 1 ? 1 : 0;
+    const bySteps = steps >= 12500 ? 3 : steps >= 10000 ? 2 : steps >= 7500 ? 1 : 0;
+    return ORDER[Math.max(byWorkouts, bySteps)];
+  }
+  const activityFromHealth = () => (isConnected() && state().activity) || null;
 
   // ── App → Health ── the selected day's totals, debounced
   let outTimer;
@@ -140,5 +190,5 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resync); else resync();
   }
 
-  window.EBHealth = { native, isAvailable, connect, disconnect, isConnected, syncIn, syncOut };
+  window.EBHealth = { native, isAvailable, connect, disconnect, isConnected, syncIn, syncOut, activityFromHealth };
 })();

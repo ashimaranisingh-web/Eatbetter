@@ -20,10 +20,11 @@
       body: { height: '', age: '' },
       plan: { deficit: null, maintenance: null },
       cycle: { tracks: null, lastStart: '', cycleLength: 28, periodLength: 5,
-               regular: '', condition: '', symptoms: [], pmsStart: '', history: [], claimedLength: null, lengthSet: false },
-      activity: { level: '', types: [], other: '', wantMore: '' },
+               regular: '', condition: '', conditions: [], symptoms: [], pmsStart: '', history: [], claimedLength: null, lengthSet: false,
+               lengthKept: null, hkStarts: [] },
+      activity: { level: '', types: [], other: '', wantMore: '', levelKept: '' },
       trackers: [],
-      food: { diet: '', cuisines: [], usual: '', files: [], skip: [] },
+      food: { diet: '', cuisines: [], usual: '', files: [], skip: [], pins: {} },
       nutritionist: { has: '', name: '', contact: '' },
       sleep: { hours: '', regular: '' },
       health: { conditions: [], meds: '' },
@@ -35,7 +36,8 @@
     const out = Array.isArray(base) ? [] : {};
     for (const k of Object.keys(base)) {
       const b = base[k], s = saved ? saved[k] : undefined;
-      if (b && typeof b === 'object' && !Array.isArray(b)) out[k] = merge(b, s || {});
+      // An empty object (like food.pins) is a free-form map: keep every saved entry.
+      if (b && typeof b === 'object' && !Array.isArray(b)) out[k] = Object.keys(b).length ? merge(b, s || {}) : (s && typeof s === 'object' && !Array.isArray(s) ? s : b);
       else out[k] = s === undefined ? b : s;
     }
     return out;
