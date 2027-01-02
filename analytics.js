@@ -125,7 +125,7 @@
 
       disable_surveys: true,
       disable_external_dependency_loading: true,
-      advanced_disable_flags: true,
+      advanced_disable_feature_flags: true,   // no feature flags, but still read the project's settings (session replay needs them; advanced_disable_flags blocked that, so no replay was ever recorded)
       property_denylist: ['$referrer', '$initial_referrer', '$referring_domain', '$initial_referring_domain'],
     });
     ph.register({ app: 'menufi' });   // tells Menufi apart if a PostHog project is shared

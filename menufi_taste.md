@@ -9,6 +9,7 @@ Firm behaviour lives in `menufi_rules.md`.
 - No box inside a box: controls inside a card are bare (text, glyphs, hairline dividers).
 - Fields look like cards (outline), not grey fills.
 - Blocks are spaced by `--card-gap`, never touching.
+- Macros against a target are always rings (`macroRingsHTML`), never bars or rows, on every page and in shared pictures.
 - Squint test at phone size before reporting: if it looks striped, patchy or mixed, it's wrong.
 
 ## Feel

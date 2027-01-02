@@ -441,16 +441,22 @@
     return `<p class="ob-lead">Built from what you eat. Tap a meal to change it. Your change stays on that day every week.</p>
       <div class="eb-seg ob-week" role="radiogroup" aria-label="Day">${WEEK.map(([k, t, full]) =>
         `<button type="button" class="eb-seg-btn${weekDay === k ? ' on' : ''}" data-action="weekDay" data-d="${k}" role="radio" aria-checked="${weekDay === k}" aria-label="${full}">${t}</button>`).join('')}</div>
-      <div class="eb-list">${MEALS.map(([slot, name]) => { const m = meal(slot); return m ? `
-        <button type="button" class="eb-list-row" data-action="swapOpen" data-k="${weekDay}:${slot}" aria-expanded="${open === slot}">
+      ${(() => {
+        // The swaps open right under the meal being changed, in one card with it; that meal shows as picked (Ash, 2 Jan).
+        const row = ([slot, name]) => { const m = meal(slot); return m ? `
+        <button type="button" class="eb-list-row${open === slot ? ' on' : ''}" data-action="swapOpen" data-k="${weekDay}:${slot}" aria-expanded="${open === slot}">
           <span class="eb-row-text"><span class="eb-list-label">${esc(m.name)}</span>
-          <span class="eb-list-value">${name}${pins[`${weekDay}:${slot}`] ? ' · changed by you' : ''}</span></span>${ICONS.chevron}</button>` : ''; }).join('')}</div>
-      ${open ? `<div class="eb-field" role="group" aria-labelledby="obSwapT"><p class="eb-label" id="obSwapT">Instead of ${esc(cur ? cur.name : '')} on ${dayName}</p>
-        <div class="eb-list">${others.map(d => `
+          <span class="eb-list-value">${name}${open === slot ? ' · changing' : pins[`${weekDay}:${slot}`] ? ' · changed by you' : ''}</span></span>${ICONS.chevron}</button>` : ''; };
+        const list = ms => { const h = ms.map(row).join(''); return h.trim() ? `<div class="eb-list">${h}</div>` : ''; };
+        const at = MEALS.findIndex(([slot]) => slot === open);
+        if (at < 0) return list(MEALS);
+        const swaps = `<div class="eb-list ob-swap" role="group" aria-label="Instead of ${esc(cur ? cur.name : '')} on ${dayName}">${row(MEALS[at])}
+          <p class="ob-swap-label">Swap for</p>${others.map(d => `
           <button type="button" class="eb-list-row" data-action="swapPick" data-name="${esc(d.name)}">
             <span class="eb-row-text"><span class="eb-list-label">${esc(d.name)}</span><span class="eb-list-value">${esc(d.what)}</span></span></button>`).join('')}
-          ${pins[`${weekDay}:${open}`] ? `<button type="button" class="eb-list-row" data-action="swapReset"><span class="eb-row-text"><span class="eb-list-label">Go back to the suggested meal</span></span></button>` : ''}
-        </div></div>` : ''}`;
+          ${pins[`${weekDay}:${open}`] ? `<button type="button" class="eb-list-row" data-action="swapReset"><span class="eb-row-text"><span class="eb-list-label">Go back to the suggested meal</span></span></button>` : ''}</div>`;
+        return list(MEALS.slice(0, at)) + swaps + list(MEALS.slice(at + 1));
+      })()}`;
   }
 
   // Under "How do you want to track food?": what that choice needs.

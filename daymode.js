@@ -289,7 +289,7 @@
           <div class="eb-list dish-list">${g.dishes.map(d => `
             <button type="button" class="eb-list-row dish-row${d.out ? ' out' : ''}" data-dish="${esc(d.name)}" data-slot="${g.slot}" aria-pressed="${d.out}">
               <span class="eb-row-text"><span class="eb-list-label dish-name">${esc(d.name)}</span>
-                <span class="eb-list-value">${d.hits.length ? `<span class="dish-tag">You eat ${esc(d.hits[0])}</span> ` : ''}${esc(d.what)}</span></span>
+                <span class="eb-list-value">${esc(d.what)}</span></span>
               <span class="dish-x" aria-hidden="true">${d.out ? '↺' : '✕'}</span>
             </button>`).join('')}</div></section>`).join('')}
         <button type="button" class="eb-btn primary app-mp-go" data-dish-done>${esc(cta)}</button>`;
@@ -425,7 +425,10 @@
     // PMS switch: previews the PMS plan for the date on screen (choosePMS); hidden if she doesn't track her cycle.
     const pt = top.querySelector('[data-pms-toggle]') || document.querySelector('#pageFood .app-head-row [data-pms-toggle]'), pmsOn = typeof isPMSMode === 'function' && isPMSMode();
     pt.setAttribute('aria-checked', pmsOn); pt.querySelector('.pf-switch').classList.toggle('on', pmsOn);
-    pt.hidden = !!(window.EB && EB.getProfile && (EB.getProfile().cycle || {}).tracks === false);
+    const noCycle = !!(window.EB && EB.getProfile && (EB.getProfile().cycle || {}).tracks === false);
+    const bar = $('modeToggleBar');
+    pt.hidden = noCycle || !!bar;   // the Normal / PMS bar under the Eaten card does the same job, so the title switch steps aside
+    if (bar) bar.hidden = noCycle;
     // The PMS switch sits beside the "Nutrition" title.
     const headRow = document.querySelector('#pageFood .app-head-row');
     if (headRow && pt.parentElement !== headRow) { const h = headRow.querySelector('h1'); h ? h.after(pt) : headRow.appendChild(pt); }

@@ -1935,9 +1935,10 @@
     // with the line explaining why it's on. Everything below follows it.
     // The switch and the day's numbers share one grey block: the mode, and what it does to the day.
     const modeCard = document.createElement('div'); modeCard.className = 'app-modecard';
-    park.appendChild($('modeToggleBar'));   // the phase picks the plan; "Preview PMS plan" replaces the switch
     modeCard.appendChild($('tracker'));
     food.appendChild(modeCard);
+    // Normal / PMS is back between the Eaten card and search, for the portfolio (Ash, 2 Jan). It previews the other plan (choosePMS).
+    food.appendChild($('modeToggleBar'));
     const dmBox = document.createElement('div'); dmBox.id = 'dayModeBox'; dmBox.className = 'app-dm-box';
 
     home.appendChild($('weeklyTrackerSection'));   // the week card lives on Home only
@@ -2268,7 +2269,10 @@
     const trk = $('tracker') && ($('tracker').closest('.app-modecard') || $('tracker'));
     const st = $('dayModeTop'), prev = blk.previousElementSibling;
     if (st && prev !== st && !(prev && prev.id === 'dayModeBody' && prev.previousElementSibling === st)) blk.before(st);
-    if (trk && st && st.previousElementSibling !== trk) st.before(trk);
+    const tb = $('modeToggleBar'), tbOn = tb && tb.parentElement && tb.parentElement.id === 'pageFood';
+    const beforeSt = st && (tbOn && st.previousElementSibling === tb ? tb.previousElementSibling : st.previousElementSibling);
+    if (trk && st && beforeSt !== trk) st.before(trk);
+    if (tbOn && st && st.previousElementSibling !== tb) st.before(tb);   // Eaten card → Normal / PMS → search
     // "Today's meals" (or "Meals" on another day).
     mh.hidden = false;
     const mhT = mh.querySelector('.app-list-title'), mhText = mlToday ? 'Today’s meals' : 'Meals';
@@ -2972,7 +2976,8 @@
       if (!goal) return '';
       // Burned: against the workouts Menufi suggests for those days (Move on Home and Fitness).
       const burnGoal = upto.reduce((a, d) => { const sg = suggest(d, 2, true), o = sg && sg.options[0]; return a + (o ? +o.kcal || 0 : 0); }, 0);
-      const bar = (label, v, of, aria) => `<p><span>${label}</span><span><b>${v.toLocaleString()}</b>${of ? ` of ${of.toLocaleString()}` : ''} cal</span></p>
+      // Each row opens its page: Eaten → Nutrition, Burned → Fitness, with a chevron after the numbers (Ash, 2 Jan).
+      const bar = (label, v, of, aria) => `<button type="button" class="app-wk-go" data-go-tab="${label === 'Eaten' ? 'food' : 'fitness'}" aria-label="${aria}. Open ${label === 'Eaten' ? 'Nutrition' : 'Fitness'}"><span>${label}</span><span><b>${v.toLocaleString()}</b>${of ? ` of ${of.toLocaleString()}` : ''} cal${EBIcons.chevron.replace('class="eb-ico"', 'class="eb-ico cta-ico"')}</span></button>
         <span class="app-wk-sofar-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${of || v}" aria-valuenow="${v}" aria-label="${aria}"><i style="width:${of ? Math.min(100, Math.round(v / of * 100)) : 0}%"></i></span>`;
       return `<div class="app-wk-sofar" role="group" aria-label="Calories, week of ${range}">
         ${bar('Eaten', ate, goal, `${ate} of ${goal} calories eaten`)}
@@ -3023,13 +3028,7 @@
     const MT = isPMSMode() ? PMS_TARGETS : TARGETS, ld = d.filter(x => x.eat.cal > 0);
     const avgOf = k => ld.length ? Math.round(ld.reduce((a, x) => a + (+x.eat[k] || 0), 0) / ld.length) : 0;
     // The same rings as Nutrition's macros (design/system.css .macro-ring).
-    const macroRow = `<div class="app-wk-rings" role="group" aria-label="Average a day on days you logged food, against your targets">${[['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f'], ['Fibre', 'fib']].map(([t, k]) => {
-      const v = avgOf(k), tg = Math.round(MT[k] || 0), pct = tg ? v / tg * 100 : 0, over = v > tg;
-      const arc = (cls, q) => q > 0 ? `<circle class="${cls}" cx="28" cy="28" r="26" pathLength="100" stroke-dasharray="${Math.min(100, q).toFixed(1)} 100"/>` : '';
-      return `<div class="macro-ring${over ? ' over' : ''}" role="img" aria-label="${t} ${v} of ${tg} grams${over ? `, ${v - tg} over` : ''}">
-        <div class="macro-ring-dial"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring-track" cx="28" cy="28" r="26"/>${arc('ring-fill', pct)}${arc('ring-over', pct - 100)}</svg><b>${v}g</b></div>
-        <span>${t}</span><small>${over ? `+${v - tg}g over` : `of ${tg}g`}</small></div>`;
-    }).join('')}</div>`;
+    const macroRow = macroRingsHTML([['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f'], ['Fibre', 'fib']].map(([label, k]) => ({ label, v: avgOf(k), tg: MT[k] })), 'Average a day on days you logged food, against your targets');
     const paceLine = !fin.length ? 'Your pace shows here after your first full day.'
       : lose ? (avg > 0 ? `You’re on pace to lose about ${kg1(avg * 7 / CAL_PER_KG)} kg this week.` : 'You’re eating more than you burn this week, so you’re not losing yet.')
       : diffWk >= 0 ? 'You’re on track this week.' : `You’re ${(-diffWk).toLocaleString()} cal over where you’d be by now.`;
@@ -3195,6 +3194,7 @@
     try { handleCraving(); } catch {}
     setTimeout(() => window.scrollTo({ top: $('cravingWrap').getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }), 60);
   }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go-tab]'); if (b) go(b.dataset.goTab); });   // Home's Eaten / Burned rows
   function go(tab, initial) {
     if (tab === 'chat') { if (window.EBProfile && EBProfile.isOpen()) EBProfile.close(); if (window.EBAssistant && !EBAssistant.isOpen()) EBAssistant.open(); return markActive(); }
     if (tab === 'profile') { if (window.EBAssistant && EBAssistant.isOpen()) EBAssistant.close(true); if (window.EBProfile && !EBProfile.isOpen()) EBProfile.open(); return markActive(); }
@@ -3620,7 +3620,7 @@
       ['Balance', balance == null ? null : `${balance < 0 ? '−' : '+'}${n0(Math.abs(balance))}`]].filter(x => x[1] != null);
     // No time of day: when she logged isn't when she ate (she often logs late)
     const meals = W.meals.map(m => row(m.items.map(x => x.name).join(' + '), m.name, n0(m.items.reduce((a, x) => a + x.cal, 0)), 'cal'));
-    const macros = e.cal ? [['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f'], ['Fibre', 'fib']].map(([nm, k]) => row(nm, `Goal ${n0(W.T[k])} g`, n0(e[k]), 'g')) : [];
+    const macros = e.cal ? macroRingsHTML([['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f'], ['Fibre', 'fib']].map(([label, k]) => ({ label, v: e[k], tg: W.T[k] }))) : '';
     let acts = []; try { acts = getActivities(W.ds) || []; } catch {}
     const moves = acts.filter(a => a && a.name).map(a => {
       if (a.hk === 'daily') return a.steps ? row('Steps', `${n0(a.steps)} steps`, n0(a.cal || 0), 'cal') : row('Everyday movement', '', n0(a.cal || 0), 'cal');
@@ -3637,7 +3637,7 @@
     return `<div class="app-card wrap-card${info ? ' app-glow-edge' : ''}"${info ? ` style="${phVars(info.phase)}"` : ''}>
         <section class="wrap-head"><p class="wrap-date">${date}</p>${info ? `<p class="wrap-cycle"><i class="wrap-dot" aria-hidden="true"></i>Cycle day ${info.dayNum} · ${PHASE_STYLE[info.phase].word}</p>` : ''}</section>
         ${totals.length ? `<section class="wrap-totals">${totals.map(([k, v]) => `<div><span>${k}</span><b>${v} <small>cal</small></b></div>`).join('')}</section>` : ''}
-        ${sec('Meals', meals)}${sec('Macros', macros)}${sec('Movement', moves)}${sec('How I felt', felt)}
+        ${sec('Meals', meals)}${macros ? `<section><p class="wrap-label">Macros</p>${macros}</section>` : ''}${sec('Movement', moves)}${sec('How I felt', felt)}
         <section class="wrap-note"><label class="wrap-label" for="wrapNote">My note</label><textarea id="wrapNote" class="wrap-note-in" rows="1" maxlength="400" placeholder="Add a note before you share">${esc(noteFor(W.ds))}</textarea></section>
       </div>
       ${fine ? `<p class="wrap-fine">${fine}</p>` : ''}
@@ -3723,9 +3723,7 @@
       <p class="wk-label">${esc(sentence(S.label))}</p>
       <p class="wk-sub">${esc(S.sub)}</p>
       <p class="wk-k">Daily average</p>
-      <div class="wk-macros">${[['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f'], ['Fibre', 'fib']].map(([nm, k]) => `
-        <div><b>${Math.round(S.avg(k))}g</b><small>of ${Math.round(S.T[k])}g</small><span>${nm}</span>
-          <i><em style="width:${Math.min(100, S.T[k] ? S.avg(k) / S.T[k] * 100 : 0)}%"></em></i></div>`).join('')}</div>
+      ${macroRingsHTML([['Protein', 'p'], ['Carbs', 'c'], ['Fat', 'f'], ['Fibre', 'fib']].map(([label, k]) => ({ label, v: S.avg(k), tg: S.T[k] })))}
       <p class="wk-k">Burned in workouts</p>
       <p class="wk-burn"><b>${n0(S.burned)}</b> cal · ${S.workouts} workout${S.workouts === 1 ? '' : 's'}</p>
       <p class="wk-k">My week by cycle</p>
@@ -3779,6 +3777,15 @@
       const r = el.getBoundingClientRect();
       if (parseFloat(c.borderTopWidth) && c.borderTopStyle !== 'none') { g.fillStyle = c.borderTopColor; g.fillRect(r.left, r.top, r.width, parseFloat(c.borderTopWidth)); }
       if (el.classList.contains('wrap-dot')) { box(el); g.fillStyle = c.backgroundColor; g.fill(); }
+    });
+    // Macro rings: each SVG circle drawn as an arc (track, fill, over), starting at the top.
+    card.querySelectorAll('.macro-ring-dial svg').forEach(svg => {
+      const r = svg.getBoundingClientRect(), k = r.width / 56, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      svg.querySelectorAll('circle').forEach(c => {
+        const q = c.getAttribute('stroke-dasharray'), f = q ? parseFloat(q) / 100 : 1; if (!(f > 0)) return;
+        g.beginPath(); g.arc(cx, cy, 26 * k, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f);
+        g.strokeStyle = cs(c).stroke; g.lineWidth = parseFloat(cs(c).strokeWidth) * k; g.lineCap = q ? 'round' : 'butt'; g.stroke();
+      });
     });
     const font = c => `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
     const walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
@@ -3835,12 +3842,14 @@
     const cols = [['PROTEIN', 'p'], ['CARBS', 'c'], ['FAT', 'f'], ['FIBRE', 'fib']], cw = (W - 144) / 4;
     cols.forEach(([nm, k], i) => {
       const x = 72 + i * cw;
-      text(`${Math.round(avg(k))}g`, x, 742, 800, 64);
-      text(`of ${Math.round(T[k])}g`, x, 784, 500, 26, .75);
-      text(nm, x, 822, 700, 24, .75);
-      // thin bar under each macro
-      const pct = Math.min(1, T[k] ? avg(k) / T[k] : 0);
-      g.globalAlpha = .25; g.fillRect(x, 840, cw - 32, 8); g.globalAlpha = 1; g.fillRect(x, 840, (cw - 32) * pct, 8);
+      // a ring per macro (rings everywhere, Ash 2 Jan), the number inside, the label and target under it
+      const pct = Math.min(1, T[k] ? avg(k) / T[k] : 0), cx = x + (cw - 32) / 2, r = 52;
+      g.save(); g.lineWidth = 10; g.lineCap = 'round'; g.strokeStyle = g.fillStyle;
+      g.globalAlpha = .25; g.beginPath(); g.arc(cx, 760, r, 0, Math.PI * 2); g.stroke();
+      g.globalAlpha = 1; if (pct > 0) { g.beginPath(); g.arc(cx, 760, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct); g.stroke(); }
+      g.restore();
+      text(`${Math.round(avg(k))}g`, cx, 772, 700, 34, 1, 'center');
+      text(nm, cx, 846, 700, 22, .75, 'center'); text(`of ${Math.round(T[k])}g`, cx, 876, 500, 22, .75, 'center');
     });
 
     // Workouts

@@ -1177,6 +1177,23 @@
 :where(html body .ml-edit .ml-edit-name) { background: var(--c-card); border: var(--line) solid var(--c-line); }   /* the name field matches the groups below it */
 :where(html body #flSheet .fl-step :is(button, .fl-amt-in)) { background: none; }   /* no box inside a box */
 :where(html body .ml-edit) { gap: var(--card-gap); }   /* blocks breathe like page cards */
+/* Macro rings under Eaten, in Wrap up and the week summary: no extra line above, the section already has one (Ash, 2 Jan). */
+:where(html body :is(#trackerGrid, .wrap-card, .wk-sum) .macro-rings) { border-top: 0; padding-top: 0; }
+/* Home week: Eaten and Burned rows open Nutrition and Fitness; a chevron after the numbers (Ash, 2 Jan). */
+:where(html body .app-wk-go) { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); width: 100%; min-height: var(--tap-min); margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: var(--type-secondary); color: var(--c-ink-2); text-align: left; cursor: pointer; }
+:where(html body .app-wk-go > span:last-child) { display: inline-flex; align-items: center; gap: var(--s-1); }
+:where(html body .app-wk-go .cta-ico) { color: var(--c-ink-3); }
+:where(html body .app-wk-sofar-bar + .app-wk-go) { padding-top: 0; }
+/* Plan week: the meal being changed and its swaps share one card; that meal reads as picked (Ash, 2 Jan). */
+:where(html body .ob-swap) { border-color: var(--c-ink-3); }
+:where(html body .ob-swap .eb-list-row.on .eb-list-label) { font-weight: var(--w-medium); }
+:where(html body .ob-swap .eb-list-row.on svg) { rotate: 90deg; color: var(--c-ink); }
+:where(html body .ob-swap .eb-list-row.on .eb-list-value) { color: var(--c-ink); }
+:where(html body .ob-swap-label) { margin: 0; padding: var(--s-3) var(--s-4) 0; border-top: var(--line) solid var(--c-line); font-size: var(--type-label); color: var(--c-ink-2); }
+/* Normal / PMS bar on Nutrition: 4px shorter than the search bar (40 vs 44); the picked tab wears the phase accent as an outline and text (Ash, 2 Jan). The buttons keep a 44px tap area through their ::after. */
+:where(html body #pageFood #modeToggleBar) { height: var(--s-7); box-sizing: border-box; padding: var(--s-1); }
+:where(html body #pageFood #modeToggleBar .mode-btn) { min-height: 0; height: 100%; }
+:where(html body #pageFood #modeToggleBar .mode-btn.active) { background: var(--c-raised); color: var(--ph-now-bright); outline: var(--line) solid var(--ph-now-bright); outline-offset: calc(var(--line) * -1); }
 /* ── end of l9_system: add new rules above this line ── */
 }
 @media (prefers-reduced-motion: reduce) { @layer l9_system { :where(.app-home-body, .app-cycle-body) { animation: none; } :where(.app-page)::before, :where(.app-tick, .ml-tick)::before { transition: none; } } }
@@ -1201,7 +1218,7 @@
 
 /* Macro bars, under the Eaten bar when its row is open: Protein, Carbs, Fat, Fiber. */
 :where(#pageFood #tracker.macros-open #trackerGrid) { display: grid; grid-template-columns: 1fr; gap: var(--s-2); margin: 0; }
-:where(.macro-ring) { display: grid; justify-items: center; gap: var(--s-1); text-align: center; }
+:where(.macro-ring) { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); text-align: center; }
 :where(.macro-ring-dial) { position: relative; display: grid; place-items: center; width: var(--ring-size); height: var(--ring-size); margin-bottom: var(--s-1); }
 :where(.macro-ring-dial svg) { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 :where(.macro-ring-dial circle) { fill: none; stroke-width: var(--ring-stroke); stroke-linecap: round; }
