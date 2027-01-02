@@ -54,6 +54,7 @@ public class HealthPlugin: CAPPlugin, CAPBridgedPlugin {
          HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned),
          HKQuantityType.quantityType(forIdentifier: .stepCount)].compactMap { $0 }.forEach { read.insert($0) }
         if let flow = HKCategoryType.categoryType(forIdentifier: .menstrualFlow) { read.insert(flow) }
+        if let spot = HKCategoryType.categoryType(forIdentifier: .intermenstrualBleeding) { read.insert(spot) }
         write.forEach { read.insert($0) }
 
         store.requestAuthorization(toShare: write, read: read) { ok, error in
@@ -76,32 +77,55 @@ public class HealthPlugin: CAPPlugin, CAPBridgedPlugin {
         store.execute(query)
     }
 
-    /// First day of each period in the last `days` days, oldest first.
-    /// A day counts as a start when Health marks it as one, or when it
-    /// follows a gap of more than 2 days without flow.
+    /// Period history from `since` (yyyy-MM-dd; else the last `days` days), oldest first.
+    /// starts: the first day of each period. A day counts as a start when Health marks
+    /// it as one, or when it follows a gap of more than 2 days without flow.
+    /// flow: every day with flow, at the heaviest level logged that day
+    /// (light, medium, heavy; "unspecified" counts as medium), plus spotting days.
     @objc func periodStarts(_ call: CAPPluginCall) {
-        guard let type = HKCategoryType.categoryType(forIdentifier: .menstrualFlow) else { call.resolve(["starts": []]); return }
-        let days = call.getInt("days") ?? 200
+        guard let type = HKCategoryType.categoryType(forIdentifier: .menstrualFlow) else { call.resolve(["starts": [], "flow": []]); return }
         let cal = Calendar.current
-        let from = cal.date(byAdding: .day, value: -days, to: Date()) ?? Date()
+        let from = call.getString("since").flatMap { HealthPlugin.dayFormatter.date(from: $0) }
+            ?? cal.date(byAdding: .day, value: -(call.getInt("days") ?? 200), to: Date()) ?? Date()
         let predicate = HKQuery.predicateForSamples(withStart: from, end: Date(), options: [])
         let sort = NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)
+        let rank: [Int: (Int, String)] = [
+            HKCategoryValueMenstrualFlow.light.rawValue: (1, "light"),
+            HKCategoryValueMenstrualFlow.unspecified.rawValue: (2, "medium"),
+            HKCategoryValueMenstrualFlow.medium.rawValue: (2, "medium"),
+            HKCategoryValueMenstrualFlow.heavy.rawValue: (3, "heavy")
+        ]
         let query = HKSampleQuery(sampleType: type, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: [sort]) { _, samples, error in
             if let error = error { call.reject(error.localizedDescription); return }
             var starts: [String] = []
+            var flow: [String: (Int, String)] = [:]
             var previous: Date?
             for case let sample as HKCategorySample in samples ?? [] {
-                if sample.value == HKCategoryValueMenstrualFlow.none.rawValue { continue }
+                guard let level = rank[sample.value] else { continue }   // "none" and anything unknown
                 let day = cal.startOfDay(for: sample.startDate)
+                let iso = HealthPlugin.isoDay(day)
+                if (flow[iso]?.0 ?? 0) < level.0 { flow[iso] = level }
                 let marked = (sample.metadata?[HKMetadataKeyMenstrualCycleStart] as? NSNumber)?.boolValue == true
                 let gap = previous.map { cal.dateComponents([.day], from: $0, to: day).day ?? 0 } ?? Int.max
                 if marked || gap > 2 {
-                    let iso = HealthPlugin.isoDay(day)
                     if starts.last != iso { starts.append(iso) }
                 }
                 previous = day
             }
-            call.resolve(["starts": starts])
+            var out = flow.map { ["date": $0.key, "flow": $0.value.1] }
+            // Spotting between periods, on days with no flow.
+            guard let spotType = HKCategoryType.categoryType(forIdentifier: .intermenstrualBleeding) else {
+                call.resolve(["starts": starts, "flow": out.sorted { ($0["date"] ?? "") < ($1["date"] ?? "") }]); return
+            }
+            let spotQuery = HKSampleQuery(sampleType: spotType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: [sort]) { _, spots, _ in
+                var seen = Set(flow.keys)
+                for case let s as HKCategorySample in spots ?? [] {
+                    let iso = HealthPlugin.isoDay(cal.startOfDay(for: s.startDate))
+                    if seen.insert(iso).inserted { out.append(["date": iso, "flow": "spotting"]) }
+                }
+                call.resolve(["starts": starts, "flow": out.sorted { ($0["date"] ?? "") < ($1["date"] ?? "") }])
+            }
+            self.store.execute(spotQuery)
         }
         store.execute(query)
     }

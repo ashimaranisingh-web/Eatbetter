@@ -22,6 +22,8 @@
     day_wrapped:          [],   // that a day was wrapped up, never the numbers   // that a swap was logged, never which food
     dish_crossed_out:     ['slot'],
     plan_meal_changed:    [],   // that one day's meal was changed for good, never which dish
+    activity_level_updated: [],   // took Apple Health's activity level (never the level or any numbers)
+    activity_level_kept:  [],
     favourite_added:      [],
     favourite_removed:    [],
     workout_logged:       ['source', 'kind'],

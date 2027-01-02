@@ -83,7 +83,7 @@
   // She can pick more than one (PCOS and thyroid together). cycle.conditions keeps them all;
   // cycle.condition stays the single main one the rest of the app already reads.
   const CYCLE_RANK = ['pcos', 'thyroid', 'irregular', 'regular', 'unsure'];
-  const cycleConds = p => Array.isArray(p.cycle.conditions) ? p.cycle.conditions : p.cycle.condition ? [p.cycle.condition] : [];
+  const cycleConds = p => (p.cycle.conditions || []).length ? p.cycle.conditions : p.cycle.condition ? [p.cycle.condition] : [];
   const TRACKERS = [
     { v: 'apple', t: 'Apple Watch / Health', syn: ['apple', 'watch', 'iphone', 'health app'] },
     { v: 'fitbit', t: 'Fitbit', syn: ['fitbit'] }, { v: 'garmin', t: 'Garmin', syn: ['garmin'] },
@@ -508,7 +508,7 @@
     p.cycle.claimedLength = +p.cycle.cycleLength || 28;
   }
   function cycleView(p) {
-    if (!Array.isArray(p.cycle.conditions)) p.cycle.conditions = cycleConds(p);
+    if (!(p.cycle.conditions || []).length) p.cycle.conditions = cycleConds(p);
     const all = cycleDates(p), gaps = cycleGaps(all), extra = all.slice(0, -1).reverse();
     const varies = cycleConds(p).some(c => ['irregular', 'pcos', 'thyroid', 'unsure'].includes(c));
     const short = d => EB.fmtDate(d, { day: 'numeric', month: 'short', year: 'numeric' });

@@ -3,6 +3,14 @@
 How Menufi should look, read and feel. These are Ash's preferences: use them to make judgement calls.
 Firm behaviour lives in `menufi_rules.md`.
 
+## Surfaces (read before any UI change — Ash, 2 Jan 2027)
+- One surface per view: page or sheet background, plus cards in `--c-card` with a `--c-line` hairline. Nothing else.
+- Never grey blocks on black. `--c-raised` is only for small things: chips, pills, tracks, the picked day.
+- No box inside a box: controls inside a card are bare (text, glyphs, hairline dividers).
+- Fields look like cards (outline), not grey fills.
+- Blocks are spaced by `--card-gap`, never touching.
+- Squint test at phone size before reporting: if it looks striped, patchy or mixed, it's wrong.
+
 ## Feel
 - Structure stays put. Things shouldn't disappear or jump around as she uses the app. (Ash, 28 Dec 2026)
 - Things should look as balanced as they are. If something is centred but looks off, fix how it looks, not only the numbers. (Ash, 28 Dec 2026)

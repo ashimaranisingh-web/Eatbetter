@@ -1294,7 +1294,42 @@
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('mealPlan_activities_') && /"hk":/.test(localStorage.getItem(k) || '')) return true; } } catch {}
     return false;
   }
+  // Apple Health's last 4 weeks against the activity level she picked. Asks, never changes it by itself.
+  // "Keep" remembers the level she turned down, so it only asks again when Health's level changes.
+  const LEVEL_NAME = { sedentary: 'Mostly sitting', light: 'Lightly active', moderate: 'Moderately active', very: 'Very active' };
+  function activitySuggestion() {
+    const a = window.EBHealth && EBHealth.activityFromHealth && EBHealth.activityFromHealth();
+    const p = EB.getProfile(), mine = p.activity && p.activity.level;
+    if (!a || !mine || !LEVEL_NAME[a.level] || a.level === mine || p.activity.levelKept === a.level) return null;
+    return { ...a, mine };
+  }
+  function activitySuggestHTML() {
+    const s = activitySuggestion(); if (!s) return '';
+    const bits = [s.perWeek >= 0.5 ? `about ${s.perWeek % 1 ? s.perWeek.toFixed(1) : s.perWeek} workout${s.perWeek === 1 ? '' : 's'} a week` : 'almost no workouts',
+      s.steps ? `${s.steps.toLocaleString()} steps a day` : ''].filter(Boolean).join(' and ');
+    return `<div class="app-card cyc-suggest" role="note">
+        <p class="cyc-suggest-title">You look ${LEVEL_NAME[s.level].toLowerCase()}</p>
+        <p class="cyc-suggest-body">Apple Health shows ${bits} over the last 4 weeks, but you picked ${LEVEL_NAME[s.mine].toLowerCase()}. Update it so your calories match how much you move.</p>
+        <button type="button" class="eb-btn primary" data-act-level="${s.level}">Update to ${LEVEL_NAME[s.level].toLowerCase()}</button>
+        <button type="button" class="app-link-btn" data-act-keep="${s.level}">Keep ${LEVEL_NAME[s.mine].toLowerCase()}</button>
+      </div>`;
+  }
+  document.addEventListener('click', e => {
+    const up = e.target.closest('[data-act-level]'), keep = e.target.closest('[data-act-keep]');
+    if (!up && !keep) return;
+    const pr = EB.getProfile();
+    if (up) { pr.activity.level = up.dataset.actLevel; delete pr.activity.levelKept; }
+    else pr.activity.levelKept = keep.dataset.actKeep;
+    EB.saveProfile(pr);
+    window.EBAnalytics && EBAnalytics.track(up ? 'activity_level_updated' : 'activity_level_kept');
+    renderFitnessPage();
+    if (up) EB.toast(`Activity set to ${LEVEL_NAME[pr.activity.level].toLowerCase()}`);
+  });
+  document.addEventListener('eb-health-synced', () => { if (active === 'fitness') try { renderFitnessPage(); } catch {} });
   function healthHTML() {
+    return activitySuggestHTML() + healthRowHTML();
+  }
+  function healthRowHTML() {
     const H = window.EBHealth;
     if (healthSynced() && !(H && H.native && !H.isConnected())) return '';   // already synced: Resync sits on the Health row
     const row = (sub, btn) => `<div class="app-card app-health"><div class="app-health-row"><span class="app-plan-ico" aria-hidden="true">${EBIcons.heart}</span>
@@ -1334,7 +1369,7 @@
     acts = acts || getActivities(ds);
     const H = window.EBHealth, sync = `<button type="button" class="app-link-btn" data-health="${H && H.native ? 'sync' : 'web'}">${EBIcons.refresh.replace('class="eb-ico"', 'class="eb-ico cta-ico"')}Sync</button>`;
     const doneRow = ([a, i]) => `<div class="fit-main is-done"><span class="app-plan-ico" aria-hidden="true">${EBIcons.move}</span>
-          <span class="app-plan-text"><b>${esc(String(a.name || 'Activity').replace(/<[^>]*>/g, ''))}</b><small>${(parseInt(a.cal) || 0).toLocaleString()} cal${a.hk ? ' · Apple Health' : ''}</small></span>
+          <span class="app-plan-text"><b>${esc(String(a.name || 'Activity').replace(/<[^>]*>/g, ''))}</b><small>${!(parseInt(a.cal) > 0) && a.mins ? `${a.mins} min` : `${(parseInt(a.cal) || 0).toLocaleString()} cal`}${a.hk ? ' · Apple Health' : ''}</small></span>
           ${a.hk ? sync : `<button type="button" class="app-tick on" data-fit-untick="${i}" role="checkbox" aria-checked="true" aria-label="Untick ${esc(String(a.name || 'workout').toLowerCase())}">${EBIcons.tick}</button>`}</div>`;
     const idx = acts.map((a, i) => [a, i]);
     return [...idx.filter(([a]) => a.hk !== 'daily'), ...idx.filter(([a]) => a.hk === 'daily')].map(doneRow).join('');
@@ -1724,7 +1759,7 @@
   }
   function savePeriods(hist, toast) {
     const pr = EB.getProfile(), c = pr.cycle;
-    hist = [...new Set(hist.filter(Boolean))].sort().slice(-24);
+    hist = [...new Set(hist.filter(Boolean))].sort().slice(-200);   // room for Apple Health history back to 2020
     if (c.claimedLength == null) c.claimedLength = +c.cycleLength || 28;
     const gaps = periodGaps(hist).filter(g => g >= 15 && g <= 60).slice(-6);
     // Her cycle length stays what she set; if her logs say otherwise, the Menstruation tab suggests an update.
@@ -1735,6 +1770,7 @@
     try { renderCyclePage(); } catch {}
     if (toast) EB.toast(toast);
   }
+  window.EBSavePeriods = hist => savePeriods(hist);   // health.js: Apple Health period history
   // Her last full cycle against the length she gave at sign-up. mismatchOnly: '' unless it's off by 3+ days.
   function cycleCheck(mismatchOnly) {
     const gaps = periodGaps(periodHistory()).filter(g => g >= 15 && g <= 60);
@@ -1758,7 +1794,7 @@
     const s = cycleSuggestion(); if (!s) return '';
     return `<div class="app-card cyc-suggest" role="note">
         <p class="cyc-suggest-title">Your cycle looks like ${s.avg} days</p>
-        <p class="cyc-suggest-body">Your last ${s.n} cycles averaged ${s.avg} days, but your cycle is set to ${s.set}. Update it so your predictions follow your real cycle.</p>
+        <p class="cyc-suggest-body">${(EB.getProfile().cycle.hkStarts || []).length ? 'Apple Health shows your' : 'Your'} last ${s.n} cycles averaged ${s.avg} days, but your cycle is set to ${s.set}. Update it so your predictions follow your real cycle.</p>
         <button type="button" class="eb-btn primary" data-cyc-len="${s.avg}">Update to ${s.avg} days</button>
         <button type="button" class="app-link-btn" data-cyc-keep="${s.avg}">Keep ${s.set} days</button>
       </div>`;
@@ -1782,7 +1818,7 @@
     const s = cycleSettings(), hist = periodHistory(), today = dateToStr(new Date());
     const add = (d, n) => { const x = new Date(d + 'T00:00'); x.setDate(x.getDate() + n); return dateToStr(x); };
     const logged = new Set(), due = new Set();
-    hist.forEach(st => { for (let i = 0; i < s.period; i++) { const d = add(st, i); (d <= today ? logged : due).add(d); } });
+    hist.forEach(st => { const n = flowDays(st) > 1 ? flowDays(st) : s.period; for (let i = 0; i < n; i++) { const d = add(st, i); (d <= today ? logged : due).add(d); } });   // her logged days when she has them
     // Predicted: the next three periods from the latest start, at her cycle length.
     const lastStart = hist[hist.length - 1];
     // Every predicted period since the latest logged one, past ones she hasn't logged included (so December
@@ -1792,10 +1828,10 @@
       for (let i = 0; i < s.period; i++) { const d = add(st, i); if (!logged.has(d)) due.add(d); }
     }
     const first = new Date((hist[0] || today) + 'T00:00'), now = new Date();
-    // From her first logged period (at most 12 months back) to 3 months ahead.
-    const from = Math.max(first.getFullYear() * 12 + first.getMonth(), now.getFullYear() * 12 + now.getMonth() - 12);
+    // January 2020 (or her first logged period, if earlier) to December 2030. Opens on this month.
+    const from = Math.min(first.getFullYear() * 12 + first.getMonth(), 2020 * 12);
     let m = new Date(Math.floor(from / 12), from % 12, 1);
-    const end = new Date(now.getFullYear(), now.getMonth() + 3, 1);
+    const end = new Date(Math.max(2030, now.getFullYear() + 1), 11, 1);
     const WD = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
     const spotLegend = Object.values(dayLog()).some(x => x && x.flow === 'spotting');
     let months = '';
@@ -1948,17 +1984,17 @@
     searchBar.type = 'button'; searchBar.className = 'app-food-search'; searchBar.dataset.foodSearch = '';
     searchBar.innerHTML = `${TAB_ICONS.search}<span>Search food to log</span>`;
     food.appendChild(searchBar);
-    // Wrap up my day: the last thing on the page.
-    // Wrap up my day: one list row at the bottom, in the evening only (paintWrapBtn). "Clear day" lives in the day card's ⋯ menu.
-    // Last on the page: Wrap up my day | Reset Day, two ghost buttons side by side (Wrap up shows in the evening, paintWrapBtn).
+    // Last on the page: Reset Day | Wrap up | Share, side by side (Ash, 2 Jan). Each shows only once it's useful (paintWrapBtn).
     const wrapBtn = document.createElement('button');
     wrapBtn.type = 'button'; wrapBtn.id = 'wrapBtn'; wrapBtn.className = 'app-link-btn'; wrapBtn.dataset.wrapup = ''; wrapBtn.dataset.ctaIco = '';
-    wrapBtn.textContent = 'Wrap up my day';
+    wrapBtn.textContent = 'Wrap up';
     // Last on the page: Change Plan | Reset Day, side by side. Change Plan opens the meal-plan editor
     // (daymode.js shows it only on Plan days with a plan); Reset Day clears the day behind a confirmation (window.clearDay).
     const dayCtas = document.createElement('div'); dayCtas.id = 'dayCtas'; dayCtas.className = 'app-day-ctas';
     dayCtas.innerHTML = `<button type="button" class="app-link-btn" data-clear-day>${EBIcons.refresh.replace('class="eb-ico"', 'class="eb-ico cta-ico"')}Reset Day</button>`;   // "Change plan" lives in Profile
-    dayCtas.prepend(wrapBtn);
+    dayCtas.appendChild(wrapBtn);
+    // Share: the day so far as the wrap-up picture, any time (e.g. to ask Claude about breakfast). It doesn't wrap the day.
+    dayCtas.insertAdjacentHTML('beforeend', `<button type="button" class="app-link-btn" id="shareDayBtn" data-share-day>${EBIcons.share.replace('class="eb-ico"', 'class="eb-ico cta-ico"')}Share</button>`);
     dayCtas.querySelector('[data-clear-day]').addEventListener('click', () => window.clearDay && window.clearDay());
     food.appendChild(dayCtas);
 
@@ -2100,10 +2136,11 @@
   const GROUP_AT = 4;   // 4 or more separate foods in a meal: offer "Group these into a meal"
   const TAGS = { worth: 'Worth it', skip: 'Skip' };
   const WHYS = { hungry: 'Hungry', craving: 'Craving', bored: 'Bored / stressed', social: 'Social', notime: 'No time' };
+  // A row shows the name (two lines at most) and calories only; servings show when she opens it (Ash, 2 Jan).
   function mlRow({ done, name, lines, cal, p, sub, tick, open, swipe, x }) {
     return `<div class="ml-row-wrap">${swipe ? `<div class="ml-swipe">${swipe}</div>` : ''}
       <div class="ml-row${done && !x ? ' done' : ''}">
-        <button type="button" class="ml-main" ${open || ''}><span class="ml-name">${esc(name)}</span>${(lines || []).map(l => `<span class="ml-name">${esc(l)}</span>`).join('')}${sub && sub.trim() ? `<span class="ml-sub">${sub}</span>` : ''}</button>
+        <button type="button" class="ml-main" ${open || ''}><span class="ml-name">${esc(name)}</span>${(lines || []).map(l => `<span class="ml-name">${esc(l)}</span>`).join('')}</button>
         ${cal === null ? '' : `<span class="ml-cal">${Math.round(+cal || 0)} cal</span>`}
         ${x ? `<button type="button" class="ml-x" ${tick} aria-label="Remove ${esc(name)}">${EBIcons.close}</button>`
           : `<button type="button" class="ml-tick${done ? ' on' : ''}" ${tick} role="checkbox" aria-checked="${!!done}" aria-label="${done ? 'Eaten. Tap to undo' : 'Mark eaten'}">${EBIcons.tick}</button>`}
@@ -2244,7 +2281,7 @@
     const hasItems = s => s.fixed ? getWakeupItems(ds).length > 0 || logged(s.id).length > 0 : logged(s.id).length > 0;
     // Personal slots (Pre-brekkie, Coffee, Protein shake) only show on a day they hold something,
     // or after she taps "+ Coffee" etc. for that day. Breakfast, Lunch, Snack and Dinner always show.
-    const personalOn = s => !HIDEABLE.includes(s.id) || hasItems(s) || (openPersonal[ds] || []).includes(s.id) || cardsOn().includes(s.id)
+    const personalOn = s => s.id === 'amsnack' ? hasItems(s) : !HIDEABLE.includes(s.id) || hasItems(s) || (openPersonal[ds] || []).includes(s.id) || cardsOn().includes(s.id)
       || (!onlyLogged && !!s.defaultMeal && !!getEffectiveDefaultMeal(s, currentDay, pms));   // a plan meal for it (Ash's own plan: Wake up, Workout)
     const guide = view === 'guide';
     const opened = s => (openPersonal[ds] || []).includes(s.id) || cardsOn().includes(s.id);
@@ -2401,7 +2438,8 @@
     })();
     // "Manage" beside "Today's meals" (no row of chips): it lists Morning routine, Coffee / chai, Morning snack, Protein, and any she hid.
     // soft: an extra that's only on because she switched it on for this day (nothing in it, no plan meal): unticking just takes it off this day.
-    manageState = all.map(s => ({ id: s.id, name: s.name, time: s.time, on: !hidden.includes(s.id) && personalOn(s),
+    // One snack only (Ash, 2 Jan): the old second snack is never offered in Manage.
+    manageState = all.filter(s => s.id !== 'amsnack').map(s => ({ id: s.id, name: s.name, time: s.time, on: !hidden.includes(s.id) && personalOn(s),
       soft: HIDEABLE.includes(s.id) && opened(s) && !hasItems(s) && !(!onlyLogged && s.defaultMeal && getEffectiveDefaultMeal(s, currentDay, pms)) }));
     let addBtn = mh.querySelector('[data-ml-addslot]');
     if (!addBtn) { addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'app-link-btn'; addBtn.dataset.mlAddslot = ''; addBtn.setAttribute('aria-haspopup', 'dialog');
@@ -2518,7 +2556,7 @@
   const UNIT_NAMES = { g: 'grams', piece: 'pieces', katori: 'katori / bowl', cup: 'cup', serving: 'serving', ml: 'ml', spoon: 'spoon', pack: 'pack' };
   function editSheet(slotId, i) {
     let ds; try { ds = selectedDateStr(); } catch { return; }
-    const slots = (isPMSMode() ? PMS_MEAL_SLOTS : MEAL_SLOTS).filter(x => ['breakfast', 'amsnack', 'lunch', 'snack', 'dinner'].includes(x.id) || x.id === slotId && ['wakeup', 'coffee'].includes(x.id));
+    const slots = (isPMSMode() ? PMS_MEAL_SLOTS : MEAL_SLOTS).filter(x => ['breakfast', 'lunch', 'snack', 'dinner'].includes(x.id) || x.id === slotId && ['wakeup', 'coffee', 'amsnack'].includes(x.id));   // one snack: the old second snack only shows for food already in it
     const log = getSlotLog(ds), arr = Array.isArray(log[slotId]) ? log[slotId] : log[slotId] ? [log[slotId]] : [];
     const m = arr[i]; if (!m) return;
     const FL = window.EBFoodLog;
@@ -2535,27 +2573,31 @@
     // Radio buttons in two columns, like the meal picker when adding a food.
     const radios = (list, sel, attr, label) => `<div class="fl-radio" role="radiogroup" aria-label="${label}">${list.map(([k, t]) =>
       `<button type="button" class="fl-radio-opt${sel === k ? ' on' : ''}" ${attr}="${k}" role="radio" aria-checked="${sel === k}"><i aria-hidden="true"></i>${esc(t)}</button>`).join('')}</div>`;
-    const macros = t => `<b>${Math.round(t.cal)}</b><span>kcal</span><ul class="ml-edit-macros"><li><b>${r1n(t.p)} g</b>protein</li><li><b>${r1n(t.c)} g</b>carbs</li><li><b>${r1n(t.f)} g</b>fat</li><li><b>${r1n(t.fib)} g</b>fibre</li></ul>`;
+    // The same look as the Add food sheet: one number, then the macros with dots.
+    const macros = t => `<div class="fl-hero"><b class="fl-hero-n">${Math.round(t.cal)}</b><span class="fl-hero-u">cal</span></div>
+      <p class="fl-mac"><span><i></i>Protein ${r1n(t.p)} g</span><span><i></i>Carbs ${r1n(t.c)} g</span><span><i></i>Fat ${r1n(t.f)} g</span><span><i></i>Fibre ${r1n(t.fib)} g</span></p>`;
+    const unitLabel = byAmount ? esc(UNIT_NAMES[e.unit] || e.unit) : m.qty ? esc(plainName(m.qty)) : 'serving';   // e.g. "1 pack", as logged
     const ov = document.createElement('div'); ov.className = 'eb-cal-overlay app-sheet-overlay';
     const paint = () => {
       const t = calc();
       ov.innerHTML = `<div class="eb-cal app-sheet ml-edit" role="dialog" aria-modal="true" aria-labelledby="mlEditT">
         <div class="app-sheet-head"><b class="sr-only" id="mlEditT">Edit ${esc(e.name)}</b><input class="ml-edit-name" type="text" value="${esc(e.name)}" data-me-name aria-label="Food name" autocomplete="off" enterkeyhint="done"><button type="button" class="eb-icon-btn" data-sheet-close aria-label="Close">${ICONS.close}</button></div>
-        <div class="ml-edit-live" aria-live="polite">${macros(t)}</div>
-        <p class="ml-edit-label">Quantity</p>
-        <div class="ml-edit-qty">
-          <button type="button" class="ml-step" data-me-step="-1" aria-label="Less">−</button>
-          <input class="eb-input" type="number" inputmode="decimal" min="0" step="any" value="${e.amt}" data-me-amt aria-label="Quantity">
-          <button type="button" class="ml-step" data-me-step="1" aria-label="More">+</button>
+        <div class="fl-group">
+          <div class="fl-grow"><span>Amount</span>
+            <div class="fl-step">
+              <button type="button" data-me-step="-1" aria-label="Less">−</button>
+              <input class="fl-amt-in" type="number" inputmode="decimal" min="0" step="any" value="${e.amt}" data-me-amt aria-label="Amount">
+              <button type="button" data-me-step="1" aria-label="More">+</button>
+            </div></div>
+          <label class="fl-grow"><span>Unit</span>
+            ${units.length > 1 ? `<span class="fl-menu"><select data-me-unit aria-label="Unit">${units.map(u => `<option value="${u}"${u === e.unit ? ' selected' : ''}>${esc(UNIT_NAMES[u] || u)}</option>`).join('')}</select></span>`
+              : `<span class="fl-menu-one">${unitLabel}</span>`}</label>
         </div>
-        ${units.length > 1 ? `<div class="eb-seg ml-edit-units" role="radiogroup" aria-label="Unit">${units.map(u => `<button type="button" class="eb-seg-btn${e.unit === u ? ' on' : ''}" data-me-unit="${u}" role="radio" aria-checked="${e.unit === u}">${UNIT_NAMES[u] || u}</button>`).join('')}</div>`
-          : `<p class="ml-edit-unit">${byAmount ? esc(UNIT_NAMES[e.unit] || e.unit) : `${e.amt === 1 ? 'serving' : 'servings'} of ${esc(plainName(m.qty || m.name))}`}</p>`}
-        <p class="ml-edit-label">Meal</p>
-        <div class="fl-radio fl-meal-radio" role="radiogroup" aria-label="Meal">${slots.map(x => `<button type="button" class="fl-radio-opt${e.slot === x.id ? ' on' : ''}" data-me-slot="${x.id}" role="radio" aria-checked="${e.slot === x.id}"><i aria-hidden="true"></i>${esc(x.name)}</button>`).join('')}</div>
-        <p class="ml-edit-label">How was it?</p>
-        ${radios(Object.entries(TAGS), e.tag, 'data-me-tag', 'How was it')}
-        <p class="ml-edit-label">Why you ate it <span>(optional)</span></p>
-        ${radios(Object.entries(WHYS), e.why, 'data-me-why', 'Why you ate it')}
+        <div class="fl-live ml-edit-live" aria-live="polite">${macros(t)}</div>
+        <div class="fl-group">
+          <div class="fl-grow fl-grow-meal"><div class="fl-radio fl-meal-radio" role="radiogroup" aria-label="Meal">${slots.map(x => `<button type="button" class="fl-radio-opt${e.slot === x.id ? ' on' : ''}" data-me-slot="${x.id}" role="radio" aria-checked="${e.slot === x.id}"><i aria-hidden="true"></i>${esc(x.name)}</button>`).join('')}</div></div>
+          <div class="fl-grow"><span id="mlSkipL">I could have skipped it</span><button type="button" class="app-tick${e.tag === 'skip' ? ' on' : ''}" data-me-skip role="checkbox" aria-checked="${e.tag === 'skip'}" aria-labelledby="mlSkipL">${EBIcons.tick}</button></div>
+        </div>
         <div class="ml-edit-acts">
           <button type="button" class="eb-link del" data-me-del>Remove item</button>
           <button type="button" class="eb-btn primary" data-me-save>Save</button>
@@ -2565,6 +2607,14 @@
     const live = () => { const l = ov.querySelector('.ml-edit-live'); if (l) l.innerHTML = macros(calc()); };
     paint(); document.body.appendChild(ov);
     const close = () => ov.remove();
+    ov.addEventListener('change', ev => {
+      if (!ev.target.matches('[data-me-unit]')) return;
+      // Keep roughly the same portion when switching (200 g → 1.5 katori).
+      const grams = e.amt * (food.units[e.unit] || 1); e.unit = ev.target.value;
+      const v = grams / (food.units[e.unit] || 1);
+      e.amt = e.unit === 'g' || e.unit === 'ml' ? Math.round(v) : Math.max(0.5, Math.round(v * 2) / 2);
+      paint();
+    });
     ov.addEventListener('input', ev => {
       if (ev.target.matches('[data-me-amt]')) { e.amt = Math.max(0, +ev.target.value || 0); live(); }
       if (ev.target.matches('[data-me-name]')) e.name = ev.target.value;   // e.g. "All India" → "Mother Dairy Paneer"
@@ -2573,16 +2623,8 @@
       const at = sel => ev.target.closest(sel); let n;
       if (ev.target === ov || at('[data-sheet-close]')) return close();
       if ((n = at('[data-me-step]'))) { e.amt = step(+n.dataset.meStep); ov.querySelector('[data-me-amt]').value = e.amt; return live(); }
-      if ((n = at('[data-me-unit]'))) {
-        // Keep roughly the same portion when switching (200 g → 1.5 katori).
-        const grams = e.amt * (food.units[e.unit] || 1); e.unit = n.dataset.meUnit;
-        const v = grams / (food.units[e.unit] || 1);
-        e.amt = e.unit === 'g' || e.unit === 'ml' ? Math.round(v) : Math.max(0.5, Math.round(v * 2) / 2);
-        return paint();
-      }
+      if (at('[data-me-skip]')) { e.tag = e.tag === 'skip' ? '' : 'skip'; return paint(); }   // "Worth it" is gone: not ticking it says that
       if ((n = at('[data-me-slot]'))) { e.slot = n.dataset.meSlot; return paint(); }
-      if ((n = at('[data-me-tag]'))) { e.tag = e.tag === n.dataset.meTag ? '' : n.dataset.meTag; return paint(); }
-      if ((n = at('[data-me-why]'))) { e.why = e.why === n.dataset.meWhy ? '' : n.dataset.meWhy; return paint(); }
       if (at('[data-me-del]')) { close(); return delItem(slotId, i, ds); }
       if (at('[data-me-save]')) {
         if (!(e.amt > 0)) { const inp = ov.querySelector('[data-me-amt]'); inp.focus(); return; }
@@ -3528,7 +3570,7 @@
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-goals-manage]')) openGoalsSheet(); });
 
-  // ── Wrap up my day: the day and the week so far, and where this pace lands by Sunday ──
+  // ── Wrap up: the day and the week so far, and where this pace lands by Sunday ──
   // Deficit per logged day = maintenance + what workouts burned − what she ate (7,700 cal ≈ 1 kg).
   // Expected weight = latest weight − average daily deficit × days left this week ÷ 7,700.
   const WRAP_KEY = 'mealPlan_wrapped';
@@ -3606,8 +3648,8 @@
     if (document.querySelector('.wrap-page')) return;
     const W = wrapData(); W.meals = dayMeals(W.ds);
     const pg = document.createElement('div'); pg.className = 'ob pf app-subpage wrap-page';
-    pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Wrap up my day');
-    pg.innerHTML = `<div class="ob-top"><button type="button" class="eb-icon-btn" data-wrap-done aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1 class="pf-title">Wrap up my day</h1><span class="eb-icon-btn" aria-hidden="true"></span></div>
+    pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Wrap up');
+    pg.innerHTML = `<div class="ob-top"><button type="button" class="eb-icon-btn" data-wrap-done aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1 class="pf-title">Wrap up</h1><span class="eb-icon-btn" aria-hidden="true"></span></div>
       <div class="ob-body app-subpage-body">${wrapHTML(W)}</div>`;
     document.body.appendChild(pg); document.documentElement.classList.add('eb-locked');
     try { const m = JSON.parse(localStorage.getItem(WRAP_KEY) || '{}'); m[W.ds] = 1; localStorage.setItem(WRAP_KEY, JSON.stringify(m)); } catch {}
@@ -3633,11 +3675,23 @@
     });
   }
   window.EBWrapUp = openWrapUp;
+  // Share the day so far: draw the wrap-up card off screen and hand the picture to the share sheet (Claude is one of the apps there).
+  // Nothing is marked wrapped, so the weekly numbers don't count the day as finished.
+  function shareDay() {
+    const W = wrapData(); W.meals = dayMeals(W.ds);
+    const box = document.createElement('div'); box.className = 'ob pf app-subpage wrap-page wrap-offscreen'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = `<div class="ob-body app-subpage-body">${wrapHTML(W)}</div>`;
+    document.body.appendChild(box);
+    const d = new Date(W.ds + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    try { EBNative.share(drawCard(box.querySelector('.wrap-card')), `menufi-day-${W.ds}.png`, { pdfName: `Menufi summary - ${d}.pdf` }); } catch {}
+    box.remove();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-share-day]')) shareDay(); });
   function paintWrapBtn() {
     const b = $('wrapBtn'); if (!b) return;
     let ds = dateToStr(new Date()); try { ds = selectedDateStr(); } catch {}
     let done = false; try { done = !!JSON.parse(localStorage.getItem(WRAP_KEY) || '{}')[ds]; } catch {}
-    b.textContent = done ? 'Day summary' : 'Wrap up my day';
+    b.textContent = done ? 'Day summary' : 'Wrap up';
     b.dataset.wrapped = done ? '1' : '';
     // Shows once anything is logged that day, or the day is wrapped or already over.
     b.hidden = !(done || ds < dateToStr(new Date()) || dayMeals(ds).length);
@@ -3647,7 +3701,8 @@
       let n = 0; try { n = Object.values(getSlotLog(ds) || {}).filter(v => Array.isArray(v) ? v.length : !!v).length; } catch {}
       r.hidden = n <= 2;
     }
-    const row = $('dayCtas'); if (row) row.hidden = b.hidden && (!r || r.hidden);
+    const sh = $('shareDayBtn'); if (sh) sh.hidden = !dayMeals(ds).length;   // Share once any food is logged
+    const row = $('dayCtas'); if (row) row.hidden = b.hidden && (!r || r.hidden) && (!sh || sh.hidden);
   }
   // First time for a day: confirm, since wrapping counts the day as finished in the weekly estimate.
   document.addEventListener('click', e => {

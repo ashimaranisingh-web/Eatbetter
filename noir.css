@@ -350,7 +350,7 @@
 @layer l0_2_2_2 { :where(html.noir body #pageFood .app-modecard #macrosToggle) { order: 10; align-self: center; } }
 @layer l0_6_3_2 { :where(html.noir body #pageFood .app-modecard #tracker.macros-open #trackerGrid) { margin-bottom: var(--s-1); } }
 
-/* ── Nutrition: "Wrap up my day" at the bottom, and its summary sheet ── */
+/* ── Nutrition: "Wrap up" at the bottom, and its summary sheet ── */
 @layer l0_0_1_0 { :where(.wrap) { display: grid; gap: var(--s-3); } }
 @layer l0_0_1_0 { :where(.wrap-sec) { padding: var(--s-3); border-radius: var(--r-small); background: var(--c-raised, var(--c-raised)); } }
 @layer l0_3_2_2 { :where(html.noir body .wrap-label) { margin: 0 0 var(--s-1); font-weight: var(--w-medium); letter-spacing: .06em; text-transform: uppercase; } }
